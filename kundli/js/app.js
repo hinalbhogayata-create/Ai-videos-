@@ -623,8 +623,8 @@
         <div class="bc-birth">${tt("लग्न", "Lagna")}: ${av.lagna} · ${tt("राशि", "Rashi")}: ${av.rashi} · ${tt("नक्षत्र", "Nakshatra")}: ${av.nakshatra}</div>
         <div class="bc-orn"></div>
         <div class="bc-photos"><figure><img class="bc-photo" src="img/acharya.webp" alt=""><figcaption>${tt("आचार्य श्री हिनलभाई भोगायता", "Acharya Shri Hinalbhai Bhogayata")}<br><small>M.A., B.Ed.</small></figcaption></figure><figure><img class="bc-photo" src="img/ravibhai.webp" alt=""><figcaption>${tt("शास्त्री रविभाई राजगुरु", "Shastri Ravibhai Rajguru")}<br><small>${tt("ज्योतिषाचार्य · वास्तुशास्त्र निष्णात", "Jyotishacharya · Vastu Shastra Nishnat")}</small></figcaption></figure></div>
+        ${document.documentElement.dataset.logo === "wide" ? `<img class="bc-logo-wide" src="img/logo-wide.webp" alt="">` : `<img class="bc-logo-round" src="img/logo-round.webp" alt="">`}
         <div class="bc-brand">नियति ज्योतिष कार्यालय</div>
-        <div class="bc-brand-en">NIYATI JYOTISH KARYALAYA</div>
         <div class="bc-date">${tt("दिनांक", "Date")}: ${new Date().toLocaleDateString(tt("hi-IN", "en-IN"), { day: "numeric", month: "long", year: "numeric" })}</div>
       </div></section>
       <section class="print-only book-toc"><h2>${tt("अनुक्रमणिका", "Contents")}</h2><ol>${CH.map(([k, l], i) => `<li class="${["yoga", "gochar", "granth"].includes(k) ? "full-only" : ""}"><span class="tn">${tt("अध्याय", "Chapter")} ${num(i + 1)}</span><span class="tl">${l.replace(/^\S+\s/, "")}</span></li>`).join("")}</ol>

@@ -1258,3 +1258,24 @@ html:not(.is-acharya) .ts-post { display: none; }
 .pp-foot b { color: #ffd75e; font-size: 24px; }
 .pp-gurus { display: flex; }
 .pp-gurus img { width: 86px; height: 86px; border-radius: 50%; object-fit: cover; border: 3px solid #e8c779; margin-right: -14px; }
+
+/* ======================================================================
+   ब्रांड लोगो — गोल (round) / चौड़ा (wide)
+   ====================================================================== */
+html[data-logo="round"] .logo-wide-only, html[data-logo="wide"] .logo-round-only { display: none !important; }
+.sh-emblem { display: none; }
+.sh-logo { width: 132px; height: auto; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); animation: floatIn .9s ease-out both; }
+.sh-logo-wide { width: clamp(260px, 30vw, 420px); height: auto; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .4)); animation: rise .8s ease-out both; }
+html[data-logo="wide"] .sh-top { padding-top: 18px; padding-bottom: 16px; }
+@media (max-width: 860px) { .sh-logo { width: 104px; } .sh-logo-wide { width: min(88vw, 360px); } }
+/* पुस्तक */
+.bk-cover .bc-logo-round { width: 200px; height: auto; }
+.bk-cover .bc-logo-wide { width: 460px; height: auto; }
+.bk-cover .bc-brand { font-family: "Rozha One", serif !important; font-size: 30px !important; color: #7a1f0c !important; }
+.bk-cover .bc-brand-en { display: none; }
+.bk-head .bk-hl { display: inline-flex; align-items: center; gap: 6px; }
+.bk-head .bk-hl img { width: 22px; height: 22px; border-radius: 50%; }
+/* पोस्ट */
+.pp-top .pp-round { width: 170px !important; border-radius: 0 !important; }
+.pp-top-wide img { width: 470px; border-radius: 0 !important; }
+.pp-sub { text-align: center; font-family: "Eczar", serif; font-weight: 600; color: #ffd75e; font-size: 24px; letter-spacing: 1px; margin-top: 4px; }
