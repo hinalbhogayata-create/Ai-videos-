@@ -1,23 +1,80 @@
 /*
- * extras.js — आज का पंचांग (उज्जैन, सूर्योदय-कालीन — उदया तिथि), स्क्रॉल-प्रगति रेखा, बटन-लहर प्रभाव
+ * extras.js — आज का पंचांग (यूके/लंदन मानक, या उज्जैन — सूर्योदय-कालीन उदया तिथि, समाप्ति-समय सहित; राशि व नक्षत्र अनुसार नामाक्षर), स्क्रॉल-प्रगति रेखा, बटन-लहर प्रभाव
  */
 (function () {
   "use strict";
   const J = window.Jyotish, A = window.Astro;
   const tt = (hi, en) => (window.I18N && window.I18N.lang === "en" ? en : hi);
-  const UJJAIN = { lat: 23.1765, lon: 75.7885, tz: 330 };
+  // स्थान: यूके (लंदन) मानक; भारत (उज्जैन) विकल्प — चुनाव ब्राउज़र में याद रहता है
+  const LOCS = {
+    uk: { lat: 51.5074, lon: -0.1278, zone: "Europe/London", hi: "यूके (लंदन)", en: "UK (London)", flag: "🇬🇧" },
+    in: { lat: 23.1765, lon: 75.7885, zone: "Asia/Kolkata", hi: "भारत (उज्जैन)", en: "India (Ujjain)", flag: "🇮🇳" },
+  };
+  let locKey = "uk";
+  try { locKey = localStorage.getItem("panchang-loc") || "uk"; } catch (e) { /* */ }
+  if (!LOCS[locKey]) locKey = "uk";
 
-  // ---------- आज का पंचांग ----------
+  // राशि अनुसार नामाक्षर (प्रचलित परम्परा)
+  const RASHI_AK = [
+    ["चू चे चो ला ली लू ले लो अ", "Chu Che Cho La Li Lu Le Lo A"],
+    ["इ उ ए ओ वा वी वू वे वो", "I U E O Va Vi Vu Ve Vo"],
+    ["का की कू घ ङ छ के को हा", "Ka Ki Ku Gha Na Chha Ke Ko Ha"],
+    ["ही हू हे हो डा डी डू डे डो", "Hi Hu He Ho Da Di Du De Do"],
+    ["मा मी मू मे मो टा टी टू टे", "Ma Mi Mu Me Mo Ta Ti Tu Te"],
+    ["टो पा पी पू ष ण ठ पे पो", "To Pa Pi Pu Sha Na Tha Pe Po"],
+    ["रा री रू रे रो ता ती तू ते", "Ra Ri Ru Re Ro Ta Ti Tu Te"],
+    ["तो ना नी नू ने नो या यी यू", "To Na Ni Nu Ne No Ya Yi Yu"],
+    ["ये यो भा भी भू धा फा ढा भे", "Ye Yo Bha Bhi Bhu Dha Pha Dha Bhe"],
+    ["भो जा जी खी खू खे खो गा गी", "Bho Ja Ji Khi Khu Khe Kho Ga Gi"],
+    ["गू गे गो सा सी सू से सो दा", "Gu Ge Go Sa Si Su Se So Da"],
+    ["दी दू थ झ ञ दे दो चा ची", "Di Du Tha Jha Na De Do Cha Chi"],
+  ];
+
+  // किसी कोणीय मान (0–360) के अगली सीमा (span के गुणज) पार करने का समय (JD)
+  function boundaryEnd(jd0, f, span) {
+    const v0 = f(jd0), need = (Math.floor(v0 / span) + 1) * span - v0;
+    const g = (jd) => ((f(jd) - v0) % 360 + 360) % 360;
+    let lo = jd0, hi = jd0;
+    for (let i = 0; i < 80; i++) { hi = lo + 0.05; if (g(hi) >= need && g(hi) < 300) break; lo = hi; }
+    for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (g(mid) >= need && g(mid) < 300) hi = mid; else lo = mid; }
+    return hi;
+  }
+  const moonLon = (jd) => A.siderealPositionsAt(jd).Moon;
+  const yogaLon = (jd) => { const s = A.siderealPositionsAt(jd); return ((s.Sun + s.Moon) % 360 + 360) % 360; };
+
   function todayPanchang() {
-    const now = new Date(Date.now() + UJJAIN.tz * 60000); // IST
+    const L = LOCS[locKey];
+    const nowMs = Date.now();
+    const off = A.tzOffsetMinutes(nowMs, L.zone);
+    const now = new Date(nowMs + off * 60000);
     const y = now.getUTCFullYear(), m = now.getUTCMonth() + 1, d = now.getUTCDate();
-    const sun = A.sunriseSunset(y, m, d, UJJAIN.lat, UJJAIN.lon, UJJAIN.tz);
+    const tz = A.tzOffsetMinutes(Date.UTC(y, m - 1, d, 12), L.zone);
+    const sun = A.sunriseSunset(y, m, d, L.lat, L.lon, tz);
     const rise = sun ? sun.rise : { h: 6, m: 0 };
-    const riseJd = sun ? sun.riseJd : A.dateToJd(new Date(Date.UTC(y, m - 1, d, 0, 30)));
-    const r = J.analyze({ name: "", gender: "M", year: y, month: m, day: d, hour: rise.h, minute: rise.m, lat: UJJAIN.lat, lon: UJJAIN.lon, tzOffsetMin: UJJAIN.tz });
+    const riseJd = sun ? sun.riseJd : A.dateToJd(new Date(Date.UTC(y, m - 1, d, 6) - tz * 60000));
+    const r = J.analyze({ name: "", gender: "M", year: y, month: m, day: d, hour: rise.h, minute: rise.m, lat: L.lat, lon: L.lon, tzOffsetMin: tz });
     const masa = hinduMonth(riseJd, y, m);
     const hm = (t) => `${String(t.h).padStart(2, "0")}:${String(t.m).padStart(2, "0")}`;
-    return { r, sun, date: new Date(Date.UTC(y, m - 1, d)), hm, masa };
+    // समाप्ति समय (स्थानीय)
+    const nowJd = A.dateToJd(new Date(nowMs));
+    const fmtEnd = (jd) => {
+      const ms = (jd - 2440587.5) * 86400000, o = A.tzOffsetMinutes(ms, L.zone), dt = new Date(ms + o * 60000);
+      const sameDay = dt.getUTCDate() === d && dt.getUTCMonth() + 1 === m;
+      const t = `${String(dt.getUTCHours()).padStart(2, "0")}:${String(dt.getUTCMinutes()).padStart(2, "0")}`;
+      return sameDay ? t : tt(`${t} (${dt.getUTCDate()}/${dt.getUTCMonth() + 1})`, `${t} (${dt.getUTCDate()}/${dt.getUTCMonth() + 1})`);
+    };
+    const ends = {
+      tithi: fmtEnd(boundaryEnd(riseJd, elong, 12)),
+      nak: fmtEnd(boundaryEnd(riseJd, moonLon, 360 / 27)),
+      yoga: fmtEnd(boundaryEnd(riseJd, yogaLon, 360 / 27)),
+      karana: fmtEnd(boundaryEnd(riseJd, elong, 6)),
+      rashi: fmtEnd(boundaryEnd(nowJd, moonLon, 30)),
+    };
+    // अभी (वर्तमान क्षण) का चन्द्र — नामाक्षर हेतु
+    const mNow = moonLon(nowJd);
+    const nkNow = J.nakshatraOf(mNow), rashiNow = Math.floor(mNow / 30);
+    const nowStr = fmtEnd(nowJd);
+    return { r, sun, date: new Date(Date.UTC(y, m - 1, d)), hm, masa, ends, nkNow, rashiNow, nowStr, L, tz };
   }
   // ---------- हिन्दू मास (अमान्त / पूर्णिमान्त), अधिक मास, विक्रम व शक संवत ----------
   const MASA = [["चैत्र", "Chaitra"], ["वैशाख", "Vaishakha"], ["ज्येष्ठ", "Jyeshtha"], ["आषाढ़", "Ashadha"], ["श्रावण", "Shravana"], ["भाद्रपद", "Bhadrapada"], ["आश्विन", "Ashvin"], ["कार्तिक", "Kartika"], ["मार्गशीर्ष", "Margashirsha"], ["पौष", "Pausha"], ["माघ", "Magha"], ["फाल्गुन", "Phalguna"]];
@@ -60,24 +117,33 @@
     }
     let t;
     try { t = todayPanchang(); } catch (e) { el.hidden = true; return; }
-    const { r, sun, date, hm, masa } = t, p = r.panchang;
+    const { r, sun, date, hm, masa, ends, nkNow, rashiNow, nowStr, L } = t, p = r.panchang;
     const M = (i) => tt(MASA[i][0], MASA[i][1]);
     const adh = masa.adhika ? tt("अधिक ", "Adhika ") : "";
     const masaTxt = masa.amanta === masa.purnimanta ? adh + M(masa.amanta) : tt(`${adh}${M(masa.amanta)} (अमान्त) · ${M(masa.purnimanta)} (पूर्णिमान्त)`, `${adh}${M(masa.amanta)} (amanta) · ${M(masa.purnimanta)} (purnimanta)`);
-    const ds = date.toLocaleDateString(tt("hi-IN", "en-IN"), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const ds = date.toLocaleDateString(tt("hi-IN", "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const till = (x) => `<small class="ts-end">${tt(`${x} तक`, `till ${x}`)}</small>`;
+    const nkAk = J.NAK_AKSHAR[nkNow.idx];
     const items = [
       ["🛕", tt("हिन्दू मास", "Hindu month"), masaTxt, "wide"],
       ["📜", tt("संवत", "Samvat"), tt(`विक्रम ${masa.vs} · शक ${masa.shaka}`, `Vikram ${masa.vs} · Shaka ${masa.shaka}`)],
       ["🗓️", tt("वार", "Day"), p.vaar],
-      ["🌙", tt("तिथि", "Tithi"), p.tithi],
-      ["✨", tt("नक्षत्र", "Nakshatra"), r.moonNk.name],
-      ["🪷", tt("योग", "Yoga"), p.yoga],
-      ["🔱", tt("करण", "Karana"), p.karana],
-      [SIGN_IC[r.planets.Moon.sign], tt("चन्द्र राशि", "Moon sign"), J.RASHI[r.planets.Moon.sign]],
+      ["🌙", tt("तिथि", "Tithi"), p.tithi + till(ends.tithi)],
+      ["✨", tt("नक्षत्र", "Nakshatra"), r.moonNk.name + till(ends.nak)],
+      ["🪷", tt("योग", "Yoga"), p.yoga + till(ends.yoga)],
+      ["🔱", tt("करण", "Karana"), p.karana + till(ends.karana)],
+      [SIGN_IC[rashiNow], tt("चन्द्र राशि", "Moon sign"), J.RASHI[rashiNow] + till(ends.rashi)],
       ["🌅", tt("सूर्योदय / सूर्यास्त", "Sunrise / Sunset"), sun ? `${hm(sun.rise)} / ${hm(sun.set)}` : "—"],
     ];
-    el.innerHTML = `<div class="ts-head"><span class="ts-diya" aria-hidden="true"><i></i></span><div><b>${tt("आज का पंचांग", "Today's Panchang")}</b><small>${ds} · ${tt("उज्जैन, सूर्योदय-कालीन", "Ujjain, at sunrise")}</small></div></div>
-      <div class="ts-items">${items.map(([i, k, v, cls], n) => `<div class="ts-it ${cls || ""}" style="--n:${n}"><span class="ts-ic">${i}</span><span class="ts-k">${k}</span><span class="ts-v">${v}</span></div>`).join("")}</div>`;
+    const locBtns = Object.entries(LOCS).map(([k, v]) => `<button type="button" data-loc="${k}" class="${k === locKey ? "on" : ""}">${v.flag} ${tt(v.hi, v.en)}</button>`).join("");
+    el.innerHTML = `<div class="ts-head"><span class="ts-diya" aria-hidden="true"><i></i></span><div><b>${tt("आज का पंचांग", "Today's Panchang")}</b><small>${ds} · ${tt(`${L.hi}, सूर्योदय-कालीन · समय: स्थानीय`, `${L.en}, at sunrise · local time`)}</small><div class="ts-loc" role="group" aria-label="Location">${locBtns}</div></div></div>
+      <div class="ts-items">${items.map(([i, k, v, cls], n) => `<div class="ts-it ${cls || ""}" style="--n:${n}"><span class="ts-ic">${i}</span><span class="ts-k">${k}</span><span class="ts-v">${v}</span></div>`).join("")}</div>
+      <div class="ts-akshar">
+        <div class="ts-ak"><span class="ts-ak-h">🔤 ${tt("राशि अनुसार नामाक्षर", "Name letters by Moon sign")} — <b>${J.RASHI[rashiNow]}</b></span><span class="ts-ak-v">${tt(RASHI_AK[rashiNow][0], RASHI_AK[rashiNow][1])}</span></div>
+        <div class="ts-ak"><span class="ts-ak-h">✨ ${tt("नक्षत्र अनुसार नामाक्षर", "Name letters by Nakshatra")} — <b>${nkNow.name}</b></span><span class="ts-ak-v">${nkAk.map((a, i) => `<em class="${i === nkNow.pada - 1 ? "on" : ""}">${a}<sub>${i + 1}</sub></em>`).join("")}</span>
+          <small>${tt(`अभी (${nowStr}) चन्द्र ${nkNow.name} के चरण ${nkNow.pada} में है — इस समय जन्मे बालक का नामाक्षर: <b>${nkAk[nkNow.pada - 1]}</b>`, `Right now (${nowStr}) the Moon is in ${nkNow.name} pada ${nkNow.pada} — name letter for a child born now: <b>${nkAk[nkNow.pada - 1]}</b>`)}</small></div>
+      </div>`;
+    for (const b of el.querySelectorAll("[data-loc]")) b.onclick = () => { locKey = b.dataset.loc; try { localStorage.setItem("panchang-loc", locKey); } catch (e) { /* */ } renderStrip(); };
   }
 
   // ---------- स्क्रॉल प्रगति ----------
