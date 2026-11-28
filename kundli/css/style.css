@@ -1279,3 +1279,19 @@ html[data-logo="wide"] .sh-top { padding-top: 18px; padding-bottom: 16px; }
 .pp-top .pp-round { width: 170px !important; border-radius: 0 !important; }
 .pp-top-wide img { width: 470px; border-radius: 0 !important; }
 .pp-sub { text-align: center; font-family: "Eczar", serif; font-weight: 600; color: #ffd75e; font-size: 24px; letter-spacing: 1px; margin-top: 4px; }
+/* अन्तिम: गोल लोगो (ब्रांड) + चौड़ी लिखावट (नाम) साथ-साथ */
+html[data-logo="both"] .logo-round-only { display: none !important; }
+html[data-logo="round"] .logo-wide-show { display: none !important; }
+html[data-logo="wide"] .logo-round-show { display: none !important; }
+html[data-logo="both"] .sh-brand { gap: 22px; }
+html[data-logo="both"] .sh-logo { width: 128px; }
+html[data-logo="both"] .sh-logo-wide { width: clamp(240px, 26vw, 380px); }
+@media (max-width: 860px) { html[data-logo="both"] .sh-brand { flex-direction: row; gap: 12px; } html[data-logo="both"] .sh-logo { width: 86px; } html[data-logo="both"] .sh-logo-wide { width: min(58vw, 250px); } }
+.bk-cover .bc-logos { display: flex; align-items: center; justify-content: center; gap: 26px; }
+.bk-cover .bc-logos .bc-logo-round { width: 170px; }
+.bk-cover .bc-logos .bc-logo-wide { width: 330px; }
+.bk-cover .bc-brand { font-size: 24px !important; margin-top: -6px; }
+.pp-top-both { gap: 26px !important; }
+.pp-top-both .pp-round { width: 190px !important; }
+.pp-top-both .pp-wide { width: 470px; display: block; border-radius: 0 !important; }
+.pp-top-both .pp-sub { font-size: 20px; text-align: left; margin-top: 2px; }

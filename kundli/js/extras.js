@@ -225,9 +225,7 @@
     const masaTxt = masa.amanta === masa.purnimanta ? M(masa.amanta) : T(`${M(masa.amanta)} (अमान्त) · ${M(masa.purnimanta)} (पूर्णिमान्त)`, `${M(masa.amanta)} (amanta) · ${M(masa.purnimanta)} (purnimanta)`);
     const row = (ic, k, v, e) => `<div class="pp-row"><span class="pp-ic">${ic}</span><span class="pp-k">${k}</span><span class="pp-v">${v}${e ? `<small>${T(`${e} तक`, `till ${e}`)}</small>` : ""}</span></div>`;
     return `<div class="pp-card">
-      ${document.documentElement.dataset.logo === "wide"
-        ? `<div class="pp-top pp-top-wide"><img src="img/logo-wide-light.webp" alt=""></div><div class="pp-sub">नियति ज्योतिष कार्यालय · NIYATI JYOTISH KARYALAYA</div>`
-        : `<div class="pp-top"><img class="pp-round" src="img/logo-round.webp" alt=""><div><div class="pp-brand">नियति ज्योतिष कार्यालय</div><div class="pp-brand-en">NIYATI JYOTISH KARYALAYA</div></div></div>`}
+      <div class="pp-top pp-top-both"><img class="pp-round" src="img/logo-round.webp" alt=""><div><img class="pp-wide" src="img/logo-wide-light.webp" alt=""><div class="pp-sub">नियति ज्योतिष कार्यालय · NIYATI JYOTISH KARYALAYA</div></div></div>
       <div class="pp-title">🪔 ${T("आज का पंचांग", "Today's Panchang")}</div>
       <div class="pp-date">${ds}</div>
       <div class="pp-loc">📍 ${T(L.hi, L.en).replace(/^📍\s*/, "")} · ${T("सूर्योदय-कालीन, स्थानीय समय", "at sunrise, local time")}</div>
