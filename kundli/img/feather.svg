@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 420">
+  <defs>
+    <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d38a"/><stop offset="1" stop-color="#8a6a2a"/></linearGradient>
+    <radialGradient id="barb" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#3fbf7f" stop-opacity=".95"/><stop offset=".6" stop-color="#1f8a5a" stop-opacity=".75"/><stop offset="1" stop-color="#0e5c45" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- बार्ब्स (रेशे) -->
+  <g stroke="#2fae74" stroke-opacity=".55" stroke-width="1.1" fill="none">
+    <path d="M60 140 C 30 160, 14 200, 8 250"/><path d="M60 140 C 90 160, 106 200, 112 250"/>
+    <path d="M60 170 C 34 190, 22 230, 18 290"/><path d="M60 170 C 86 190, 98 230, 102 290"/>
+    <path d="M60 200 C 38 222, 30 262, 28 330"/><path d="M60 200 C 82 222, 90 262, 92 330"/>
+    <path d="M60 235 C 44 260, 40 300, 40 370"/><path d="M60 235 C 76 260, 80 300, 80 370"/>
+    <path d="M60 120 C 24 130, 6 160, 2 200"/><path d="M60 120 C 96 130, 114 160, 118 200"/>
+  </g>
+  <ellipse cx="60" cy="150" rx="56" ry="140" fill="url(#barb)" opacity=".55"/>
+  <!-- डंठल -->
+  <path d="M60 20 C 62 150, 58 300, 60 418" stroke="url(#st)" stroke-width="2.4" fill="none"/>
+  <!-- आँख (चन्द्रक) -->
+  <ellipse cx="60" cy="92" rx="44" ry="58" fill="#1f9a5c"/>
+  <ellipse cx="60" cy="96" rx="36" ry="48" fill="#d9b23c"/>
+  <ellipse cx="60" cy="100" rx="29" ry="38" fill="#18a3a0"/>
+  <ellipse cx="60" cy="106" rx="20" ry="26" fill="#0f4fa8"/>
+  <ellipse cx="60" cy="110" rx="12" ry="15" fill="#0a1d5a"/>
+  <ellipse cx="56" cy="104" rx="4" ry="5" fill="#7fd3ff" opacity=".55"/>
+</svg>

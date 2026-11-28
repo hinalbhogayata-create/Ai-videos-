@@ -1000,3 +1000,60 @@ button.primary:hover { filter: brightness(1.08); }
 .bk-viewer { background: radial-gradient(circle at 50% 40%, #3b1a6b, #120a30 75%) !important; }
 .scroll-prog { background: linear-gradient(90deg, #4338ca, #be185d, #f59e0b, #15803d) !important; }
 .home-fab { background: linear-gradient(135deg, #3b1a6b, #a8321a) !important; }
+
+/* ======================================================================
+   मयूर (मोर) रंग-योजना — मुख्य पृष्ठ
+   मोर-नीला · फ़िरोज़ी · पन्ना-हरा · सुनहरा (+ हल्का बैंगनी)
+   ====================================================================== */
+:root { --pk-navy: #061a33; --pk-blue: #0b3f78; --pk-royal: #1546a0; --pk-teal: #0d8a8a; --pk-turq: #27b9ab; --pk-green: #13844e; --pk-gold: #d9ad3c; --pk-violet: #3a2a7a; }
+.top { position: relative; overflow: hidden; background:
+    radial-gradient(760px 340px at 50% 20%, rgba(255, 214, 120, .26), transparent 70%),
+    radial-gradient(520px 320px at 6% 100%, rgba(39, 185, 171, .35), transparent 70%),
+    radial-gradient(520px 320px at 94% 100%, rgba(19, 132, 78, .35), transparent 70%),
+    linear-gradient(160deg, #061a33 0%, #0b3f78 30%, #0d6f86 55%, #0f7a63 78%, #13844e 100%) !important;
+  box-shadow: 0 6px 0 var(--pk-gold), 0 9px 0 #0b3f78 !important; }
+.top .zwheel { color: rgba(140, 230, 220, .22) !important; }
+footer.foot { background: linear-gradient(160deg, #061a33 0%, #0b3f78 40%, #0d6f86 75%, #13844e 100%) !important; box-shadow: 0 -6px 0 var(--pk-gold), 0 -9px 0 #0b3f78 !important; }
+/* मोर पंख — कोनों में हल्के लहराते */
+.feathers { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.feathers i { position: absolute; width: 120px; height: 420px; background: url("../img/feather.svg") center / contain no-repeat; opacity: .55; transform-origin: 50% 100%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); animation: featherSway 7s ease-in-out infinite; }
+.feathers .f1 { left: -10px; bottom: -150px; transform: rotate(-28deg); }
+.feathers .f2 { left: 70px; bottom: -190px; transform: rotate(-10deg) scale(.8); animation-delay: -2s; opacity: .4; }
+.feathers .f3 { right: -10px; bottom: -150px; transform: rotate(28deg); animation-delay: -1s; }
+.feathers .f4 { right: 70px; bottom: -190px; transform: rotate(10deg) scale(.8); animation-delay: -3s; opacity: .4; }
+@keyframes featherSway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+.top > *:not(.feathers):not(.sky) { position: relative; z-index: 1; }
+/* लॉगिन/भाषा बटन, डिग्री पट्टी */
+.tbtn, .lang { background: rgba(4, 20, 40, .35) !important; border-color: rgba(217, 173, 60, .6) !important; }
+.lang button.on { background: linear-gradient(135deg, #f3d27a, #d9ad3c) !important; color: #062244 !important; }
+.degree { background: rgba(4, 20, 40, .3) !important; border-color: rgba(217, 173, 60, .7) !important; }
+.photo-ring { box-shadow: 0 0 0 4px rgba(6, 26, 51, .55), 0 10px 30px rgba(0, 0, 0, .45) !important; }
+/* पृष्ठ पृष्ठभूमि — हल्की मोती-फ़िरोज़ी आभा */
+body { background:
+    radial-gradient(circle at 1px 1px, rgba(13, 138, 138, .13) 1px, transparent 1.6px) 0 0 / 22px 22px,
+    radial-gradient(1200px 600px at 50% -10%, #f2fbf8, transparent 70%),
+    linear-gradient(#f5f8f1, #eef4ec) !important; background-attachment: fixed !important; }
+/* आज का पंचांग */
+.today-strip { background: linear-gradient(135deg, #f4fbfa, #fffaf0 55%, #eef7f1) !important; border-color: #a9d8cf !important; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px #cfe9e2, 0 8px 22px rgba(6, 26, 51, .08) !important; }
+.ts-head b { color: #0b3f78 !important; }
+/* सेवा कार्ड — मोर के तीन रंग */
+.tab.svc[data-view="kundliView"] { --sc1: #0b3f78; --sc2: #1d6fd0; --scl: #eef4fd; }
+.tab.svc[data-view="milanView"] { --sc1: #13844e; --sc2: #34b37a; --scl: #ecf8f1; }
+.tab.svc[data-view="prashnaView"] { --sc1: #0d7f86; --sc2: #27b9ab; --scl: #eaf8f6; }
+/* मुख्य बटन व फ़ॉर्म */
+button.primary { background: linear-gradient(135deg, #0b3f78, #0d7f86 55%, #13844e) !important; border-color: var(--pk-gold) !important; box-shadow: 0 3px 0 #062244, 0 8px 20px rgba(11, 63, 120, .3) !important; }
+.form-card, .req-card { border-top: 4px solid var(--pk-teal) !important; }
+.form-card h2, .req-card h2 { color: #0b3f78 !important; }
+.person-f legend { color: #0b3f78 !important; }
+input:focus, select:focus, textarea:focus { border-color: var(--pk-teal) !important; box-shadow: 0 0 0 3px rgba(39, 185, 171, .3) !important; }
+.req-card .contact-box { background: #f0faf8 !important; border-color: var(--pk-teal) !important; }
+.req-svc label:has(input:checked) { background: linear-gradient(135deg, #0b3f78, #0d7f86) !important; color: #fff !important; border-color: var(--pk-gold) !important; }
+.scroll-prog { background: linear-gradient(90deg, #0b3f78, #27b9ab, #d9ad3c, #13844e) !important; }
+.home-fab { background: linear-gradient(135deg, #0b3f78, #13844e) !important; }
+.bk-viewer { background: radial-gradient(circle at 50% 40%, #0d4f6e, #061a33 75%) !important; }
+@media (max-width: 860px) { .feathers i { width: 80px; height: 280px; } .feathers .f1, .feathers .f3 { bottom: -90px; } .feathers .f2, .feathers .f4 { display: none; } }
+@media (prefers-reduced-motion: reduce) { .feathers i { animation: none; } }
+.feathers .f1 { left: -6px; bottom: -40px; } .feathers .f3 { right: -6px; bottom: -40px; }
+.feathers .f2 { left: 78px; bottom: -110px; } .feathers .f4 { right: 78px; bottom: -110px; }
+.feathers i { opacity: .62; }
+@media (max-width: 860px) { .feathers .f1, .feathers .f3 { bottom: -20px; opacity: .45; } }
