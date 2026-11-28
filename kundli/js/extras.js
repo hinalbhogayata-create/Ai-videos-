@@ -10,9 +10,41 @@
     uk: { lat: 51.5074, lon: -0.1278, zone: "Europe/London", hi: "यूके (लंदन)", en: "UK (London)", flag: "🇬🇧" },
     in: { lat: 23.1765, lon: 75.7885, zone: "Asia/Kolkata", hi: "भारत (उज्जैन)", en: "India (Ujjain)", flag: "🇮🇳" },
   };
-  let locKey = "uk";
-  try { locKey = localStorage.getItem("panchang-loc") || "uk"; } catch (e) { /* */ }
-  if (!LOCS[locKey]) locKey = "uk";
+  // 📍 स्वतः स्थान: (1) पहले से अनुमति हो तो GPS, (2) अन्यथा डिवाइस के समय-क्षेत्र से निकटतम ज्ञात शहर
+  let locKey = "auto";
+  try { locKey = localStorage.getItem("panchang-loc") || "auto"; } catch (e) { /* */ }
+  if (locKey !== "auto" && !LOCS[locKey]) locKey = "auto";
+  const deviceTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { return "UTC"; } })();
+  let geo = null;
+  try { geo = JSON.parse(localStorage.getItem("panchang-geo") || "null"); } catch (e) { /* */ }
+  const hav = (a, b, c, d) => { const R = Math.PI / 180, x = Math.sin((c - a) * R / 2) ** 2 + Math.cos(a * R) * Math.cos(c * R) * Math.sin((d - b) * R / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+  const UK_PLACES = [["लेस्टर", "Leicester", 52.6369, -1.1398], ["बर्मिंघम", "Birmingham", 52.4862, -1.8904], ["मैनचेस्टर", "Manchester", 53.4808, -2.2426], ["लीड्स", "Leeds", 53.8008, -1.5491], ["ब्रैडफ़ोर्ड", "Bradford", 53.7960, -1.7594], ["कोवेंट्री", "Coventry", 52.4068, -1.5197], ["वूल्वरहैम्प्टन", "Wolverhampton", 52.5862, -2.1286], ["नॉटिंघम", "Nottingham", 52.9548, -1.1581], ["लिवरपूल", "Liverpool", 53.4084, -2.9916], ["शेफ़ील्ड", "Sheffield", 53.3811, -1.4701], ["प्रेस्टन", "Preston", 53.7632, -2.7031], ["ब्रिस्टल", "Bristol", 51.4545, -2.5879], ["कार्डिफ़", "Cardiff", 51.4816, -3.1791], ["ग्लासगो", "Glasgow", 55.8642, -4.2518], ["एडिनबर्ग", "Edinburgh", 55.9533, -3.1883], ["बेलफ़ास्ट", "Belfast", 54.5973, -5.9301], ["साउथैम्प्टन", "Southampton", 50.9097, -1.4044], ["ल्यूटन", "Luton", 51.8787, -0.42], ["स्लाउ", "Slough", 51.5105, -0.5950], ["रीडिंग", "Reading", 51.4543, -0.9781], ["मिल्टन कीन्स", "Milton Keynes", 52.0406, -0.7594], ["वेम्बली (लंदन)", "Wembley (London)", 51.5588, -0.2817], ["हैरो (लंदन)", "Harrow (London)", 51.5806, -0.3420], ["इलफ़र्ड (लंदन)", "Ilford (London)", 51.5590, 0.0741], ["साउथहॉल (लंदन)", "Southall (London)", 51.5110, -0.3756], ["क्रॉयडन (लंदन)", "Croydon (London)", 51.3762, -0.0982], ["पीटरबरो", "Peterborough", 52.5695, -0.2405], ["डर्बी", "Derby", 52.9225, -1.4746], ["लेस्टर-ऑडबी", "Oadby", 52.6060, -1.0830]];
+  function nearestName(lat, lon) {
+    let best = null, bd = 1e9;
+    for (const [h, e, la, lo] of UK_PLACES) { const dd = hav(lat, lon, la, lo); if (dd < bd) { bd = dd; best = { hi: h, en: e }; } }
+    for (const c of window.CITIES || []) { const dd = hav(lat, lon, c.lat, c.lon); if (dd < bd) { bd = dd; best = { hi: c.name.replace(/\s*\(.*\)/, ""), en: (c.name.match(/\(([^)]+)\)/) || [, c.name])[1] }; } }
+    if (lat > 6 && lat < 37 && lon > 68 && lon < 98) for (const [n, la, lo, si] of window.IN_PLACES || []) { const dd = hav(lat, lon, la, lo); if (dd < bd) { bd = dd; const st = (window.IN_STATES || [])[si] || []; best = { hi: `${n}${st[1] ? ", " + st[1] : ""}`, en: `${n}${st[0] ? ", " + st[0] : ""}` }; } }
+    const coord = `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}`;
+    return bd < 60 && best ? { hi: `${best.hi} के पास`, en: `near ${best.en}` } : { hi: coord, en: coord };
+  }
+  function autoLoc() {
+    if (geo && geo.lat != null) { const n = nearestName(geo.lat, geo.lon); return { lat: geo.lat, lon: geo.lon, zone: deviceTz, hi: `📍 ${n.hi}`, en: `📍 ${n.en}`, flag: "📍", precise: true }; }
+    const c = (window.CITIES || []).find((x) => x.tz === deviceTz);
+    if (c) { const en = (c.name.match(/\(([^)]+)\)/) || [, c.name])[1]; return { lat: c.lat, lon: c.lon, zone: deviceTz, hi: `${c.name.replace(/\s*\(.*\)/, "")} (समय-क्षेत्र से)`, en: `${en} (from time zone)`, flag: "📍" }; }
+    if (deviceTz === "Asia/Kolkata") return { ...LOCS.in, flag: "📍" };
+    return { ...LOCS.uk, zone: "Europe/London", flag: "📍", hi: "यूके (लंदन) — स्थान अज्ञात", en: "UK (London) — location unknown" };
+  }
+  const curLoc = () => (locKey === "auto" ? autoLoc() : LOCS[locKey]);
+  function askGeo(silent) {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition((p) => {
+      geo = { lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4), t: Date.now() };
+      try { localStorage.setItem("panchang-geo", JSON.stringify(geo)); } catch (e) { /* */ }
+      if (locKey === "auto") renderStrip();
+    }, () => { if (!silent) alert(tt("स्थान की अनुमति नहीं मिली — समय-क्षेत्र के अनुसार पंचांग दिखाया जा रहा है।", "Location permission was not given — showing the panchang for your time zone.")); }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 6 * 3600 * 1000 });
+  }
+  // पहले से अनुमति हो तो चुपचाप ताज़ा स्थान लें
+  try { if (navigator.permissions && locKey === "auto") navigator.permissions.query({ name: "geolocation" }).then((st) => { if (st.state === "granted") askGeo(true); }).catch(() => {}); } catch (e) { /* */ }
 
   // राशि अनुसार नामाक्षर (प्रचलित परम्परा)
   const RASHI_AK = [
@@ -43,7 +75,7 @@
   const yogaLon = (jd) => { const s = A.siderealPositionsAt(jd); return ((s.Sun + s.Moon) % 360 + 360) % 360; };
 
   function todayPanchang() {
-    const L = LOCS[locKey];
+    const L = curLoc();
     const nowMs = Date.now();
     const off = A.tzOffsetMinutes(nowMs, L.zone);
     const now = new Date(nowMs + off * 60000);
@@ -135,7 +167,7 @@
       [SIGN_IC[rashiNow], tt("चन्द्र राशि", "Moon sign"), J.RASHI[rashiNow] + till(ends.rashi)],
       ["🌅", tt("सूर्योदय / सूर्यास्त", "Sunrise / Sunset"), sun ? `${hm(sun.rise)} / ${hm(sun.set)}` : "—"],
     ];
-    const locBtns = Object.entries(LOCS).map(([k, v]) => `<button type="button" data-loc="${k}" class="${k === locKey ? "on" : ""}">${v.flag} ${tt(v.hi, v.en)}</button>`).join("");
+    const locBtns = `<button type="button" data-loc="auto" class="${locKey === "auto" ? "on" : ""}">📍 ${tt("मेरा स्थान", "My location")}</button>` + Object.entries(LOCS).map(([k, v]) => `<button type="button" data-loc="${k}" class="${k === locKey ? "on" : ""}">${v.flag} ${tt(v.hi, v.en)}</button>`).join("") + (locKey === "auto" && !L.precise && navigator.geolocation ? `<button type="button" class="ts-gps" data-gps="1">🎯 ${tt("सटीक स्थान (GPS)", "Exact location (GPS)")}</button>` : "");
     el.innerHTML = `<div class="ts-head"><span class="ts-diya" aria-hidden="true"><i></i></span><div><b>${tt("आज का पंचांग", "Today's Panchang")}</b><small>${ds} · ${tt(`${L.hi}, सूर्योदय-कालीन · समय: स्थानीय`, `${L.en}, at sunrise · local time`)}</small><div class="ts-loc" role="group" aria-label="Location">${locBtns}</div></div></div>
       <div class="ts-items">${items.map(([i, k, v, cls], n) => `<div class="ts-it ${cls || ""}" style="--n:${n}"><span class="ts-ic">${i}</span><span class="ts-k">${k}</span><span class="ts-v">${v}</span></div>`).join("")}</div>
       <div class="ts-akshar">
@@ -143,7 +175,8 @@
         <div class="ts-ak"><span class="ts-ak-h">✨ ${tt("नक्षत्र अनुसार नामाक्षर", "Name letters by Nakshatra")} — <b>${nkNow.name}</b></span><span class="ts-ak-v">${nkAk.map((a, i) => `<em class="${i === nkNow.pada - 1 ? "on" : ""}">${a}<sub>${i + 1}</sub></em>`).join("")}</span>
           <small>${tt(`अभी (${nowStr}) चन्द्र ${nkNow.name} के चरण ${nkNow.pada} में है — इस समय जन्मे बालक का नामाक्षर: <b>${nkAk[nkNow.pada - 1]}</b>`, `Right now (${nowStr}) the Moon is in ${nkNow.name} pada ${nkNow.pada} — name letter for a child born now: <b>${nkAk[nkNow.pada - 1]}</b>`)}</small></div>
       </div>`;
-    for (const b of el.querySelectorAll("[data-loc]")) b.onclick = () => { locKey = b.dataset.loc; try { localStorage.setItem("panchang-loc", locKey); } catch (e) { /* */ } renderStrip(); };
+    for (const b of el.querySelectorAll("[data-loc]")) b.onclick = () => { locKey = b.dataset.loc; try { localStorage.setItem("panchang-loc", locKey); } catch (e) { /* */ } renderStrip(); if (locKey === "auto" && !geo) askGeo(true); };
+    const g = el.querySelector("[data-gps]"); if (g) g.onclick = () => askGeo(false);
   }
 
   // ---------- स्क्रॉल प्रगति ----------
