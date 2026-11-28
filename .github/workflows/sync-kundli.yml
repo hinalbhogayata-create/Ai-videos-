@@ -32,6 +32,11 @@ jobs:
         run: |
           rm -rf site/kundli
           cp -r src/kundli site/kundli
+          # कैश-बस्टिंग: हर बदलाव पर CSS/JS के पते में नया संस्करण, ताकि फ़ोन पुरानी फ़ाइल न दिखाए
+          V="${GITHUB_SHA::7}"
+          sed -i -E "s#(src|href)=\"(js|css)/([^\"?]+)\"#\1=\"\2/\3?v=${V}\"#g" site/kundli/index.html
+          sed -i "s#__VER__#${V} · $(TZ=Europe/London date '+%d-%m-%Y %H:%M')#" site/kundli/index.html
+          grep -c "?v=${V}" site/kundli/index.html
           cd site
           git add -A kundli
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
