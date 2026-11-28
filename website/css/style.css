@@ -840,3 +840,38 @@ body.loaded .h2-art { opacity: 1; transform: none; }
 .hero-badge, .hero-badge.left { width: 130px; height: 130px; }
 .foot-badge { width: 130px; height: 130px; }
 .review-badge { width: 96px; height: 96px; margin-top: -5.6rem; }
+
+
+/* v10 — Niyati brand mark (watermark on ritual photos & videos) */
+.g-item, .svc, .film, .puja-setups figure, .wed-photo, .dest-photo, .arch-frame, .ex-tile, .meaning-photo-wrap, .jharokha, .h2-float, .lightbox figure { position: relative; }
+.brand-mark { position: absolute; top: 10px; right: 10px; width: clamp(34px, 13%, 64px); height: auto; aspect-ratio: 1; z-index: 4;
+  pointer-events: none; opacity: .93; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); transition: transform .4s; }
+.svc > .brand-mark { width: 40px; top: 8px; right: 8px; }
+.h2-float > .brand-mark { width: 34px; top: 6px; right: 6px; }
+.film > .brand-mark { width: 54px; }
+.ex-tile > .brand-mark { width: 60px; top: 14px; right: 14px; }
+.wed-photo > .brand-mark, .dest-photo > .brand-mark, .arch-frame > .brand-mark { top: auto; bottom: 14px; right: 50%; transform: translateX(50%); width: 62px; }
+.jharokha > .brand-mark { top: auto; bottom: 14px; right: 50%; transform: translateX(50%); width: 58px; }
+.page-hero > .brand-mark { top: auto; bottom: 90px; right: max(4%, calc((100vw - 1180px) / 2)); width: 92px; z-index: 3; }
+.lightbox figure > .brand-mark { top: 14px; right: 14px; width: 80px; }
+.meaning-photo-wrap { position: relative; }
+.meaning-photo-wrap .brand-mark { top: 16px; }
+.g-item:hover > .brand-mark, .svc:hover > .brand-mark { transform: scale(1.08); }
+.foot-brand { width: 92px; height: 92px; margin: .4rem 0 .2rem; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+@media (max-width: 560px) {
+  .page-hero > .brand-mark { width: 64px; bottom: 76px; }
+  .lightbox figure > .brand-mark { width: 56px; }
+}
+/* brand-mark must win over generic "figure img" rules */
+img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.brand-mark, .arch-frame img.brand-mark,
+.ex-tile img.brand-mark, .wed-photo img.brand-mark, .dest-photo img.brand-mark, .jharokha img.brand-mark, .h2-float img.brand-mark {
+  position: absolute !important; inset: auto; height: auto !important; aspect-ratio: 1 !important; object-fit: contain !important;
+  flex: none !important; clip-path: none !important; cursor: default; border: 0; border-radius: 0; z-index: 4; padding: 0; min-height: 0; }
+.g-item img.brand-mark, .puja-setups img.brand-mark { top: 10px; right: 10px; width: 50px !important; }
+.film img.brand-mark { top: 10px; right: 10px; width: 54px !important; }
+.ex-tile img.brand-mark { top: 14px; right: 14px; width: 60px !important; }
+.h2-float img.brand-mark { top: 6px; right: 6px; width: 34px !important; }
+.wed-photo img.brand-mark, .dest-photo img.brand-mark, .arch-frame img.brand-mark, .jharokha img.brand-mark { top: auto; bottom: 14px; right: 50%; width: 60px !important; transform: translateX(50%); }
+.reveal[data-anim="wipe"] img.brand-mark { transform: none; transition: none; }
+.g-item:hover img.brand-mark { transform: none; }
+@media (max-width: 560px) { .g-item img.brand-mark, .puja-setups img.brand-mark { width: 36px !important; top: 6px; right: 6px; } }

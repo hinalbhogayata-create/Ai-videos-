@@ -120,3 +120,14 @@ onScroll();
 
 // Page entrance
 requestAnimationFrame(() => document.body.classList.add('loaded'));
+
+
+// ---------- Brand watermark on every ritual photo & video ----------
+const BRAND_SRC = 'images/niyati-brand.webp';
+$$('.g-item, .svc, .film, .puja-setups figure, .wed-photo, .dest-photo, .arch-frame, .ex-tile, .meaning-photo-wrap, .jharokha, .h2-float, .page-hero, .lightbox figure')
+  .forEach(el => {
+    if ([...el.children].some(c => c.classList.contains('brand-mark'))) return;
+    const m = document.createElement('img');
+    m.src = BRAND_SRC; m.alt = ''; m.className = 'brand-mark'; m.setAttribute('aria-hidden', 'true');
+    el.appendChild(m);
+  });
