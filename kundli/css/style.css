@@ -1191,3 +1191,10 @@ footer.foot { background: linear-gradient(110deg, #3d0a24, #5a1133 45%, #4a1440 
   .sv-card { min-height: 92px; padding: 10px 3px; font-size: 12px; gap: 5px; border-radius: 12px; }
   .sv-ic { width: 32px; height: 32px; }
 }
+/* शीर्ष कार्यालय-नाम — साफ़ फ़ॉन्ट (Rozha One), ठोस चमकीला सुनहरा */
+.site-head .brand-hi { font-family: "Rozha One", "Eczar", serif !important; font-weight: 400 !important; letter-spacing: .5px;
+  background: none !important; -webkit-text-fill-color: #ffc83d !important; color: #ffc83d !important;
+  text-shadow: 0 2px 0 #4a0a1e, 0 4px 10px rgba(0, 0, 0, .35), 0 0 22px rgba(255, 190, 60, .35) !important;
+  animation: rise .8s ease-out both !important; font-size: clamp(36px, 4.8vw, 62px) !important; line-height: 1.25 !important; }
+.site-head .brand-en { font-family: "Cinzel", serif !important; font-weight: 700 !important; color: #ffd75e !important; -webkit-text-fill-color: #ffd75e; letter-spacing: 4px !important; text-shadow: 0 2px 0 #4a0a1e !important; }
+.sh-inv { font-family: "Eczar", serif !important; font-weight: 600; color: #ffd75e !important; }
