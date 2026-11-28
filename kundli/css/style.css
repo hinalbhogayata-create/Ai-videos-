@@ -1312,3 +1312,14 @@ footer.foot .foot-brand { font-family: "Eczar", serif; font-weight: 600; color: 
 .bk-tlogo { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 18px 0 4px; }
 .bk-tlogo img:first-child { width: 90px; } .bk-tlogo img:last-child { width: 220px; }
 @media print { .brand-bar { border: 0; background: none; } }
+/* गोल लोगो — छोटा, बगल में */
+html[data-logo="both"] .sh-logo { width: 72px !important; }
+html[data-logo="both"] .sh-brand { gap: 14px !important; }
+@media (max-width: 860px) { html[data-logo="both"] .sh-logo { width: 54px !important; } }
+.brand-bar .bb-round { width: 46px !important; }
+.foot-logos .fl-round { width: 48px !important; }
+.bk-cover .bc-logos .bc-logo-round { width: 96px !important; }
+.bk-tlogo img:first-child { width: 56px !important; }
+.pp-top-both .pp-round { width: 110px !important; }
+.bkv-logo { width: 30px !important; }
+@media (max-width: 600px) { .brand-bar .bb-round { width: 38px !important; } }
