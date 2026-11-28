@@ -102,7 +102,7 @@
       <p><button type="button" class="ghost" id="qAgain">🔄 ${tt("नया प्रश्न", "New question")}</button></p></section>`;
 
     const rep = $("prashnaReport");
-    rep.innerHTML = html;
+    rep.innerHTML = `<div class="brand-bar"><img class="bb-round" src="img/logo-round.webp" alt="नियति"><img class="bb-wide" src="img/logo-wide.webp" alt="नियति — Hindu Religious Work Service"><span class="bb-name">नियति ज्योतिष कार्यालय</span></div>` + html;
     rep.hidden = false;
     $("qAgain").onclick = () => { $("prashnaForm").scrollIntoView({ behavior: "smooth" }); manualTime = false; setNow(); };
     if (window.Anim) window.Anim.afterRender(rep);

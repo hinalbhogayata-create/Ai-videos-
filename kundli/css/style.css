@@ -1295,3 +1295,20 @@ html[data-logo="both"] .sh-logo-wide { width: clamp(240px, 26vw, 380px); }
 .pp-top-both .pp-round { width: 190px !important; }
 .pp-top-both .pp-wide { width: 470px; display: block; border-radius: 0 !important; }
 .pp-top-both .pp-sub { font-size: 20px; text-align: left; margin-top: 2px; }
+/* ब्रांड पट्टी — रिपोर्ट (कुंडली, गुण मिलान, प्रश्न) के शीर्ष पर */
+.brand-bar { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 18px 0 10px; padding: 10px 16px; border-radius: 16px; background: linear-gradient(180deg, #fffdf8, #fbefdc); border: 1px solid #ecd3a8; }
+.brand-bar .bb-round { width: 74px; height: auto; }
+.brand-bar .bb-wide { width: 230px; height: auto; }
+.brand-bar .bb-name { font-family: "Eczar", serif; font-weight: 700; color: #5a0f2e; font-size: 20px; border-left: 2px solid #e2bd6e; padding-left: 16px; }
+@media (max-width: 600px) { .brand-bar { gap: 10px; } .brand-bar .bb-round { width: 54px; } .brand-bar .bb-wide { width: 150px; } .brand-bar .bb-name { display: none; } }
+.bk-page .brand-bar { display: none; }
+/* पाद */
+.foot-logos { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 6px 0 4px; }
+.foot-logos .fl-round { width: 78px; height: auto; }
+.foot-logos .fl-wide { width: 230px; height: auto; }
+footer.foot .foot-brand { font-family: "Eczar", serif; font-weight: 600; color: #ffe9b0 !important; }
+/* पुस्तक */
+.bkv-logo { width: 38px; height: auto; vertical-align: middle; margin-right: 8px; }
+.bk-tlogo { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 18px 0 4px; }
+.bk-tlogo img:first-child { width: 90px; } .bk-tlogo img:last-child { width: 220px; }
+@media print { .brand-bar { border: 0; background: none; } }
