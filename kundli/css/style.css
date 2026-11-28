@@ -1214,3 +1214,4 @@ footer.foot { background: linear-gradient(110deg, #3d0a24, #5a1133 45%, #4a1440 
 .ts-ak small { display: block; font-size: 12.5px; color: #6a4a32; }
 @media (max-width: 860px) { .ts-akshar { grid-template-columns: minmax(0, 1fr); } }
 .ts-loc .ts-gps { border-style: dashed; background: #fff; color: #8a1c3a; }
+.ver { font-size: 11px; color: rgba(255, 240, 210, .55); margin: 4px 0 0; }
