@@ -103,8 +103,7 @@
     if (cls) el.classList.add(cls);
   }
   function decorateTitle() {
-    splitLetters(document.querySelector(".brand-hi"), "split");
-    splitLetters(document.querySelector(".brand-en"));
+    // शीर्ष का कार्यालय-नाम अब ठोस रंग में (अक्षर-विभाजन नहीं)
   }
 
   if (!reduce) {
