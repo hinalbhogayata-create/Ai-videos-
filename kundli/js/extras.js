@@ -54,9 +54,9 @@
       el = document.createElement("section");
       el.id = "todayStrip";
       el.className = "today-strip no-print";
-      const nav = document.querySelector("nav.services");
-      const req = document.getElementById("requestView");
-      (req || nav).parentNode.insertBefore(el, req && nav && nav.compareDocumentPosition(req) & Node.DOCUMENT_POSITION_PRECEDING ? req : nav);
+      const slot = document.getElementById("panchangSlot");
+      if (slot) slot.appendChild(el);
+      else { const nav = document.querySelector("nav.services"); nav.parentNode.insertBefore(el, nav); }
     }
     let t;
     try { t = todayPanchang(); } catch (e) { el.hidden = true; return; }
