@@ -199,6 +199,7 @@
     const tail = document.createElement("div");
     tail.className = "bk-tail";
     tail.innerHTML = `${basis ? basis.innerHTML : ""}<p class="note">${tt("⚠️ यह ज्योतिष-परम्परा पर आधारित फलादेश है। महत्वपूर्ण निर्णयों में आचार्य श्री से व्यक्तिगत परामर्श अवश्य लें।", "⚠️ These predictions are based on the Jyotisha tradition. For important decisions please consult Acharya Shri personally.")}</p>
+      <div class="bk-tlogo"><img src="img/logo-round.webp" alt=""><img src="img/logo-wide.webp" alt=""></div>
       <div class="bk-sign"><div>${tt("आचार्य श्री हिनलभाई भोगायता", "Acharya Shri Hinalbhai Bhogayata")}<small>M.A., B.Ed.</small></div><div>${tt("शास्त्री रविभाई राजगुरु", "Shastri Ravibhai Rajguru")}<small>${tt("ज्योतिषाचार्य · वास्तुशास्त्र निष्णात", "Jyotishacharya · Vastu Shastra Nishnat")}</small></div></div>
       <p class="bk-contact">📧 hinalbhogayata@gmail.com · www.niyatiweddings.co.uk/kundli</p>`;
     flow(tail, ctx);
@@ -222,7 +223,7 @@
     viewer = document.createElement("div");
     viewer.className = "bk-viewer no-print";
     viewer.innerHTML = `<div class="bkv-bar">
-        <b>📖 ${tt("कुंडली पुस्तक", "Kundli book")} — ${esc(info.name)}</b>
+        <img class="bkv-logo" src="img/logo-round.webp" alt=""><b>📖 ${tt("कुंडली पुस्तक", "Kundli book")} — ${esc(info.name)}</b>
         <span class="bkv-pg"></span>
         <span class="bkv-acts">
           <button type="button" class="primary bkv-dl">⬇️ ${tt("PDF डाउनलोड", "Download PDF")}</button>
