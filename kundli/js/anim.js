@@ -18,7 +18,7 @@
     return s + `</g></svg>`;
   }
   function decorateHeader() {
-    const top = document.querySelector(".top");
+    const top = document.querySelector(".sh-top") || document.querySelector(".top");
     if (!top || top.querySelector(".zwheel")) return;
     const deco = document.createElement("div");
     deco.className = "sky";

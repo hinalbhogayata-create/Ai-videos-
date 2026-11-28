@@ -13,22 +13,83 @@
 <script>try { if (localStorage.getItem("niyati-acharya") === "726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97") document.documentElement.classList.add("is-acharya"); } catch (e) { /* */ }</script>
 </head>
 <body>
-<header class="top">
-  <div class="feathers no-print" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i></div>
-  <div class="topbar">
-    <span class="invocation" data-en="॥ Shri Ganeshaya Namah ॥">॥ श्री गणेशाय नमः ॥</span>
-    <div class="top-actions">
-    <button type="button" class="tbtn" id="homeBtn" data-en="🏠 Home">🏠 होम</button>
-    <button type="button" class="tbtn only-public" id="loginBtn" data-en="🔐 Acharya login">🔐 आचार्य लॉगिन</button>
-    <button type="button" class="tbtn only-acharya" id="logoutBtn" data-en="🔓 Log out">🔓 लॉगआउट</button>
-    <div class="lang" role="group" aria-label="Language / भाषा">
-      <button type="button" data-setlang="hi" class="on">हिन्दी</button>
-      <button type="button" data-setlang="en">English</button>
+<header class="site-head">
+  <div class="sh-top">
+    <a class="sh-brand" href="#home" aria-label="Niyati Jyotish Karyalaya">
+      <img class="sh-emblem" src="img/emblem.webp" alt="" width="148" height="128">
+      <span class="sh-names">
+        <span class="sh-inv" data-en="॥ Shri Ganeshaya Namah ॥">॥ श्री गणेशाय नमः ॥</span>
+        <span class="brand-hi" aria-label="नियति ज्योतिष कार्यालय">नियति ज्योतिष कार्यालय</span>
+        <span class="brand-en" aria-label="NIYATI JYOTISH KARYALAYA">NIYATI JYOTISH KARYALAYA</span>
+      </span>
+    </a>
+    <span class="sh-divider" aria-hidden="true"></span>
+    <div class="sh-tag"><span data-en="Vedic Astrology &amp; Spiritual Guidance">वैदिक ज्योतिष एवं आध्यात्मिक मार्गदर्शन</span><i class="orn" aria-hidden="true"></i></div>
+  </div>
+  <nav class="sh-nav no-print" aria-label="Menu">
+    <div class="sh-links">
+      <button type="button" class="sh-link on" id="homeBtn"><span>🏠</span> <span data-en="Home">होम</span></button>
+      <a class="sh-link" href="#about"><span>🙏</span> <span data-en="About Us">परिचय</span></a>
+      <a class="sh-link" href="#services"><span>🪔</span> <span data-en="Our Services">सेवाएँ</span></a>
+      <a class="sh-link only-public" href="#requestView"><span>📅</span> <span data-en="Consultation">परामर्श</span></a>
+      <a class="sh-link only-acharya" href="#tools"><span>🪐</span> <span data-en="Kundli Tools">कुंडली उपकरण</span></a>
+      <a class="sh-link" href="#panchang"><span>🗓️</span> <span data-en="Panchang">पंचांग</span></a>
+      <a class="sh-link" href="#contact"><span>✉️</span> <span data-en="Contact Us">संपर्क</span></a>
     </div>
+    <div class="top-actions">
+      <button type="button" class="tbtn only-public" id="loginBtn" data-en="🔐 Acharya login">🔐 आचार्य लॉगिन</button>
+      <button type="button" class="tbtn only-acharya" id="logoutBtn" data-en="🔓 Log out">🔓 लॉगआउट</button>
+      <div class="lang" role="group" aria-label="Language / भाषा">
+        <button type="button" data-setlang="hi" class="on">हिन्दी</button>
+        <button type="button" data-setlang="en">English</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<section class="hero no-print" id="home">
+  <div class="hero-temple" aria-hidden="true"></div>
+  <div class="hero-text">
+    <h1 class="hero-h" data-en="Discover Your Life’s Path with &lt;em&gt;Vedic Astrology&lt;/em&gt;">वैदिक ज्योतिष से जानिए <em>अपने जीवन का मार्ग</em></h1>
+    <div class="orn hero-orn" aria-hidden="true"></div>
+    <p class="hero-p" data-en="Personalised astrological guidance based on Vedic wisdom and the classical granthas — for a harmonious, prosperous and purposeful life.">शास्त्र-सम्मत, व्यक्तिगत ज्योतिष मार्गदर्शन — वैदिक ग्रंथों के आधार पर, सुखी, समृद्ध और सार्थक जीवन के लिए।</p>
+    <div class="hero-btns">
+      <a class="btn-main only-public" href="#requestView"><span data-en="📅 Book a Consultation">📅 परामर्श बुक करें</span> ›</a>
+      <a class="btn-main only-acharya" href="#tools"><span data-en="🪐 Cast a Kundli">🪐 कुंडली बनाएँ</span> ›</a>
+      <a class="btn-out" href="#panchang"><span data-en="🕉️ Today’s Panchang">🕉️ आज का पंचांग</span></a>
     </div>
   </div>
-  <div class="brand brand3">
-    <figure class="pandit p-left">
+  <div class="hero-art"><img src="img/hero-art.webp" alt="" width="860" height="365"></div>
+</section>
+
+<section class="sv-row no-print" id="services" aria-label="Services">
+    <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Kundali Analysis" data-topic-hi="कुंडली विश्लेषण"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="36" height="36" rx="2"/><path d="M6 6l36 36M42 6L6 42M24 6L6 24l18 18 18-18z"/></g></svg><span data-en="Kundali Analysis">कुंडली विश्लेषण</span></button>
+    <button type="button" class="sv-card" data-svc="milan" data-topic-en="Marriage Matching" data-topic-hi="विवाह गुण मिलान"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="28" r="10"/><circle cx="30" cy="28" r="10"/><path d="M27 12l3-5 3 5-3 3z"/></g></svg><span data-en="Marriage Matching">विवाह गुण मिलान</span></button>
+    <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Career & Profession" data-topic-hi="करियर एवं व्यवसाय"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="15" width="36" height="25" rx="3"/><path d="M17 15v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M6 26h36M22 26v4h4v-4"/></g></svg><span data-en="Career & Profession">करियर एवं व्यवसाय</span></button>
+    <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Finance & Wealth" data-topic-hi="धन एवं समृद्धि"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="12" rx="13" ry="5"/><path d="M11 12v8c0 2.8 5.8 5 13 5s13-2.2 13-5v-8M11 20v8c0 2.8 5.8 5 13 5s13-2.2 13-5v-8M11 28v8c0 2.8 5.8 5 13 5s13-2.2 13-5v-8"/></g></svg><span data-en="Finance & Wealth">धन एवं समृद्धि</span></button>
+    <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Health Guidance" data-topic-hi="स्वास्थ्य मार्गदर्शन"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S7 31 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 13-17 23-17 23z"/><path d="M10 24h8l3-6 4 11 3-5h10"/></g></svg><span data-en="Health Guidance">स्वास्थ्य मार्गदर्शन</span></button>
+    <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Vastu Consultation" data-topic-hi="वास्तु परामर्श"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22L24 7l18 15"/><path d="M11 18v23h26V18"/><path d="M20 41V29h8v12"/></g></svg><span data-en="Vastu Consultation">वास्तु परामर्श</span></button>
+    <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Gemstone Recommendation" data-topic-hi="रत्न परामर्श"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20l8 11-18 22L6 19z"/><path d="M6 19h36M18 8l-4 11 10 22 10-22-4-11"/></g></svg><span data-en="Gemstone Recommendation">रत्न परामर्श</span></button>
+    <button type="button" class="sv-card" data-svc="prashna" data-topic-en="Auspicious Muhurat" data-topic-hi="शुभ मुहूर्त"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="30" height="29" rx="3"/><path d="M6 17h30M14 5v7M28 5v7"/><circle cx="35" cy="35" r="8" fill="#fffaf2"/><path d="M35 31v4l3 2"/></g></svg><span data-en="Auspicious Muhurat">शुभ मुहूर्त</span></button>
+</section>
+
+<section class="stats no-print">
+  <div class="st"><b data-en="6">६</b><span data-en="classical granthas as the basis">शास्त्रीय ग्रंथों पर आधारित</span></div>
+  <div class="st"><b data-en="8,000+">८,०००+</b><span data-en="Indian villages &amp; towns built in">भारतीय गाँव-शहर उपलब्ध</span></div>
+  <div class="st"><b data-en="36">३६</b><span data-en="guna Ashtakoot matching">गुण अष्टकूट मिलान</span></div>
+  <div class="st"><b data-en="2">२</b><span data-en="languages — हिन्दी · English">भाषाएँ — हिन्दी · English</span></div>
+</section>
+
+<section class="home-sec no-print" id="panchang"><div id="panchangSlot"></div></section>
+
+<section class="about no-print" id="about">
+  <div class="about-art"><img src="img/about-art.webp" alt="" width="586" height="195"></div>
+  <div class="about-text">
+    <h2 data-en="About Us">हमारे बारे में</h2>
+    <p data-en="Niyati Jyotish Karyalaya is dedicated to authentic Vedic astrology, Muhurat, Vastu and spiritual guidance — helping you take the right decisions and bring balance, peace and success into life. Every prediction follows the classical granthas: Brihat Parashara Hora Shastra, Brihat Jataka, Phaladeepika, Saravali, Jataka Parijata and Bhrigu Sutra.">नियति ज्योतिष कार्यालय प्रामाणिक वैदिक ज्योतिष, मुहूर्त, वास्तु और आध्यात्मिक मार्गदर्शन के लिए समर्पित है — ताकि आप जीवन में सही निर्णय लें और संतुलन, शान्ति व सफलता पाएँ। प्रत्येक फलादेश बृहत् पाराशर होरा शास्त्र, बृहज्जातक, फलदीपिका, सारावली, जातक पारिजात एवं भृगु सूत्र के सिद्धान्तों पर आधारित है।</p>
+  </div>
+  <div class="gurus">
+    <figure class="guru">
       <div class="photo-ring"><img class="acharya" src="img/acharya.webp" alt="Acharya Shri Hinalbhai Bhogayata" width="150" height="150"></div>
       <figcaption>
         <div class="acharya-name" data-en="Acharya Shri Hinalbhai Bhogayata">आचार्य श्री हिनलभाई भोगायता</div>
@@ -36,13 +97,7 @@
         <div class="degree" data-en="M.A., B.Ed. — Sanskrit · Dharmashastra · Sanskrit Literature · History">M.A., B.Ed. — संस्कृत · धर्मशास्त्र · संस्कृत साहित्य · इतिहास</div>
       </figcaption>
     </figure>
-    <div class="brand-text">
-      <div class="om">ॐ</div>
-      <h1 class="brand-hi" aria-label="नियति ज्योतिष कार्यालय">नियति ज्योतिष कार्यालय</h1>
-      <div class="brand-en" aria-label="NIYATI JYOTISH KARYALAYA">NIYATI JYOTISH KARYALAYA</div>
-      <div class="brand-tag" data-en="✦ Vedic Jyotish · Kundli · Muhurta ✦">✦ वैदिक ज्योतिष · कुंडली · मुहूर्त ✦</div>
-    </div>
-    <figure class="pandit p-right">
+    <figure class="guru">
       <div class="photo-ring"><img class="acharya" src="img/ravibhai.webp" alt="Shastri Ravibhai Rajguru" width="150" height="150"></div>
       <figcaption>
         <div class="acharya-name" data-en="Shastri Ravibhai Rajguru">शास्त्री रविभाई राजगुरु</div>
@@ -51,10 +106,9 @@
       </figcaption>
     </figure>
   </div>
-  <div class="orn" aria-hidden="true"></div>
-  <p class="sub" data-en="Vedic astrology according to Brihat Parashara Hora Shastra · Brihat Jataka · Phaladeepika · Saravali · Jataka Parijata · Bhrigu Sutra">बृहत् पाराशर होरा शास्त्र · बृहज्जातक · फलदीपिका · सारावली · जातक पारिजात · भृगु सूत्र के अनुसार वैदिक ज्योतिष</p>
-</header>
+</section>
 
+<div id="tools" class="anchor only-acharya"></div>
 <nav class="tabs services no-print only-acharya" aria-label="Services">
   <button type="button" class="tab svc active" data-view="kundliView">
     <span class="svc-ic">🪐</span><span class="svc-t" data-en="Janma Kundli">जन्म कुंडली</span><span class="svc-s" data-en="Chart · Phaladesh · Dasha · Transits">कुंडली · फलादेश · दशा · गोचर</span>
@@ -249,7 +303,7 @@
  </div>
 </main>
 
-<footer class="foot">
+<footer class="foot" id="contact">
   <div class="orn" aria-hidden="true"></div>
   <p class="foot-brand"><b>नियति ज्योतिष कार्यालय</b> · Niyati Jyotish Karyalaya<br><span data-en="Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)">आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)</span></p>
   <p class="foot-contact"><span data-en="Contact">संपर्क</span>: <a href="mailto:hinalbhogayata@gmail.com">hinalbhogayata@gmail.com</a></p>
@@ -284,6 +338,7 @@
 <script src="js/access.js"></script>
 <script src="js/extras.js"></script>
 <script src="js/book.js"></script>
+<script src="js/home.js"></script>
 <script>
   for (const b of document.querySelectorAll("[data-setlang]")) b.addEventListener("click", () => window.I18N.setLang(b.dataset.setlang));
   window.I18N.applyStatic();
