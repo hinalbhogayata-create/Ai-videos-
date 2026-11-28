@@ -74,7 +74,7 @@
   function newPage(st, info, opt = {}) {
     const p = document.createElement("div");
     p.className = "bk-page" + (opt.cls ? " " + opt.cls : "");
-    p.innerHTML = opt.raw ? opt.raw : `<div class="bk-frame"><div class="bk-head"><span>${tt("नियति ज्योतिष कार्यालय", "Niyati Jyotish Karyalaya")}</span><span>${esc(info.name)} — ${tt("जन्म कुंडली", "Janma Kundli")}</span></div><div class="bk-body"></div><div class="bk-foot"><span class="bk-chap"></span><span class="bk-no"></span><span>NIYATI JYOTISH KARYALAYA</span></div></div>`;
+    p.innerHTML = opt.raw ? opt.raw : `<div class="bk-frame"><div class="bk-head"><span class="bk-hl"><img src="img/favicon.png" alt="">${tt("नियति ज्योतिष कार्यालय", "Niyati Jyotish Karyalaya")}</span><span>${esc(info.name)} — ${tt("जन्म कुंडली", "Janma Kundli")}</span></div><div class="bk-body"></div><div class="bk-foot"><span class="bk-chap"></span><span class="bk-no"></span><span>NIYATI JYOTISH KARYALAYA</span></div></div>`;
     st.appendChild(p);
     return p;
   }
