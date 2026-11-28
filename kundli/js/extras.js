@@ -74,9 +74,9 @@
   const moonLon = (jd) => A.siderealPositionsAt(jd).Moon;
   const yogaLon = (jd) => { const s = A.siderealPositionsAt(jd); return ((s.Sun + s.Moon) % 360 + 360) % 360; };
 
-  function todayPanchang() {
-    const L = curLoc();
-    const nowMs = Date.now();
+  function todayPanchang(dayOffset = 0, locOverride = null) {
+    const L = locOverride || curLoc();
+    const nowMs = Date.now() + dayOffset * 86400000;
     const off = A.tzOffsetMinutes(nowMs, L.zone);
     const now = new Date(nowMs + off * 60000);
     const y = now.getUTCFullYear(), m = now.getUTCMonth() + 1, d = now.getUTCDate();
@@ -88,7 +88,7 @@
     const masa = hinduMonth(riseJd, y, m);
     const hm = (t) => `${String(t.h).padStart(2, "0")}:${String(t.m).padStart(2, "0")}`;
     // समाप्ति समय (स्थानीय)
-    const nowJd = A.dateToJd(new Date(nowMs));
+    const nowJd = dayOffset ? riseJd : A.dateToJd(new Date(nowMs));
     const fmtEnd = (jd) => {
       const ms = (jd - 2440587.5) * 86400000, o = A.tzOffsetMinutes(ms, L.zone), dt = new Date(ms + o * 60000);
       const sameDay = dt.getUTCDate() === d && dt.getUTCMonth() + 1 === m;
@@ -106,7 +106,18 @@
     const mNow = moonLon(nowJd);
     const nkNow = J.nakshatraOf(mNow), rashiNow = Math.floor(mNow / 30);
     const nowStr = fmtEnd(nowJd);
-    return { r, sun, date: new Date(Date.UTC(y, m - 1, d)), hm, masa, ends, nkNow, rashiNow, nowStr, L, tz };
+    // राहुकाल व अभिजित मुहूर्त (दिनमान के आधार पर)
+    let rahu = null, abhijit = null;
+    if (sun) {
+      const toMin = (t) => t.h * 60 + t.m, rs = toMin(sun.rise), st = toMin(sun.set), part = (st - rs) / 8;
+      const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+      const k = [8, 2, 7, 5, 6, 4, 3][wd] - 1;
+      const fm = (x) => `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(Math.round(x % 60)).padStart(2, "0")}`.replace(/:60$/, ":59");
+      rahu = `${fm(rs + k * part)} – ${fm(rs + (k + 1) * part)}`;
+      const mid = (rs + st) / 2, mu = (st - rs) / 15;
+      abhijit = wd === 3 ? null : `${fm(mid - mu / 2)} – ${fm(mid + mu / 2)}`;
+    }
+    return { r, sun, date: new Date(Date.UTC(y, m - 1, d)), hm, masa, ends, nkNow, rashiNow, nowStr, L, tz, rahu, abhijit };
   }
   // ---------- हिन्दू मास (अमान्त / पूर्णिमान्त), अधिक मास, विक्रम व शक संवत ----------
   const MASA = [["चैत्र", "Chaitra"], ["वैशाख", "Vaishakha"], ["ज्येष्ठ", "Jyeshtha"], ["आषाढ़", "Ashadha"], ["श्रावण", "Shravana"], ["भाद्रपद", "Bhadrapada"], ["आश्विन", "Ashvin"], ["कार्तिक", "Kartika"], ["मार्गशीर्ष", "Margashirsha"], ["पौष", "Pausha"], ["माघ", "Magha"], ["फाल्गुन", "Phalguna"]];
@@ -169,6 +180,7 @@
     ];
     const locBtns = `<button type="button" data-loc="auto" class="${locKey === "auto" ? "on" : ""}">📍 ${tt("मेरा स्थान", "My location")}</button>` + Object.entries(LOCS).map(([k, v]) => `<button type="button" data-loc="${k}" class="${k === locKey ? "on" : ""}">${v.flag} ${tt(v.hi, v.en)}</button>`).join("") + (locKey === "auto" && !L.precise && navigator.geolocation ? `<button type="button" class="ts-gps" data-gps="1">🎯 ${tt("सटीक स्थान (GPS)", "Exact location (GPS)")}</button>` : "");
     el.innerHTML = `<div class="ts-head"><span class="ts-diya" aria-hidden="true"><i></i></span><div><b>${tt("आज का पंचांग", "Today's Panchang")}</b><small>${ds} · ${tt(`${L.hi}, सूर्योदय-कालीन · समय: स्थानीय`, `${L.en}, at sunrise · local time`)}</small><div class="ts-loc" role="group" aria-label="Location">${locBtns}</div></div></div>
+      <button type="button" class="ts-post only-acharya" data-post="1">📲 ${tt("सोशल मीडिया पोस्ट बनाएँ", "Create social media post")}</button>
       <div class="ts-items">${items.map(([i, k, v, cls], n) => `<div class="ts-it ${cls || ""}" style="--n:${n}"><span class="ts-ic">${i}</span><span class="ts-k">${k}</span><span class="ts-v">${v}</span></div>`).join("")}</div>
       <div class="ts-akshar">
         <div class="ts-ak"><span class="ts-ak-h">🔤 ${tt("राशि अनुसार नामाक्षर", "Name letters by Moon sign")} — <b>${J.RASHI[rashiNow]}</b></span><span class="ts-ak-v">${tt(RASHI_AK[rashiNow][0], RASHI_AK[rashiNow][1])}</span></div>
@@ -177,6 +189,7 @@
       </div>`;
     for (const b of el.querySelectorAll("[data-loc]")) b.onclick = () => { locKey = b.dataset.loc; try { localStorage.setItem("panchang-loc", locKey); } catch (e) { /* */ } renderStrip(); if (locKey === "auto" && !geo) askGeo(true); };
     const g = el.querySelector("[data-gps]"); if (g) g.onclick = () => askGeo(false);
+    const pb = el.querySelector("[data-post]"); if (pb) pb.onclick = () => openPostMaker();
   }
 
   // ---------- स्क्रॉल प्रगति ----------
@@ -203,6 +216,125 @@
   });
 
   window.__hinduMonth = hinduMonth;
+  // ---------- सोशल मीडिया पोस्ट (आचार्य हेतु): 1080×1350 चित्र + कैप्शन ----------
+  function postHtml(t, lang) {
+    const T = (hi, en) => (lang === "en" ? en : hi);
+    const { r, sun, date, hm, masa, ends, nkNow, rashiNow, L, rahu, abhijit } = t, p = r.panchang;
+    const M = (i) => T(MASA[i][0], MASA[i][1]);
+    const ds = date.toLocaleDateString(T("hi-IN", "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const masaTxt = masa.amanta === masa.purnimanta ? M(masa.amanta) : T(`${M(masa.amanta)} (अमान्त) · ${M(masa.purnimanta)} (पूर्णिमान्त)`, `${M(masa.amanta)} (amanta) · ${M(masa.purnimanta)} (purnimanta)`);
+    const row = (ic, k, v, e) => `<div class="pp-row"><span class="pp-ic">${ic}</span><span class="pp-k">${k}</span><span class="pp-v">${v}${e ? `<small>${T(`${e} तक`, `till ${e}`)}</small>` : ""}</span></div>`;
+    return `<div class="pp-card">
+      <div class="pp-top"><img src="img/emblem.webp" alt=""><div><div class="pp-brand">नियति ज्योतिष कार्यालय</div><div class="pp-brand-en">NIYATI JYOTISH KARYALAYA</div></div></div>
+      <div class="pp-title">🪔 ${T("आज का पंचांग", "Today's Panchang")}</div>
+      <div class="pp-date">${ds}</div>
+      <div class="pp-loc">📍 ${T(L.hi, L.en).replace(/^📍\s*/, "")} · ${T("सूर्योदय-कालीन, स्थानीय समय", "at sunrise, local time")}</div>
+      <div class="pp-grid">
+        ${row("🛕", T("मास", "Month"), masaTxt)}
+        ${row("📜", T("संवत", "Samvat"), T(`विक्रम ${masa.vs} · शक ${masa.shaka}`, `Vikram ${masa.vs} · Shaka ${masa.shaka}`))}
+        ${row("🌙", T("तिथि", "Tithi"), p.tithi, ends.tithi)}
+        ${row("✨", T("नक्षत्र", "Nakshatra"), r.moonNk.name, ends.nak)}
+        ${row("🪷", T("योग", "Yoga"), p.yoga, ends.yoga)}
+        ${row("🔱", T("करण", "Karana"), p.karana, ends.karana)}
+        ${row(SIGN_IC[rashiNow], T("चन्द्र राशि", "Moon sign"), J.RASHI[rashiNow], ends.rashi)}
+        ${row("🌅", T("सूर्योदय / सूर्यास्त", "Sunrise / Sunset"), sun ? `${hm(sun.rise)} / ${hm(sun.set)}` : "—")}
+        ${rahu ? row("⛔", T("राहुकाल", "Rahu Kaal"), rahu) : ""}
+        ${abhijit ? row("☀️", T("अभिजित मुहूर्त", "Abhijit Muhurat"), abhijit) : ""}
+      </div>
+      <div class="pp-ak">🔤 ${T("नामाक्षर", "Name letters")} — ${J.RASHI[rashiNow]}: <b>${T(RASHI_AK[rashiNow][0], RASHI_AK[rashiNow][1])}</b></div>
+      <div class="pp-foot"><div class="pp-gurus"><img src="img/acharya.webp" alt=""><img src="img/ravibhai.webp" alt=""></div>
+        <div>${T("आचार्य श्री हिनलभाई भोगायता · शास्त्री रविभाई राजगुरु", "Acharya Shri Hinalbhai Bhogayata · Shastri Ravibhai Rajguru")}<br><b>www.niyatiweddings.co.uk/kundli</b></div></div>
+    </div>`;
+  }
+  function postCaption(t, lang) {
+    const T = (hi, en) => (lang === "en" ? en : hi);
+    const { r, date, masa, ends, rashiNow, L, sun, hm, rahu } = t, p = r.panchang;
+    const ds = date.toLocaleDateString(T("hi-IN", "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    return T(`🪔 आज का पंचांग — ${ds}
+📍 ${L.hi.replace(/^📍\s*/, "")}
+
+🌙 तिथि: ${p.tithi} (${ends.tithi} तक)
+✨ नक्षत्र: ${r.moonNk.name} (${ends.nak} तक)
+🪷 योग: ${p.yoga} · 🔱 करण: ${p.karana}
+♈ चन्द्र राशि: ${J.RASHI[rashiNow]}
+🌅 सूर्योदय ${sun ? hm(sun.rise) : "—"} · 🌇 सूर्यास्त ${sun ? hm(sun.set) : "—"}${rahu ? `
+⛔ राहुकाल: ${rahu}` : ""}
+📜 विक्रम संवत ${masa.vs}
+
+कुंडली, गुण मिलान, मुहूर्त एवं वास्तु परामर्श हेतु संपर्क करें 🙏
+नियति ज्योतिष कार्यालय — आचार्य श्री हिनलभाई भोगायता · शास्त्री रविभाई राजगुरु
+🌐 www.niyatiweddings.co.uk/kundli
+
+#पंचांग #आजकापंचांग #ज्योतिष #वैदिकज्योतिष #कुंडली #मुहूर्त #panchang #jyotish #vedicastrology #hindu #UKHindu #NiyatiJyotish`,
+`🪔 Today's Panchang — ${ds}
+📍 ${L.en.replace(/^📍\s*/, "")}
+
+🌙 Tithi: ${p.tithi} (till ${ends.tithi})
+✨ Nakshatra: ${r.moonNk.name} (till ${ends.nak})
+🪷 Yoga: ${p.yoga} · 🔱 Karana: ${p.karana}
+♈ Moon sign: ${J.RASHI[rashiNow]}
+🌅 Sunrise ${sun ? hm(sun.rise) : "—"} · 🌇 Sunset ${sun ? hm(sun.set) : "—"}${rahu ? `
+⛔ Rahu Kaal: ${rahu}` : ""}
+📜 Vikram Samvat ${masa.vs}
+
+For Kundli, marriage matching, Muhurat and Vastu guidance, contact us 🙏
+Niyati Jyotish Karyalaya — Acharya Shri Hinalbhai Bhogayata · Shastri Ravibhai Rajguru
+🌐 www.niyatiweddings.co.uk/kundli
+
+#Panchang #TodaysPanchang #Jyotish #VedicAstrology #Kundli #Muhurat #Hindu #UKHindu #NiyatiJyotish`);
+  }
+  function loadScript(src) { return new Promise((res, rej) => { if (document.querySelector(`script[data-src="${src}"]`)) return res(); const s2 = document.createElement("script"); s2.src = src; s2.dataset.src = src; s2.onload = res; s2.onerror = rej; document.head.appendChild(s2); }); }
+  async function openPostMaker() {
+    let dlg = document.getElementById("postMaker");
+    if (dlg) dlg.remove();
+    dlg = document.createElement("div");
+    dlg.id = "postMaker"; dlg.className = "pmenu no-print";
+    let day = 1, lang = window.I18N && window.I18N.lang === "en" ? "en" : "hi";
+    const draw = () => {
+      const t = todayPanchang(day);
+      const pv = dlg.querySelector(".pp-stage");
+      pv.innerHTML = postHtml(t, lang);
+      requestAnimationFrame(() => { const w = dlg.querySelector(".pp-wrap").clientWidth; pv.style.transform = `scale(${w / 1080})`; });
+      dlg.querySelector(".pp-cap").value = postCaption(t, lang);
+      for (const b of dlg.querySelectorAll("[data-day]")) b.classList.toggle("on", +b.dataset.day === day);
+      for (const b of dlg.querySelectorAll("[data-plang]")) b.classList.toggle("on", b.dataset.plang === lang);
+    };
+    dlg.innerHTML = `<div class="pm-box pp-box"><h3>📲 ${tt("सोशल मीडिया पोस्ट — पंचांग", "Social media post — Panchang")}</h3>
+      <div class="pp-opts"><span>${tt("दिन", "Day")}:</span><button type="button" data-day="0">${tt("आज", "Today")}</button><button type="button" data-day="1">${tt("कल", "Tomorrow")}</button>
+        <span>${tt("भाषा", "Language")}:</span><button type="button" data-plang="hi">हिन्दी</button><button type="button" data-plang="en">English</button>
+        <span class="note">📍 ${tt("स्थान: पंचांग में चुना हुआ", "Location: as chosen in the panchang")}</span></div>
+      <div class="pp-wrap"><div class="pp-stage"></div></div>
+      <textarea class="pp-cap" rows="7"></textarea>
+      <div class="pp-acts"><button type="button" class="primary pp-dl">⬇️ ${tt("चित्र डाउनलोड (PNG)", "Download image (PNG)")}</button><button type="button" class="ghost pp-copy">📋 ${tt("कैप्शन कॉपी करें", "Copy caption")}</button><button type="button" class="ghost pm-x">✕ ${tt("बंद करें", "Close")}</button></div>
+      <p class="note pp-msg">${tt("चित्र 1080×1350 (Instagram/Facebook के लिए सही आकार) में बनेगा। फिर Facebook, Instagram या WhatsApp Status पर चित्र डालें और कैप्शन चिपका दें।", "The image is 1080×1350 (right size for Instagram/Facebook). Post it on Facebook, Instagram or WhatsApp Status and paste the caption.")}</p></div>`;
+    document.body.appendChild(dlg);
+    dlg.querySelector(".pm-x").onclick = () => dlg.remove();
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.remove(); });
+    for (const b of dlg.querySelectorAll("[data-day]")) b.onclick = () => { day = +b.dataset.day; draw(); };
+    for (const b of dlg.querySelectorAll("[data-plang]")) b.onclick = () => { lang = b.dataset.plang; draw(); };
+    dlg.querySelector(".pp-copy").onclick = async () => { const c = dlg.querySelector(".pp-cap"); try { await navigator.clipboard.writeText(c.value); } catch (e) { c.select(); document.execCommand("copy"); } dlg.querySelector(".pp-copy").textContent = tt("✅ कॉपी हो गया", "✅ Copied"); };
+    dlg.querySelector(".pp-dl").onclick = async () => {
+      const msg = dlg.querySelector(".pp-msg");
+      try {
+        msg.textContent = tt("⏳ चित्र बन रहा है…", "⏳ Creating the image…");
+        await loadScript("js/vendor/html2canvas.min.js");
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        const card = dlg.querySelector(".pp-card");
+        const host = document.createElement("div"); host.className = "pp-render"; host.appendChild(card.cloneNode(true)); document.body.appendChild(host);
+        const cv = await window.html2canvas(host.firstChild, { scale: 1, width: 1080, height: 1350, backgroundColor: null, useCORS: true, logging: false });
+        host.remove();
+        const a = document.createElement("a");
+        const t = todayPanchang(day);
+        a.download = `Panchang-${t.date.toISOString().slice(0, 10)}-${lang}.png`;
+        a.href = cv.toDataURL("image/png");
+        document.body.appendChild(a); a.click(); a.remove();
+        msg.textContent = tt("✅ चित्र डाउनलोड हो गया। iPhone पर: फ़ाइलें → Downloads, या चित्र पर देर तक दबाकर “Photos में सहेजें”।", "✅ Image downloaded. On iPhone: Files → Downloads.");
+      } catch (e) { console.error(e); msg.textContent = tt("⚠️ चित्र नहीं बन सका — पृष्ठ ताज़ा करके फिर प्रयास करें।", "⚠️ Could not create the image — refresh and try again."); }
+    };
+    draw();
+  }
+  window.openPostMaker = openPostMaker;
+
   renderStrip();
   if (window.I18N) window.I18N.onChange(renderStrip);
 })();

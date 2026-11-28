@@ -1215,3 +1215,46 @@ footer.foot { background: linear-gradient(110deg, #3d0a24, #5a1133 45%, #4a1440 
 @media (max-width: 860px) { .ts-akshar { grid-template-columns: minmax(0, 1fr); } }
 .ts-loc .ts-gps { border-style: dashed; background: #fff; color: #8a1c3a; }
 .ver { font-size: 11px; color: rgba(255, 240, 210, .55); margin: 4px 0 0; }
+/* सोशल लिंक */
+.foot-social { margin: 8px 0 0; }
+.soc { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+.soc svg { width: 18px; height: 18px; }
+.soc.fb { background: #1877f2; color: #fff !important; box-shadow: 0 4px 12px rgba(24, 119, 242, .35); }
+.sh-fb { color: #cfe0ff !important; }
+/* पंचांग — पोस्ट बटन */
+.ts-post { grid-column: 1 / -1; justify-self: start; border: 1px dashed #b5441b; background: #fff8ee; color: #7d1a43; border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+html:not(.is-acharya) .ts-post { display: none; }
+/* पोस्ट निर्माता */
+.pp-box { max-width: 760px !important; max-height: 94vh; overflow: auto; }
+.pp-opts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.pp-opts button { border: 1px solid #ddc092; background: #fffaf0; border-radius: 999px; padding: 4px 12px; min-height: 30px; }
+.pp-opts button.on { background: linear-gradient(135deg, #5a0f2e, #8a1c3a); color: #fff; border-color: var(--gold); }
+.pp-wrap { width: 100%; aspect-ratio: 1080 / 1350; max-height: 62vh; overflow: hidden; position: relative; border-radius: 10px; box-shadow: 0 8px 20px rgba(0, 0, 0, .2); margin: 0 auto 10px; max-width: calc(62vh * 0.8); }
+.pp-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; width: 1080px; height: 1350px; }
+.pp-cap { width: 100%; font: inherit; font-size: 13.5px; border-radius: 10px; border: 1px solid #ddc092; padding: 8px; box-sizing: border-box; }
+.pp-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.pp-render { position: absolute; left: -20000px; top: 0; }
+/* पोस्ट कार्ड 1080×1350 */
+.pp-card { width: 1080px; height: 1350px; box-sizing: border-box; padding: 54px 64px; color: #fff4dc; font-family: "Hind", sans-serif; position: relative; overflow: hidden;
+  background: radial-gradient(700px 400px at 85% 8%, rgba(150, 80, 200, .35), transparent 70%), radial-gradient(600px 360px at 10% 95%, rgba(240, 180, 80, .22), transparent 70%), linear-gradient(160deg, #3d0a24 0%, #5a1133 45%, #4a1440 75%, #2c0f3e 100%); }
+.pp-card::before { content: ""; position: absolute; inset: 22px; border: 3px solid rgba(240, 207, 122, .75); border-radius: 18px; pointer-events: none; }
+.pp-card::after { content: ""; position: absolute; inset: 34px; border: 1px solid rgba(240, 207, 122, .4); border-radius: 12px; pointer-events: none; }
+.pp-top { display: flex; align-items: center; gap: 22px; justify-content: center; }
+.pp-top img { width: 130px; border-radius: 50%; }
+.pp-brand { font-family: "Rozha One", serif; font-size: 66px; color: #ffc83d; line-height: 1.15; text-shadow: 0 3px 0 #3a0818; }
+.pp-brand-en { font-family: "Cinzel", serif; font-weight: 700; letter-spacing: 5px; color: #ffd75e; font-size: 22px; }
+.pp-title { text-align: center; font-family: "Eczar", serif; font-weight: 700; font-size: 52px; color: #fff; margin-top: 26px; }
+.pp-date { text-align: center; font-family: "Eczar", serif; font-weight: 600; font-size: 34px; color: #ffd75e; }
+.pp-loc { text-align: center; font-size: 22px; color: #f6dfb8; margin-bottom: 24px; }
+.pp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pp-row { display: grid; grid-template-columns: 50px 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 10px; background: rgba(255, 248, 230, .09); border: 1px solid rgba(240, 207, 122, .45); border-radius: 16px; padding: 12px 16px; }
+.pp-ic { grid-row: span 2; font-size: 34px; text-align: center; }
+.pp-k { font-size: 20px; color: #f3cf7a; }
+.pp-v { font-family: "Eczar", serif; font-weight: 600; font-size: 29px; color: #fff; line-height: 1.2; }
+.pp-v small { display: block; font-family: "Hind", sans-serif; font-weight: 500; font-size: 18px; color: #f6dfb8; }
+.pp-ak { margin-top: 18px; text-align: center; font-size: 24px; color: #f6dfb8; background: rgba(0, 0, 0, .18); border-radius: 14px; padding: 12px; }
+.pp-ak b { color: #ffd75e; font-family: "Eczar", serif; letter-spacing: 1px; word-spacing: 6px; }
+.pp-foot { position: absolute; left: 64px; right: 64px; bottom: 58px; display: flex; align-items: center; gap: 18px; justify-content: center; font-size: 22px; color: #fbe9c6; text-align: left; line-height: 1.4; }
+.pp-foot b { color: #ffd75e; font-size: 24px; }
+.pp-gurus { display: flex; }
+.pp-gurus img { width: 86px; height: 86px; border-radius: 50%; object-fit: cover; border: 3px solid #e8c779; margin-right: -14px; }
