@@ -94,7 +94,11 @@
     // संयुक्ताक्षर (हलन्त ् से जुड़े) को एक साथ रखें, ताकि "ज्यो", "र्य" आदि सही बनें
     for (let k = seg.length - 2; k >= 0; k--) if (/\u094D$/.test(seg[k]) || /^[\u0900-\u0903\u093A-\u094F\u0962\u0963]/.test(seg[k + 1])) { seg[k] += seg[k + 1]; seg.splice(k + 1, 1); }
     let i = 0;
-    el.innerHTML = seg.map((g) => (g === " " ? `<span class="sp"> </span>` : `<span class="ch" aria-hidden="true" style="--i:${i++}">${g}</span>`)).join("");
+    // शब्द-दर-शब्द समूह — पंक्ति शब्द के बीच न टूटे
+    const words = []; let w = [];
+    for (const g of seg) { if (g === " ") { if (w.length) words.push(w); w = []; } else w.push(g); }
+    if (w.length) words.push(w);
+    el.innerHTML = words.map((wd) => `<span class="wd">${wd.map((g) => `<span class="ch" aria-hidden="true" style="--i:${i++}">${g}</span>`).join("")}</span>`).join(`<span class="sp"> </span>`);
     el.dataset.split = "1";
     if (cls) el.classList.add(cls);
   }

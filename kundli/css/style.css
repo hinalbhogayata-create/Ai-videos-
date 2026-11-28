@@ -887,3 +887,66 @@ html.bk-open, html.bk-open body { overflow: hidden; }
 .bkv-thumbs button.on { background: var(--gold); color: #5e0f0b; }
 .bkv-msg { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); background: #fffdf7; color: #3d1a0c; border: 2px solid var(--gold); border-radius: 12px; padding: 10px 16px; max-width: 90vw; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); font-size: 14.5px; }
 @media (max-width: 999px) { .bkv-nav { display: none; } .bkv-bar b { font-size: 15px; } .bkv-acts button { padding: 6px 12px; font-size: 14px; } }
+
+/* ======================================================================
+   फ़ॉन्ट डिज़ाइन — मुख्य नाम: Amita (सुलेख), शीर्षक: Eczar, पाठ: Hind
+   ====================================================================== */
+body, input, select, textarea, button, .bk-page { font-family: "Hind", "Mukta", "Noto Sans Devanagari", sans-serif; }
+body { font-size: 16.5px; letter-spacing: .1px; }
+h1, h2, h3, h4, .svc-t, .card h2, .ts-head b, .gun-head h3, .qverdict h3, .chapter-h .ch-t, .bkv-bar b, .bk-chh b, .bk-toc h2, .pm-box h3, .person h2, .dials-h {
+  font-family: "Eczar", "Tiro Devanagari Hindi", serif !important; font-weight: 600 !important; letter-spacing: .2px; }
+.card h2 { font-size: 24px; }
+.svc-t { font-size: 20px; }
+html[data-lang="en"] h2, html[data-lang="en"] h3, html[data-lang="en"] .svc-t { font-family: "Eczar", Georgia, serif !important; }
+th { font-family: "Eczar", serif; font-weight: 600; }
+.sc b, .ts-v, .dial-t b, .rating, .dst { font-family: "Hind", sans-serif; font-weight: 600; }
+
+/* मुख्य नाम */
+.brand-hi { font-family: "Amita", "Tiro Devanagari Hindi", serif !important; font-weight: 700 !important; font-size: clamp(46px, 7.2vw, 88px) !important; line-height: 1.32 !important; margin: 0 !important; letter-spacing: 0; }
+.brand-hi .ch { padding: .12em .015em .06em; margin: 0 -.015em;
+  background: linear-gradient(115deg, #fff4c7 0%, #ffd66b 18%, #ff9e3d 38%, #ffe7a3 52%, #f7b733 68%, #ff7b2f 84%, #fff4c7 100%);
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 #5a0d08) drop-shadow(0 3px 2px rgba(0, 0, 0, .45)) drop-shadow(0 0 16px rgba(255, 170, 60, .45));
+  animation: chIn .75s cubic-bezier(.2, .9, .3, 1.3) both, goldsweep 6s linear infinite, huePulse 9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 80ms), calc(1.2s + var(--i) * 110ms), 2s; }
+@keyframes huePulse { 0%, 100% { filter: drop-shadow(0 2px 0 #5a0d08) drop-shadow(0 3px 2px rgba(0, 0, 0, .45)) drop-shadow(0 0 14px rgba(255, 170, 60, .4)); } 50% { filter: drop-shadow(0 2px 0 #5a0d08) drop-shadow(0 3px 2px rgba(0, 0, 0, .45)) drop-shadow(0 0 26px rgba(255, 210, 110, .85)); } }
+.brand-hi:not(.split) { background: linear-gradient(115deg, #fff4c7, #ffd66b, #ff9e3d, #ffe7a3); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.brand-en { font-family: "Cinzel Decorative", "Cinzel", serif !important; font-weight: 700 !important; font-size: clamp(15px, 2.2vw, 22px) !important; letter-spacing: 4px !important; color: #f6cf72 !important; text-shadow: 0 2px 0 rgba(0, 0, 0, .35); margin-top: 0 !important; }
+.brand-tag { font-family: "Eczar", serif; font-size: 15.5px; color: #ffe3a6; letter-spacing: 1.5px; }
+.top .om { font-size: 34px; }
+/* पंडित जी के नाम */
+.pandit .acharya-name { font-family: "Eczar", serif !important; font-weight: 600 !important; font-size: 21px !important; color: #fff6dc !important; }
+.pandit .acharya-en { font-family: "Cinzel", serif !important; font-weight: 700; font-size: 12.5px !important; letter-spacing: 1.2px !important; color: #f3c86a !important; }
+.pandit .degree { font-family: "Hind", sans-serif; font-weight: 500; }
+.invocation { font-family: "Amita", serif !important; font-weight: 700; font-size: 17px !important; color: #ffd97e !important; }
+.top .sub { font-family: "Eczar", serif; font-size: 15px; }
+/* सेवा कार्ड, बटन */
+button.primary { font-family: "Eczar", serif; font-weight: 600; font-size: 17px; letter-spacing: .4px; }
+.tab.svc .svc-s { font-family: "Hind", sans-serif; }
+.foot-brand b { font-family: "Amita", serif; font-weight: 700; font-size: 22px; color: #ffd97e; }
+/* पुस्तक */
+.bk-cover .bc-brand { font-family: "Amita", serif !important; font-weight: 700; font-size: 40px !important; color: #8a1c12 !important; }
+.bk-cover .bc-title { font-family: "Eczar", serif !important; font-weight: 600; }
+.bk-cover .bc-name { font-family: "Eczar", serif !important; font-weight: 700; }
+.bk-cover .bc-inv { font-family: "Amita", serif !important; font-weight: 700; }
+.bk-cover .bc-brand-en { font-family: "Cinzel Decorative", "Cinzel", serif !important; font-weight: 700; }
+.bk-head { font-family: "Eczar", serif !important; }
+@media (max-width: 860px) {
+  .brand-hi { font-size: clamp(40px, 11.5vw, 62px) !important; }
+  .brand-en { font-size: 14px !important; letter-spacing: 2.5px !important; }
+  .pandit .acharya-name { font-size: 17px !important; }
+}
+@media print { .brand-hi .ch { -webkit-text-fill-color: #7a1f0c !important; background: none !important; filter: none !important; } }
+/* शीर्ष: नाम पूरी चौड़ाई में, नीचे दोनों पंडित जी */
+.brand3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 10px 40px !important; max-width: 1000px; }
+.brand3 .brand-text { grid-column: 1 / -1; order: -1; }
+.brand3 .pandit { flex-direction: row; text-align: left; gap: 18px; justify-content: center; }
+.brand3 .p-right { flex-direction: row-reverse; text-align: right; }
+.brand3 .pandit figcaption { max-width: 300px; }
+@media (max-width: 860px) {
+  .brand3 { gap: 14px 10px !important; }
+  .brand3 .pandit, .brand3 .p-right { flex-direction: column; text-align: center; gap: 10px; }
+}
+.brand-hi .wd, .brand-en .wd { display: inline-block; white-space: nowrap; }
+.brand-hi .sp { width: .28em; }
+.brand-en .sp { display: inline-block; width: .5em; }
