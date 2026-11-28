@@ -1323,3 +1323,30 @@ html[data-logo="both"] .sh-brand { gap: 14px !important; }
 .pp-top-both .pp-round { width: 110px !important; }
 .bkv-logo { width: 30px !important; }
 @media (max-width: 600px) { .brand-bar .bb-round { width: 38px !important; } }
+
+/* ======================================================================
+   गोल लोगो — हमेशा कोने में (ब्रांड-चिह्न), लिखावट अपनी जगह
+   ====================================================================== */
+/* वेबसाइट शीर्ष: ऊपर-बाएँ कोने में */
+html[data-logo="both"] .sh-top { position: relative; }
+html[data-logo="both"] .sh-logo { position: absolute; left: 18px; top: 12px; width: 64px !important; z-index: 3; animation: floatIn .9s ease-out both; }
+@media (max-width: 860px) { html[data-logo="both"] .sh-logo { left: 10px; top: 10px; width: 46px !important; } }
+/* रिपोर्ट की ब्रांड-पट्टी: बाएँ कोने में */
+.brand-bar { position: relative; }
+.brand-bar .bb-round { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 44px !important; }
+@media (max-width: 600px) { .brand-bar .bb-round { left: 8px; width: 34px !important; } }
+/* फुटर: बाएँ-ऊपर कोने में */
+footer.foot { position: relative; }
+.foot-logos .fl-round { position: absolute; left: 18px; top: 18px; width: 50px !important; }
+/* पुस्तक मुखपृष्ठ: ऊपर-बाएँ कोने में; लिखावट नीचे बीच में */
+.bk-cover .bc-logos { position: static; }
+.bk-cover .bc-logos .bc-logo-round { position: absolute; left: 26px; top: 26px; width: 84px !important; }
+.bk-tlogo img:first-child { display: none; }
+/* पोस्ट: ऊपर-बाएँ कोने में */
+.pp-top-both .pp-round { position: absolute; left: 52px; top: 50px; width: 104px !important; }
+.pp-top-both { justify-content: center; }
+.pp-top-both > div { text-align: center; }
+.pp-top-both .pp-sub { text-align: center; }
+.sh-corner { position: absolute !important; left: 18px; top: 12px; z-index: 3; }
+html[data-logo="both"] .sh-corner .sh-logo { position: static; width: 68px !important; }
+@media (max-width: 860px) { .sh-corner { left: 10px; top: 10px; } html[data-logo="both"] .sh-corner .sh-logo { width: 46px !important; } }
