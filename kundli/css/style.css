@@ -950,3 +950,53 @@ button.primary { font-family: "Eczar", serif; font-weight: 600; font-size: 17px;
 .brand-hi .wd, .brand-en .wd { display: inline-block; white-space: nowrap; }
 .brand-hi .sp { width: .28em; }
 .brand-en .sp { display: inline-block; width: .5em; }
+
+/* ======================================================================
+   बहुरंगी रंग-योजना — नील (इंडिगो), बैंगनी, मैरून, केसरिया, सुनहरा, हरा
+   ====================================================================== */
+:root { --indigo: #241a5e; --violet: #4b1f7a; --plum: #6a1748; --teal: #0f6b6b; --emerald: #1f7a4a; }
+/* शीर्ष: रात्रि-आकाश नील से भोर के केसरिया तक */
+.top { background:
+    radial-gradient(700px 320px at 50% 18%, rgba(255, 205, 110, .28), transparent 70%),
+    radial-gradient(500px 300px at 8% 90%, rgba(0, 170, 170, .18), transparent 70%),
+    radial-gradient(500px 300px at 92% 90%, rgba(255, 80, 140, .16), transparent 70%),
+    linear-gradient(150deg, #160f3d 0%, #2b1a66 24%, #4b1f7a 44%, #7a1740 66%, #a8321a 84%, #d0661c 100%) !important; }
+footer.foot { background: linear-gradient(160deg, #160f3d 0%, #3b1a6b 35%, #7a1740 70%, #a8321a 100%) !important; }
+/* सेवा कार्ड — हर सेवा का अपना रंग */
+.tab.svc[data-view="kundliView"] { --sc1: #c2410c; --sc2: #f59e0b; --scl: #fff3e3; }
+.tab.svc[data-view="milanView"] { --sc1: #be185d; --sc2: #f472b6; --scl: #fff0f6; }
+.tab.svc[data-view="prashnaView"] { --sc1: #4338ca; --sc2: #818cf8; --scl: #eef0ff; }
+.tab.svc { border-top: 4px solid var(--sc1) !important; background: linear-gradient(180deg, #fffdf8, var(--scl)) !important; }
+.tab.svc .svc-ic { background: radial-gradient(circle at 35% 30%, #fff, var(--scl)) !important; box-shadow: inset 0 0 0 2px var(--sc2), 0 3px 10px rgba(0, 0, 0, .12) !important; }
+.tab.svc .svc-t { color: var(--sc1) !important; }
+.tab.svc.active { background: linear-gradient(150deg, var(--sc1), var(--sc2)) !important; box-shadow: 0 0 0 2px var(--gold-2), 0 12px 26px rgba(0, 0, 0, .22) !important; border-top-color: var(--gold-2) !important; }
+.tab.svc.active .svc-t { color: #fff !important; } .tab.svc.active .svc-s { color: #fff7e0 !important; }
+/* रिपोर्ट टैब — हर टैब का रंग */
+.rtabs button[data-rt="all"] { --tc: #b7791f; } .rtabs button[data-rt="sum"] { --tc: #4338ca; } .rtabs button[data-rt="chart"] { --tc: #c2410c; }
+.rtabs button[data-rt="yoga"] { --tc: #15803d; } .rtabs button[data-rt="dosha"] { --tc: #b91c1c; } .rtabs button[data-rt="phala"] { --tc: #7e22ce; }
+.rtabs button[data-rt="dasha"] { --tc: #0f766e; } .rtabs button[data-rt="gochar"] { --tc: #1d4ed8; } .rtabs button[data-rt="granth"] { --tc: #92400e; }
+.rtabs button { color: var(--tc) !important; border-color: color-mix(in srgb, var(--tc) 35%, #fff) !important; background: color-mix(in srgb, var(--tc) 6%, #fff) !important; }
+.rtabs button.on { color: #fff !important; background: linear-gradient(135deg, var(--tc), color-mix(in srgb, var(--tc) 65%, #000)) !important; box-shadow: 0 0 0 2px var(--gold-2), 0 6px 14px color-mix(in srgb, var(--tc) 40%, transparent) !important; }
+/* अध्याय के अनुसार कार्ड की रंगीन ऊपरी पट्टी व शीर्षक */
+.rpanel[data-panel="sum"] { --pc: #4338ca; } .rpanel[data-panel="chart"] { --pc: #c2410c; } .rpanel[data-panel="yoga"] { --pc: #15803d; }
+.rpanel[data-panel="dosha"] { --pc: #b91c1c; } .rpanel[data-panel="phala"] { --pc: #7e22ce; } .rpanel[data-panel="dasha"] { --pc: #0f766e; }
+.rpanel[data-panel="gochar"] { --pc: #1d4ed8; } .rpanel[data-panel="granth"] { --pc: #92400e; }
+.rpanel .card { border-top: 4px solid var(--pc) !important; }
+.rpanel .card h2 { color: color-mix(in srgb, var(--pc) 80%, #000) !important; }
+.chapter-h { background: linear-gradient(135deg, color-mix(in srgb, var(--pc) 85%, #000), var(--pc) 60%, color-mix(in srgb, var(--pc) 60%, #f59e0b)) !important; }
+/* सारांश चिप्स व पंचांग खाने — हल्के रंग */
+.sgrid .sc:nth-child(6n+1), .ts-it:nth-child(6n+1) { background: linear-gradient(180deg, #fff, #eef0ff) !important; border-color: #c7cbf5 !important; }
+.sgrid .sc:nth-child(6n+2), .ts-it:nth-child(6n+2) { background: linear-gradient(180deg, #fff, #fff1e4) !important; border-color: #f4cfa6 !important; }
+.sgrid .sc:nth-child(6n+3), .ts-it:nth-child(6n+3) { background: linear-gradient(180deg, #fff, #ecf8f0) !important; border-color: #b9e0c6 !important; }
+.sgrid .sc:nth-child(6n+4), .ts-it:nth-child(6n+4) { background: linear-gradient(180deg, #fff, #f6edff) !important; border-color: #d9c4f2 !important; }
+.sgrid .sc:nth-child(6n+5), .ts-it:nth-child(6n+5) { background: linear-gradient(180deg, #fff, #e9f7f7) !important; border-color: #b6dfdf !important; }
+.sgrid .sc:nth-child(6n+6), .ts-it:nth-child(6n+6) { background: linear-gradient(180deg, #fff, #fff0f5) !important; border-color: #f2c3d5 !important; }
+.today-strip { background: linear-gradient(135deg, #fffaf0, #f6f0ff 50%, #fff3e6) !important; }
+/* बटन */
+button.primary { background: linear-gradient(135deg, #3b1a6b, #7a1740 50%, #d0661c) !important; border-color: #c9973c !important; box-shadow: 0 3px 0 #2b1250, 0 8px 20px rgba(75, 31, 122, .3) !important; }
+button.primary:hover { filter: brightness(1.08); }
+.tbtn:hover { background: rgba(255, 220, 150, .22); }
+/* पुस्तक दर्शक व स्क्रॉल रेखा */
+.bk-viewer { background: radial-gradient(circle at 50% 40%, #3b1a6b, #120a30 75%) !important; }
+.scroll-prog { background: linear-gradient(90deg, #4338ca, #be185d, #f59e0b, #15803d) !important; }
+.home-fab { background: linear-gradient(135deg, #3b1a6b, #a8321a) !important; }
