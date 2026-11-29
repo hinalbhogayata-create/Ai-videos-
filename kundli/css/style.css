@@ -1437,3 +1437,16 @@ table.mu-meth td { padding: 5px 0; border-bottom: 1px solid #f0e2c4; }
 .bkv-msg-acts button { min-height: 40px; padding: 6px 14px; font-size: 15px; }
 .bkv-prog { height: 7px; background: #f1e3c6; border-radius: 6px; overflow: hidden; margin-top: 8px; min-width: 220px; }
 .bkv-prog i { display: block; height: 100%; background: linear-gradient(90deg, #a32a14, #d0661c); transition: width .2s; }
+/* सामान्य PDF (पुस्तक नहीं) */
+.bk-page.plain { background: #fff; }
+.bk-page.plain .bk-frame { inset: 0; border: 0; outline: 0; border-radius: 0; }
+.bk-page.plain .bk-head { height: 34px; padding: 0 40px; border-bottom: 1px solid #e3c99a; }
+.bk-page.plain .bk-body { padding: 14px 40px 6px; }
+.bk-page.plain .bk-foot { height: 30px; padding: 0 40px; border-top: 1px solid #ecd9ad; }
+.bk-page.plain .bk-foot .bk-chap { min-width: 0; }
+.pl-chh { font-size: 19px !important; color: #7a1f0c; border-bottom: 2px solid #b5441b; padding-bottom: 4px; margin: 14px 0 10px !important; }
+.pl-person .toolbar { display: block; }
+.pl-person .person h2 { font-size: 24px; margin: 2px 0; }
+.pdf-box { position: fixed; inset: 0; z-index: 95; background: rgba(30, 8, 4, .55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pdf-box .pdf-card { position: relative; min-width: min(420px, 92vw); }
+.pdf-box .bkv-msg { position: static; transform: none; max-width: 92vw; }
