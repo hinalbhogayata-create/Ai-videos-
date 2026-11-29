@@ -99,14 +99,23 @@
     return ctx.live.length ? ctx.live[ctx.live.length - 1].inner : bodyOf(ctx.page);
   }
   function flow(el, ctx, depth = 0) {
+    // नया विषय (शीर्षक वाला खण्ड) पृष्ठ के निचले हिस्से में आरम्भ न हो
+    if (depth === 0 && ctx.placed && el.nodeType === 1 && el.querySelector && el.querySelector(":scope > h2, :scope > h3")) {
+      const b = bodyOf(ctx.page), last = b.lastElementChild;
+      if (last) { const used = last.getBoundingClientRect().bottom - b.getBoundingClientRect().top; if (used > b.clientHeight * 0.74) ctx.next(); }
+    }
     let t = target(ctx);
     t.appendChild(el);
     if (!overflows(bodyOf(ctx.page))) { ctx.placed = true; return; }
+    // एक विषय एक ही पृष्ठ पर: यदि पूरा खण्ड नए पृष्ठ में समा सकता है, तो उसे बीच से न तोड़ें — अगले पृष्ठ पर ले जाएँ
+    const bodyH = bodyOf(ctx.page).clientHeight;
+    const elH = el.nodeType === 1 ? el.getBoundingClientRect().height : 0;
+    const keepWhole = ctx.placed && el.nodeType === 1 && depth <= 4 && elH > 0 && elH <= bodyH - 6 && !(el.tagName === "TABLE" && elH > bodyH * 0.5);
     t.removeChild(el);
     const rows = el.tagName === "TABLE" && el.tBodies[0] ? [...el.tBodies[0].rows] : null;
     const kids = [...el.childNodes].filter((k) => k.nodeType === 1 || (k.nodeType === 3 && k.textContent.trim()));
     const container = /^(DIV|SECTION|UL|OL|TABLE|ARTICLE)$/.test(el.tagName) && !el.classList.contains("dial") && !el.classList.contains("chartbox") && !el.classList.contains("sc") && !el.classList.contains("area") && !el.classList.contains("bk-chh");
-    const canSplit = container && depth < 9 && (rows ? rows.length > 1 : kids.length >= 2 || (kids.length === 1 && kids[0].nodeType === 1));
+    const canSplit = !keepWhole && container && depth < 9 && (rows ? rows.length > 1 : kids.length >= 2 || (kids.length === 1 && kids[0].nodeType === 1));
     if (canSplit) {
       if (rows) {
         ctx.chain.push({ tpl: el.cloneNode(false), thead: el.tHead });
@@ -427,7 +436,7 @@
       document.body.appendChild(host);
       // फ़ोन पर स्मृति कम — थोड़ा कम रिज़ॉल्यूशन (पाठ फिर भी स्पष्ट)
       const small = Math.min(screen.width, screen.height) < 700;
-      const scale = small ? 1.45 : 1.6;
+      const scale = small ? 1.9 : 2.3; // उच्च गुणवत्ता (≈ 180–220 dpi) — छपाई में स्पष्ट, फ़ाइल भी हल्की
       const n = pagesRef.length;
       for (let i = 0; i < n; i++) {
         show(`⏳ ${tt("PDF तैयार हो रही है…", "Preparing the PDF…")} ${tt("पृष्ठ", "page")} ${DEVA(i + 1)} / ${DEVA(n)}<div class="bkv-prog"><i style="width:${Math.round(((i + 1) / n) * 100)}%"></i></div>`);

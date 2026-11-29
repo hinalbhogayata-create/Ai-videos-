@@ -567,10 +567,11 @@
       }).join("")}
       </tbody></table></div><p class="note">${tt("बल: स्थान (उच्च/स्व/मित्र/शत्रु/नीच), केन्द्र-त्रिकोण-दुःस्थान, दिग्बल, अस्त, वक्री व वर्गोत्तम के आधार पर सरल गणना।", "Strength: a simple score from dignity (exalted/own/friendly/enemy/debilitated), kendra–trikona–dusthana placement, directional strength, combustion, retrogression and vargottama.")}</p></section>`;
 
+    const PRAM = (hi, en) => `<p class="pram"><span class="pram-l">${tt("प्रमाण", "Source")}:</span> ${tt(hi, en)}</p>`;
     TB.phala += `<section class="card phala"><h2>${tt("फलादेश — स्वभाव एवं व्यक्तित्व", "Phaladesh — nature & personality")}</h2>
-      <h3>${tt("लग्न फल", "Lagna")}</h3><p>${FF.LAGNA[r.lagnaSign]}</p>
-      <h3>${tt("राशि फल", "Moon sign")}</h3><p>${FF.RASHI[r.moonSign]}</p>
-      <h3>${tt("जन्म नक्षत्र फल", "Birth nakshatra")}</h3><p>${FF.NAK[r.moonNk.idx]} ${tt(`नक्षत्र स्वामी ${G[r.moonNk.lord]} होने से जीवन की प्रथम दशा ${G[r.dasha.balance.lord]} की रही।`, `As the nakshatra lord is ${G[r.moonNk.lord]}, the first dasha of life was that of ${G[r.dasha.balance.lord]}.`)}</p></section>`;
+      <h3>${tt("लग्न फल", "Lagna")}</h3><p>${FF.LAGNA[r.lagnaSign]}</p>${PRAM("सारावली — लग्न-फलाध्याय; जातक पारिजात — लग्न-राशि फल", "Saravali — lagna results; Jataka Parijata — lagna-sign results")}
+      <h3>${tt("राशि फल", "Moon sign")}</h3><p>${FF.RASHI[r.moonSign]}</p>${PRAM("बृहज्जातक — चन्द्र-राशि शीलाध्याय (अ. 16); फलदीपिका — चन्द्र-राशि फल", "Brihat Jataka — Moon-sign character (ch. 16); Phaladeepika — Moon-sign results")}
+      <h3>${tt("जन्म नक्षत्र फल", "Birth nakshatra")}</h3><p>${FF.NAK[r.moonNk.idx]} ${tt(`नक्षत्र स्वामी ${G[r.moonNk.lord]} होने से जीवन की प्रथम दशा ${G[r.dasha.balance.lord]} की रही।`, `As the nakshatra lord is ${G[r.moonNk.lord]}, the first dasha of life was that of ${G[r.dasha.balance.lord]}.`)}</p>${PRAM("जातकाभरणम् — नक्षत्र-फलाध्याय; BPHS — विंशोत्तरी दशा (नक्षत्र-स्वामी से प्रथम दशा)", "Jatakabharanam — nakshatra results; BPHS — Vimshottari (first dasha from the nakshatra lord)")}</section>`;
     if (window.Jeevan) TB.phala += window.Jeevan.rupHtml(r);
 
     const DRall = window.YogDosh.doshaReport(r);
@@ -578,7 +579,7 @@
     TB.sum += dialsCard(r, cur, nowJd, DRall);
     TB.sum += dashaPhalCard(r, cur, nowJd);
     TB.sum += `<section class="card"><h2>${tt("जीवन के प्रमुख क्षेत्र — सार", "Main areas of life — summary")}</h2><div class="areas">
-      ${areas.map((a) => { const t = tier(a.s); return `<div class="area"><h4>${a.t}<span class="score" style="background:${t.color}">${t.label}</span></h4><p>${a.txt.replace(/\s+/g, " ")}</p></div>`; }).join("")}
+      ${areas.map((a) => { const t = tier(a.s); return `<div class="area"><h4>${a.t}<span class="score" style="background:${t.color}">${t.label}</span></h4><p>${a.txt.replace(/\s+/g, " ")}</p>${PRAM("BPHS — भावविचाराध्याय (भावेश-स्थिति, भावस्थ ग्रह, कारक); फलदीपिका — भावचिन्ता", "BPHS — bhava chapters (house lord, occupants, karaka); Phaladeepika — bhava-chinta")}</div>`; }).join("")}
       </div><p class="note">${tt("यह सार भावेश की स्थिति, भाव में स्थित ग्रह, गुरु-शनि-मंगल की दृष्टि और कारक ग्रह के बल के पाराशरी सिद्धान्तों पर आधारित है।", "This summary is based on Parashari principles: the house lord's placement, occupants, aspects of Jupiter/Saturn/Mars and the strength of the karaka.")}</p></section>`;
 
     if (window.Jeevan) TB.sum += window.Jeevan.moments(r, nowJd, periodRating, fmtDate);
