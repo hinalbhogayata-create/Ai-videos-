@@ -55,16 +55,16 @@ def card(qr_img, title, line1, line2, url_text, fname):
     q=qr_img.resize((820,820),Image.LANCZOS)
     d.rounded_rectangle([Wc//2-440,640,Wc//2+440,1500],radius=40,fill='white',outline=GOLD,width=6)
     c.paste(q,(Wc//2-410,660))
-    ctext(1525,title,font(SANSB,46),MAROON)
+    ctext(1512,title,font(SANSB,46),MAROON)
     if url_text=='STARS':
         import math
         for i in range(5):
-            cx=Wc//2+(i-2)*62; cy=1615; R=26; r=11
+            cx=Wc//2+(i-2)*62; cy=1595; R=26; r=11
             pts=[(cx+(R if k%2==0 else r)*math.sin(k*math.pi/5), cy-(R if k%2==0 else r)*math.cos(k*math.pi/5)) for k in range(10)]
             d.polygon(pts,fill=(251,188,5))
     else:
-        ctext(1590,url_text,font(SERIF,40),(196,87,11))
-    ctext(1655,line2,font(SANS,30),(110,90,76))
+        ctext(1570,url_text,font(SERIF,40),(196,87,11))
+    ctext(1626,line2,font(SANS,30),(110,90,76))
     c.save(fname,dpi=(300,300))
 
 web='https://www.niyatiweddings.co.uk'
