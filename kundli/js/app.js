@@ -330,6 +330,37 @@
         <button type="button" class="sbtn" data-goto="gochar">🪐 ${tt("गोचर / साढ़ेसाती", "Transits / Sade Sati")}<small>${r.transit.sadeSati ? tt("साढ़ेसाती चल रही है", "Sade Sati is running") : r.transit.dhaiya ? tt("ढैय्या चल रही है", "Dhaiya is running") : tt("साढ़ेसाती नहीं — वर्ष-वार गोचर देखें", "No Sade Sati — see year-wise transits")}</small></button>
       </div></section>`;
   }
+  // ---------- सम्पूर्ण फलादेश सार-सारणी (एक पृष्ठ में पूरा निचोड़) ----------
+  function saarTab(r, cur, nowJd, DR, areas) {
+    const FF = F(), tz = r.input.tzOffsetMin;
+    const sent = (t) => String(t || "").replace(/<[^>]+>/g, "").split(/[।.]\s*/).map((x) => x.trim()).filter(Boolean);
+    const pred = (t) => { const tech = /का स्वामी|स्थित हैं|स्थित है|नीच|उच्च|मित्र राशि|शत्रु राशि|सम राशि|स्वराशि|मूलत्रिकोण|कारक|lord of|is in the|are in the|placed|debilitated|exalted|own sign|friendly sign|enemy sign/; const a = sent(t).filter((x) => !tech.test(x)); return (a.slice(0, 2).join(tt("। ", ". ")) || sent(t).slice(-1)[0] || "") + tt("।", "."); };
+    const after = (t) => String(t).replace(/^[^:]*:\s*/, "").replace(/स्वामी [^।]*।\s*/, "");
+    const chip = (lab, col) => `<span class="score" style="background:${col}">${lab}</span>`;
+    const rows = [];
+    rows.push([tt("स्वभाव (लग्न)", "Nature (Lagna)"), sent(after(FF.LAGNA[r.lagnaSign])).slice(0, 2).join(tt("। ", ". ")) + tt("।", "."), ""]);
+    rows.push([tt("मन (चन्द्र राशि)", "Mind (Moon sign)"), after(FF.RASHI[r.moonSign]), ""]);
+    for (const a of areas) { const t = tier(a.s); rows.push([a.t, pred(a.txt), chip(t.label, t.color)]); }
+    const Y = window.YogDosh.yogaCards(r, nowJd);
+    if (Y.length) rows.push([tt("शुभ योग", "Auspicious yogas"), Y.slice(0, 5).map((y) => y.name.replace(/\s*\(.*\)/, "")).join(", ") + (Y.length > 5 ? tt(` आदि (${Y.length})`, ` etc. (${Y.length})`) : ""), chip(tt("शुभ", "Good"), "#2f7d4a")]);
+    const pres = DR.filter((d) => d.result.status === "present"), part = DR.filter((d) => d.result.status === "partial");
+    rows.push([tt("दोष", "Doshas"), pres.length || part.length ? `${pres.concat(part).map((d) => d.name.replace(/\s*\(.*\)/, "")).join(", ")} — ${tt("उपाय “दोष एवं निवारण” में", "remedies in “Doshas & Remedies”")}` : tt("कोई प्रमुख दोष नहीं।", "No major dosha."), pres.length ? chip(tt("उपाय करें", "Remedy"), "#b3261e") : chip(tt("ठीक", "Fine"), "#2f7d4a")]);
+    if (cur) {
+      const pr = periodRating(r, cur.md.lord, cur.ad.lord);
+      rows.push([tt("वर्तमान दशा", "Current dasha"), tt(`${G[cur.md.lord]} महादशा में ${G[cur.ad.lord]} अन्तर्दशा (${fmtDate(cur.ad.end, tz)} तक) — ${RATING_TEXT()[pr.r]}`, `${G[cur.ad.lord]} antardasha in ${G[cur.md.lord]} mahadasha (till ${fmtDate(cur.ad.end, tz)}) — ${RATING_TEXT()[pr.r]}`), chip(pr.label, ["", "#b3261e", "#b8860b", "#5c9a3a", "#2f7d4a"][pr.r])]);
+    }
+    const good = [];
+    for (const md of r.dasha.list) for (const ad of md.antar) if (ad.start > nowJd && good.length < 3 && periodRating(r, md.lord, ad.lord).r >= 3 && (ad.start - nowJd) < 30 * J.YEAR_DAYS) good.push(`${G[md.lord]}–${G[ad.lord]} (${fmtDate(ad.start, tz)} – ${fmtDate(ad.end, tz)})`);
+    if (good.length) rows.push([tt("आगे का शुभ समय", "Coming good periods"), good.join("; "), chip(tt("शुभ", "Good"), "#2f7d4a")]);
+    rows.push([tt("साढ़ेसाती / ढैय्या", "Sade Sati / Dhaiya"), r.transit.sadeSati || r.transit.dhaiya || tt("अभी नहीं।", "Not now."), r.transit.sadeSati || r.transit.dhaiya ? chip(tt("सावधानी", "Care"), "#b8860b") : chip(tt("ठीक", "Fine"), "#2f7d4a")]);
+    const rl = cur ? cur.md.lord : J.RASHI_LORD[r.lagnaSign], REM = FF.REMEDY && FF.REMEDY[rl];
+    if (REM) rows.push([tt("मुख्य उपाय", "Main remedy"), tt(`${G[rl]} (दशानाथ): मन्त्र ${REM.mantra}; दान — ${REM.daan}`, `${G[rl]} (dasha lord): mantra ${REM.mantra}; charity — ${REM.daan}`), ""]);
+    return `<section class="card saar"><h2>📊 ${tt("सम्पूर्ण फलादेश — सार-सारणी", "Complete reading — summary table")}</h2>
+      <p class="note">${tt("पूरी कुंडली का निचोड़ एक ही स्थान पर — विस्तार सम्बन्धित अध्याय में।", "The whole reading in one place — details in the respective chapters.")}</p>
+      <table class="saar-t"><thead><tr><th>${tt("विषय", "Topic")}</th><th>${tt("संक्षिप्त फल", "Brief result")}</th><th>${tt("स्थिति", "Status")}</th></tr></thead><tbody>
+      ${rows.map(([a, b, c]) => `<tr><th>${a}</th><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table>
+      <p class="pram"><span class="pram-l">${tt("प्रमाण", "Source")}:</span> ${tt("बृहत् पाराशर होरा शास्त्र (भाव, योग, दशाफल), बृहज्जातक, फलदीपिका (भाव व गोचर), सारावली, जातक पारिजात — प्रत्येक विषय का ग्रंथ-आधार उसके अध्याय में।", "Brihat Parashara Hora Shastra (houses, yogas, dasha results), Brihat Jataka, Phaladeepika (houses & transits), Saravali, Jataka Parijata — each topic's source is in its chapter.")}</p></section>`;
+  }
   function yogaTab(r, nowJd) {
     const Y = window.YogDosh.yogaCards(r, nowJd);
     return `<section class="card"><h2>🌟 ${tt("कुंडली में बनने वाले शुभ योग", "Auspicious yogas in the chart")}</h2>
@@ -534,7 +565,7 @@
 
     const areas = lifeAreas(r);
     let html = "";
-    const TB = { sum: "", vishesh: "", chart: "", yoga: "", dosha: "", phala: "", granth: "", dasha: "", gochar: "" };
+    const TB = { sum: "", vishesh: "", chart: "", yoga: "", dosha: "", phala: "", granth: "", dasha: "", gochar: "", saar: "" };
     html += `<div class="brand-bar"><img class="bb-round" src="img/logo-round.webp" alt="नियति"><img class="bb-wide" src="img/logo-wide.webp" alt="नियति — Hindu Religious Work Service"><span class="bb-name">नियति ज्योतिष कार्यालय</span></div>`;
     html += `<section class="card person-card"><div class="toolbar"><div class="person"><div class="pk">${tt("जन्म कुंडली", "Janma Kundli")}</div><h2>${esc(input.name)}</h2>
       <p>${input.gender === "F" ? tt("स्त्री", "Female") : tt("पुरुष", "Male")} · ${tt("जन्म", "Born")}: ${birthStr} (UTC ${tz >= 0 ? "+" : "−"}${fmtOffset(Math.abs(tz))}) · ${esc(input.place || "")}</p>
@@ -583,6 +614,7 @@
       </div><p class="note">${tt("यह सार भावेश की स्थिति, भाव में स्थित ग्रह, गुरु-शनि-मंगल की दृष्टि और कारक ग्रह के बल के पाराशरी सिद्धान्तों पर आधारित है।", "This summary is based on Parashari principles: the house lord's placement, occupants, aspects of Jupiter/Saturn/Mars and the strength of the karaka.")}</p></section>`;
 
     if (window.Jeevan) TB.sum += window.Jeevan.moments(r, nowJd, periodRating, fmtDate);
+    TB.saar += saarTab(r, cur, nowJd, DRall, areas);
     const DR = window.YogDosh.doshaReport(r);
     TB.dosha += doshaTab(DR);
     const probs = window.Nivaran.analyze(r, { nowJd, cur, areas, periodRating, lordQuality, fmtDate });
@@ -628,7 +660,7 @@
       ${r.houses.map((hs) => { const t = tier(houseScore(r, hs.h)); return `<tr><td><b>${hs.h}</b> ${FF.BHAVA[hs.h - 1].name}</td><td>${J.RASHI[hs.sign]}</td><td class="note">${FF.BHAVA[hs.h - 1].k}</td><td>${hs.occupants.map((p) => G[p]).join(", ") || "—"}</td><td><b>${tt(`भावेश ${G[hs.lord]} ${ORD(P[hs.lord].house)} भाव में`, `Lord ${G[hs.lord]} in the ${ORD(P[hs.lord].house)}`)}</b> — ${window.Granth.BHAVESH[hs.h - 1][P[hs.lord].house - 1]} <span class="note">(${tt("पराशर", "Parashara")})</span></td><td><span class="rating" style="background:${t.color}">${t.label}</span></td></tr>`; }).join("")}
       </tbody></table></div></section>`;
 
-    const TABS = [["all", `📚 ${tt("सम्पूर्ण फलादेश", "Complete report")}`], ["sum", `📋 ${tt("सारांश", "Summary")}`], ["vishesh", `🎯 ${tt("विशेष विचार", "Special analysis")}`], ["chart", `🪐 ${tt("कुंडली", "Charts")}`], ["yoga", `🌟 ${tt("योग", "Yogas")}`], ["dosha", `⚠️ ${tt("दोष एवं निवारण", "Doshas & Remedies")}`], ["phala", `📖 ${tt("फलादेश", "Phaladesh")}`], ["dasha", `⏳ ${tt("दशा", "Dasha")}`], ["gochar", `🪐 ${tt("गोचर / साढ़ेसाती", "Transits / Sade Sati")}`], ["granth", `📜 ${tt("ग्रंथ अनुसार", "By the Granthas")}`]];
+    const TABS = [["all", `📚 ${tt("सम्पूर्ण फलादेश", "Complete report")}`], ["sum", `📋 ${tt("सारांश", "Summary")}`], ["vishesh", `🎯 ${tt("विशेष विचार", "Special analysis")}`], ["chart", `🪐 ${tt("कुंडली", "Charts")}`], ["yoga", `🌟 ${tt("योग", "Yogas")}`], ["dosha", `⚠️ ${tt("दोष एवं निवारण", "Doshas & Remedies")}`], ["phala", `📖 ${tt("फलादेश", "Phaladesh")}`], ["dasha", `⏳ ${tt("दशा", "Dasha")}`], ["gochar", `🪐 ${tt("गोचर / साढ़ेसाती", "Transits / Sade Sati")}`], ["granth", `📜 ${tt("ग्रंथ अनुसार", "By the Granthas")}`], ["saar", `📊 ${tt("सार-सारणी", "Summary table")}`]];
     TB.all = "";
     if (!TABS.some(([k]) => k === lastTab)) lastTab = "sum";
     const CH = TABS.filter(([k]) => k !== "all");
