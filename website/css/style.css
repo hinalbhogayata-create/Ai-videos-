@@ -961,3 +961,21 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
 
 /* v15 — illustrated scenes: soften slightly (they are upscaled) */
 .scene-stage.real .scene { filter: saturate(.9) blur(1.5px); }
+
+
+/* v16 — hero background: mosaic of small real puja photos */
+.scene-stage.mosaic { overflow: hidden; }
+.mosaic-grid { position: absolute; inset: -20px; display: grid; gap: 10px; padding: 10px;
+  grid-template-columns: repeat(var(--cols, 9), 1fr); grid-auto-rows: var(--cell, 150px); transform: rotate(-4deg) scale(1.08); }
+.m-cell { position: relative; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid rgba(212,164,55,.25); }
+.m-cell i { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.6s ease, transform 6s ease; transform: scale(1.08); }
+.m-cell i.on { opacity: 1; transform: scale(1); }
+.scene-stage.mosaic .mosaic-grid { opacity: .30; filter: saturate(.85); }
+.scene-stage.mosaic::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(42,5,12,.92) 0%, rgba(63,8,18,.70) 45%, rgba(107,16,32,.35) 78%, rgba(107,16,32,.5) 100%),
+              linear-gradient(0deg, rgba(42,5,12,.6), transparent 35%); }
+@media (max-width: 980px) {
+  .mosaic-grid { gap: 7px; }
+  .scene-stage.mosaic .mosaic-grid { opacity: .38; }
+  .scene-stage.mosaic::after { background: linear-gradient(180deg, rgba(42,5,12,.62), rgba(63,8,18,.62) 60%, rgba(42,5,12,.78)); }
+}
