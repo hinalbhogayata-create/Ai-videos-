@@ -396,7 +396,7 @@
       clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
       // SVG के भीतर पाठ के लिए फ़ॉन्ट शैली
       const st = document.createElementNS("http://www.w3.org/2000/svg", "style");
-      st.textContent = (clone.querySelector("text") ? await handFontCss() : "") + "text{font-family:'Kalam','Farsan','Mukta','Noto Sans Devanagari',cursive !important}";
+      st.textContent = (clone.querySelector("text") ? await handFontCss() : "") + "text{font-family:'Kalam','Farsan','Mukta','Noto Sans Devanagari',cursive !important}" + (svg.closest(".bk-page.hand") ? "text{font-weight:700 !important}" : "");
       clone.insertBefore(st, clone.firstChild);
       // हाथ से खींची रेखाएँ: हल्की लहर (feTurbulence) व स्याही-रंग
       const hand = svg.closest(".bk-page.hand");
