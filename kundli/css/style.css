@@ -1417,3 +1417,9 @@ table.mu-meth td { padding: 5px 0; border-bottom: 1px solid #f0e2c4; }
   table.mu-meth th { width: 38%; }
 }
 @media print { .mu-mnav, #muCopy { display: none; } }
+.mu-ref { font-size: 12.5px; margin-top: 5px; color: #4a3b22; }
+.mu-ref span { display: inline-block; margin: 2px 4px 0 0; padding: 1px 7px; border-radius: 10px; }
+.mu-ref span.y { background: #e1f0d8; color: #2f6a1c; }
+.mu-ref span.n { background: #f6ece0; color: #9b8a70; }
+.mu-ref.none { opacity: .85; }
+.mu-refmiss { background: #fff7e6; border: 1px dashed #e3c88e; border-radius: 10px; padding: 8px 10px; }
