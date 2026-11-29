@@ -75,7 +75,7 @@
     <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Health Guidance" data-topic-hi="स्वास्थ्य मार्गदर्शन"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S7 31 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 13-17 23-17 23z"/><path d="M10 24h8l3-6 4 11 3-5h10"/></g></svg><span data-en="Health Guidance">स्वास्थ्य मार्गदर्शन</span></button>
     <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Vastu Consultation" data-topic-hi="वास्तु परामर्श"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22L24 7l18 15"/><path d="M11 18v23h26V18"/><path d="M20 41V29h8v12"/></g></svg><span data-en="Vastu Consultation">वास्तु परामर्श</span></button>
     <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Gemstone Recommendation" data-topic-hi="रत्न परामर्श"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20l8 11-18 22L6 19z"/><path d="M6 19h36M18 8l-4 11 10 22 10-22-4-11"/></g></svg><span data-en="Gemstone Recommendation">रत्न परामर्श</span></button>
-    <button type="button" class="sv-card" data-svc="prashna" data-topic-en="Auspicious Muhurat" data-topic-hi="शुभ मुहूर्त"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="30" height="29" rx="3"/><path d="M6 17h30M14 5v7M28 5v7"/><circle cx="35" cy="35" r="8" fill="#fffaf2"/><path d="M35 31v4l3 2"/></g></svg><span data-en="Auspicious Muhurat">शुभ मुहूर्त</span></button>
+    <button type="button" class="sv-card" data-svc="muhurta" data-topic-en="Auspicious Muhurat" data-topic-hi="शुभ मुहूर्त"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="30" height="29" rx="3"/><path d="M6 17h30M14 5v7M28 5v7"/><circle cx="35" cy="35" r="8" fill="#fffaf2"/><path d="M35 31v4l3 2"/></g></svg><span data-en="Auspicious Muhurat">शुभ मुहूर्त</span></button>
 </section>
 
 <section class="stats no-print">
@@ -124,6 +124,9 @@
   <button type="button" class="tab svc" data-view="prashnaView">
     <span class="svc-ic">🔮</span><span class="svc-t" data-en="Prashna Kundli">प्रश्न कुंडली</span><span class="svc-s" data-en="Will the work succeed?">कार्य होगा या नहीं?</span>
   </button>
+  <button type="button" class="tab svc" data-view="muhurtaView">
+    <span class="svc-ic">🗓️</span><span class="svc-t" data-en="Muhurta">मुहूर्त</span><span class="svc-s" data-en="16 Samskaras · Vivah · Griha Pravesh">षोडश संस्कार · विवाह · गृहप्रवेश</span>
+  </button>
 </nav>
 <section id="requestView" class="only-public">
   <div class="card form-card req-card">
@@ -138,6 +141,7 @@
         <label><input type="radio" name="rsvc" value="kundli" checked><span data-en="🪐 Janma Kundli &amp; Phaladesh">🪐 जन्म कुंडली व फलादेश</span></label>
         <label><input type="radio" name="rsvc" value="milan"><span data-en="💍 Gun Milan (marriage)">💍 गुण मिलान (विवाह)</span></label>
         <label><input type="radio" name="rsvc" value="prashna"><span data-en="🔮 Prashna (a question)">🔮 प्रश्न कुंडली</span></label>
+        <label><input type="radio" name="rsvc" value="muhurta"><span data-en="🗓️ Muhurta (vivah, griha pravesh, samskara)">🗓️ मुहूर्त (विवाह, गृहप्रवेश, संस्कार)</span></label>
       </div>
       <fieldset class="person-f req-birth">
         <legend class="r-l1" data-en="Birth details">जन्म विवरण</legend>
@@ -306,6 +310,40 @@
   </section>
   <div id="prashnaReport" hidden></div>
  </div>
+ <div id="muhurtaView" hidden>
+  <section class="card form-card" id="muhurtaForm">
+    <h2 data-en="🗓️ Muhurta — 16 Samskaras, Vivah, Griha Pravesh">🗓️ मुहूर्त — षोडश संस्कार, विवाह, गृहप्रवेश</h2>
+    <p class="hint" data-en="Per Muhurta Chintamani and other muhurta texts: for the chosen year and place, every day's tithi, nakshatra, yoga, karana (Bhadra), weekday, month, Kharmas, Chaturmas, Jupiter/Venus combustion and Lagna are checked. You get how many muhurtas each month has, with dates and exact times.">मुहूर्त चिन्तामणि व अन्य मुहूर्त-ग्रंथों के अनुसार — चुने गए वर्ष व स्थान के हर दिन की तिथि, नक्षत्र, योग, करण (भद्रा), वार, मास, खरमास, चातुर्मास, गुरु-शुक्र अस्त व लग्न की जाँच। हर मास में कितने मुहूर्त हैं, तिथि व सटीक समय सहित।</p>
+    <form id="muForm" autocomplete="off">
+      <div class="grid">
+        <label class="wide"><span data-en="Work / Samskara">कार्य / संस्कार</span><select id="m_type"></select></label>
+        <label><span data-en="Year">वर्ष</span><select id="m_year"></select></label>
+        <label><span data-en="Place of the ceremony">कार्य का स्थान</span>
+          <input id="m_place" placeholder="शहर का नाम लिखें" data-en-ph="Type the town">
+          <div id="m_placeInfo" class="place-ok" hidden></div>
+        </label>
+        <details class="adv wide"><summary><span data-en="📐 Latitude · Longitude · Time zone">📐 अक्षांश · देशान्तर · समय-क्षेत्र</span> <span class="note" data-en="(automatic)">(स्वतः)</span></summary>
+          <div class="grid">
+            <label><span data-en="Latitude">अक्षांश</span><input id="m_lat" type="number" step="0.0001"></label>
+            <label><span data-en="Longitude">देशान्तर</span><input id="m_lon" type="number" step="0.0001"></label>
+            <label><span data-en="UTC offset (hours)">UTC अन्तर (घण्टे)</span><input id="m_tz" type="number" step="0.25" value="0"></label>
+          </div>
+        </details>
+        <input type="hidden" id="m_tzName" value="Europe/London"><input type="hidden" id="m_dob" value="2027-07-01"><input type="hidden" id="m_tob" value="12:00">
+        <label><span id="m_l1">जातक / यजमान का नाम (वैकल्पिक)</span><input id="m_n1" placeholder="जैसे: राहुल" data-en-ph="e.g. Rahul"></label>
+        <label><span data-en="Rashi">राशि</span><select id="m_r1"></select></label>
+        <label><span data-en="Birth nakshatra (for Tara-bala)">जन्म नक्षत्र (तारा-बल हेतु)</span><select id="m_nk1"></select></label>
+        <div id="m_p2" class="grid wide" hidden>
+          <label><span data-en="Bride's name">कन्या का नाम</span><input id="m_n2" placeholder="जैसे: प्रिया" data-en-ph="e.g. Priya"></label>
+          <label><span data-en="Bride's rashi">कन्या की राशि</span><select id="m_r2"></select></label>
+        </div>
+      </div>
+      <p class="hint" data-en="Name is optional: give it and the rashi is taken from the name letter (or choose it) — each date then shows that person's Chandra-bala, Tara-bala, and for marriage the bride's Guru-bala and the groom's Surya-bala.">नाम वैकल्पिक है: देने पर नामाक्षर से राशि ली जाती है (या स्वयं चुनें) — फिर हर तिथि पर उस व्यक्ति का चन्द्र-बल, तारा-बल और विवाह में कन्या का गुरु-बल व वर का सूर्य-बल दिखता है।</p>
+      <div class="actions"><button type="submit" class="primary" data-en="See muhurtas 🗓️">मुहूर्त देखें 🗓️</button></div>
+    </form>
+  </section>
+  <div id="muhurtaReport" hidden></div>
+ </div>
 </main>
 
 <footer class="foot" id="contact">
@@ -347,6 +385,7 @@
 <script src="js/gochar.js"></script>
 <script src="js/milan.js"></script>
 <script src="js/prashna.js"></script>
+<script src="js/muhurta.js"></script>
 <script src="js/cities.js"></script>
 <script src="js/places-in.js"></script>
 <script src="js/place-search.js"></script>
@@ -357,6 +396,7 @@
 <script src="js/app.js"></script>
 <script src="js/milan-ui.js"></script>
 <script src="js/prashna-ui.js"></script>
+<script src="js/muhurta-ui.js"></script>
 <script src="js/access.js"></script>
 <script src="js/extras.js"></script>
 <script src="js/book.js"></script>
