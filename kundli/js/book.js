@@ -73,11 +73,29 @@
   // ---------- पृष्ठ बनाना ----------
   function newPage(st, info, opt = {}) {
     const p = document.createElement("div");
-    p.className = "bk-page" + (opt.cls ? " " + opt.cls : "");
+    p.className = "bk-page hand" + (opt.cls ? " " + opt.cls : "");
     const corners = /\bplain\b/.test(opt.cls || "") ? ["tl", "tr", "bl", "br"].map((k) => `<img class="bk-corner ${k}" src="img/corner-${k}.svg" alt="">`).join("") : "";
     p.innerHTML = opt.raw ? opt.raw : `<div class="bk-frame">${corners}<div class="bk-head"><span class="bk-hl"><img src="img/favicon.png" alt="">${tt("नियति ज्योतिष कार्यालय", "Niyati Jyotish Karyalaya")}</span><span>${esc(info.name)} — ${esc(info.title || tt("जन्म कुंडली", "Janma Kundli"))}</span></div><div class="bk-body"></div><div class="bk-foot"><span class="bk-chap"></span><span class="bk-no"></span><span>NIYATI JYOTISH KARYALAYA</span></div></div>`;
+    // पुराना हाथ-बना कागज़
+    const paper = document.createElement("img");
+    paper.className = "bk-paper"; paper.src = "img/paper.jpg"; paper.alt = "";
+    p.insertBefore(paper, p.firstChild);
     st.appendChild(p);
     return p;
+  }
+  // हाथ की लिखावट जैसा: हर पंक्ति/अनुच्छेद हल्का-सा तिरछा व खिसका (लेआउट पर असर नहीं)
+  function handJitter(pages) {
+    let seed = 11;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; };
+    for (const pg of pages) for (const el of pg.querySelectorAll(".bk-body p, .bk-body li, .bk-body h2, .bk-body h3, .bk-body h4, .bk-body .bk-sum, .bk-body .pram, .bk-body td > b, .bk-body .note")) {
+      if (el.closest("svg, .chartbox, .dial")) continue;
+      el.style.transform = `rotate(${(rnd() * 0.5).toFixed(2)}deg) translateX(${(rnd() * 2.4).toFixed(1)}px)`;
+      el.style.transformOrigin = "left center";
+    }
+  }
+  async function handFonts() {
+    if (!document.fonts || !document.fonts.load) return;
+    try { await Promise.all(["400 16px Kalam", "700 16px Kalam", "300 16px Kalam"].map((f) => document.fonts.load(f, "कुंडली Kundli"))); await document.fonts.load("16px Farsan", "કુંડળી"); } catch (e) { /* फ़ॉन्ट न मिले तो सामान्य */ }
   }
   const bodyOf = (p) => p.querySelector(".bk-body");
   const overflows = (body) => body.scrollHeight > body.clientHeight + 1;
@@ -353,6 +371,20 @@
     try { d = c.toDataURL("image/png"); } catch (e) { d = url; }
     return (dataUrlCache[url] = d);
   }
+  // चित्र-रूप SVG बाहरी फ़ॉन्ट नहीं पढ़ सकता — हस्तलिपि फ़ॉन्ट (Kalam, OFL) भीतर ही जोड़ें
+  let fontCssP = null;
+  function handFontCss() {
+    if (!fontCssP) fontCssP = (async () => {
+      const get = async (u) => { const b = await (await fetch(u)).blob(); return await new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); };
+      try {
+        const [d4, l4, d7, l7] = await Promise.all(["kalam-400-deva", "kalam-400-latin", "kalam-700-deva", "kalam-700-latin"].map((n) => get(`fonts/${n}.woff2`)));
+        const DR = "U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF", LR = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+        const face = (w, d, r) => `@font-face{font-family:'Kalam';font-weight:${w};unicode-range:${r};src:url(${d}) format('woff2')}`;
+        return face(400, d4, DR) + face(400, l4, LR) + face(700, d7, DR) + face(700, l7, LR);
+      } catch (e) { return ""; }
+    })();
+    return fontCssP;
+  }
   // SVG (कुंडली चक्र, डायल) को PNG चित्र में बदलें ताकि PDF में सही आए
   async function rasterSvgs(page) {
     for (const svg of [...page.querySelectorAll("svg")]) {
@@ -364,13 +396,40 @@
       clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
       // SVG के भीतर पाठ के लिए फ़ॉन्ट शैली
       const st = document.createElementNS("http://www.w3.org/2000/svg", "style");
-      st.textContent = "text{font-family:'Mukta','Noto Sans Devanagari','Kohinoor Devanagari',sans-serif}";
+      st.textContent = (clone.querySelector("text") ? await handFontCss() : "") + "text{font-family:'Kalam','Farsan','Mukta','Noto Sans Devanagari',cursive !important}";
       clone.insertBefore(st, clone.firstChild);
+      // हाथ से खींची रेखाएँ: हल्की लहर (feTurbulence) व स्याही-रंग
+      const hand = svg.closest(".bk-page.hand");
+      if (hand) {
+        const NS = "http://www.w3.org/2000/svg";
+        const defs = document.createElementNS(NS, "defs");
+        defs.innerHTML = `<filter id="bkRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>`;
+        const g = document.createElementNS(NS, "g");
+        g.setAttribute("filter", "url(#bkRough)");
+        for (const ch of [...clone.childNodes]) if (ch !== st) g.appendChild(ch);
+        clone.appendChild(defs); clone.appendChild(g);
+        // चक्र के अतिरिक्त (डायल आदि) — रंगीन के स्थान पर लाल/काली स्याही
+        // चक्र: छपी हुई क्रीम पृष्ठभूमि हटाएँ — सीधे कागज़ पर बना
+        if (svg.classList.contains("kchart")) for (const n of g.querySelectorAll("[fill]")) { const v = (n.getAttribute("fill") || "").toLowerCase(); if (/^#f[0-9a-f]f[0-9a-f]{3}$|^#fff/.test(v) || v === "white") n.setAttribute("fill", "none"); }
+        if (!svg.classList.contains("kchart")) for (const n of g.querySelectorAll("[stroke],[fill]")) {
+          for (const a of ["stroke", "fill"]) {
+            const v = (n.getAttribute(a) || "").toLowerCase();
+            if (!v || v === "none" || v.startsWith("url")) continue;
+            const m = v.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);
+            if (!m) continue;
+            const h = m[1].length === 3 ? m[1].replace(/./g, "$&$&") : m[1];
+            const rr = parseInt(h.slice(0, 2), 16), gg = parseInt(h.slice(2, 4), 16), bb = parseInt(h.slice(4, 6), 16), L = (rr + gg + bb) / 3;
+            n.setAttribute(a, L > 238 ? "none" : L > 175 ? "#dcc4a2" : n.tagName === "text" ? (L < 90 ? "#24180f" : "#a3201a") : L < 70 ? "#24180f" : "#a3201a");
+          }
+        }
+      }
       clone.querySelectorAll("*").forEach((n) => { n.style && (n.style.animation = "none"); });
       const xml = new XMLSerializer().serializeToString(clone);
       const img = new Image();
       img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
       await img.decode().catch(() => {});
+      // भीतर जुड़े फ़ॉन्ट को चित्र में तैयार होने का समय
+      if (hand && clone.querySelector("text")) await new Promise((r) => setTimeout(r, 90));
       const c = document.createElement("canvas"); const k = 2;
       c.width = w * k; c.height = h * k;
       const g = c.getContext("2d"); g.scale(k, k);
@@ -529,7 +588,9 @@
     show(ring(1, tt("तैयारी…", "starting…")));
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     infoRef = mkInfo(); modeRef = mode; pdfCache = null;
+    await handFonts();
     pagesRef = opt.rep ? buildSection(rep, infoRef) : build(rep, mode, infoRef);
+    handJitter(pagesRef);
     if (window.Paramparik) pagesRef.forEach((pg) => window.Paramparik.apply(pg));
     viewer = box;
     await downloadPdf();
@@ -548,7 +609,9 @@
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const name = (rep.querySelector(".person h2") || {}).textContent || "";
     const info = { name };
+    await handFonts();
     const pages = build(rep, mode, info);
+    handJitter(pages);
     openViewer(pages, info, mode);
   }
   window.KundliBook = { open, build, buildPlain, buildSection, downloadPdf, download: downloadDirect };

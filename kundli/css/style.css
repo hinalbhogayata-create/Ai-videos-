@@ -1611,3 +1611,26 @@ legend svg.ic { color: #8a1f10; }
 .tab.svc:first-child { grid-column: 1 / -1; }
 .tab.svc:first-child::before { width: 24%; }
 @media (max-width: 900px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+/* ===== हस्तलिखित कुंडली (PDF): पुराना कागज़, काली-लाल स्याही, हाथ की लिखावट (Kalam / Farsan) ===== */
+.bk-page.hand { --ink: #24180f; --red: #a3201a; background: #f9f0da; color: var(--ink); font-family: "Kalam", "Farsan", "Mukta", cursive; font-size: 15.5px; line-height: 1.62; }
+.bk-page.hand .bk-paper { position: absolute; left: 0; top: 0; width: 794px; height: 1123px; z-index: 0; }
+.bk-page.hand .bk-frame, .bk-page.hand .bc-frame { z-index: 1; }
+html body .bk-page.hand.hand *:not(img):not(svg):not(svg *) { font-family: "Kalam", "Farsan", "Mukta", cursive !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; border-radius: 0 !important; color: var(--ink) !important; border-color: rgba(120, 32, 20, .45) !important; outline-color: transparent !important; }
+.bk-page.hand .bk-frame { inset: 26px; border: 3px double rgba(163, 32, 26, .8) !important; outline: 0 !important; }
+.bk-page.hand .bk-corner, .bk-page.hand .bk-hl img, .bk-page.hand .tsi, .bk-page.hand svg.ic, .bk-page.hand .card h2::after, .bk-page.hand .bk-orn { display: none !important; }
+.bk-page.hand h1, .bk-page.hand h2, .bk-page.hand h3, .bk-page.hand h4, .bk-page.hand .bk-chh b, .bk-page.hand .bk-chh span, .bk-page.hand .bk-sum, .bk-page.hand .pl-chh, .bk-page.hand th, .bk-page.hand .bk-head, .bk-page.hand .bk-head *, .bk-page.hand .bk-no, .bk-page.hand .pram-l, .bk-page.hand .ts, .bk-page.hand .person h2, .bk-page.hand .bc-title, .bk-page.hand .bc-inv { color: var(--red) !important; }
+.bk-page.hand h2 { font-size: 21px !important; font-weight: 700; }
+.bk-page.hand h3 { font-size: 18px !important; font-weight: 700; }
+.bk-page.hand .bk-chh { border-bottom: 0 !important; }
+.bk-page.hand .bk-chh b { font-size: 32px !important; font-weight: 700; }
+.bk-page.hand .bk-chh b::before, .bk-page.hand .bk-chh b::after { content: " ॥ "; }
+.bk-page.hand .note, .bk-page.hand .pram, .bk-page.hand small { font-size: 13px !important; }
+.bk-page.hand table { font-size: 14px !important; border-collapse: collapse; }
+.bk-page.hand th, .bk-page.hand td { border: 1px solid rgba(120, 32, 20, .4) !important; }
+.bk-page.hand tr.now td { border-left: 3px solid var(--red) !important; }
+.bk-page.hand .bk-head, .bk-page.hand .bk-foot { border-color: rgba(163, 32, 26, .55) !important; font-size: 14px !important; }
+.bk-page.hand .bk-foot span:last-child { font-size: 12px !important; letter-spacing: .5px; }
+.bk-page.hand .ts.grh { border: 1px solid var(--red) !important; }
+.bk-page.hand b, .bk-page.hand strong { font-weight: 700; }
+.bk-page.hand .bk-det, .bk-page.hand .sc, .bk-page.hand .area, .bk-page.hand .dial, .bk-page.hand .yoga, .bk-page.hand .ycard, .bk-page.hand .planet-phala, .bk-page.hand .bk-btn, .bk-page.hand .sbtn { border: 0 !important; border-bottom: 1px dashed rgba(120, 32, 20, .35) !important; }
+html body .bk-page.hand.hand .ts.grh { border-radius: 50% !important; border: 1px solid #a3201a !important; color: #a3201a !important; }
