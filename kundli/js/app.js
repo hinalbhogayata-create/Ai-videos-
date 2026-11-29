@@ -268,6 +268,27 @@
     if (p === "Rahu" || p === "Ketu") hs.add(r.planets[J.RASHI_LORD[r.planets[p].sign]].house); // राशीश का भाव
     return [...hs].sort((a, b) => a - b).map((h) => `${F().BHAVA[h - 1].k.split(",").slice(0, 2).join(",")} (${ORD(h)})`).join("; ");
   }
+  if (window.Jeevan) window.Jeevan.init({ lordQuality, ownedHouses, bhava: (h) => `${F().BHAVA[h - 1].k.split(",").slice(0, 2).join(",")} (${ORD(h)})` });
+  // चल रही दशा का फल (समय-घड़ी के ठीक नीचे)
+  function dashaPhalCard(r, cur, nowJd) {
+    const JV = window.Jeevan;
+    if (!JV || !cur) return "";
+    const tz = r.input.tzOffsetMin;
+    let h = `<section class="card dasha-phal"><h2>📖 ${tt("चल रही दशा का फल — क्या होता है", "Results of the running dasha — what it brings")} <span class="src">${tt("BPHS दशाफलाध्याय · फलदीपिका", "BPHS Dashaphala · Phaladeepika")}</span></h2>
+      <div class="dp-item"><h3><span class="dp-dot" style="background:${PCOL[cur.md.lord]}"></span>${G[cur.md.lord]} ${tt("महादशा", "Mahadasha")} <small>${fmtDate(cur.md.start, tz)} – ${fmtDate(cur.md.end, tz)}</small></h3><p>${JV.dashaText(r, cur.md.lord)}</p></div>
+      <div class="dp-item"><h3><span class="dp-dot" style="background:${PCOL[cur.ad.lord]}"></span>${G[cur.ad.lord]} ${tt("अन्तर्दशा", "Antardasha")} <small>${fmtDate(cur.ad.start, tz)} – ${fmtDate(cur.ad.end, tz)}</small></h3><p>${JV.antarText(r, cur.md.lord, cur.ad.lord)}</p></div>`;
+    if (cur.pd) h += `<div class="dp-item"><h3><span class="dp-dot" style="background:${PCOL[cur.pd.lord]}"></span>${G[cur.pd.lord]} ${tt("प्रत्यन्तर दशा", "Pratyantar dasha")} <small>${fmtDate(cur.pd.start, tz)} – ${fmtDate(cur.pd.end, tz)}</small></h3><p>${JV.antarText(r, cur.ad.lord, cur.pd.lord)}</p></div>`;
+    const GC = window.Gochar;
+    if (GC) {
+      const b = r.chart.jd, ss = GC.sadeSati(r, b, b + 100 * J.YEAR_DAYS), c = ss.cycles.find((x) => nowJd >= x.start && nowJd < x.end);
+      if (c) {
+        const Lc = c.end - c.start, f = (jd) => (jd - c.start) / Lc, pct = f(nowJd);
+        const p1e = c.p1 && c.p1.end ? f(c.p1.end) : 1 / 3, p2e = c.p2 && c.p2.end ? f(c.p2.end) : 2 / 3;
+        h += `<div class="dp-item"><h3><span class="dp-dot" style="background:#3d4fc4"></span>${tt("शनि की साढ़ेसाती", "Saturn's Sade Sati")} <small>${fmtDate(c.start, tz)} – ${fmtDate(c.end, tz)}</small></h3><p>${JV.sadeText(r, pct < p1e ? 0 : pct < p2e ? 1 : 2)}</p></div>`;
+      }
+    }
+    return h + `</section>`;
+  }
   const RATING_TEXT = () => ({
     4: tt("अत्यन्त अनुकूल समय — नए कार्य, निवेश, विवाह या पद-वृद्धि के लिए श्रेष्ठ।", "A very favourable time — excellent for new ventures, investment, marriage or promotion."),
     3: tt("अनुकूल समय — प्रयासों में सफलता, मान-सम्मान और लाभ।", "A favourable time — success in efforts, honour and gains."),
@@ -438,7 +459,8 @@
         <div class="dasha-current">
         <p>${FF.DASHA[cur.md.lord]}</p>
         <p>${tt(`इस जन्मकुंडली में ${G[cur.md.lord]} ${ORD(P[cur.md.lord].house)} भाव में ${P[cur.md.lord].dignity.label} है${own.length ? ` और ${own.map(ORD).join(", ")} भाव का स्वामी है` : ""}। अतः यह महादशा मुख्यतः <b>${periodThemes(r, cur.md.lord)}</b> से जुड़े फल देगी।`, `In this chart ${G[cur.md.lord]} is in the ${ORD(P[cur.md.lord].house)} house, ${P[cur.md.lord].dignity.label.toLowerCase()}${own.length ? `, and lords the ${own.map(ORD).join(", ")} house(s)` : ""}. So this Mahadasha mainly gives results concerning <b>${periodThemes(r, cur.md.lord)}</b>.`)} ${G[cur.md.lord]} ${FF.DIGNITY_TEXT[P[cur.md.lord].dignity.key]}</p>
-        <p><b>${G[cur.ad.lord]} ${AD}:</b> ${RATING_TEXT()[pr.r]} ${tt("विषय:", "Themes:")} ${periodThemes(r, cur.ad.lord)}${tt("।", ".")}</p>
+        <p><b>${G[cur.ad.lord]} ${AD}:</b> ${RATING_TEXT()[pr.r]} ${window.Jeevan ? window.Jeevan.antarText(r, cur.md.lord, cur.ad.lord) : `${tt("विषय:", "Themes:")} ${periodThemes(r, cur.ad.lord)}${tt("।", ".")}`}</p>
+        ${cur.pd && window.Jeevan ? `<p><b>${G[cur.pd.lord]} ${tt("प्रत्यन्तर", "Pratyantar")}:</b> ${window.Jeevan.antarText(r, cur.ad.lord, cur.pd.lord)}</p>` : ""}
         <p class="srcline">📜 ${tt("आधार: BPHS — विंशोत्तरी दशा एवं दशाफलाध्याय (दशानाथ की भाव-स्थिति, स्वामित्व, बल)", "Basis: BPHS — Vimshottari dasha and dasha-phala chapters (the dasha lord's house, lordship and strength)")}</p></div></section>`;
       if (cur.pd) {
         h += `<section class="card brief-hide"><h2>${tt(`प्रत्यन्तर दशाएँ — ${G[cur.md.lord]}–${G[cur.ad.lord]} अन्तर्दशा में`, `Pratyantar dashas — within ${G[cur.md.lord]}–${G[cur.ad.lord]} antardasha`)}</h2><div class="scroll"><table><thead><tr><th>${tt("प्रत्यन्तर", "Pratyantar")}</th><th>${tt("आरम्भ", "Start")}</th><th>${tt("समाप्ति", "End")}</th><th>${tt("फल", "Result")}</th></tr></thead><tbody>
@@ -453,6 +475,9 @@
       <div class="scroll"><table><thead><tr><th>${MD}</th><th>${tt("वर्ष", "Years")}</th><th>${tt("आरम्भ", "Start")}</th><th>${tt("समाप्ति", "End")}</th><th>${tt("आयु", "Age")}</th><th>${tt("सामान्य फल", "General result")}</th></tr></thead><tbody>
       ${mds.map((md) => { const q = lordQuality(r, md.lord); const k = q >= 2 ? 4 : q >= 0.5 ? 3 : q >= -1 ? 2 : 1; const n = cur && cur.md === md; return `<tr class="${n ? "now" : ""}"><td><b>${G[md.lord]}</b>${n ? NOW : ""}</td><td>${J.DASHA_YEARS[md.lord]}</td><td>${fmtDate(Math.max(md.start, b), tz)}</td><td>${fmtDate(md.end, tz)}</td><td>${age(md.start)}–${age(md.end)}</td><td><span class="rating r${k}">${RL[k]}</span></td></tr>`; }).join("")}
       </tbody></table></div></section>`;
+    if (window.Jeevan) h += `<section class="card"><h2>📖 ${tt("महादशा-फल — जीवन भर (क्या हुआ होगा, क्या होगा)", "Mahadasha results — lifetime (what likely happened, what will)")}</h2>
+      ${mds.map((md) => { const past = md.end < nowJd, n = cur && cur.md === md; return `<div class="dp-item ${n ? "now" : past ? "past" : ""}"><h3><span class="dp-dot" style="background:${PCOL[md.lord]}"></span>${G[md.lord]} ${MD}${n ? NOW : ""} <small>${fmtDate(Math.max(md.start, b), tz)} – ${fmtDate(md.end, tz)} · ${tt("आयु", "age")} ${age(md.start)}–${age(md.end)}${past ? tt(" · बीत चुकी", " · past") : ""}</small></h3><p>${window.Jeevan.dashaText(r, md.lord, { past })}</p></div>`; }).join("")}
+      <p class="srcline">📜 ${tt("आधार: बृहत् पाराशर होरा शास्त्र — दशाफलाध्याय; फलदीपिका — अध्याय 19–20 (स्वयं लिखा भावार्थ)", "Basis: Brihat Parashara Hora Shastra — dasha-phala chapters; Phaladeepika — ch. 19–20 (own summary)")}</p></section>`;
     h += `<section class="card brief-hide"><h2>📆 ${tt("अन्तर्दशाएँ (प्रत्येक महादशा में)", "Antardashas (in each Mahadasha)")}</h2><p class="note">${tt("किसी भी महादशा पर क्लिक करके उसकी सभी अन्तर्दशाएँ देखें। वर्तमान महादशा खुली है।", "Click any Mahadasha to see all its Antardashas. The current Mahadasha is open.")}</p>
       ${mds.map((md) => { const isNow = cur && cur.md === md; return `<details class="${isNow ? "now" : ""}" ${isNow ? "open" : ""}><summary><span>${G[md.lord]} ${MD} (${J.DASHA_YEARS[md.lord]} ${tt("वर्ष", "years")})</span><span class="note">${fmtDate(Math.max(md.start, b), tz)} – ${fmtDate(md.end, tz)} · ${tt("आयु", "age")} ${age(md.start)}–${age(md.end)}</span></summary>
         <div class="scroll"><table><thead><tr><th>${AD}</th><th>${tt("आरम्भ", "Start")}</th><th>${tt("समाप्ति", "End")}</th><th>${tt("फल", "Result")}</th><th class="hide-sm">${tt("प्रमुख विषय", "Main themes")}</th></tr></thead><tbody>${md.antar.filter((ad) => ad.end > b).map((ad) => { const pr3 = periodRating(r, md.lord, ad.lord); const n = cur && cur.ad === ad; return `<tr class="${n ? "now" : ""}"><td>${G[md.lord]}–${G[ad.lord]}${n ? " ◀" : ""}</td><td>${fmtDate(Math.max(ad.start, b), tz)}</td><td>${fmtDate(ad.end, tz)}</td><td><span class="rating r${pr3.r}">${pr3.label}</span></td><td class="hide-sm note">${periodThemes(r, ad.lord)}</td></tr>`; }).join("")}</tbody></table></div></details>`; }).join("")}
@@ -526,7 +551,7 @@
     html += `<section class="card person-card"><div class="toolbar"><div class="person"><div class="pk">${tt("जन्म कुंडली", "Janma Kundli")}</div><h2>${esc(input.name)}</h2>
       <p>${input.gender === "F" ? tt("स्त्री", "Female") : tt("पुरुष", "Male")} · ${tt("जन्म", "Born")}: ${birthStr} (UTC ${tz >= 0 ? "+" : "−"}${fmtOffset(Math.abs(tz))}) · ${esc(input.place || "")}</p>
       <p>${tt("अक्षांश", "Lat")} ${input.lat.toFixed(4)}°, ${tt("देशान्तर", "Lon")} ${input.lon.toFixed(4)}° · ${tt("लाहिरी अयनांश", "Lahiri ayanamsa")} ${J.dms(r.chart.ayanamsa)} · ${tt("वर्तमान आयु", "Current age")} ~${ageNow > 0 ? Math.floor(ageNow) : 0} ${tt("वर्ष", "years")}</p></div>
-      <div class="no-print tb-btns"><button class="ghost jump" id="jumpNiv">⚠️ ${tt("दोष एवं निवारण", "Doshas & Remedies")}</button> <button class="ghost" id="printBtn">📖 ${tt("पुस्तक / PDF", "Book / PDF")}</button> <button class="ghost" id="editBtn">✏️ ${tt("बदलें", "Edit")}</button></div></div></section>`;
+      <div class="no-print tb-btns"><button class="ghost jump" id="jumpNiv">⚠️ ${tt("दोष एवं निवारण", "Doshas & Remedies")}</button> <button class="ghost" id="printBtn">⬇️ ${tt("PDF डाउनलोड", "Download PDF")}</button> <button class="ghost" id="editBtn">✏️ ${tt("बदलें", "Edit")}</button></div></div></section>`;
 
     const sunriseNote = r.sun && (input.hour * 60 + input.minute) < r.sun.rise.h * 60 + r.sun.rise.m;
     const prevDay = tt(["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"], ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"])[(new Date(Date.UTC(input.year, input.month - 1, input.day)).getUTCDay() + 6) % 7];
@@ -558,14 +583,17 @@
       <h3>${tt("लग्न फल", "Lagna")}</h3><p>${FF.LAGNA[r.lagnaSign]}</p>
       <h3>${tt("राशि फल", "Moon sign")}</h3><p>${FF.RASHI[r.moonSign]}</p>
       <h3>${tt("जन्म नक्षत्र फल", "Birth nakshatra")}</h3><p>${FF.NAK[r.moonNk.idx]} ${tt(`नक्षत्र स्वामी ${G[r.moonNk.lord]} होने से जीवन की प्रथम दशा ${G[r.dasha.balance.lord]} की रही।`, `As the nakshatra lord is ${G[r.moonNk.lord]}, the first dasha of life was that of ${G[r.dasha.balance.lord]}.`)}</p></section>`;
+    if (window.Jeevan) TB.phala += window.Jeevan.rupHtml(r);
 
     const DRall = window.YogDosh.doshaReport(r);
     TB.sum += summaryCard(r, cur, DRall);
     TB.sum += dialsCard(r, cur, nowJd, DRall);
+    TB.sum += dashaPhalCard(r, cur, nowJd);
     TB.sum += `<section class="card"><h2>${tt("जीवन के प्रमुख क्षेत्र — सार", "Main areas of life — summary")}</h2><div class="areas">
       ${areas.map((a) => { const t = tier(a.s); return `<div class="area"><h4>${a.t}<span class="score" style="background:${t.color}">${t.label}</span></h4><p>${a.txt.replace(/\s+/g, " ")}</p></div>`; }).join("")}
       </div><p class="note">${tt("यह सार भावेश की स्थिति, भाव में स्थित ग्रह, गुरु-शनि-मंगल की दृष्टि और कारक ग्रह के बल के पाराशरी सिद्धान्तों पर आधारित है।", "This summary is based on Parashari principles: the house lord's placement, occupants, aspects of Jupiter/Saturn/Mars and the strength of the karaka.")}</p></section>`;
 
+    if (window.Jeevan) TB.sum += window.Jeevan.moments(r, nowJd, periodRating, fmtDate);
     const DR = window.YogDosh.doshaReport(r);
     TB.dosha += doshaTab(DR);
     const probs = window.Nivaran.analyze(r, { nowJd, cur, areas, periodRating, lordQuality, fmtDate });
@@ -664,16 +692,16 @@
     if (m) m.remove();
     m = document.createElement("div");
     m.id = "printMenu"; m.className = "pmenu no-print"; m.setAttribute("role", "dialog");
-    m.innerHTML = `<div class="pm-box"><h3>📖 ${tt("कुंडली पुस्तक / PDF", "Kundli book / PDF")}</h3>
-      <button type="button" class="pm-opt" data-k="brief"><b>📋 ${tt("संक्षिप्त पुस्तक", "Short book")}</b><small>${tt("मुखपृष्ठ, सारांश, समय-घड़ी, कुंडली चक्र, ग्रह स्पष्ट, उपस्थित दोष व निवारण, वर्तमान दशा, ग्रह फल — लगभग 12–14 पृष्ठ", "Cover, summary, time dials, charts, planet table, doshas present with remedies, current dasha, planet results — about 12–14 pages")}</small></button>
-      <button type="button" class="pm-opt" data-k="full"><b>📖 ${tt("सम्पूर्ण पुस्तक", "Complete book")}</b><small>${tt("सभी अध्याय — योग, सभी दोष, पूरी दशा, वर्ष-वार गोचर, ग्रंथ अनुसार फलादेश", "All chapters — yogas, all doshas, full dasha, year-wise transits, predictions by the granthas")}</small></button>
-      <p class="note">${tt("पुस्तक स्क्रीन पर खुलेगी — पन्ने पलटकर देखें, फिर “⬇️ PDF डाउनलोड” दबाएँ। PDF हर फ़ोन/कंप्यूटर में एक-सी दिखेगी और पुस्तक की तरह आमने-सामने पृष्ठों में खुलेगी।", "The book opens on screen — turn the pages, then press “⬇️ Download PDF”. The PDF looks the same on every phone/computer and opens as facing pages like a book.")}</p>
+    m.innerHTML = `<div class="pm-box"><h3>⬇️ ${tt("कुंडली PDF डाउनलोड", "Download Kundli PDF")}</h3>
+      <button type="button" class="pm-opt" data-k="brief"><b>📋 ${tt("संक्षिप्त PDF", "Short PDF")}</b><small>${tt("सारांश, समय-घड़ी, कुंडली चक्र, ग्रह स्पष्ट, उपस्थित दोष व निवारण, वर्तमान दशा, ग्रह फल", "Summary, time dials, charts, planet table, doshas present with remedies, current dasha, planet results")}</small></button>
+      <button type="button" class="pm-opt" data-k="full"><b>📄 ${tt("सम्पूर्ण PDF", "Complete PDF")}</b><small>${tt("सभी अध्याय — योग, सभी दोष, पूरी दशा, वर्ष-वार गोचर, ग्रंथ अनुसार फलादेश", "All chapters — yogas, all doshas, full dasha, year-wise transits, predictions by the granthas")}</small></button>
+      <p class="note">${tt("चुनते ही साधारण A4 PDF बनकर सीधे डाउनलोड होगी — फ़ाइल का नाम जातक के नाम से।", "Choose one and a plain A4 PDF is created and downloaded directly — the file is named after the person.")}</p>
       <button type="button" class="ghost pm-x">${tt("रद्द करें", "Cancel")}</button></div>`;
     document.body.appendChild(m);
     const close = () => m.remove();
     m.querySelector(".pm-x").onclick = close;
     m.addEventListener("click", (e) => { if (e.target === m) close(); });
-    for (const b of m.querySelectorAll(".pm-opt")) b.onclick = () => { close(); if (window.KundliBook) window.KundliBook.open(b.dataset.k); };
+    for (const b of m.querySelectorAll(".pm-opt")) b.onclick = () => { close(); if (window.KundliBook) window.KundliBook.download(b.dataset.k); };
   }
 
   // प्रिंट पृष्ठ का शीर्ष-लेख (हर पृष्ठ पर) — @page margin box

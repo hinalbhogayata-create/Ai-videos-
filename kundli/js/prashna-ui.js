@@ -91,6 +91,11 @@
       ${neu.length ? `<h3>ℹ️ ${tt("अन्य", "Other")}</h3><ul class="flist">${neu.map(fl).join("")}</ul>` : ""}
       </section>`;
 
+    const PS = Q.past ? Q.past(r, t) : [];
+    if (PS.length) html += `<section class="card qpast"><h2>🕰️ ${tt("भूतकाल — पहले क्या हुआ होगा", "The past — what probably happened before")}</h2>
+      <p class="note">${tt("प्रश्न-कुंडली से त्रिकाल-विचार: बीती बातें मिलें तो प्रश्न-कुंडली पर विश्वास पक्का होता है (प्रश्नमार्ग)।", "Prashna shows all three times: if the past matches, the reading can be trusted (Prashna Marga).")}</p>
+      <ul class="flist">${PS.map((f) => `<li class="${f.k > 0 ? "fp" : f.k < 0 ? "fn" : "f0"}"><span class="fsym">${f.k > 0 ? "＋" : f.k < 0 ? "－" : "•"}</span><div>${f.text} <span class="ftag">${f.src}</span></div></li>`).join("")}</ul></section>`;
+
     html += `<section class="card"><h2>✨ ${tt("कार्य-सिद्धि हेतु उपाय", "Remedies for success")}</h2>
       <div class="rem"><ul>
         <li><span>📿</span><div><b>${tt(`कार्येश ${G[res.karyesh]} का मंत्र:`, `Mantra of the karyesh ${G[res.karyesh]}:`)}</b> ${rem.mantra.replace(/\s*\(.*\)/, "")} — ${tt("प्रतिदिन 108 बार, कार्य पूर्ण होने तक", "108 times daily until the work is done")}</div></li>
