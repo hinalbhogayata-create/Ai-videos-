@@ -227,6 +227,21 @@
       ctx.page.querySelector(".bk-chap").textContent = ch.title;
       for (const b of ch.blocks) flow(b, ctx);
     });
+    // अन्तिम अध्याय: संक्षिप्त फलादेश (पूरी कुंडली का निचोड़)
+    const fin = rep.querySelector(".saral-src > .sb-ch[data-last]");
+    if (fin) {
+      const n = chapters.length + 1;
+      ctx.chapTitle = fin.dataset.t; ctx.ck = "toc";
+      ctx.next();
+      ctx.page.classList.add("saral");
+      const h = document.createElement("div");
+      h.className = "bk-chh";
+      h.innerHTML = `<span>${tt("अध्याय", "Chapter")} ${DEVA(n)}</span><b>${esc(fin.dataset.t)}</b>`;
+      bodyOf(ctx.page).appendChild(h);
+      ctx.placed = true;
+      tocRows.push({ n, title: fin.dataset.t, pageEl: ctx.page });
+      for (const k of [...cleanClone(fin).children]) flow(k, ctx);
+    }
     // अन्तिम: आधार व अस्वीकरण
     const basis = rep.querySelector(".basis");
     const tail = document.createElement("div");

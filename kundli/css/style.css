@@ -1746,3 +1746,7 @@ html body .bk-page.clr h2, html body .bk-page.clr .pl-chh { background: var(--c1
 html body .bk-page.clr h2 * { color: #fff !important; }
 html body .bk-page.clr tbody tr:nth-child(even) td { background: var(--cl) !important; }
 html body .bk-page.clr .bk-frame { border-width: 3px !important; }
+/* संक्षिप्त फलादेश (अन्त में) */
+html body .bk-page.saral .sb-final { --bc: #7a1f0c; background: #fffaf3; }
+.bk-page.saral .sb-sum li { margin: 9px 0; font-size: 19px; }
+.bk-page.saral .sb-bless { text-align: center; font-size: 20px; color: #7a1f0c; font-weight: 700; margin-top: 18px; }
