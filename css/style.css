@@ -906,3 +906,8 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
 .pw-name b { font-family: var(--f-serif); font-size: 1.15rem; color: var(--gold-l); font-weight: 700; }
 .pw-name small { font-size: .7rem; color: #e9d6c0; letter-spacing: .03em; }
 @media (max-width: 980px) { .footer .copy { padding-bottom: 5.5rem; } }
+
+/* v11 — नियति mark beside the Acharya badge in the header */
+.logo { gap: .45rem; }
+.logo-mark { margin-left: -.15rem; }
+@media (max-width: 400px) { .logo-badge { width: 42px; height: 42px; } .logo-sub { display: none; } }
