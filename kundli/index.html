@@ -129,6 +129,9 @@
   <button type="button" class="tab svc" data-view="muhurtaView">
     <span class="svc-ic">🗓️</span><span class="svc-t" data-en="Muhurta">मुहूर्त</span><span class="svc-s" data-en="16 Samskaras · Vivah · Griha Pravesh">षोडश संस्कार · विवाह · गृहप्रवेश</span>
   </button>
+  <button type="button" class="tab svc" data-view="bhutView">
+    <span class="svc-ic">◷</span><span class="svc-t" data-en="Past events">भूतकाल विचार</span><span class="svc-s" data-en="What has already happened">क्या-क्या हो चुका है</span>
+  </button>
 </nav>
 <section id="requestView" class="only-public">
   <div class="card form-card req-card">
@@ -350,6 +353,34 @@
   </section>
   <div id="muhurtaReport" hidden></div>
  </div>
+ <div id="bhutView" hidden>
+  <section class="card form-card" id="bhutForm">
+    <h2 data-en="◷ Past events — what has already happened">◷ भूतकाल विचार — क्या-क्या हो चुका है</h2>
+    <p class="hint" data-en="Enter the birth details: from the completed dashas, the events in them and Saturn's Sade Sati/Dhaiya, a short list of what has probably already happened — with the granth source for each line.">जन्म-विवरण भरें — बीती दशाओं, उनमें घटे प्रसंगों और शनि की साढ़ेसाती/ढैय्या से संक्षेप में बताया जाएगा कि अब तक क्या-क्या हुआ होगा — हर पंक्ति के साथ ग्रंथ का प्रमाण।</p>
+    <form id="uForm" autocomplete="off">
+      <div class="grid">
+        <label><span data-en="Name">नाम</span><input id="u_name" placeholder="जैसे: राहुल शर्मा" data-en-ph="e.g. Rahul Sharma"></label>
+        <label><span data-en="Gender">लिंग</span><select id="u_gender"><option value="M" data-en="Male">पुरुष</option><option value="F" data-en="Female">स्त्री</option></select></label>
+        <label><span data-en="Date of birth">जन्म तिथि</span><input id="u_dob" type="date" required></label>
+        <label><span data-en="Time of birth">जन्म समय</span><input id="u_tob" type="time" required></label>
+        <label class="wide"><span data-en="Place of birth">जन्म स्थान</span>
+          <input id="u_place" placeholder="गाँव/शहर का नाम लिखें" data-en-ph="Type the village/town">
+          <div id="u_placeInfo" class="place-ok" hidden></div>
+        </label>
+        <details class="adv wide"><summary><span data-en="Latitude · Longitude · Time zone">अक्षांश · देशान्तर · समय-क्षेत्र</span> <span class="note" data-en="(automatic)">(स्वतः)</span></summary>
+          <div class="grid">
+            <label><span data-en="Latitude">अक्षांश</span><input id="u_lat" type="number" step="0.0001"></label>
+            <label><span data-en="Longitude">देशान्तर</span><input id="u_lon" type="number" step="0.0001"></label>
+            <label><span data-en="UTC offset (hours)">UTC अन्तर (घण्टे)</span><input id="u_tz" type="number" step="0.25" value="5.5"></label>
+          </div>
+        </details>
+        <input type="hidden" id="u_tzName" value="Asia/Kolkata">
+      </div>
+      <div class="actions"><button type="submit" class="primary" data-en="See the past ◷">भूतकाल देखें ◷</button></div>
+    </form>
+  </section>
+  <div id="bhutReport" hidden></div>
+ </div>
 </main>
 
 <footer class="foot" id="contact">
@@ -406,6 +437,7 @@
 <script src="js/milan-ui.js"></script>
 <script src="js/prashna-ui.js"></script>
 <script src="js/muhurta-ui.js"></script>
+<script src="js/bhut-ui.js"></script>
 <script src="js/access.js"></script>
 <script src="js/extras.js"></script>
 <script src="js/book.js"></script>

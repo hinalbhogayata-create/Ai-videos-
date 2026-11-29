@@ -1555,3 +1555,9 @@ table.saar-t td:last-child { width: 1%; white-space: nowrap; }
 table.saar-t thead th { background: #f6e3c0; color: #6b1410; }
 .bk-page.plain table.saar-t { font-size: 13.5px; }
 .bk-page.plain table.saar-t th, .bk-page.plain table.saar-t td { padding: 5px 6px; }
+/* भूतकाल विचार */
+table.bhut-t td { vertical-align: top; padding: 8px; border-bottom: 1px solid #ecd9ad; }
+table.bhut-t td:first-child { white-space: nowrap; font-weight: 700; color: #7a1f0c; }
+table.bhut-t tr.k0 td { background: #fffaf0; }
+table.bhut-t tr.now td { background: #fff3dc; }
+table.bhut-t .pram { margin-top: 4px !important; font-size: 12.5px; }

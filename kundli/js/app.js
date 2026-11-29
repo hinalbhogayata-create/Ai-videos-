@@ -256,7 +256,7 @@
     if (p === "Rahu" || p === "Ketu") hs.add(r.planets[J.RASHI_LORD[r.planets[p].sign]].house); // राशीश का भाव
     return [...hs].sort((a, b) => a - b).map((h) => `${F().BHAVA[h - 1].k.split(",").slice(0, 2).join(",")} (${ORD(h)})`).join("; ");
   }
-  if (window.Jeevan) window.Jeevan.init({ lordQuality, ownedHouses, bhava: (h) => `${F().BHAVA[h - 1].k.split(",").slice(0, 2).join(",")} (${ORD(h)})` });
+  if (window.Jeevan) window.Jeevan.init({ lordQuality, ownedHouses, periodRating: (...a) => periodRating(...a), fmtDate: (...a) => fmtDate(...a), bhava: (h) => `${F().BHAVA[h - 1].k.split(",").slice(0, 2).join(",")} (${ORD(h)})` });
   // चल रही दशा का फल (समय-घड़ी के ठीक नीचे)
   function dashaPhalCard(r, cur, nowJd) {
     const JV = window.Jeevan;

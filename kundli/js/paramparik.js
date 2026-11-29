@@ -62,7 +62,7 @@
     }
   }
   // रिपोर्ट-पात्रों पर स्वतः लागू
-  const IDS = ["report", "milanReport", "prashnaReport", "muhurtaReport", "printMenu", "pdfBox"];
+  const IDS = ["report", "milanReport", "prashnaReport", "muhurtaReport", "bhutReport", "printMenu", "pdfBox"];
   let busy = false;
   const obs = new MutationObserver((muts) => {
     if (busy) return;
