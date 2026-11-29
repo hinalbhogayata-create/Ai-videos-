@@ -44,7 +44,7 @@
     vyapar: ["स्थिर लग्न व द्वितीय/एकादश भाव शुद्ध हों; बुध-गुरु बली हों।", "A fixed Lagna, clean 2nd/11th houses; Mercury and Jupiter strong."],
     vahan: ["चर या द्विस्वभाव लग्न शुभ; वाहन-पूजन करके ही प्रयोग आरम्भ करें।", "Movable or dual Lagna is good; begin use only after vahan-puja."],
   };
-  const SRC = () => tt("आधार: मुहूर्त चिन्तामणि (रामदैवज्ञ) — नक्षत्र, संस्कार, विवाह, वास्तु व गृहप्रवेश प्रकरण; मुहूर्त मार्तण्ड, नारद संहिता, वसिष्ठ संहिता, ज्योतिर्निबन्ध; संस्कारों का काल — पारस्कर गृह्यसूत्र परम्परा।", "Basis: Muhurta Chintamani (Ramadaivajna) — chapters on nakshatras, samskaras, marriage, vastu and griha pravesh; Muhurta Martanda, Narada Samhita, Vasishtha Samhita, Jyotirnibandha; timing of samskaras — Paraskara Grihyasutra tradition.");
+  const SRC = () => tt("आधार: मुहूर्त चिन्तामणि (रामदैवज्ञ) — नक्षत्र, संस्कार, विवाह, वास्तु व गृहप्रवेश प्रकरण; मुहूर्त मार्तण्ड, नारद संहिता, वसिष्ठ संहिता, ज्योतिर्निबन्ध; संस्कारों का काल — पारस्कर गृह्यसूत्र परम्परा। तिथियाँ प्रकाशित पंचांगों से मिलाई गईं — Drik Panchang, GaneshaSpeaks, मराठी, गुजराती व तेलुगु पंचांग-सूचियाँ; सन्देश, गुजरात समाचार, जन्मभूमि, कालनिर्णय, ठाकुर प्रसाद, महावीर पंचांग आदि मुद्रित पंचांगों से मिलान हेतु तिथि-सूची के नीचे “अपने पंचांग की तिथियाँ जोड़ें”।", "Basis: Muhurta Chintamani (Ramadaivajna) — chapters on nakshatras, samskaras, marriage, vastu and griha pravesh; Muhurta Martanda, Narada Samhita, Vasishtha Samhita, Jyotirnibandha; timing of samskaras — Paraskara Grihyasutra tradition. Dates were cross-checked with published panchangs — Drik Panchang, GaneshaSpeaks, and Marathi, Gujarati and Telugu panchang lists; to compare with printed panchangs such as Sandesh, Gujarat Samachar, Janmabhoomi, Kalnirnay, Thakur Prasad or Mahavir Panchang, use “Add dates from your own panchang” below the date list.");
 
   function methodHtml(T) {
     const note = NOTE[T.id] ? L2(NOTE[T.id]) : "";
@@ -178,6 +178,7 @@
         for (const r of list) h += dayCard(T, r, p1, p2);
         h += `</div>${refMissing(T, m)}${refList(T) ? `<p class="note">${tt("📖 पंचांग-सम्मति: यह तिथि प्रकाशित पंचांगों (भारत के शहरों हेतु) में भी है या नहीं। भारत से बाहर समय-भेद के कारण कुछ अन्तर स्वाभाविक है।", "📖 Panchang agreement: whether the date also appears in the published panchangs (made for Indian cities). Outside India some difference is natural because of the time difference.")}</p>` : ""}<div class="actions"><button type="button" class="ghost" id="muCopy">📋 ${tt("सूची कॉपी करें (WhatsApp हेतु)", "Copy list (for WhatsApp)")}</button></div>`;
       }
+      h += refSummary(T) + userRefHtml(T);
       h += `<p class="note">${tt("⚠️ समय स्थान के स्थानीय समय में हैं (+1 = अगले दिन, सूर्योदय से पहले)। अन्तिम निर्णय से पहले आचार्य जातक की कुंडली से लग्न-शुद्धि, चन्द्र-तारा बल व दोष-विचार अवश्य करें।", "⚠️ Times are local to the place (+1 = next day, before sunrise). Before the final decision the Acharya should verify Lagna-shuddhi, Chandra/Tara-bala and doshas from the person's own chart.")}</p></section>`;
     }
     // पद्धति
@@ -188,6 +189,7 @@
       <p class="note">${tt("सर्वत्र वर्ज्य: रिक्ता तिथि, अमावस्या, भद्रा, दुष्ट योग, राहुकाल, ग्रहण व उसके आसपास के दिन। स्वयंसिद्ध (अबूझ) मुहूर्त: अक्षय तृतीया, विजयादशमी, बसन्त पंचमी, देवउठनी एकादशी, चैत्र शुक्ल प्रतिपदा (कुछ परम्पराओं में) — इनमें भी आचार्य से परामर्श उचित।", "Always avoid: Rikta tithis, Amavasya, Bhadra, bad yogas, Rahu Kaal, eclipses and days around them. Self-auspicious (abujh) muhurtas: Akshaya Tritiya, Vijayadashami, Vasant Panchami, Devuthani Ekadashi, Chaitra Shukla Pratipada (in some traditions) — still best to consult the Acharya.")}</p></section>`;
     $("muhurtaReport").innerHTML = h;
     for (const b of document.querySelectorAll(".mu-tab button")) b.addEventListener("click", () => { sel = { type: b.dataset.t, month: +b.dataset.m }; render(); const l = $("muList"); if (l) l.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    if (sel.type && M.byId[sel.type].calc) bindUserRef(M.byId[sel.type]);
     for (const b of document.querySelectorAll("[data-mv]")) b.addEventListener("click", () => { sel.month = ((sel.month - 1 + +b.dataset.mv + 12) % 12) + 1; render(); });
     const cp = $("muCopy");
     if (cp) cp.addEventListener("click", () => { const txt = copyText(); try { navigator.clipboard.writeText(txt); cp.textContent = tt("✅ कॉपी हो गया", "✅ Copied"); } catch (er) { prompt("", txt); } });
@@ -210,7 +212,68 @@
   }
 
   // प्रकाशित पंचांगों से मिलान (जिस वर्ष का सन्दर्भ उपलब्ध हो)
-  function refList(T) { const R = (window.MUHURTA_REF || {})[last.year]; return R && R[T.id]; }
+  // आचार्य द्वारा जोड़े गए पंचांग (जैसे सन्देश) — इसी डिवाइस में सुरक्षित
+  const UKEY = "muhurta-user-ref-v1";
+  const userRef = () => { try { return JSON.parse(localStorage.getItem(UKEY) || "{}"); } catch (e) { return {}; } };
+  function refList(T) {
+    const R = ((window.MUHURTA_REF || {})[last.year] || {})[T.id] || [];
+    const U = ((userRef()[last.year] || {})[T.id] || []).map(([n, ds]) => ["user", n, n, ds]);
+    const all = [...U, ...R];
+    return all.length ? all : null;
+  }
+  // "15/1, 18/1 …" या "2027-01-15" या मास-पंक्ति "जनवरी: 15, 18" → MMDD सूची
+  const MN = [["jan", "जन", "જાન"], ["feb", "फ़र", "फर", "ફે"], ["mar", "मार्च", "માર્ચ"], ["apr", "अप्रै", "એપ્રિ"], ["may", "मई", "મે"], ["jun", "जून", "જૂન"], ["jul", "जुला", "જુલા"], ["aug", "अग", "ઓગ"], ["sep", "सित", "સપ્ટે"], ["oct", "अक्टू", "ઓક્ટો"], ["nov", "नव", "નવે"], ["dec", "दिस", "ડિસે"]];
+  function parseDates(txt, year) {
+    const out = new Set();
+    const t = String(txt).replace(/[०-९]/g, (c) => "०१२३४५६७८९".indexOf(c)).replace(/[૦-૯]/g, (c) => "૦૧૨૩૪૫૬૭૮૯".indexOf(c));
+    for (const m of t.matchAll(/(\d{4})-(\d{1,2})-(\d{1,2})/g)) if (+m[1] === year) out.add(`${m[2].padStart(2, "0")}${m[3].padStart(2, "0")}`);
+    const t2 = t.replace(/\d{4}-\d{1,2}-\d{1,2}/g, " ");
+    for (const m of t2.matchAll(/\b(\d{1,2})\s*[\/.]\s*(\d{1,2})\b/g)) out.add(`${m[2].padStart(2, "0")}${m[1].padStart(2, "0")}`);
+    for (const line of t2.replace(/\b\d{1,2}\s*[\/.]\s*\d{1,2}\b/g, " ").split(/\n/)) {
+      const low = line.toLowerCase(), mi = MN.findIndex((a) => a.some((w) => low.includes(w)));
+      if (mi < 0) continue;
+      for (const d of line.replace(/\d{4}/g, " ").match(/\b\d{1,2}\b/g) || []) if (+d >= 1 && +d <= 31) out.add(`${String(mi + 1).padStart(2, "0")}${d.padStart(2, "0")}`);
+    }
+    return [...out].filter((k) => +k.slice(0, 2) >= 1 && +k.slice(0, 2) <= 12).sort();
+  }
+  function userRefHtml(T) {
+    const U = (userRef()[last.year] || {})[T.id] || [];
+    return `<details class="mu-uref"><summary>➕ ${tt(`अपने पंचांग की तिथियाँ जोड़ें — जैसे सन्देश पंचांग (${last.year}, ${T.hi})`, `Add dates from your own panchang — e.g. Sandesh Panchang (${last.year}, ${T.en})`)}</summary>
+      <p class="hint">${tt("मुद्रित पंचांग (सन्देश, गुजरात समाचार, जन्मभूमि, कालनिर्णय, ठाकुर प्रसाद, महावीर, निर्णय सागर, विश्व विजय आदि) की सूची यहाँ लिखें — हर तिथि पर उसका ✓/✗ भी दिखेगा। लिखने का ढंग: “15/1, 18/1, 2/2” या हर मास की पंक्ति “जनवरी: 15, 18, 19”।", "Type the list from a printed panchang (Sandesh, Gujarat Samachar, Janmabhoomi, Kalnirnay, Thakur Prasad, Mahavir, Nirnay Sagar, Vishva Vijay etc.) — each date will then also show its ✓/✗. Format: “15/1, 18/1, 2/2” or one line per month “January: 15, 18, 19”.")}</p>
+      <div class="grid"><label><span>${tt("पंचांग का नाम", "Panchang name")}</span><input id="muRefName" value="${tt("सन्देश पंचांग", "Sandesh Panchang")}"></label>
+      <label class="wide"><span>${tt("तिथियाँ", "Dates")}</span><textarea id="muRefDates" rows="4" placeholder="जनवरी: 15, 18, 19, 20&#10;फ़रवरी: 2, 3, 9, 10"></textarea></label></div>
+      <div class="actions"><button type="button" class="ghost" id="muRefSave">💾 ${tt("सहेजें व मिलाएँ", "Save & compare")}</button></div>
+      ${U.length ? `<p class="note">${U.map(([n, ds], i) => `<span class="mu-uitem">📘 ${esc(n)} — ${ds ? ds.split(" ").length : 0} ${tt("तिथियाँ", "dates")} <button type="button" class="linkbtn" data-urdel="${i}">✕ ${tt("हटाएँ", "remove")}</button></span>`).join(" ")}</p>` : ""}
+    </details>`;
+  }
+  function bindUserRef(T) {
+    const save = $("muRefSave");
+    if (!save) return;
+    save.addEventListener("click", () => {
+      const name = $("muRefName").value.trim() || tt("मेरा पंचांग", "My panchang");
+      const ds = parseDates($("muRefDates").value, last.year);
+      if (!ds.length) { alert(tt("कोई तिथि नहीं पढ़ी जा सकी — जैसे “15/1, 18/1” लिखें।", "No dates could be read — write e.g. “15/1, 18/1”.")); return; }
+      const all = userRef(); all[last.year] = all[last.year] || {}; const L = (all[last.year][T.id] = all[last.year][T.id] || []);
+      const ex = L.find((x) => x[0] === name);
+      if (ex) ex[1] = [...new Set([...ex[1].split(" ").filter(Boolean), ...ds])].sort().join(" "); else L.push([name, ds.join(" ")]);
+      try { localStorage.setItem(UKEY, JSON.stringify(all)); } catch (e) { /* */ }
+      render();
+    });
+    for (const b of document.querySelectorAll("[data-urdel]")) b.addEventListener("click", () => {
+      const all = userRef(); const L = ((all[last.year] || {})[T.id]) || []; L.splice(+b.dataset.urdel, 1);
+      try { localStorage.setItem(UKEY, JSON.stringify(all)); } catch (e) { /* */ }
+      render();
+    });
+  }
+  // पूरे वर्ष का मिलान-सार: हमारी कितनी तिथियाँ उस पंचांग में हैं
+  function refSummary(T) {
+    const L = refList(T);
+    if (!L) return "";
+    const ours = [];
+    for (let m = 1; m <= 12; m++) for (const r of last.data[T.id][m] || []) ours.push(`${String(m).padStart(2, "0")}${String(r.di.d).padStart(2, "0")}`);
+    const rows = L.map(([, hi, en, ds]) => { const S = new Set(ds.split(" ").filter(Boolean)); const both = ours.filter((k) => S.has(k)).length; return `<tr><td>${esc(tt(hi, en))}</td><td>${S.size}</td><td>${both} / ${ours.length}</td></tr>`; }).join("");
+    return `<details class="mu-sum"><summary>📊 ${tt(`पंचांगों से मिलान — पूरा वर्ष ${last.year}`, `Comparison with panchangs — full year ${last.year}`)}</summary><table class="mu-meth"><tr><th>${tt("पंचांग", "Panchang")}</th><th>${tt("उनकी तिथियाँ", "Their dates")}</th><th>${tt("हमारी तिथियाँ जो उनमें भी हैं", "Our dates also in theirs")}</th></tr>${rows}</table></details>`;
+  }
   function refBadge(T, di) {
     const L = refList(T);
     if (!L) return "";
