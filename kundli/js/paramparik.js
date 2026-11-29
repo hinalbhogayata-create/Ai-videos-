@@ -22,6 +22,8 @@
     "🔴": "●", "🟠": "●", "🟢": "●", "🟡": "●", "🔄": "↻", "➕": "+", "⬇": "↓", "✏": "✎", "💾": "",
   };
   const PLANETS = "☉☽♂☿♃♀♄☊☋";
+  // रेखा-चिह्न (icons.js) वाले इमोजी
+  const ICM = {"📜": "granth", "📖": "book", "📋": "scroll", "📘": "book", "📊": "table", "📄": "scroll", "📝": "edit", "📅": "calendar", "📆": "calendar", "🗓": "calendar", "✨": "star", "⭐": "star", "🌟": "star", "💫": "star", "⏳": "hourglass", "⌛": "hourglass", "⏰": "clock", "🕰": "clock", "🕐": "clock", "⚠": "warn", "❗": "warn", "🙏": "namaste", "🪔": "diya", "🎁": "kalash", "🌱": "lotus", "🌿": "lotus", "🌸": "lotus", "🛡": "shield", "🎯": "lotus", "🧍": "user", "💡": "diya", "📍": "compass", "🌐": "compass", "🔎": "compass", "🔍": "compass", "📐": "compass", "⬇": "download", "✏": "edit", "🎓": "book", "🏠": "home", "🗺": "compass", "💎": "star", "📈": "chart", "📉": "chart"};
   const PKEY = { "☉": "Sun", "☽": "Moon", "♂": "Mars", "☿": "Mercury", "♃": "Jupiter", "♀": "Venus", "♄": "Saturn", "☊": "Rahu", "☋": "Ketu" };
   // भारतीय परम्परा: ग्रह का देवनागरी संक्षेप (सू, चं, मं …) छोटे वृत्त में
   const grh = (g) => { const J = root.Jyotish; return J && J.GRAHA_SHORT ? J.GRAHA_SHORT[PKEY[g]] : g; };
@@ -35,6 +37,7 @@
     const out = s.replace(RE, (m, base) => {
       if (KEEP.has(base)) return m;
       changed = true;
+      if (ICM[base] && root.Icon) return "\u0001" + ICM[base] + "\u0002";
       const r = MAP[base];
       return r === undefined ? "" : r === "" ? "" : r + (PLANETS.includes(r) || r === "※" ? T : "");
     });
@@ -51,9 +54,10 @@
       if (v == null) continue;
       // चिह्नों को एक शैली-वर्ग में लपेटें
       const frag = document.createDocumentFragment();
-      const parts = v.split(/([☉☽♂☿♃♀♄☊☋ॐ❀✿❦✺❖✦◎◉◐◷※◇▸◈◆▲▼●✎]︎?)/u);
+      const parts = v.split(/(\u0001[a-z]+\u0002|[☉☽♂☿♃♀♄☊☋ॐ❀✿❦✺❖✦◎◉◐◷※◇▸◈◆▲▼●✎]︎?)/u);
       for (const p of parts) {
         if (!p) continue;
+        if (/^\u0001[a-z]+\u0002$/.test(p)) { const sp = document.createElement("span"); sp.className = "ts tsi"; sp.innerHTML = root.Icon(p.slice(1, -1)); frag.appendChild(sp); continue; }
         if (/^[☉☽♂☿♃♀♄☊☋]\uFE0E?$/u.test(p)) { const sp = document.createElement("span"); sp.className = "ts grh"; sp.textContent = grh(p[0]); frag.appendChild(sp); }
         else if (/^[ॐ❀✿❦✺❖✦◎◉◐◷※◇▸◈◆▲▼●✎]\uFE0E?$/u.test(p)) { const sp = document.createElement("span"); sp.className = "ts"; sp.textContent = p; frag.appendChild(sp); }
         else frag.appendChild(document.createTextNode(p));

@@ -75,7 +75,7 @@
     const p = document.createElement("div");
     p.className = "bk-page" + (opt.cls ? " " + opt.cls : "");
     const corners = /\bplain\b/.test(opt.cls || "") ? ["tl", "tr", "bl", "br"].map((k) => `<img class="bk-corner ${k}" src="img/corner-${k}.svg" alt="">`).join("") : "";
-    p.innerHTML = opt.raw ? opt.raw : `<div class="bk-frame">${corners}<div class="bk-head"><span class="bk-hl"><img src="img/favicon.png" alt="">${tt("नियति ज्योतिष कार्यालय", "Niyati Jyotish Karyalaya")}</span><span>${esc(info.name)} — ${tt("जन्म कुंडली", "Janma Kundli")}</span></div><div class="bk-body"></div><div class="bk-foot"><span class="bk-chap"></span><span class="bk-no"></span><span>NIYATI JYOTISH KARYALAYA</span></div></div>`;
+    p.innerHTML = opt.raw ? opt.raw : `<div class="bk-frame">${corners}<div class="bk-head"><span class="bk-hl"><img src="img/favicon.png" alt="">${tt("नियति ज्योतिष कार्यालय", "Niyati Jyotish Karyalaya")}</span><span>${esc(info.name)} — ${esc(info.title || tt("जन्म कुंडली", "Janma Kundli"))}</span></div><div class="bk-body"></div><div class="bk-foot"><span class="bk-chap"></span><span class="bk-no"></span><span>NIYATI JYOTISH KARYALAYA</span></div></div>`;
     st.appendChild(p);
     return p;
   }
@@ -384,6 +384,7 @@
   function pdfName() {
     const nm = String((infoRef && infoRef.name) || "").replace(/[\\/:*?"<>|#%{}~&]+/g, " ").replace(/\s+/g, " ").trim() || tt("जातक", "Jatak");
     // फ़ाइल-नाम = जातक का नाम (सम्पूर्ण पुस्तक में “सम्पूर्ण” जुड़ता है)
+    if (infoRef && infoRef.suffix) return `${nm.slice(0, 80)} ${infoRef.suffix}.pdf`;
     return `${nm.slice(0, 80)}${modeRef === "brief" ? "" : tt(" सम्पूर्ण", " Complete")}.pdf`;
   }
   // गोल प्रगति-चक्र (PDF बनते समय)
@@ -474,11 +475,40 @@
   }
 
   // सीधे डाउनलोड: पुस्तक-दर्शक के बिना, एक छोटी प्रगति-खिड़की में
-  async function downloadDirect(mode) {
-    const rep = document.getElementById("report");
+  // किसी भी रिपोर्ट-पात्र (जैसे भूतकाल) की सादी PDF: नाम-पत्र + सभी खण्ड क्रम से
+  function buildSection(rep, info) {
+    const st = getStage();
+    st.classList.toggle("en", window.I18N && window.I18N.lang === "en");
+    const pages = [];
+    const ctx = {
+      page: null, chain: [], live: [], livePage: null, placed: false, chapTitle: info.title || "",
+      next() { cleanupEmpty(this.page); this.page = newPage(st, info, { cls: "plain" }); this.page.querySelector(".bk-chap").textContent = this.chapTitle; pages.push(this.page); this.placed = false; },
+    };
+    ctx.next();
+    for (const s of rep.children) {
+      if (s.classList.contains("no-print") || s.classList.contains("no-pdf")) continue;
+      const c = cleanClone(s);
+      if (s.classList.contains("person-card")) c.classList.add("pl-person");
+      flow(c, ctx);
+    }
+    const tail = document.createElement("div");
+    tail.className = "bk-tail";
+    tail.innerHTML = `<p class="note">${tt("⚠️ यह ज्योतिष-परम्परा पर आधारित फलादेश है। महत्वपूर्ण निर्णयों में आचार्य श्री से व्यक्तिगत परामर्श अवश्य लें।", "⚠️ These predictions are based on the Jyotisha tradition. For important decisions please consult Acharya Shri personally.")}</p>
+      <p class="bk-contact">${tt("आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)", "Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)")}<br>📧 hinalbhogayata@gmail.com · www.niyatiweddings.co.uk/kundli</p>`;
+    flow(tail, ctx);
+    cleanupEmpty(ctx.page);
+    for (let i = pages.length - 1; i >= 1; i--) { const b = bodyOf(pages[i]); if (b && !b.textContent.replace(/\s+/g, "").length && !b.querySelector("img, svg, canvas")) { pages[i].remove(); pages.splice(i, 1); } }
+    const n = pages.length;
+    pages.forEach((p, i) => { const e = p.querySelector(".bk-no"); if (e) e.textContent = tt(`पृष्ठ ${DEVA(i + 1)} / ${DEVA(n)}`, `Page ${i + 1} / ${n}`); });
+    return pages;
+  }
+
+  async function downloadDirect(mode, opt = {}) {
+    const rep = opt.rep || document.getElementById("report");
     if (!rep || rep.hidden) return;
     // कंप्यूटर (Chrome/Edge): पहले ही “सहेजें” खिड़की — फ़ाइल-नाम जातक का नाम, स्थान आप चुनें
-    infoRef = { name: ((rep.querySelector(".person h2") || {}).textContent || "").trim() }; modeRef = mode;
+    const mkInfo = () => ({ name: ((rep.querySelector(".person h2") || {}).textContent || "").trim(), title: opt.title, suffix: opt.suffix });
+    infoRef = mkInfo(); modeRef = mode;
     saveHandle = null; savedWhere = "";
     const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (window.showSaveFilePicker && !mobile) {
@@ -498,9 +528,8 @@
     let busy = true;
     show(ring(1, tt("तैयारी…", "starting…")));
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
-    const name = ((rep.querySelector(".person h2") || {}).textContent || "").trim();
-    infoRef = { name }; modeRef = mode; pdfCache = null;
-    pagesRef = build(rep, mode, infoRef);
+    infoRef = mkInfo(); modeRef = mode; pdfCache = null;
+    pagesRef = opt.rep ? buildSection(rep, infoRef) : build(rep, mode, infoRef);
     if (window.Paramparik) pagesRef.forEach((pg) => window.Paramparik.apply(pg));
     viewer = box;
     await downloadPdf();
@@ -522,5 +551,5 @@
     const pages = build(rep, mode, info);
     openViewer(pages, info, mode);
   }
-  window.KundliBook = { open, build, buildPlain, downloadPdf, download: downloadDirect };
+  window.KundliBook = { open, build, buildPlain, buildSection, downloadPdf, download: downloadDirect };
 })();

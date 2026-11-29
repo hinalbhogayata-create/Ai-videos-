@@ -31,8 +31,14 @@
   const pchBtn = document.getElementById("pchToggle"), pchSlot = document.getElementById("panchangSlot");
   const pchSet = (open) => { if (!pchBtn || !pchSlot) return; pchSlot.hidden = !open; pchBtn.setAttribute("aria-expanded", String(open)); pchBtn.classList.toggle("open", open); };
   if (pchBtn) pchBtn.addEventListener("click", () => pchSet(pchSlot.hidden));
-  for (const a of document.querySelectorAll('a[href="#panchang"]')) a.addEventListener("click", () => pchSet(true));
+  for (const a of document.querySelectorAll('a[href="#panchang"]')) a.addEventListener("click", (e) => { e.preventDefault(); pchSet(true); setTimeout(() => document.getElementById("panchang").scrollIntoView({ behavior: "smooth", block: "start" }), 30); });
   if (location.hash === "#panchang") pchSet(true);
+  // परिचय — केवल “परिचय” दबाने पर
+  const abBtn = document.getElementById("aboutToggle"), abSec = document.getElementById("about");
+  const abSet = (open) => { if (!abBtn || !abSec) return; abSec.hidden = !open; abBtn.setAttribute("aria-expanded", String(open)); abBtn.classList.toggle("open", open); };
+  if (abBtn) abBtn.addEventListener("click", () => abSet(abSec.hidden));
+  for (const a of document.querySelectorAll('a[href="#about"]')) a.addEventListener("click", (e) => { e.preventDefault(); abSet(true); setTimeout(() => abSec.scrollIntoView({ behavior: "smooth", block: "start" }), 30); });
+  if (location.hash === "#about") abSet(true);
 
   // मेनू: जिस खंड पर हैं उसकी कड़ी सक्रिय
   const links = [...document.querySelectorAll(".sh-links .sh-link")];
