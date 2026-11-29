@@ -1428,3 +1428,12 @@ table.mu-meth td { padding: 5px 0; border-bottom: 1px solid #f0e2c4; }
 .mu-uref textarea { width: 100%; font: inherit; border: 1px solid #dcc18c; border-radius: 10px; padding: 8px; }
 .mu-uitem { display: inline-block; margin: 3px 10px 3px 0; }
 .linkbtn { background: none; border: 0; color: #a32a14; cursor: pointer; text-decoration: underline; padding: 0 4px; font: inherit; }
+/* पुस्तक-दर्शक: ऊपर की पट्टी सदा पुस्तक के ऊपर (फ़ोन पर डाउनलोड बटन दबे) */
+.bkv-bar { position: relative; z-index: 6; }
+.bkv-desk { position: relative; z-index: 1; overflow: hidden; }
+.bkv-msg { z-index: 7; }
+.bkv-msg small { display: block; margin-top: 6px; color: #7a5a3a; }
+.bkv-msg-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.bkv-msg-acts button { min-height: 40px; padding: 6px 14px; font-size: 15px; }
+.bkv-prog { height: 7px; background: #f1e3c6; border-radius: 6px; overflow: hidden; margin-top: 8px; min-width: 220px; }
+.bkv-prog i { display: block; height: 100%; background: linear-gradient(90deg, #a32a14, #d0661c); transition: width .2s; }
