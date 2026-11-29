@@ -124,10 +124,36 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
 
 // ---------- Brand watermark on every ritual photo & video ----------
 const BRAND_SRC = 'images/niyati-brand.webp';
-$$('.g-item, .svc, .film, .puja-setups figure, .wed-photo, .dest-photo, .arch-frame, .ex-tile, .meaning-photo-wrap, .jharokha, .h2-float, .page-hero, .lightbox figure')
+$$('.g-item, .svc, .film, .puja-setups figure, .wed-photo, .dest-photo, .arch-frame, .ex-tile, .meaning-photo-wrap, .jharokha, .h2-float, .lightbox figure')
   .forEach(el => {
     if ([...el.children].some(c => c.classList.contains('brand-mark'))) return;
     const m = document.createElement('img');
     m.src = BRAND_SRC; m.alt = ''; m.className = 'brand-mark'; m.setAttribute('aria-hidden', 'true');
     el.appendChild(m);
   });
+
+// Banner logo: centred above the page title (does not cover text)
+$$('.page-hero .ph-inner').forEach(inner => {
+  const m = document.createElement('img');
+  m.src = BRAND_SRC; m.alt = 'Niyati'; m.className = 'ph-brand';
+  inner.prepend(m);
+});
+
+// ---------- Back-to-top button ----------
+const toTop = document.createElement('button');
+toTop.className = 'to-top';
+toTop.setAttribute('aria-label', 'Back to top');
+toTop.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true"><circle class="tt-track" cx="18" cy="18" r="16"/><circle class="tt-ring" cx="18" cy="18" r="16"/></svg><span>↑</span>';
+document.body.appendChild(toTop);
+const ring = toTop.querySelector('.tt-ring');
+const C = 2 * Math.PI * 16;
+ring.style.strokeDasharray = C;
+function updateTop() {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  const p = h > 0 ? scrollY / h : 0;
+  toTop.classList.toggle('show', scrollY > 500);
+  ring.style.strokeDashoffset = C * (1 - p);
+}
+addEventListener('scroll', updateTop, { passive: true });
+updateTop();
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
