@@ -82,6 +82,7 @@
       <div class="yoga ${m.manglik.ok ? "good" : "bad"}"><h4>${m.manglik.ok ? "✅" : "❗"} ${tt("मांगलिक विचार", "Manglik check")}</h4><div>${m.manglik.text}</div></div>
       <p class="note">${tt("गुण मिलान केवल चन्द्र राशि-नक्षत्र पर आधारित है। विवाह-निर्णय में दोनों कुंडलियों का सप्तम भाव, सप्तमेश, शुक्र/गुरु, दशा और आयु का भी विचार किया जाता है; अन्तिम निर्णय अनुभवी ज्योतिषी और परिवार के विवेक से करें।", "Guna milan is based only on the Moon sign and nakshatra. A marriage decision also considers both charts' 7th house and lord, Venus/Jupiter, dashas and longevity; make the final decision with an experienced astrologer and the family's judgement.")}</p></section>`;
 
+    if (window.Vishesh) html += window.Vishesh.couple(rB, rG, m);
     const rep = $("milanReport");
     rep.innerHTML = `<div class="brand-bar"><img class="bb-round" src="img/logo-round.webp" alt="नियति"><img class="bb-wide" src="img/logo-wide.webp" alt="नियति — Hindu Religious Work Service"><span class="bb-name">नियति ज्योतिष कार्यालय</span></div>` + html;
     rep.hidden = false;

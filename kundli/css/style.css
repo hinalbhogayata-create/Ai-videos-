@@ -1350,3 +1350,26 @@ footer.foot { position: relative; }
 .sh-corner { position: absolute !important; left: 18px; top: 12px; z-index: 3; }
 html[data-logo="both"] .sh-corner .sh-logo { position: static; width: 68px !important; }
 @media (max-width: 860px) { .sh-corner { left: 10px; top: 10px; } html[data-logo="both"] .sh-corner .sh-logo { width: 46px !important; } }
+
+/* ======================================================================
+   विशेष विचार
+   ====================================================================== */
+.rpanel[data-panel="vishesh"] { --pc: #9d174d; }
+.rtabs button[data-rt="vishesh"] { --tc: #9d174d; }
+.vsum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.vs { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: var(--ink); background: #fffdf8; border: 1px solid #ecd3a8; border-left: 6px solid var(--c); }
+.vs span { font-size: 24px; } .vs b { font-family: "Eczar", serif; color: #5a0f2e; } .vs i { font-style: normal; font-weight: 700; color: var(--c); }
+.vtop { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.vmeter { --p: 50; width: 92px; height: 92px; border-radius: 50%; flex: none; display: grid; place-items: center; align-content: center; background: radial-gradient(circle, #fffdf8 58%, transparent 59%), conic-gradient(var(--c) calc(var(--p) * 1%), #efe2cc 0); }
+.vmeter b { font-family: "Eczar", serif; font-size: 28px; line-height: 1; color: var(--c); } .vmeter small { font-size: 11px; color: var(--muted); }
+.vlabel { font-family: "Eczar", serif; font-weight: 700; font-size: 21px; }
+.vcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vgood, .vbad, .vtime, .vrem { border-radius: 12px; padding: 10px 14px; }
+.vgood { background: #f1f9f3; border: 1px solid #cfe8d6; } .vbad { background: #fdf3f1; border: 1px solid #f2cdc6; }
+.vtime { background: #f2f5ff; border: 1px solid #d3dbf5; margin-top: 12px; } .vrem { background: #fff8e8; border: 1px solid #efd9a8; margin-top: 12px; }
+.vcard h4 { margin: 0 0 6px; font-size: 15.5px; }
+.vcard ul { margin: 0; padding-left: 18px; } .vcard li { margin: 4px 0; }
+.vtime li.now { font-weight: 700; color: #1d4ed8; }
+.nadi-box { border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; border: 1px solid; }
+.nb-good { background: #f1f9f3; border-color: #bfe1c9; } .nb-mid { background: #fff8e8; border-color: #ecd08a; } .nb-bad { background: #fdf0ef; border-color: #f0bdb6; }
+@media (max-width: 720px) { .vsum, .vcols { grid-template-columns: minmax(0, 1fr); } }
