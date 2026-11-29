@@ -102,7 +102,7 @@
     // नया विषय (शीर्षक वाला खण्ड) पृष्ठ के निचले हिस्से में आरम्भ न हो
     if (depth === 0 && ctx.placed && el.nodeType === 1 && el.querySelector && el.querySelector(":scope > h2, :scope > h3")) {
       const b = bodyOf(ctx.page), last = b.lastElementChild;
-      if (last) { const used = last.getBoundingClientRect().bottom - b.getBoundingClientRect().top; if (used > b.clientHeight * 0.74) ctx.next(); }
+      if (last) { const used = last.getBoundingClientRect().bottom - b.getBoundingClientRect().top; if (used > b.clientHeight * 0.8) ctx.next(); }
     }
     let t = target(ctx);
     t.appendChild(el);
@@ -110,7 +110,7 @@
     // एक विषय एक ही पृष्ठ पर: यदि पूरा खण्ड नए पृष्ठ में समा सकता है, तो उसे बीच से न तोड़ें — अगले पृष्ठ पर ले जाएँ
     const bodyH = bodyOf(ctx.page).clientHeight;
     const elH = el.nodeType === 1 ? el.getBoundingClientRect().height : 0;
-    const keepWhole = ctx.placed && el.nodeType === 1 && depth <= 4 && elH > 0 && elH <= bodyH - 6 && !(el.tagName === "TABLE" && elH > bodyH * 0.5);
+    const keepWhole = ctx.placed && el.nodeType === 1 && depth <= 4 && elH > 0 && elH <= bodyH * 0.45 && !(el.tagName === "TABLE" && elH > bodyH * 0.5);
     t.removeChild(el);
     const rows = el.tagName === "TABLE" && el.tBodies[0] ? [...el.tBodies[0].rows] : null;
     const kids = [...el.childNodes].filter((k) => k.nodeType === 1 || (k.nodeType === 3 && k.textContent.trim()));
@@ -200,7 +200,7 @@
       h.innerHTML = `<span>${tt("अध्याय", "Chapter")} ${DEVA(ci + 1)}</span><b>${esc(ch.title)}</b>`;
       bodyOf(ctx.page).appendChild(h);
       ctx.placed = true;
-      tocRows.push({ n: ci + 1, title: ch.title, page: pages.length });
+      tocRows.push({ n: ci + 1, title: ch.title, pageEl: ctx.page });
       ctx.page.querySelector(".bk-chap").textContent = ch.title;
       for (const b of ch.blocks) flow(b, ctx);
     });
@@ -214,6 +214,12 @@
       <p class="bk-contact">📧 hinalbhogayata@gmail.com · www.niyatiweddings.co.uk/kundli</p>`;
     flow(tail, ctx);
     cleanupEmpty(ctx.page);
+    // खाली पृष्ठ हटाएँ (मुखपृष्ठ व अनुक्रमणिका को छोड़कर)
+    for (let i = pages.length - 1; i >= 2; i--) {
+      const b = bodyOf(pages[i]);
+      if (b && !b.textContent.replace(/\s+/g, "").length && !b.querySelector("img, svg, canvas")) { pages[i].remove(); pages.splice(i, 1); }
+    }
+    tocRows.forEach((r) => { r.page = pages.indexOf(r.pageEl) + 1; });
     // अनुक्रमणिका भरें
     bodyOf(toc).innerHTML = `<div class="bk-toc"><h2>${tt("अनुक्रमणिका", "Contents")}</h2><div class="bk-orn"></div>
       ${tocRows.map((r) => `<div class="bk-tr"><span class="n">${tt("अध्याय", "Chapter")} ${DEVA(r.n)}</span><span class="t">${esc(r.title)}</span><span class="dots"></span><span class="p">${DEVA(r.page)}</span></div>`).join("")}
@@ -380,6 +386,12 @@
     // फ़ाइल-नाम = जातक का नाम (सम्पूर्ण पुस्तक में “सम्पूर्ण” जुड़ता है)
     return `${nm.slice(0, 80)}${modeRef === "brief" ? "" : tt(" सम्पूर्ण", " Complete")}.pdf`;
   }
+  // गोल प्रगति-चक्र (PDF बनते समय)
+  function ring(pct, sub) {
+    const C = 2 * Math.PI * 52, off = C * (1 - Math.max(0, Math.min(100, pct)) / 100);
+    return `<div class="pdf-ring"><svg viewBox="0 0 120 120" width="132" height="132"><circle cx="60" cy="60" r="52" fill="#fffaf0" stroke="#efdcb6" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#8a1f10" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="26" font-weight="700" fill="#7a1f0c">${DEVA(pct)}%</text><text x="60" y="80" text-anchor="middle" font-size="11" fill="#8a6a4a">PDF</text></svg>
+      <div class="pdf-ring-t"><b>${tt("कुंडली PDF तैयार हो रही है…", "Preparing the Kundli PDF…")}</b><small>${sub || ""}</small></div></div>`;
+  }
   let pdfCache = null; // { key, blob, fname }
   let saveHandle = null, savedWhere = ""; // कंप्यूटर पर “सहेजें” खिड़की से चुनी गई फ़ाइल
   async function writeOut(blob, fname) {
@@ -424,7 +436,7 @@
     if (btn) btn.disabled = true;
     const host = document.createElement("div");
     try {
-      show(`⏳ ${tt("PDF तैयार हो रही है…", "Preparing the PDF…")}<div class="bkv-prog"><i style="width:2%"></i></div>`);
+      show(ring(2, tt("तैयारी…", "starting…")));
       await loadScript("js/vendor/html2canvas.min.js");
       await loadScript("js/vendor/jspdf.umd.min.js");
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -436,10 +448,10 @@
       document.body.appendChild(host);
       // फ़ोन पर स्मृति कम — थोड़ा कम रिज़ॉल्यूशन (पाठ फिर भी स्पष्ट)
       const small = Math.min(screen.width, screen.height) < 700;
-      const scale = small ? 1.9 : 2.3; // उच्च गुणवत्ता (≈ 180–220 dpi) — छपाई में स्पष्ट, फ़ाइल भी हल्की
+      const scale = small ? 1.8 : modeRef === "brief" ? 2.3 : 2.0; // उच्च गुणवत्ता (≈ 180–220 dpi) — छपाई में स्पष्ट, फ़ाइल भी हल्की
       const n = pagesRef.length;
       for (let i = 0; i < n; i++) {
-        show(`⏳ ${tt("PDF तैयार हो रही है…", "Preparing the PDF…")} ${tt("पृष्ठ", "page")} ${DEVA(i + 1)} / ${DEVA(n)}<div class="bkv-prog"><i style="width:${Math.round(((i + 1) / n) * 100)}%"></i></div>`);
+        show(ring(Math.round(((i + 1) / n) * 100), `${tt("पृष्ठ", "page")} ${DEVA(i + 1)} / ${DEVA(n)}`));
         host.innerHTML = "";
         const pg = pagesRef[i].cloneNode(true);
         host.appendChild(pg);
@@ -484,7 +496,7 @@
     const close = () => box.remove();
     box.addEventListener("click", (e) => { if (e.target === box && !busy) close(); });
     let busy = true;
-    show(`⏳ ${tt("PDF तैयार हो रही है…", "Preparing the PDF…")}<div class="bkv-prog"><i style="width:2%"></i></div>`);
+    show(ring(1, tt("तैयारी…", "starting…")));
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const name = ((rep.querySelector(".person h2") || {}).textContent || "").trim();
     infoRef = { name }; modeRef = mode; pdfCache = null;

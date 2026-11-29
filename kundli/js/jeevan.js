@@ -148,8 +148,8 @@
     { k: "videsh", ic: "✈️", h: [12, 9], kar: ["Rahu"], a: [16, 70], g: ["विदेश-यात्रा या दूर स्थान से लाभ", "foreign travel or gains from far away"], b: ["स्थान-परिवर्तन व खर्च", "change of place and expenses"] },
     { k: "swasthya", cap: 3, ic: "🩺", h: [6, 8], a: [0, 85], g: null, b: ["स्वास्थ्य व दुर्घटना से सावधानी", "be careful about health and accidents"], bp: ["स्वास्थ्य-कष्ट या चोट का समय", "a time of illness or injury"], badOnly: true },
   ];
-  function moments(r, nowJd, rating, fmtDate) {
-    const b = r.chart.jd, Y = J.YEAR_DAYS, tz = r.input.tzOffsetMin, fem = r.input.gender === "F";
+  function momentRows(r, nowJd, rating) {
+    const b = r.chart.jd, Y = J.YEAR_DAYS, fem = r.input.gender === "F";
     const rows = [];
     const used = {};
     for (const md of r.dasha.list) for (const ad of md.antar) {
@@ -176,6 +176,11 @@
       used[best.e.k] = (used[best.e.k] || 0) + 1;
       rows.push({ md, ad, age0, age1, ...best, past: ad.end < nowJd, now: ad.start <= nowJd && nowJd < ad.end });
     }
+    return rows;
+  }
+  function moments(r, nowJd, rating, fmtDate) {
+    const b = r.chart.jd, tz = r.input.tzOffsetMin;
+    const rows = momentRows(r, nowJd, rating);
     const en = root.I18N && root.I18N.lang === "en";
     const line = (x) => {
       const t = x.good && x.e.g ? x.e.g : x.past && x.e.bp ? x.e.bp : x.e.b;
@@ -192,5 +197,60 @@
       <p class="note">${L("ये सम्भावनाएँ हैं — घटना का ठीक समय गोचर (विशेषकर गुरु-शनि) व व्यक्तिगत परिस्थितियों से तय होता है। बीते प्रसंग मिलाकर जन्म-समय की शुद्धता भी जाँची जा सकती है।", "These are possibilities — the exact timing depends on transits (especially Jupiter and Saturn) and personal circumstances. Matching past events also helps verify the birth time.")}</p></section>`;
   }
 
-  root.Jeevan = { init, dashaText, antarText, sadeText, rupHtml, moments };
+  // ---------- (4) भूतकाल विचार — क्या-क्या हो चुका है (संक्षिप्त, प्रमाण सहित) ----------
+  // बाल्यकाल (आयु < 16) में विवाह/करियर जैसे फल नहीं — ग्रह के कारकत्व से बचपन के प्रसंग
+  const CHILD = {
+    Sun: [["पिता का सहयोग व स्नेह, अच्छा स्वास्थ्य, आत्मविश्वास", "father's support and affection, good health, confidence"], ["पिता को कष्ट/पिता से दूरी, सिर-नेत्र या ज्वर", "trouble to/distance from the father, head-eye trouble or fever"]],
+    Moon: [["माता का भरपूर स्नेह, प्रसन्न मन, सुखद बचपन", "abundant love of the mother, a happy mind, a pleasant childhood"], ["माता को कष्ट, सर्दी-जुकाम/जल-रोग, मन में डर", "trouble to the mother, colds/water ailments, fears"]],
+    Mars: [["भाई-बहिनों का साथ, खेल-कूद में साहस", "company of siblings, courage in sports"], ["चोट, गिरना, रक्त/ज्वर-विकार, भाई-बहिन से झगड़े", "injuries, falls, blood/fever ailments, quarrels with siblings"]],
+    Mercury: [["पढ़ाई का अच्छा आरम्भ, तेज़ बुद्धि, मित्र", "a good start in studies, sharp intellect, friends"], ["पढ़ाई में मन न लगना, त्वचा/वाणी की समस्या", "lack of interest in studies, skin/speech issues"]],
+    Jupiter: [["गुरुजनों का आशीर्वाद, विद्या में प्रगति, परिवार में समृद्धि", "blessings of elders, progress in learning, family prosperity"], ["पढ़ाई में रुकावट, यकृत/पाचन की समस्या", "obstacles in studies, liver/digestive trouble"]],
+    Venus: [["सुख-सुविधाएँ, लाड़-प्यार, कला-संगीत में रुचि", "comforts, pampering, interest in art and music"], ["सुख-साधनों में कमी, आँख/गले की समस्या", "fewer comforts, eye/throat trouble"]],
+    Saturn: [["अनुशासन, परिश्रम की आदत, स्थिरता", "discipline, a habit of hard work, stability"], ["बार-बार बीमारी, परिवार में आर्थिक तंगी, अकेलापन", "repeated illness, family financial strain, loneliness"]],
+    Rahu: [["अचानक परिवर्तन, नए स्थान/विद्यालय", "sudden changes, new places/schools"], ["भय, संक्रमण या अज्ञात रोग, घर में उथल-पुथल", "fears, infections or unknown illness, upheaval at home"]],
+    Ketu: [["शान्त व आध्यात्मिक झुकाव", "a calm, spiritual inclination"], ["चोट/घाव, परिजनों से दूरी, अचानक बीमारी", "injury/wounds, distance from family, sudden illness"]],
+  };
+  function mdShort(r, p, past, child) {
+    const q = qual(r, p);
+    if (child) {
+      const en = root.I18N && root.I18N.lang === "en", c = CHILD[p];
+      const txt = q >= 1 ? c[0][en ? 1 : 0] : q <= -1 ? c[1][en ? 1 : 0] : `${c[0][en ? 1 : 0]}${L("; कुछ समय ", "; at times ")}${c[1][en ? 1 : 0]}`;
+      return L(`बाल्यकाल — ${q >= 1 ? "सुखद" : q <= -1 ? "कुछ कठिन" : "मिश्रित"} रहा होगा: ${txt}।`, `Childhood — probably ${q >= 1 ? "pleasant" : q <= -1 ? "somewhat difficult" : "mixed"}: ${txt}.`);
+    }
+    const th = [...conn(r, p)].sort((a, b) => a - b).slice(0, 3).map(bh).join("; ");
+    const res = q >= 1 ? list(pick(p, true, 3)) : q <= -1 ? list(pick(p, false, 3)) : `${list(pick(p, true, 2))}${L("; साथ ही ", "; also ")}${list(pick(p, false, 1))}`;
+    const tone = q >= 1 ? L("शुभ", "good") : q <= -1 ? L("संघर्षपूर्ण", "difficult") : L("मिश्रित", "mixed");
+    return past ? L(`${tone} काल रहा होगा — ${res}। मुख्य विषय: ${th}।`, `A ${tone} period — ${res}. Main themes: ${th}.`) : L(`(अभी चल रही) ${tone} — ${res}। विषय: ${th}।`, `(running now) ${tone} — ${res}. Themes: ${th}.`);
+  }
+  function pastHtml(r, nowJd) {
+    const b = r.chart.jd, Y = J.YEAR_DAYS, tz = r.input.tzOffsetMin, en = root.I18N && root.I18N.lang === "en";
+    const fd = (jd) => (H && H.fmtDate ? H.fmtDate(jd, tz) : new Date((jd - 2440587.5) * 864e5).toISOString().slice(0, 10));
+    const age = (jd) => Math.max(0, Math.floor((jd - b) / Y));
+    const items = [];
+    const SRC_MD = L("BPHS — दशाफलाध्याय; फलदीपिका अ. 19", "BPHS — dasha-phala; Phaladeepika ch. 19");
+    for (const md of r.dasha.list) {
+      if (md.end < b || md.start > nowJd) continue;
+      const st = Math.max(md.start, b);
+      const child = (Math.min(md.end, nowJd) - b) / Y < 16;
+      items.push({ k: 0, st, en: Math.min(md.end, nowJd), ic: "❖", t: `<b>${G(md.lord)} ${L("महादशा", "Mahadasha")}</b> — ${mdShort(r, md.lord, md.end < nowJd, child)}`, src: child ? L("BPHS — दशाफल व ग्रह-कारकत्व (बाल्यावस्था में कारक-सम्बन्धी फल)", "BPHS — dasha results and planetary significations (childhood)") : SRC_MD, now: md.end >= nowJd });
+    }
+    if (H && H.periodRating) for (const x of momentRows(r, nowJd, H.periodRating)) {
+      if (!x.past) continue;
+      const t = x.good && x.e.g ? x.e.g : x.e.bp || x.e.b;
+      items.push({ k: 1, st: Math.max(x.ad.start, b), en: x.ad.end, ic: x.e.ic, t: `${t[en ? 1 : 0]} ${L("— हुआ होगा", "— likely happened")} <span class="note">(${G(x.md.lord)}–${G(x.ad.lord)})</span>`, src: L("BPHS — भावेश-दशा फल (भाव-स्वामी की दशा में उस भाव का फल)", "BPHS — results of house-lord dashas") });
+    }
+    const GC = root.Gochar;
+    if (GC) {
+      const ss = GC.sadeSati(r, b, nowJd + 1);
+      for (const c of ss.cycles) if (c.start < nowJd) items.push({ k: 2, st: c.start, en: Math.min(c.end, nowJd), ic: "♄", t: L(`शनि की साढ़ेसाती${c.end > nowJd ? " (अभी चल रही)" : ""} — मानसिक दबाव, खर्च, स्वास्थ्य/परिवार की परीक्षा और अधिक परिश्रम रहा होगा; अन्त में स्थिरता।`, `Saturn's Sade Sati${c.end > nowJd ? " (running)" : ""} — mental pressure, expenses, tests in health/family and extra effort; stability at the end.`), src: L("फलदीपिका — गोचराध्याय (चन्द्र से 12/1/2 शनि)", "Phaladeepika — transits (Saturn 12/1/2 from the Moon)") });
+      for (const d of ss.dhaiya) if (d.start < nowJd) items.push({ k: 2, st: d.start, en: Math.min(d.end, nowJd), ic: "♄", t: L(`शनि ढैय्या (${d.kind}) — ${/अष्टम|8/.test(d.kind) ? "स्वास्थ्य, अचानक बाधा या चिन्ता" : "घर, माता, सम्पत्ति या मन की अशान्ति"} का समय रहा होगा।`, `Saturn Dhaiya (${d.kind}) — a time of ${/अष्टम|8/.test(d.kind) ? "health issues, sudden obstacles or worry" : "trouble with home, mother, property or peace of mind"}.`), src: L("फलदीपिका — गोचराध्याय (चन्द्र से 4/8 शनि)", "Phaladeepika — transits (Saturn 4/8 from the Moon)") });
+    }
+    items.sort((a, c) => a.st - c.st || a.k - c.k);
+    const rows = items.map((x) => `<tr class="k${x.k}${x.now ? " now" : ""}"><td>${age(x.st) === age(x.en) ? age(x.st) : `${age(x.st)}–${age(x.en)}`}</td><td class="hide-sm">${fd(x.st)} – ${fd(x.en)}</td><td><span class="ts">${x.ic}</span> ${x.t}<div class="pram"><span class="pram-l">${L("प्रमाण", "Source")}:</span> ${x.src}</div></td></tr>`).join("");
+    return `<section class="card bhut-card"><h2>◷ ${L("भूतकाल — क्या-क्या हो चुका होगा", "The past — what has probably happened")}</h2>
+      <p class="note">${L("जन्म से आज तक का क्रमवार निचोड़ — बीती महादशाएँ, उनमें घटे प्रमुख प्रसंग और शनि की साढ़ेसाती/ढैय्या। बीती बातें मिलें तो जन्म-समय व आगे का फलादेश दोनों पर विश्वास पक्का होता है।", "A chronological digest from birth to today — completed mahadashas, the main events in them and Saturn's Sade Sati/Dhaiya. When the past matches, both the birth time and the forecast can be trusted.")}</p>
+      <div class="scroll"><table class="bhut-t"><thead><tr><th>${L("आयु", "Age")}</th><th class="hide-sm">${L("अवधि", "Period")}</th><th>${L("क्या हुआ होगा", "What probably happened")}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  }
+
+  root.Jeevan = { init, dashaText, antarText, sadeText, rupHtml, moments, pastHtml };
 })(typeof window !== "undefined" ? window : globalThis);
