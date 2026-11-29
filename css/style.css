@@ -958,3 +958,6 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
   .scene-stage.real::after { background: linear-gradient(180deg, rgba(42,5,12,.55), rgba(63,8,18,.58) 60%, rgba(42,5,12,.72)); }
   .scene-stage.real .scene.on { opacity: .42; }
 }
+
+/* v15 — illustrated scenes: soften slightly (they are upscaled) */
+.scene-stage.real .scene { filter: saturate(.9) blur(1.5px); }
