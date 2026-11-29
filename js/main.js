@@ -173,37 +173,3 @@ toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion 
 })();
 
 
-// ---------- Home hero: mosaic of small real puja photos ----------
-(function () {
-  const stage = $('.scene-stage.mosaic');
-  if (!stage) return;
-  const tiles = stage.dataset.tiles.split(',').map(n => `images/hero/t-${n}.jpg`);
-  const grid = stage.querySelector('.mosaic-grid');
-  function build() {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    const cell = w < 600 ? 92 : 140;
-    const cols = Math.ceil((w + 60) / (cell + 10)) + 1, rows = Math.ceil((h + 60) / (cell + 10)) + 1;
-    grid.style.setProperty('--cols', cols); grid.style.setProperty('--cell', cell + 'px');
-    grid.innerHTML = '';
-    const order = [...tiles].sort(() => Math.random() - .5);
-    for (let k = 0; k < cols * rows; k++) {
-      const c = document.createElement('div'); c.className = 'm-cell';
-      const a = document.createElement('i'); a.className = 'on';
-      a.style.backgroundImage = `url(${order[k % order.length]})`;
-      c.append(a, document.createElement('i'));
-      grid.appendChild(c);
-    }
-  }
-  build();
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 300); });
-  if (reduceMotion) return;
-  let n = 0;
-  setInterval(() => {
-    const cells = grid.children; if (!cells.length) return;
-    const c = cells[Math.floor(Math.random() * cells.length)];
-    const [a, b] = c.querySelectorAll('i');
-    const cur = a.classList.contains('on') ? a : b, nxt = cur === a ? b : a;
-    nxt.style.backgroundImage = `url(${tiles[n++ % tiles.length]})`;
-    nxt.classList.add('on'); cur.classList.remove('on');
-  }, 900);
-})();
