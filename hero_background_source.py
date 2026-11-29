@@ -1,98 +1,51 @@
-"""Hero background: mosaic of small real puja-photo tiles that change one at a time."""
-import glob, os, re
-from PIL import Image, ImageOps
-
+import os, re, glob, math
 os.chdir('/home/user/Ai-videos-/website')
 
-# 1. remove the illustrated scenes
-for f in glob.glob('images/hero/art-*.jpg'):
+# remove mosaic tiles
+for f in glob.glob('images/hero/t-*.jpg'):
     os.remove(f)
 
-# 2. small square thumbnails of real puja photos (skip the one AI image)
-SKIP = {'shraddh'}
-names = []
-for p in sorted(glob.glob('images/photos/*.jpg')):
-    n = os.path.splitext(os.path.basename(p))[0]
-    if n in SKIP:
-        continue
-    im = Image.open(p).convert('RGB')
-    im = ImageOps.fit(im, (320, 320), Image.LANCZOS, centering=(0.5, 0.35))
-    im.save(f'images/hero/t-{n}.jpg', quality=70, optimize=True, progressive=True)
-    names.append(n)
-print('tiles', len(names))
+# inner chakra: 24-spoke wheel (dharma chakra) as inline SVG
+spokes = ''.join(f'<line x1="200" y1="200" x2="{200+150*math.cos(math.radians(i*15)):.1f}" y2="{200+150*math.sin(math.radians(i*15)):.1f}"/>' for i in range(24))
+beads = ''.join(f'<circle cx="{200+165*math.cos(math.radians(i*15+7.5)):.1f}" cy="{200+165*math.sin(math.radians(i*15+7.5)):.1f}" r="5"/>' for i in range(24))
+chakra = (f'<svg class="om-chakra" viewBox="0 0 400 400" aria-hidden="true">'
+          f'<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="200" cy="200" r="178"/><circle cx="200" cy="200" r="152"/>'
+          f'<circle cx="200" cy="200" r="62"/>{spokes}</g><g fill="currentColor">{beads}</g></svg>')
+stage = ('<div class="scene-stage om-stage" aria-hidden="true">'
+         '<img src="images/mandala.svg" class="om-mandala" alt="" />'
+         f'{chakra}<span class="om-glyph">ॐ</span></div>')
 
-# 3. replace the stage markup
-stage = ('<div class="scene-stage mosaic" aria-hidden="true" data-tiles="'
-         + ','.join(names) + '"><div class="mosaic-grid"></div></div>')
 s = open('index.html').read()
-s, n = re.subn(r'<div class="scene-stage[^"]*".*?</p></div>', stage, s, count=1, flags=re.S)
+s, n = re.subn(r'<div class="scene-stage[^"]*".*?</div></div>', stage, s, count=1, flags=re.S)
 open('index.html', 'w').write(s)
-print('stage replaced', n)
+print('replaced', n)
 
-# 4. CSS
+js = open('js/main.js').read()
+i = js.find('\n// ---------- Home hero: mosaic of small real puja photos')
+if i != -1:
+    js = js[:i] + '\n'
+open('js/main.js', 'w').write(js)
+
 CSS = """
 
-/* v16 — hero background: mosaic of small real puja photos */
-.scene-stage.mosaic { overflow: hidden; }
-.mosaic-grid { position: absolute; inset: -20px; display: grid; gap: 10px; padding: 10px;
-  grid-template-columns: repeat(var(--cols, 9), 1fr); grid-auto-rows: var(--cell, 150px); transform: rotate(-4deg) scale(1.08); }
-.m-cell { position: relative; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid rgba(212,164,55,.25); }
-.m-cell i { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.6s ease, transform 6s ease; transform: scale(1.08); }
-.m-cell i.on { opacity: 1; transform: scale(1); }
-.scene-stage.mosaic .mosaic-grid { opacity: .30; filter: saturate(.85); }
-.scene-stage.mosaic::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(42,5,12,.92) 0%, rgba(63,8,18,.70) 45%, rgba(107,16,32,.35) 78%, rgba(107,16,32,.5) 100%),
-              linear-gradient(0deg, rgba(42,5,12,.6), transparent 35%); }
+/* v17 — hero background: Om with turning chakra (replaces photo mosaic) */
+.hero2 .h2-mandala { display: none; }
+.om-stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.om-stage > * { position: absolute; left: 36%; top: 50%; transform: translate(-50%, -50%); }
+.om-mandala { width: 860px; opacity: .10; animation: omSpin 140s linear infinite; }
+.om-chakra { width: 520px; color: var(--gold-l); opacity: .16; animation: omSpinR 70s linear infinite; }
+.om-glyph { font-family: 'Tiro Devanagari Hindi', serif; font-size: 230px; line-height: 1; color: var(--gold-l);
+  opacity: .16; text-shadow: 0 0 60px rgba(245,158,11,.6); animation: omGlow 6s ease-in-out infinite; }
+@keyframes omSpin  { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes omSpinR { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+@keyframes omGlow  { 0%,100% { opacity: .12; text-shadow: 0 0 40px rgba(245,158,11,.4); } 50% { opacity: .22; text-shadow: 0 0 90px rgba(245,158,11,.8); } }
 @media (max-width: 980px) {
-  .mosaic-grid { gap: 7px; }
-  .scene-stage.mosaic .mosaic-grid { opacity: .38; }
-  .scene-stage.mosaic::after { background: linear-gradient(180deg, rgba(42,5,12,.62), rgba(63,8,18,.62) 60%, rgba(42,5,12,.78)); }
+  .om-stage > * { left: 50%; top: 46%; }
+  .om-mandala { width: 620px; } .om-chakra { width: 380px; } .om-glyph { font-size: 170px; }
 }
+@media (prefers-reduced-motion: reduce) { .om-stage > * { animation: none; } }
 """
 css = open('css/style.css').read()
-if 'v16 — hero background: mosaic' not in css:
+if 'v17 — hero background: Om' not in css:
     open('css/style.css', 'w').write(css + CSS)
-
-# 5. JS: build the grid to fit, then swap one random tile at a time
-JS = """
-
-// ---------- Home hero: mosaic of small real puja photos ----------
-(function () {
-  const stage = $('.scene-stage.mosaic');
-  if (!stage) return;
-  const tiles = stage.dataset.tiles.split(',').map(n => `images/hero/t-${n}.jpg`);
-  const grid = stage.querySelector('.mosaic-grid');
-  function build() {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    const cell = w < 600 ? 92 : 140;
-    const cols = Math.ceil((w + 60) / (cell + 10)) + 1, rows = Math.ceil((h + 60) / (cell + 10)) + 1;
-    grid.style.setProperty('--cols', cols); grid.style.setProperty('--cell', cell + 'px');
-    grid.innerHTML = '';
-    const order = [...tiles].sort(() => Math.random() - .5);
-    for (let k = 0; k < cols * rows; k++) {
-      const c = document.createElement('div'); c.className = 'm-cell';
-      const a = document.createElement('i'); a.className = 'on';
-      a.style.backgroundImage = `url(${order[k % order.length]})`;
-      c.append(a, document.createElement('i'));
-      grid.appendChild(c);
-    }
-  }
-  build();
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 300); });
-  if (reduceMotion) return;
-  let n = 0;
-  setInterval(() => {
-    const cells = grid.children; if (!cells.length) return;
-    const c = cells[Math.floor(Math.random() * cells.length)];
-    const [a, b] = c.querySelectorAll('i');
-    const cur = a.classList.contains('on') ? a : b, nxt = cur === a ? b : a;
-    nxt.style.backgroundImage = `url(${tiles[n++ % tiles.length]})`;
-    nxt.classList.add('on'); cur.classList.remove('on');
-  }, 900);
-})();
-"""
-js = open('js/main.js').read()
-# disable the old scene rotator (it no longer finds .scene elements, but keep code tidy)
-if 'mosaic of small real puja photos' not in js:
-    open('js/main.js', 'w').write(js + JS)
 print('ok')

@@ -979,3 +979,21 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
   .scene-stage.mosaic .mosaic-grid { opacity: .38; }
   .scene-stage.mosaic::after { background: linear-gradient(180deg, rgba(42,5,12,.62), rgba(63,8,18,.62) 60%, rgba(42,5,12,.78)); }
 }
+
+
+/* v17 — hero background: Om with turning chakra (replaces photo mosaic) */
+.hero2 .h2-mandala { display: none; }
+.om-stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.om-stage > * { position: absolute; left: 36%; top: 50%; transform: translate(-50%, -50%); }
+.om-mandala { width: 860px; opacity: .10; animation: omSpin 140s linear infinite; }
+.om-chakra { width: 520px; color: var(--gold-l); opacity: .16; animation: omSpinR 70s linear infinite; }
+.om-glyph { font-family: 'Tiro Devanagari Hindi', serif; font-size: 230px; line-height: 1; color: var(--gold-l);
+  opacity: .16; text-shadow: 0 0 60px rgba(245,158,11,.6); animation: omGlow 6s ease-in-out infinite; }
+@keyframes omSpin  { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes omSpinR { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+@keyframes omGlow  { 0%,100% { opacity: .12; text-shadow: 0 0 40px rgba(245,158,11,.4); } 50% { opacity: .22; text-shadow: 0 0 90px rgba(245,158,11,.8); } }
+@media (max-width: 980px) {
+  .om-stage > * { left: 50%; top: 46%; }
+  .om-mandala { width: 620px; } .om-chakra { width: 380px; } .om-glyph { font-size: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { .om-stage > * { animation: none; } }
