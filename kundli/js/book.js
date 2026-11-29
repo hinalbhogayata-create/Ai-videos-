@@ -215,6 +215,38 @@
   }
 
   // ---------- दर्शक (flip-book) ----------
+  // ---------- सामान्य PDF (पुस्तक नहीं): सीधे सफ़ेद पृष्ठ, कुंडली स्क्रीन जैसी क्रम से ----------
+  function buildPlain(rep, mode, info) {
+    const st = getStage();
+    st.classList.toggle("en", window.I18N && window.I18N.lang === "en");
+    const pages = [];
+    const mk = () => { const p = newPage(st, info, { cls: "plain" }); pages.push(p); return p; };
+    const ctx = {
+      page: null, chain: [], live: [], livePage: null, placed: false, chapTitle: "",
+      next() { cleanupEmpty(this.page); this.page = mk(); this.placed = false; },
+    };
+    ctx.next();
+    // पहला भाग: नाम व जन्म-विवरण
+    const pc = rep.querySelector(".person-card");
+    if (pc) { const c = cleanClone(pc); c.classList.add("pl-person"); flow(c, ctx); }
+    for (const ch of chaptersFor(rep, mode)) {
+      const h = document.createElement("h2");
+      h.className = "pl-chh";
+      h.textContent = ch.title;
+      flow(h, ctx);
+      for (const b of ch.blocks) flow(b, ctx);
+    }
+    const tail = document.createElement("div");
+    tail.className = "bk-tail";
+    tail.innerHTML = `<p class="note">${tt("⚠️ यह ज्योतिष-परम्परा पर आधारित फलादेश है। महत्वपूर्ण निर्णयों में आचार्य श्री से व्यक्तिगत परामर्श अवश्य लें।", "⚠️ These predictions are based on the Jyotisha tradition. For important decisions please consult Acharya Shri personally.")}</p>
+      <p class="bk-contact">${tt("आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)", "Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)")}<br>📧 hinalbhogayata@gmail.com · www.niyatiweddings.co.uk/kundli</p>`;
+    flow(tail, ctx);
+    cleanupEmpty(ctx.page);
+    const n = pages.length;
+    pages.forEach((p, i) => { const e = p.querySelector(".bk-no"); if (e) e.textContent = tt(`पृष्ठ ${DEVA(i + 1)} / ${DEVA(n)}`, `Page ${i + 1} / ${n}`); });
+    return pages;
+  }
+
   let viewer = null, cur = 0, pagesRef = [], infoRef = null, modeRef = "brief";
   function spreadMode() { return window.innerWidth >= 1000; }
   function openViewer(pages, info, mode) {
@@ -377,7 +409,7 @@
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
       pdf.setProperties({ title: fname.replace(/\.pdf$/, ""), subject: "Janma Kundli", author: "Niyati Jyotish Karyalaya", creator: "Niyati Jyotish Karyalaya" });
-      pdf.setDisplayMode("fullpage", "tworight"); // पुस्तक-जैसा: मुखपृष्ठ दाईं ओर, फिर आमने-सामने
+      pdf.setDisplayMode("fullwidth", "continuous");
       host.className = "bk-stage bk-render";
       document.body.appendChild(host);
       // फ़ोन पर स्मृति कम — थोड़ा कम रिज़ॉल्यूशन (पाठ फिर भी स्पष्ट)
@@ -407,6 +439,36 @@
     } finally { host.remove(); if (btn) btn.disabled = false; }
   }
 
+  // सीधे डाउनलोड: पुस्तक-दर्शक के बिना, एक छोटी प्रगति-खिड़की में
+  async function downloadDirect(mode) {
+    const rep = document.getElementById("report");
+    if (!rep || rep.hidden) return;
+    let box = document.getElementById("pdfBox");
+    if (box) box.remove();
+    box = document.createElement("div");
+    box.id = "pdfBox"; box.className = "pdf-box no-print";
+    box.innerHTML = `<div class="pdf-card"><div class="bkv-msg"></div></div>`;
+    document.body.appendChild(box);
+    const msg = box.querySelector(".bkv-msg");
+    const show = (t) => { msg.hidden = false; msg.innerHTML = t; };
+    const close = () => box.remove();
+    box.addEventListener("click", (e) => { if (e.target === box && !busy) close(); });
+    let busy = true;
+    show(`⏳ ${tt("PDF तैयार हो रही है…", "Preparing the PDF…")}<div class="bkv-prog"><i style="width:2%"></i></div>`);
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const name = ((rep.querySelector(".person h2") || {}).textContent || "").trim();
+    infoRef = { name }; modeRef = mode; pdfCache = null;
+    pagesRef = buildPlain(rep, mode, infoRef);
+    viewer = box;
+    await downloadPdf();
+    busy = false;
+    const m2 = box.querySelector(".bkv-msg");
+    if (m2 && !m2.querySelector(".bkv-okx")) m2.insertAdjacentHTML("beforeend", `<div class="bkv-msg-acts"><button type="button" class="ghost bkv-okx">✕ ${tt("बंद करें", "Close")}</button></div>`);
+    const x = box.querySelector(".bkv-okx");
+    if (x) x.onclick = close;
+    viewer = null;
+  }
+
   // ---------- सार्वजनिक ----------
   async function open(mode) {
     const rep = document.getElementById("report");
@@ -417,5 +479,5 @@
     const pages = build(rep, mode, info);
     openViewer(pages, info, mode);
   }
-  window.KundliBook = { open, build, downloadPdf };
+  window.KundliBook = { open, build, buildPlain, downloadPdf, download: downloadDirect };
 })();

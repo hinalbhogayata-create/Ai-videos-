@@ -155,6 +155,48 @@
     return { lagnesh, karyesh, kh, score: Math.round(score * 10) / 10, factors: F, verdict, when };
   }
 
-  root.Prashna = { get TOPICS() { return TOPICS(); }, judge, tajikRelation };
+  // ---------- भूतकाल (पहले क्या हुआ होगा) ----------
+  // ताजिक नीलकण्ठी: ईसराफ (अलग होता योग) = जो बात हो चुकी/बीत गई; वक्री ग्रह = पुरानी बात का लौटना।
+  // प्रश्नमार्ग: द्वादश व अष्टम में पाप ग्रह — बीते समय की हानि/कष्ट; लग्न के अंश — विषय नया है या पुराना।
+  const KAR = () => ({
+    Sun: T("पिता, सरकारी कार्य या अधिकारी", "the father, government work or an official"), Moon: T("माता, मन की चिन्ता या यात्रा", "the mother, a worry of the mind or travel"),
+    Mars: T("भाई, भूमि, विवाद या चोट", "a brother, land, a dispute or an injury"), Mercury: T("मित्र, व्यापार, शिक्षा या कागज़ात", "a friend, business, studies or paperwork"),
+    Jupiter: T("गुरुजन, संतान, धन या धर्म-कार्य", "elders/teachers, children, money or a religious matter"), Venus: T("जीवनसाथी/प्रेम-सम्बन्ध, वाहन या सुख-साधन", "a spouse/relationship, a vehicle or comforts"),
+    Saturn: T("नौकरी, बुज़ुर्ग, रुकावट या रोग", "a job, an elderly person, a delay or an illness"), Rahu: T("अचानक घटना, धोखा या विदेश", "a sudden event, deceit or something foreign"), Ketu: T("अलगाव, चोट या आध्यात्मिक प्रसंग", "a separation, an injury or a spiritual matter"),
+  });
+  function past(r, topic) {
+    const P = r.planets, H = r.houses, G = J.GRAHA, ORD = J.ORD;
+    const bk = (h) => (root.Phala ? root.Phala.BHAVA[h - 1].k.split(",").slice(0, 2).join(",") : ORD(h));
+    const own = (p) => H.filter((x) => x.lord === p).map((x) => x.h);
+    const out = [];
+    const S = { TN: T("ताजिक नीलकण्ठी", "Tajika Neelakanthi"), PM: T("प्रश्नमार्ग", "Prashna Marga") };
+    // 1. चन्द्र का ईसराफ — सबसे स्पष्ट बीती घटना
+    for (const p of ["Sun", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"]) {
+      const rel = tajikRelation(P, "Moon", p);
+      if (rel.type !== "easarapha" || rel.fast !== "Moon") continue;
+      const hs = [P[p].house, ...own(p)];
+      out.push({ k: rel.kind === "enemy" ? -1 : 1, src: S.TN, text: T(`चन्द्रमा अभी-अभी ${G[p]} से अलग हुआ है (${rel.name} का ईसराफ) — कुछ समय पहले ${KAR()[p]} से जुड़ी कोई बात हुई होगी; विषय: ${hs.map(bk).join("; ")}। ${rel.kind === "enemy" ? "वह प्रसंग तनाव या कष्ट देने वाला रहा होगा।" : "वह प्रसंग प्रायः सहयोगी/सुखद रहा होगा।"}`, `The Moon has just separated from ${G[p]} (easarapha of ${rel.name}) — something connected with ${KAR()[p]} probably happened recently; themes: ${hs.map(bk).join("; ")}. ${rel.kind === "enemy" ? "That episode was probably stressful." : "That episode was probably supportive/pleasant."}`) });
+    }
+    // 2. लग्नेश–कार्येश ईसराफ — इसी विषय में पहले प्रयास
+    const lg = H[0].lord, ky = H[topic.h - 1].lord;
+    if (lg !== ky && lg !== "Rahu" && ky !== "Rahu" && lg !== "Ketu" && ky !== "Ketu") {
+      const rel = tajikRelation(P, lg, ky);
+      if (rel.type === "easarapha") out.push({ k: -1, src: S.TN, text: T(`लग्नेश ${G[lg]} व कार्येश ${G[ky]} का ईसराफ — इस विषय (${topic.sub}) में पहले भी प्रयास या बातचीत हुई होगी जो किसी कारण टल गई या बिगड़ गई।`, `Easarapha between the Lagna lord ${G[lg]} and the karyesh ${G[ky]} — there was probably an earlier attempt or talk about this (${topic.sub}) that got postponed or spoiled.`) });
+    }
+    // 3. वक्री ग्रह — पुरानी बात लौटना
+    const vk = ["Mars", "Mercury", "Jupiter", "Venus", "Saturn"].filter((p) => P[p].retro);
+    if (vk.length) out.push({ k: 0, src: S.TN, text: T(`वक्री ग्रह (${vk.map((p) => G[p]).join(", ")}) — ${vk.map((p) => KAR()[p]).join("; ")} से जुड़ी कोई पुरानी बात फिर सामने आई है या दोबारा विचार में है।`, `Retrograde planets (${vk.map((p) => G[p]).join(", ")}) — an old matter about ${vk.map((p) => KAR()[p]).join("; ")} has come back or is being reconsidered.`) });
+    // 4. द्वादश/अष्टम में पाप ग्रह — बीते समय की हानि/कष्ट
+    for (const h of [12, 8]) {
+      const m = MAL.filter((p) => P[p].house === h);
+      if (m.length) out.push({ k: -1, src: S.PM, text: T(`${ORD(h)} भाव में ${m.map((p) => G[p]).join(", ")} — बीते समय में ${h === 12 ? "धन-व्यय, हानि या दूर जाने" : "अचानक कष्ट, रोग या चिन्ता"} का प्रसंग रहा होगा (${m.map((p) => KAR()[p]).join("; ")})।`, `${m.map((p) => G[p]).join(", ")} in the ${ORD(h)} house — in the past there was probably ${h === 12 ? "expense, loss or going far away" : "sudden trouble, illness or worry"} (${m.map((p) => KAR()[p]).join("; ")}).`) });
+    }
+    // 5. लग्न के अंश — विषय नया या पुराना
+    const d = r.chart.ascendant.deg;
+    out.push({ k: 0, src: S.PM, text: d < 10 ? T(`प्रश्न लग्न के आरम्भिक अंश (${Math.floor(d)}°) — यह विषय हाल ही में उठा है।`, `Early degrees of the Prashna Lagna (${Math.floor(d)}°) — the matter has come up recently.`) : d < 20 ? T(`प्रश्न लग्न के मध्य अंश (${Math.floor(d)}°) — विषय कुछ समय से चल रहा है।`, `Middle degrees of the Prashna Lagna (${Math.floor(d)}°) — the matter has been going on for a while.`) : T(`प्रश्न लग्न के अन्तिम अंश (${Math.floor(d)}°) — विषय काफ़ी पुराना है, लम्बे समय से मन में है।`, `Last degrees of the Prashna Lagna (${Math.floor(d)}°) — the matter is quite old and has been on the mind for long.`) });
+    return out;
+  }
+
+  root.Prashna = { get TOPICS() { return TOPICS(); }, judge, tajikRelation, past };
   if (typeof module !== "undefined") module.exports = root.Prashna;
 })(typeof window !== "undefined" ? window : globalThis);
