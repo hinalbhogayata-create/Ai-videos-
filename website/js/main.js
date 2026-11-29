@@ -173,3 +173,17 @@ toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion 
 })();
 
 
+
+
+// ---------- Home hero: round puja photo frame (auto-changing) ----------
+(function () {
+  const imgs = $$('.rp-frame img'), cap = $('.rp-cap');
+  if (imgs.length < 2) return;
+  let i = 0;
+  setInterval(() => {
+    imgs[i].classList.remove('on');
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add('on');
+    if (cap) { cap.classList.add('fade'); setTimeout(() => { cap.textContent = imgs[i].dataset.cap; cap.classList.remove('fade'); }, 450); }
+  }, 3500);
+})();
