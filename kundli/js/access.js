@@ -58,7 +58,7 @@
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const v = svc();
-    const SV = { kundli: "जन्म कुंडली व फलादेश / Janma Kundli & Phaladesh", milan: "गुण मिलान / Gun Milan", prashna: "प्रश्न कुंडली / Prashna Kundli" };
+    const SV = { kundli: "जन्म कुंडली व फलादेश / Janma Kundli & Phaladesh", milan: "गुण मिलान / Gun Milan", prashna: "प्रश्न कुंडली / Prashna Kundli", muhurta: "मुहूर्त / Muhurta" };
     const g = $("r_gender").value === "F" ? "स्त्री / Female" : "पुरुष / Male";
     const lines = [
       `सेवा / Service: ${SV[v]}`,
