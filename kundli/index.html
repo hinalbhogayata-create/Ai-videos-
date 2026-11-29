@@ -318,6 +318,10 @@
       <div class="grid">
         <label class="wide"><span data-en="Work / Samskara">कार्य / संस्कार</span><select id="m_type"></select></label>
         <label><span data-en="Year">वर्ष</span><select id="m_year"></select></label>
+        <label><span data-en="Tradition (for marriage)">परम्परा (विवाह हेतु)</span><select id="m_trad">
+          <option value="north" data-en="North India · Gujarat (Hindi/Gujarati panchang)">उत्तर भारत · गुजरात (हिन्दी/गुजराती पंचांग)</option>
+          <option value="south" data-en="Maharashtra · South India (Marathi/Telugu/Kannada)">महाराष्ट्र · दक्षिण भारत (मराठी/तेलुगु/कन्नड़)</option>
+        </select></label>
         <label><span data-en="Place of the ceremony">कार्य का स्थान</span>
           <input id="m_place" placeholder="शहर का नाम लिखें" data-en-ph="Type the town">
           <div id="m_placeInfo" class="place-ok" hidden></div>
@@ -386,6 +390,7 @@
 <script src="js/milan.js"></script>
 <script src="js/prashna.js"></script>
 <script src="js/muhurta.js"></script>
+<script src="js/muhurta-ref.js"></script>
 <script src="js/cities.js"></script>
 <script src="js/places-in.js"></script>
 <script src="js/place-search.js"></script>

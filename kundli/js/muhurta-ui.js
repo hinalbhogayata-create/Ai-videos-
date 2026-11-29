@@ -19,7 +19,7 @@
     sun: ["सूर्य-राशि (सौर मास) अनुकूल नहीं", "Sun's sign (solar month) not suitable"], month: ["चान्द्र मास अनुकूल नहीं", "Lunar month not suitable"],
     kharmas: ["खरमास (सूर्य धनु/मीन में)", "Kharmas (Sun in Sagittarius/Pisces)"], adhika: ["अधिक (मल) मास", "Adhika (Mala) masa"],
     chaturmas: ["चातुर्मास (देवशयन)", "Chaturmas (Devashayana)"], holashtak: ["होलाष्टक", "Holashtak"],
-    guruAst: ["गुरु अस्त", "Jupiter combust"], shukraAst: ["शुक्र अस्त", "Venus combust"], vaar: ["वार अनुकूल नहीं", "Weekday not suitable"],
+    guruAst: ["गुरु अस्त", "Jupiter combust"], shukraAst: ["शुक्र अस्त", "Venus combust"], pausha: ["पौष शुक्ल पक्ष (महाराष्ट्र/दक्षिण परम्परा)", "Pausha Shukla (Maharashtra/South tradition)"], pitru: ["पितृपक्ष", "Pitru Paksha"], vaar: ["वार अनुकूल नहीं", "Weekday not suitable"],
   };
 
   // ---------- पद्धति (ग्रंथ अनुसार) ----------
@@ -37,7 +37,7 @@
     upanayan: ["बटुक का गुरु-बल (गुरु 2, 5, 7, 9, 11 में) व सूर्य-बल देखें। वेदारम्भ प्रायः उपनयन के साथ ही होता है।", "Check the boy's Guru-bala (Jupiter in 2, 5, 7, 9, 11) and Surya-bala. Vedarambha is usually done along with Upanayana."],
     keshant: ["केशान्त (गोदान) सोलहवें वर्ष में, चूडाकर्म के ही नक्षत्र-तिथि-वार से; वेदारम्भ उपनयन के मुहूर्त में। इसलिए 'चूडाकर्म' व 'उपनयन' की सूची देखें।", "Keshanta (Godana) in the 16th year, with the same nakshatra-tithi-weekday rules as Chudakarma; Vedarambha in the Upanayana muhurta. So see the 'Chudakarma' and 'Upanayana' lists."],
     samavartan: ["विद्या-समाप्ति पर स्नान-संस्कार; उपनयन के ही नक्षत्र व उत्तरायण श्रेष्ठ — 'उपनयन' की सूची देखें।", "The bath-rite at the end of study; the same nakshatras as Upanayana, Uttarayana best — see the 'Upanayana' list."],
-    vivah: ["वर का सूर्य-बल, कन्या का गुरु-बल और दोनों का चन्द्र-बल अनिवार्य देखें। लग्न से सप्तम व अष्टम भाव शुद्ध हों; गोधूलि लग्न आपातकाल में ग्राह्य। गुण मिलान अलग टैब में करें।", "Always check the groom's Surya-bala, the bride's Guru-bala and Chandra-bala of both. The 7th and 8th from the Lagna should be clean; Godhuli lagna is acceptable in urgency. Do the Gun Milan in its own tab."],
+    vivah: ["वर का सूर्य-बल, कन्या का गुरु-बल और दोनों का चन्द्र-बल अनिवार्य देखें। प्रकाशित पंचांगों की भाँति वार का बन्धन नहीं; सोम, बुध, गुरु, शुक्र उत्तम। लग्न से सप्तम व अष्टम भाव शुद्ध हों; गोधूलि लग्न आपातकाल में ग्राह्य। गुण मिलान अलग टैब में करें।", "Always check the groom's Surya-bala, the bride's Guru-bala and Chandra-bala of both. As in the published panchangs, no weekday is barred; Mon, Wed, Thu, Fri are best. The 7th and 8th from the Lagna should be clean; Godhuli lagna is acceptable in urgency. Do the Gun Milan in its own tab."],
     antyeshti: ["अन्त्येष्टि का मुहूर्त नहीं देखा जाता। पंचक (धनिष्ठा के उत्तरार्ध से रेवती तक) में मृत्यु हो तो पाँच कुश-पुत्तलों का विधान करें।", "No muhurta is taken for Antyeshti. If death occurs in Panchaka (second half of Dhanishta to Revati), perform the rite with five kusha effigies."],
     grihapravesh: ["पूर्व या उत्तर मुख द्वार श्रेष्ठ; कलश-पूजन, वास्तु-शान्ति के साथ प्रवेश। स्थिर लग्न उत्तम।", "Entry with kalash puja and vastu shanti; an east- or north-facing door is best. A fixed Lagna is excellent."],
     bhoomipujan: ["राहु-मुख (वास्तु-नाग) की दिशा देखकर खनन करें; ईशान कोण से आरम्भ।", "Dig after checking the direction of Rahu-mukha (Vastu Naga); begin from the north-east."],
@@ -54,18 +54,26 @@
       [tt("शुभ नक्षत्र", "Nakshatras"), T.nak.map((i) => J.NAKSHATRA[i]).join(", ")],
       [tt("शुक्ल पक्ष तिथि", "Shukla tithis"), tList(T.ts)],
       [tt("कृष्ण पक्ष तिथि", "Krishna tithis"), T.tk.length ? tList(T.tk) : "—"],
+      ...(T.tm ? [[tt("मध्यम तिथि", "Medium tithis"), tt("रिक्ता (चतुर्थी, नवमी, चतुर्दशी) — ग्राह्य, पर श्रेणी मध्यम", "Rikta (Chaturthi, Navami, Chaturdashi) — allowed, but graded medium")]] : []),
       [tt("वार", "Weekdays"), `${T.vg.map((v) => L2(VAAR[v])).join(", ")}${T.vm.length ? ` · ${tt("मध्यम", "medium")}: ${T.vm.map((v) => L2(VAAR[v])).join(", ")}` : ""}`],
     ];
     if (T.sun) rows.push([tt("सौर मास (सूर्य राशि)", "Solar month (Sun sign)"), T.sun.map((s) => J.RASHI[s]).join(", ")]);
     if (T.mu) rows.push([tt("चान्द्र मास", "Lunar month"), `${T.mu.map((m) => L2(MASA[m])).join(", ")}${T.mm ? ` · ${tt("मध्यम", "medium")}: ${T.mm.map((m) => L2(MASA[m])).join(", ")}` : ""}`]);
     if (T.lg) rows.push([tt("लग्न", "Lagna"), `${tt("उत्तम", "best")}: ${T.lg.map((s) => J.RASHI[s]).join(", ")}${T.lm && T.lm.length ? ` · ${tt("मध्यम", "medium")}: ${T.lm.map((s) => J.RASHI[s]).join(", ")}` : ""}`]);
-    const vj = [tt("रिक्ता तिथि (4, 9, 14), अमावस्या", "Rikta tithis (4, 9, 14), Amavasya"), tt("भद्रा (विष्टि करण)", "Bhadra (Vishti karana)"), tt("दुष्ट योग: विष्कुम्भ, अतिगण्ड, शूल, गण्ड, व्याघात, वज्र, व्यतीपात, परिघ, वैधृति", "Bad yogas: Vishkambha, Atiganda, Shula, Ganda, Vyaghata, Vajra, Vyatipata, Parigha, Vaidhriti"), tt("राहुकाल", "Rahu Kaal")];
+    const vj = [T.tm ? tt("अमावस्या", "Amavasya") : tt("रिक्ता तिथि (4, 9, 14), अमावस्या", "Rikta tithis (4, 9, 14), Amavasya")];
+    if (!T.noYK) vj.push(tt("भद्रा (विष्टि) व स्थिर करण (शकुनि, चतुष्पद, नाग, किंस्तुघ्न)", "Bhadra (Vishti) and the fixed karanas (Shakuni, Chatushpada, Naga, Kimstughna)"), tt("दुष्ट योग: विष्कुम्भ, अतिगण्ड, शूल, गण्ड, व्याघात, वज्र, व्यतीपात, परिघ, वैधृति", "Bad yogas: Vishkambha, Atiganda, Shula, Ganda, Vyaghata, Vajra, Vyatipata, Parigha, Vaidhriti"), tt("गण्डान्त (रेवती-अश्विनी, आश्लेषा-मघा, ज्येष्ठा-मूल सन्धि का एक-एक चरण)", "Gandanta (one pada either side of the Revati-Ashwini, Ashlesha-Magha, Jyeshtha-Mula junctions)"));
+    if (!T.noRahu) vj.push(tt("राहुकाल", "Rahu Kaal"));
+    if (T.pp) vj.push(tt("पितृपक्ष", "Pitru Paksha"));
     if (T.ast) vj.push(tt("गुरु या शुक्र अस्त", "Jupiter or Venus combust"));
     if (T.kh) vj.push(tt("खरमास", "Kharmas"));
     if (T.ch) vj.push(tt("चातुर्मास (देवशयनी से देवउठनी एकादशी)", "Chaturmas (Devshayani to Devuthani Ekadashi)"));
     if (T.ho) vj.push(tt("होलाष्टक", "Holashtak"));
     if (T.adh) vj.push(tt("अधिक मास", "Adhika masa"));
     rows.push([tt("वर्ज्य", "Avoid"), vj.join(" · ")]);
+    if (T.id === "vivah") rows.push([tt("परम्परा-भेद", "Regional difference"), tt("महाराष्ट्र व दक्षिण भारत (मराठी, तेलुगु, कन्नड़ पंचांग) में पौष शुक्ल पक्ष भी वर्ज्य — फ़ॉर्म में “परम्परा” चुनें।", "In Maharashtra and South India (Marathi, Telugu, Kannada panchangs) Pausha Shukla is also avoided — choose the “Tradition” in the form.")]);
+    if (T.noYK) rows.push([tt("पंचांग-पद्धति", "Panchang practice"), tt("प्रकाशित पंचांगों की भाँति यहाँ योग, करण व राहुकाल से दिन नहीं हटाए जाते — शुभ समय चुनते समय आचार्य भद्रा व राहुकाल अवश्य टालें।", "As in the published panchangs, days are not removed for yoga, karana or Rahu Kaal here — when fixing the exact time the Acharya should still avoid Bhadra and Rahu Kaal.")]);
+    if (T.night) rows.push([tt("समय", "Time"), tt("सूर्योदय से अगले सूर्योदय तक (रात्रि भी ग्राह्य)", "Sunrise to next sunrise (night also allowed)")]);
+    if (T.until) rows.push([tt("समय", "Time"), tt(`सूर्योदय से रात ${T.until}:00 बजे तक`, `Sunrise to ${T.until}:00 at night`)]);
     if (T.ut) rows.push([tt("अयन", "Ayana"), tt("उत्तरायण (सूर्य मकर–मिथुन) श्रेष्ठ; दक्षिणायन में मध्यम", "Uttarayana (Sun Capricorn–Gemini) best; Dakshinayana medium")]);
     return `<table class="mu-meth">${rows.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>${note ? `<p class="note">💡 ${note}</p>` : ""}`;
   }
@@ -112,7 +120,9 @@
     const loc = locNow();
     if (!loc.zone) { const off = Math.round(loc.tzH * 60); loc.zone = `Etc/GMT${off <= 0 ? "+" : "-"}${Math.abs(Math.round(off / 60))}`; }
     try { localStorage.setItem("muhurta-place-v1", JSON.stringify({ p: $("m_place").value, lat: loc.lat, lon: loc.lon, z: loc.zone, tz: $("m_tz").value })); } catch (er) { /* */ }
-    const year = +$("m_year").value, key = `${year}|${loc.lat}|${loc.lon}|${loc.zone}`;
+    M.setTradition($("m_trad").value);
+    try { localStorage.setItem("muhurta-trad", $("m_trad").value); } catch (er) { /* */ }
+    const year = +$("m_year").value, key = `${year}|${loc.lat}|${loc.lon}|${loc.zone}|${M.tradition}`;
     const rep = $("muhurtaReport");
     rep.hidden = false;
     if (!cache[key]) {
@@ -162,11 +172,11 @@
         <div class="mu-mnav"><button type="button" class="ghost" data-mv="-1">◀ ${L2(GM[(m + 10) % 12])}</button><b>${tt(`${list.length} शुभ दिन`, `${list.length} auspicious day(s)`)}</b><button type="button" class="ghost" data-mv="1">${L2(GM[m % 12])} ▶</button></div>`;
       if (!list.length) {
         const why = monthWhy(T, m);
-        h += `<p>${tt("इस मास में कोई शुद्ध मुहूर्त नहीं मिला।", "No pure muhurta found in this month.")}${why ? ` <span class="note">(${why})</span>` : ""}</p>`;
+        h += `<p>${tt("इस मास में कोई शुद्ध मुहूर्त नहीं मिला।", "No pure muhurta found in this month.")}${why ? ` <span class="note">(${why})</span>` : ""}</p>${refMissing(T, m)}`;
       } else {
         h += `<div class="mu-days">`;
         for (const r of list) h += dayCard(T, r, p1, p2);
-        h += `</div><div class="actions"><button type="button" class="ghost" id="muCopy">📋 ${tt("सूची कॉपी करें (WhatsApp हेतु)", "Copy list (for WhatsApp)")}</button></div>`;
+        h += `</div>${refMissing(T, m)}${refList(T) ? `<p class="note">${tt("📖 पंचांग-सम्मति: यह तिथि प्रकाशित पंचांगों (भारत के शहरों हेतु) में भी है या नहीं। भारत से बाहर समय-भेद के कारण कुछ अन्तर स्वाभाविक है।", "📖 Panchang agreement: whether the date also appears in the published panchangs (made for Indian cities). Outside India some difference is natural because of the time difference.")}</p>` : ""}<div class="actions"><button type="button" class="ghost" id="muCopy">📋 ${tt("सूची कॉपी करें (WhatsApp हेतु)", "Copy list (for WhatsApp)")}</button></div>`;
       }
       h += `<p class="note">${tt("⚠️ समय स्थान के स्थानीय समय में हैं (+1 = अगले दिन, सूर्योदय से पहले)। अन्तिम निर्णय से पहले आचार्य जातक की कुंडली से लग्न-शुद्धि, चन्द्र-तारा बल व दोष-विचार अवश्य करें।", "⚠️ Times are local to the place (+1 = next day, before sunrise). Before the final decision the Acharya should verify Lagna-shuddhi, Chandra/Tara-bala and doshas from the person's own chart.")}</p></section>`;
     }
@@ -199,6 +209,26 @@
     return `<span class="mu-bal ${Object.values(b).includes("bad") ? "bad" : ""}">${esc(p.name || "")} (${J.RASHI[p.rashi]}${p.auto ? "*" : ""}): ${parts.join(" ")}</span>`;
   }
 
+  // प्रकाशित पंचांगों से मिलान (जिस वर्ष का सन्दर्भ उपलब्ध हो)
+  function refList(T) { const R = (window.MUHURTA_REF || {})[last.year]; return R && R[T.id]; }
+  function refBadge(T, di) {
+    const L = refList(T);
+    if (!L) return "";
+    const k = `${String(di.m).padStart(2, "0")}${String(di.d).padStart(2, "0")}`;
+    const hit = L.map(([, hi, en, ds]) => ({ n: tt(hi, en), ok: ds.split(" ").includes(k) }));
+    const c = hit.filter((h) => h.ok).length;
+    return `<div class="mu-ref ${c ? "" : "none"}">📖 ${tt("पंचांग-सम्मति", "Panchang agreement")}: ${hit.map((h) => `<span class="${h.ok ? "y" : "n"}">${h.ok ? "✓" : "✗"} ${esc(h.n.split(" (")[0])}</span>`).join(" ")}</div>`;
+  }
+  function refMissing(T, m) {
+    const L = refList(T);
+    if (!L) return "";
+    const ours = new Set((last.data[T.id][m] || []).map((r) => r.di.d));
+    const cnt = {};
+    for (const [, hi, en, ds] of L) for (const k of ds.split(" ")) if (+k.slice(0, 2) === m && !ours.has(+k.slice(2))) (cnt[+k.slice(2)] = cnt[+k.slice(2)] || []).push(tt(hi, en).split(" (")[0]);
+    const ks = Object.keys(cnt).map(Number).sort((a, b) => a - b);
+    if (!ks.length) return "";
+    return `<p class="note mu-refmiss">📖 ${tt("कुछ पंचांगों में ये तिथियाँ भी हैं, पर यहाँ के नियमों से शुद्ध नहीं निकलीं (बहुत छोटा समय, गण्डान्त, दुष्ट योग/करण, क्षेत्रीय भेद आदि)", "Some panchangs also list these dates, but they do not pass the rules here (very short window, gandanta, bad yoga/karana, regional difference etc.)")}: ${ks.map((d) => `<b>${d}</b> (${cnt[d].join(", ")})`).join(" · ")}</p>`;
+  }
   function dayCard(T, r, p1, p2) {
     const di = r.di, w0 = r.wins[0];
     const b1 = p1 ? (p1.rashi != null ? M.personBala(r, p1, T.id === "vivah" ? "var" : null) : null) : null;
@@ -208,7 +238,7 @@
     const masa = M.lunarMonth(di.rise);
     return `<article class="mu-day ${r.grade}"><div class="mu-date"><span class="d">${di.d}</span><span class="w">${L2(VAAR[di.wd])}</span></div>
       <div class="mu-body"><div class="mu-top"><span class="mu-grade">${r.grade === "uttam" ? tt("⭐ उत्तम", "⭐ Best") : tt("मध्यम", "Medium")}</span> <span class="note">${L2(MASA[masa.idx])}${masa.adhika ? tt(" (अधिक)", " (adhika)") : ""} · ${tName(w0.t)}</span></div>
-      <ul>${wins}</ul>${b1 || p1 ? balaHtml(b1, p1) : ""}${b2 || p2 ? balaHtml(b2, p2) : ""}</div></article>`;
+      <ul>${wins}</ul>${refBadge(T, di)}${b1 || p1 ? balaHtml(b1, p1) : ""}${b2 || p2 ? balaHtml(b2, p2) : ""}</div></article>`;
   }
 
   function copyText() {
@@ -229,6 +259,7 @@
     const d = s || { p: "London, United Kingdom", lat: 51.5074, lon: -0.1278, z: "Europe/London", tz: 0 };
     $("m_place").value = d.p; $("m_lat").value = d.lat; $("m_lon").value = d.lon; $("m_tzName").value = d.z; $("m_tz").value = d.tz;
   } catch (e) { /* */ }
+  try { const tr = localStorage.getItem("muhurta-trad"); if (tr) $("m_trad").value = tr; } catch (e) { /* */ }
   fillForm();
   if (window.I18N) window.I18N.onChange(() => { fillForm(); render(); });
 })();

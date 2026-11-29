@@ -14,8 +14,11 @@
   const norm = (x) => ((x % 360) + 360) % 360;
   const NK = 360 / 27;
 
-  // वर्ज्य योग: विष्कुम्भ, अतिगण्ड, शूल, गण्ड, व्याघात, वज्र, व्यतीपात, परिघ, वैधृति
+  // वर्ज्य योग: विष्कुम्भ, अतिगण्ड, शूल, गण्ड, व्याघात, वज्र, व्यतीपात, परिघ, वैधृति — सम्पूर्ण अवधि वर्ज्य (प्रचलित पंचांग-पद्धति;
+  // ग्रंथ केवल आदि घटियाँ त्यागने की छूट भी देते हैं, पर पंचांग पूरा योग त्यागते हैं)
   const BAD_YOGA = [0, 5, 8, 9, 12, 14, 16, 18, 26];
+  const YOGA_GHATI = { 0: 60, 5: 60, 8: 60, 9: 60, 12: 60, 14: 60, 16: 60, 18: 60, 26: 60 };
+  const yogaBad = (y, frac) => y in YOGA_GHATI && frac < YOGA_GHATI[y] / 60;
   const STD_T = [2, 3, 5, 7, 10, 11, 12, 13];
 
   // ---------- मुहूर्त-प्रकार ----------
@@ -26,48 +29,48 @@
   const TYPES = [
     { id: "garbhadhan", grp: "s", n: 1, calc: false, hi: "गर्भाधान", en: "Garbhadhana", ic: "🌱" },
     { id: "pumsavan", grp: "s", n: 2, calc: true, hi: "पुंसवन", en: "Pumsavana", ic: "🤰",
-      nak: [4, 6, 7, 12, 18, 21], ts: STD_T, tk: [2, 3, 5, 7], vg: [0, 2, 4], vm: [1, 3, 5],
+      nak: [3, 4, 6, 7, 11, 12, 18, 20, 21, 25], ts: [1, 2, 3, 5, 7, 10, 11, 13], tk: [1, 2, 3, 5, 7, 10, 11, 13], vg: [0, 2, 4], vm: [], lg: [0, 2, 4, 6, 8, 10], lm: [],
       when: ["गर्भ का तीसरा मास (गर्भ-चिह्न स्पष्ट होने पर)", "3rd month of pregnancy"] },
     { id: "simant", grp: "s", n: 3, calc: true, hi: "सीमन्तोन्नयन", en: "Simantonnayana", ic: "🌸",
-      nak: [4, 6, 7, 12, 18, 21, 26], ts: STD_T, tk: [2, 3, 5, 7], vg: [0, 2, 4], vm: [1, 3, 5],
+      nak: [3, 4, 6, 7, 11, 12, 18, 20, 21, 25, 26], ts: [1, 2, 3, 5, 7, 10, 11, 13], tk: [1, 2, 3, 5, 7, 10, 11, 13], vg: [0, 2, 4], vm: [1, 3, 5],
       when: ["गर्भ का छठा या आठवाँ मास", "6th or 8th month of pregnancy"] },
     { id: "jatakarma", grp: "s", n: 4, calc: false, hi: "जातकर्म", en: "Jatakarma", ic: "👶" },
     { id: "namkaran", grp: "s", n: 5, calc: true, hi: "नामकरण", en: "Namakarana", ic: "📝",
-      nak: [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], ts: [1, 2, 3, 5, 7, 10, 11, 12, 13, 15], tk: [1, 2, 3, 5, 7, 10], vg: [1, 3, 4, 5], vm: [0],
+      nak: [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], ts: [1, 2, 3, 5, 7, 10, 11, 12, 13], tk: [1, 2, 3, 5, 7, 10, 11, 12, 13], vg: [1, 3, 4, 5], vm: [], lg: [1, 2, 4, 5, 7, 8, 10, 11], lm: [],
       when: ["जन्म से 11वाँ या 12वाँ दिन (सूतक-निवृत्ति के बाद); न हो सके तो आगे किसी शुभ दिन", "11th or 12th day after birth (after sutak); else a later auspicious day"] },
     { id: "nishkraman", grp: "s", n: 6, calc: true, hi: "निष्क्रमण (प्रथम बार घर से बाहर)", en: "Nishkramana (first outing)", ic: "☀️",
-      nak: [0, 4, 6, 7, 12, 16, 21, 22, 26], ts: STD_T, tk: [2, 3, 5, 7], vg: [1, 3, 4, 5], vm: [0],
+      nak: [0, 4, 6, 7, 12, 16, 21, 22, 26], ts: [2, 3, 5, 7, 10, 11, 13, 15], tk: [1, 2, 3, 5, 7, 10, 11], vg: [0, 1, 3, 4, 5], vm: [], lg: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], lm: [],
       when: ["जन्म से चौथा मास (सूर्य-दर्शन)", "4th month after birth (first sight of the Sun)"] },
     { id: "annaprashan", grp: "s", n: 7, calc: true, hi: "अन्नप्राशन", en: "Annaprashana", ic: "🍚",
-      nak: [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], ts: [2, 3, 5, 7, 10, 13, 15], tk: [2, 3, 5, 7], vg: [1, 3, 4, 5], vm: [],
-      lg: [1, 2, 5, 6, 11], lm: [3, 8],
+      nak: [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], ts: [2, 3, 5, 7, 10, 13, 15], tk: [2, 3, 5, 7, 10, 13], vg: [1, 3, 4, 5], vm: [],
+      lg: [1, 2, 3, 4, 5, 6, 8, 9, 10], lm: [],
       when: ["बालक: छठा या आठवाँ मास (सम); बालिका: पाँचवाँ या सातवाँ मास (विषम)", "Boy: 6th or 8th month (even); girl: 5th or 7th month (odd)"] },
     { id: "mundan", grp: "s", n: 8, calc: true, hi: "चूडाकर्म (मुण्डन)", en: "Chudakarma (Mundan)", ic: "✂️",
-      nak: [0, 4, 6, 7, 12, 13, 14, 17, 21, 22, 23, 26], ts: [2, 3, 5, 7, 10, 11, 13], tk: [2, 3, 5], vg: [1, 3, 4, 5], vm: [],
-      ast: 1, kh: 1, ch: 1, adh: 1, ut: 1, lg: [1, 2, 5, 6, 8, 11], lm: [3, 4],
+      nak: [0, 4, 6, 7, 12, 13, 14, 17, 21, 22, 23, 26], ts: [2, 3, 5, 7, 10, 11, 13], tk: [2, 3, 5, 7, 10, 11, 13], vg: [1, 3, 4, 5], vm: [],
+      ast: 1, kh: 1, ch: 1, adh: 1, ut: 1, lg: [1, 2, 3, 5, 6, 8, 11], lm: [],
       when: ["पहला, तीसरा या पाँचवाँ वर्ष (विषम वर्ष; कुल-परम्परा अनुसार)", "1st, 3rd or 5th year (odd year; per family custom)"] },
     { id: "karnavedh", grp: "s", n: 9, calc: true, hi: "कर्णवेध", en: "Karnavedha (ear piercing)", ic: "💫",
-      nak: [0, 4, 6, 7, 12, 13, 16, 21, 22, 26], ts: [2, 3, 5, 7, 10, 12, 13], tk: [2, 3, 5, 7], vg: [1, 3, 4, 5], vm: [],
-      ast: 1, kh: 1, ch: 1, adh: 1, lg: [1, 2, 5, 6, 8, 11], lm: [3, 4],
+      nak: [0, 4, 6, 7, 12, 13, 16, 21, 22, 26], ts: [1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15], tk: [1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13], vg: [1, 3, 4, 5], vm: [],
+      ast: 1, kh: 1, ch: 1, adh: 1, lg: [1, 6, 8, 11], lm: [2, 5],
       when: ["छठा, सातवाँ या आठवाँ मास, अथवा तीसरा या पाँचवाँ वर्ष", "6th, 7th or 8th month, or the 3rd or 5th year"] },
     { id: "vidyarambh", grp: "s", n: 10, calc: true, hi: "विद्यारम्भ (अक्षरारम्भ)", en: "Vidyarambha (first letters)", ic: "📚",
-      nak: [0, 5, 6, 7, 10, 12, 13, 14, 18, 19, 21, 22, 23, 24, 26], ts: [2, 3, 5, 6, 10, 11, 12], tk: [2, 3, 5], vg: [3, 4, 5], vm: [0, 1],
-      ast: 1, ut: 1, lg: [2, 5, 8, 11], lm: [1, 4, 6],
+      nak: [0, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26], ts: [2, 3, 5, 6, 10, 11, 12], tk: [2, 3, 5, 6, 10, 11, 12], vg: [3, 4, 5], vm: [0],
+      ast: 1, ut: 1, lg: [2, 5, 8, 11], lm: [0, 3, 6, 9],
       when: ["पाँचवाँ वर्ष (उत्तरायण में श्रेष्ठ)", "5th year (best in Uttarayana)"] },
     { id: "upanayan", grp: "s", n: 11, calc: true, hi: "उपनयन (यज्ञोपवीत) · वेदारम्भ", en: "Upanayana (sacred thread) · Vedarambha", ic: "🧵",
-      nak: [0, 3, 4, 6, 7, 11, 12, 13, 14, 20, 21, 22, 23, 25, 26], ts: [2, 3, 5, 10, 11, 12], tk: [2, 3, 5], vg: [0, 3, 4, 5], vm: [1],
+      nak: [0, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26], ts: [2, 3, 5, 10, 11, 12], tk: [2, 3, 5], vg: [0, 3, 4, 5], vm: [1],
       sun: [9, 10, 0, 1, 2], ast: 1, kh: 1, ch: 1, ho: 1, adh: 1, lg: [1, 2, 5, 8, 11], lm: [3, 6],
       when: ["ब्राह्मण 8वाँ, क्षत्रिय 11वाँ, वैश्य 12वाँ वर्ष (गर्भ से); माघ से आषाढ़ — उत्तरायण", "Brahmin 8th, Kshatriya 11th, Vaishya 12th year (from conception); Magha to Ashadha — Uttarayana"] },
     { id: "keshant", grp: "s", n: 12, calc: false, hi: "वेदारम्भ / केशान्त", en: "Vedarambha / Keshanta", ic: "🪒" },
     { id: "samavartan", grp: "s", n: 13, calc: false, hi: "समावर्तन", en: "Samavartana", ic: "🎓" },
     { id: "vivah", grp: "s", n: 15, calc: true, hi: "विवाह", en: "Vivaha (marriage)", ic: "💍",
-      nak: [3, 4, 9, 11, 12, 14, 16, 18, 20, 25, 26], ts: [2, 3, 5, 7, 10, 11, 12, 13, 15], tk: [1, 2, 3, 5, 7, 10], vg: [1, 3, 4, 5], vm: [0, 6],
-      sun: [0, 1, 2, 7, 9, 10], ast: 1, kh: 1, ch: 1, ho: 1, adh: 1, night: 1, lg: [2, 5, 6], lm: [1, 3, 4, 8, 11],
+      nak: [3, 4, 9, 11, 12, 14, 16, 18, 20, 25, 26], ts: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], tk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], vg: [1, 3, 4, 5], vm: [0, 2, 6],
+      tm: [4, 9, 14], sun: [0, 1, 2, 6, 7, 9, 10], ast: 1, kh: 1, ch: 1, ho: 1, adh: 1, night: 1, lg: [2, 5, 6], lm: [1, 3, 4, 8, 11],
       when: ["सूर्य मेष, वृष, मिथुन, वृश्चिक, मकर, कुम्भ में; देवशयनी से देवउठनी एकादशी तक वर्ज्य", "Sun in Aries, Taurus, Gemini, Scorpio, Capricorn, Aquarius; not during Chaturmas"] },
     { id: "antyeshti", grp: "s", n: 16, calc: false, hi: "अन्त्येष्टि", en: "Antyeshti", ic: "🪔" },
     { id: "grihapravesh", grp: "o", calc: true, hi: "गृहप्रवेश (नूतन गृह)", en: "Griha Pravesh (new home)", ic: "🏠",
-      nak: [3, 4, 11, 13, 16, 20, 25, 26], ts: [2, 3, 5, 7, 10, 11, 12, 13], tk: [2, 3, 5, 7], vg: [1, 3, 4, 5], vm: [6],
-      mu: [1, 2, 10, 11], mm: [7, 8], ast: 1, kh: 1, ch: 1, ho: 1, adh: 1, lg: [1, 4, 7, 10], lm: [2, 5, 8, 11],
+      nak: [3, 4, 11, 13, 16, 20, 25, 26], ts: [2, 3, 5, 7, 10, 11, 12, 13], tk: [1, 2, 3, 5, 7, 10, 11], vg: [1, 3, 4, 5, 6], vm: [],
+      mu: [1, 2, 10, 11], mm: [7, 8], ast: 1, adh: 1, night: 1, noYK: 1, noRahu: 1, lg: [1, 4, 7, 10], lm: [2, 5, 8, 11],
       when: ["माघ, फाल्गुन, वैशाख, ज्येष्ठ श्रेष्ठ; कार्तिक, मार्गशीर्ष मध्यम", "Magha, Phalguna, Vaishakha, Jyeshtha best; Kartika, Margashirsha medium"] },
     { id: "bhoomipujan", grp: "o", calc: true, hi: "भूमिपूजन / गृहारम्भ (शिलान्यास)", en: "Bhoomi Pujan / foundation", ic: "🧱",
       nak: [0, 3, 4, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], ts: [2, 3, 5, 7, 10, 11, 12, 13, 15], tk: [2, 3, 5, 7], vg: [1, 3, 4, 5], vm: [6],
@@ -77,7 +80,7 @@
       nak: [0, 3, 4, 6, 7, 11, 12, 13, 16, 20, 21, 22, 25, 26], ts: [2, 3, 5, 7, 10, 11, 13, 15], tk: [2, 3, 5, 7], vg: [1, 3, 4, 5], vm: [],
       lg: [1, 4, 7, 10], lm: [2, 5, 8, 11], when: ["कोई भी मास; स्थिर लग्न श्रेष्ठ", "Any month; a fixed Lagna is best"] },
     { id: "vahan", grp: "o", calc: true, hi: "वाहन क्रय", en: "Buying a vehicle", ic: "🚗",
-      nak: [0, 4, 6, 7, 12, 13, 14, 16, 21, 22, 23, 26], ts: [1, 2, 3, 5, 6, 7, 10, 11, 12, 13, 15], tk: [1, 2, 3, 5, 7], vg: [1, 3, 4, 5], vm: [0],
+      nak: [3, 4, 6, 7, 12, 13, 14, 16, 21, 22, 23, 26], ts: [3, 5, 6, 8, 10, 11, 13, 15], tk: [1, 3, 5, 6, 8, 10, 11, 13], vg: [1, 3, 4, 5], vm: [0], pp: 1, until: 21, noYK: 1, noRahu: 1,
       lg: [1, 2, 5, 6, 8, 11], lm: [], when: ["कोई भी मास", "Any month"] },
   ];
   const byId = Object.fromEntries(TYPES.map((t) => [t.id, t]));
@@ -88,9 +91,13 @@
   function stateAt(jd, lat, lon) {
     const s = A.siderealPositionsAt(jd), e = elong(s), k = Math.floor(e / 6);
     const asc = norm(A.ascendantTropical(jd, lat, lon).asc - A.ayanamsaLahiri(jd));
+    const ml = s.Moon % 120;
     return {
-      t: Math.floor(e / 12) + 1, nk: Math.floor(s.Moon / NK), yoga: Math.floor(norm(s.Sun + s.Moon) / NK),
-      vishti: k > 0 && k < 57 && (k - 1) % 7 === 6, lagna: Math.floor(asc / 30), moonSign: Math.floor(s.Moon / 30), s,
+      gandanta: ml < 10 / 3 || ml > 120 - 10 / 3, sunSign: Math.floor(s.Sun / 30),
+      t: Math.floor(e / 12) + 1, nk: Math.floor(s.Moon / NK), yoga: Math.floor(norm(s.Sun + s.Moon) / NK), yogaFrac: (norm(s.Sun + s.Moon) % NK) / NK,
+      // भद्रा (विष्टि) व स्थिर करण (शकुनि, चतुष्पद, नाग, किंस्तुघ्न)
+      vishti: (k > 0 && k < 57 && (k - 1) % 7 === 6) || k === 0 || k >= 57,
+      lagna: Math.floor(asc / 30), moonSign: Math.floor(s.Moon / 30), s,
     };
   }
   // निकटतम अमावस्या (न्यूटन-विधि; चन्द्र-सूर्य अन्तर की गति ≈ 12.19°/दिन)
@@ -126,30 +133,38 @@
     const lm = lunarMonth(rise);
     const t0 = Math.floor(elong(s0) / 12) + 1;
     const flags = {
-      sunSign: Math.floor(s0.Sun / 30), month: lm.idx, adhika: lm.adhika,
-      guruAst: sep(s0.Jupiter, s0.Sun) < 11, shukraAst: sep(s0.Venus, s0.Sun) < 10,
+      sunSign: Math.floor(s0.Sun / 30), month: lm.idx, adhika: lm.adhika, t0,
+      guruAst: sep(s0.Jupiter, s0.Sun) < 11, shukraAst: sep(s0.Venus, s0.Sun) < 8,
       kharmas: [8, 11].includes(Math.floor(s0.Sun / 30)),
-      chaturmas: (lm.idx === 3 && t0 >= 11) || [4, 5, 6].includes(lm.idx) || (lm.idx === 7 && t0 <= 11),
+      chaturmas: (lm.idx === 3 && t0 >= 11) || [4, 5, 6].includes(lm.idx) || (lm.idx === 7 && t0 <= 10),
       holashtak: lm.idx === 11 && t0 >= 8 && t0 <= 15,
+      pitru: lm.idx === 5 && t0 >= 16, // पितृपक्ष (भाद्रपद कृष्ण, अमान्त)
       jupSign: Math.floor(s0.Jupiter / 30), sunSignNow: Math.floor(s0.Sun / 30),
     };
     const samples = [];
     const dt = step / 1440;
     for (let jd = rise; jd < rise2 - 1e-6; jd += dt) samples.push({ jd, ...stateAt(jd, loc.lat, loc.lon) });
-    return { y, m, d, wd, rise, set, rise2, rahu, flags, samples, tz };
+    const riseMin = ss.rise.h * 60 + ss.rise.m;
+    return { y, m, d, wd, rise, set, rise2, rahu, flags, samples, tz, riseMin };
   }
 
   const tithiOk = (T, t) => { if (t === 30) return false; return t <= 15 ? T.ts.includes(t) : T.tk.includes(t - 15); };
 
   // दिन-स्तरीय वर्ज्य कारण (रिक्त = दिन ग्राह्य)
+  // परम्परा (विवाह): "north" — उत्तर भारत व गुजरात (हिन्दी/गुजराती पंचांग, सौर मास);
+  // "south" — महाराष्ट्र व दक्षिण भारत (मराठी/तेलुगु/कन्नड़ पंचांग): साथ में पौष शुक्ल पक्ष भी वर्ज्य
+  let TRAD = "north";
+  const sunOk = (T, sign) => !T.sun || T.sun.includes(sign);
   function dayBlocks(T, di) {
     const f = di.flags, why = [];
-    if (T.sun && !T.sun.includes(f.sunSign)) why.push("sun");
+    if (!sunOk(T, f.sunSign)) why.push("sun");
+    if (T.id === "vivah" && TRAD !== "north" && f.month === 9 && f.t0 <= 15) why.push("pausha");
     if (T.mu && !T.mu.includes(f.month) && !(T.mm || []).includes(f.month)) why.push("month");
     if (T.kh && f.kharmas) why.push("kharmas");
     if (T.adh && f.adhika) why.push("adhika");
     if (T.ch && f.chaturmas) why.push("chaturmas");
     if (T.ho && f.holashtak) why.push("holashtak");
+    if (T.pp && f.pitru) why.push("pitru");
     if (T.ast && f.guruAst) why.push("guruAst");
     if (T.ast && f.shukraAst) why.push("shukraAst");
     if (![...T.vg, ...T.vm].includes(di.wd)) why.push("vaar");
@@ -159,13 +174,13 @@
   // एक प्रकार के लिए एक दिन के शुभ समय-खण्ड (न्यूनतम 48 मिनट = एक मुहूर्त)
   function evalDay(T, di) {
     if (!di || dayBlocks(T, di).length) return null;
-    const end = T.night ? di.rise2 : di.set;
+    const end = T.night ? di.rise2 : T.until ? di.rise + (T.until * 60 - di.riseMin) / 1440 : di.set;
     const wins = [];
     let cur = null;
     for (const s of di.samples) {
       if (s.jd >= end) break;
-      const inRahu = s.jd >= di.rahu[0] && s.jd < di.rahu[1];
-      const ok = T.nak.includes(s.nk) && tithiOk(T, s.t) && !BAD_YOGA.includes(s.yoga) && !s.vishti && !inRahu;
+      const inRahu = !T.noRahu && s.jd >= di.rahu[0] && s.jd < di.rahu[1];
+      const ok = T.nak.includes(s.nk) && tithiOk(T, s.t) && (T.noYK || (!yogaBad(s.yoga, s.yogaFrac) && !s.vishti)) && !inRahu && (T.noYK || !s.gandanta) && sunOk(T, s.sunSign);
       if (ok) {
         if (!cur) cur = { start: s.jd, end: s.jd, nk: s.nk, t: s.t, yoga: s.yoga, lag: [] };
         cur.end = s.jd + (di.samples[1].jd - di.samples[0].jd);
@@ -185,6 +200,7 @@
     if (T.ut && !(f.sunSign >= 9 || f.sunSign <= 2)) score--;
     const hasGoodLagna = !T.lg || good.some((w) => w.lag.some((l) => T.lg.includes(l.sign) && (l.end - l.start) * 1440 >= 30));
     if (hasGoodLagna) score++;
+    if (T.tm && good.every((w) => T.tm.includes(((w.t - 1) % 15) + 1))) score--;
     return { di, wins: good, grade: score >= 3 ? "uttam" : "madhyam", goodLagna: hasGoodLagna };
   }
 
@@ -235,5 +251,5 @@
     return out;
   }
 
-  root.Muhurta = { TYPES, CALC, byId, BAD_YOGA, dayInfo, dayBlocks, evalDay, scanYear, personBala, rashiFromName, lunarMonth };
+  root.Muhurta = { setTradition: (t) => { TRAD = t; }, get tradition() { return TRAD; }, TYPES, CALC, byId, BAD_YOGA, dayInfo, dayBlocks, evalDay, scanYear, personBala, rashiFromName, lunarMonth };
 })(typeof window !== "undefined" ? window : globalThis);
