@@ -157,3 +157,17 @@ function updateTop() {
 addEventListener('scroll', updateTop, { passive: true });
 updateTop();
 toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+
+// ---------- Home hero: rotate faint ritual scenes ----------
+(function () {
+  const list = $$('.scene-stage .scene'), cap = $('.scene-cap');
+  if (list.length < 2) return;
+  let i = 0;
+  setInterval(() => {
+    list[i].classList.remove('on');
+    i = (i + 1) % list.length;
+    list[i].classList.add('on');
+    if (cap) { cap.classList.add('fade'); setTimeout(() => { cap.textContent = list[i].dataset.cap; cap.classList.remove('fade'); }, 800); }
+  }, reduceMotion ? 9000 : 6500);
+})();
