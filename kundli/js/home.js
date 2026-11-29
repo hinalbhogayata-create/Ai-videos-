@@ -27,6 +27,13 @@
     });
   }
 
+  // नित्य पंचांग — केवल बटन दबाने पर खुले
+  const pchBtn = document.getElementById("pchToggle"), pchSlot = document.getElementById("panchangSlot");
+  const pchSet = (open) => { if (!pchBtn || !pchSlot) return; pchSlot.hidden = !open; pchBtn.setAttribute("aria-expanded", String(open)); pchBtn.classList.toggle("open", open); };
+  if (pchBtn) pchBtn.addEventListener("click", () => pchSet(pchSlot.hidden));
+  for (const a of document.querySelectorAll('a[href="#panchang"]')) a.addEventListener("click", () => pchSet(true));
+  if (location.hash === "#panchang") pchSet(true);
+
   // मेनू: जिस खंड पर हैं उसकी कड़ी सक्रिय
   const links = [...document.querySelectorAll(".sh-links .sh-link")];
   const ids = ["home", "about", "services", "requestView", "tools", "panchang", "contact"];
