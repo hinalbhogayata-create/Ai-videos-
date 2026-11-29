@@ -997,3 +997,24 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
   .om-mandala { width: 620px; } .om-chakra { width: 380px; } .om-glyph { font-size: 170px; }
 }
 @media (prefers-reduced-motion: reduce) { .om-stage > * { animation: none; } }
+
+
+/* v18 — back to the small Om mandala; round auto-changing puja photo frame */
+.hero2 .h2-mandala { display: block; }
+.h2-round { position: absolute; left: -30px; bottom: 30px; width: 230px; z-index: 3; text-align: center; }
+.rp-frame { position: relative; width: 230px; height: 230px; border-radius: 50%; overflow: hidden;
+  border: 5px solid var(--gold); box-shadow: 0 0 0 6px rgba(63,8,18,.85), 0 18px 40px rgba(0,0,0,.5); background: var(--maroon-d); }
+.rp-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12);
+  transition: opacity 1.2s ease, transform 4.5s ease; }
+.rp-frame img.on { opacity: 1; transform: scale(1); }
+.rp-ring { position: absolute; left: 50%; top: 115px; width: 268px; height: 268px; margin: -134px 0 0 -134px; border-radius: 50%;
+  border: 2px dashed var(--gold-l); opacity: .75; animation: omSpin2 30s linear infinite; pointer-events: none; }
+@keyframes omSpin2 { to { transform: rotate(360deg); } }
+.rp-cap { margin: .9rem 0 0; display: inline-block; padding: .3rem .9rem; border-radius: 20px; background: rgba(63,8,18,.85);
+  border: 1px solid rgba(212,164,55,.5); color: var(--gold-l); font-family: var(--f-hi); font-size: .85rem; transition: opacity .5s; white-space: nowrap; }
+.rp-cap.fade { opacity: 0; }
+@media (max-width: 980px) { .h2-round { left: 0; bottom: 10px; width: 170px; } .rp-frame { width: 170px; height: 170px; }
+  .rp-ring { top: 85px; width: 200px; height: 200px; margin: -100px 0 0 -100px; } .rp-cap { font-size: .72rem; } }
+@media (max-width: 560px) { .h2-round { width: 140px; } .rp-frame { width: 140px; height: 140px; }
+  .rp-ring { top: 70px; width: 166px; height: 166px; margin: -83px 0 0 -83px; } }
+@media (prefers-reduced-motion: reduce) { .rp-ring { animation: none; } }
