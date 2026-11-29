@@ -1652,3 +1652,64 @@ html body .bk-page.hand.hand .bk-head, html body .bk-page.hand.hand .bk-foot { f
 .g2t tr.past td { color: #6b5a48; }
 .g2-cat tr.st-n td:nth-child(n+2) { color: #8a7a6a; }
 .g2-cat tr.st-u b { color: #1f6b33; }
+/* ===== रंगीन PDF (मुखपृष्ठ छोड़कर) — हर अध्याय का अपना रंग ===== */
+.bk-page.clr { --c1: #4338ca; --c2: #6d63f0; --cl: #eef0ff; --cl2: #f7f8ff; background: #ffffff; color: #22180f; font-family: "Mukta", "Noto Sans Devanagari", sans-serif; font-size: 15.5px; line-height: 1.6; }
+.bk-page.clr[data-ck="toc"] { --c1: #7a1f0c; --c2: #b5441b; --cl: #fdf0e6; --cl2: #fffaf5; }
+.bk-page.clr[data-ck="sum"] { --c1: #3730a3; --c2: #6366f1; --cl: #eef0ff; --cl2: #f8f8ff; }
+.bk-page.clr[data-ck="vishesh"] { --c1: #9d174d; --c2: #db2777; --cl: #fdecf4; --cl2: #fff7fb; }
+.bk-page.clr[data-ck="chart"] { --c1: #b45309; --c2: #f59e0b; --cl: #fff4e0; --cl2: #fffaf0; }
+.bk-page.clr[data-ck="yoga"] { --c1: #166534; --c2: #22a355; --cl: #e8f7ee; --cl2: #f6fcf8; }
+.bk-page.clr[data-ck="dosha"] { --c1: #991b1b; --c2: #dc2626; --cl: #fdecec; --cl2: #fff7f7; }
+.bk-page.clr[data-ck="phala"] { --c1: #6b21a8; --c2: #9b4fd6; --cl: #f4ecfd; --cl2: #fbf8ff; }
+.bk-page.clr[data-ck="dasha"] { --c1: #0f766e; --c2: #14b8a6; --cl: #e6f7f5; --cl2: #f5fcfb; }
+.bk-page.clr[data-ck="gochar"] { --c1: #1e40af; --c2: #3b82f6; --cl: #e9f0fe; --cl2: #f6f9ff; }
+.bk-page.clr[data-ck="granth"] { --c1: #8a3a0a; --c2: #d97706; --cl: #fbefe2; --cl2: #fffaf3; }
+.bk-page.clr[data-ck="saar"] { --c1: #0b3f78; --c2: #0d7f86; --cl: #e7f1fa; --cl2: #f5fafd; }
+.bk-page.clr[data-ck="bhut"] { --c1: #5b2a86; --c2: #9a6cc8; --cl: #f2ebfa; --cl2: #fbf8fe; }
+html body .bk-page.clr .bk-corner { display: none !important; }
+html body .bk-page.clr .bk-frame { inset: 18px; border: 2px solid var(--c1) !important; outline: 4px solid var(--cl) !important; outline-offset: 0 !important; border-radius: 14px !important; overflow: hidden; background: #fff; }
+html body .bk-page.clr .bk-head { height: 46px !important; padding: 0 26px !important; background: linear-gradient(90deg, var(--c1), var(--c2)) !important; color: #fff !important; border: 0 !important; font-size: 14px !important; }
+html body .bk-page.clr .bk-head *, html body .bk-page.clr .bk-head::after { color: #fff !important; }
+html body .bk-page.clr .bk-hl img { background: #fff; border-radius: 50%; }
+html body .bk-page.clr .bk-foot { height: 34px !important; padding: 0 26px !important; background: var(--cl) !important; border-top: 2px solid var(--c2) !important; color: var(--c1) !important; font-size: 12.5px !important; }
+html body .bk-page.clr .bk-foot .bk-no { background: var(--c1); color: #fff !important; padding: 1px 14px; border-radius: 999px; font-size: 12.5px; }
+html body .bk-page.clr .bk-foot span:last-child { color: var(--c1) !important; }
+html body .bk-page.clr .bk-body { padding: 16px 30px 6px !important; }
+/* अध्याय-पट्टिका */
+html body .bk-page.clr .bk-chh { margin: 4px 0 18px !important; padding: 16px 20px !important; border: 0 !important; border-radius: 14px; background: linear-gradient(120deg, var(--c1), var(--c2)) !important; text-align: center; }
+html body .bk-page.clr .bk-chh span { color: #fff !important; opacity: .9; font-size: 13px !important; letter-spacing: 3px; }
+html body .bk-page.clr .bk-chh b { color: #fff !important; font-size: 32px !important; font-family: "Tiro Devanagari Hindi", serif !important; }
+/* शीर्षक */
+html body .bk-page.clr h2, html body .bk-page.clr .pl-chh { font-family: "Tiro Devanagari Hindi", serif !important; font-size: 21px !important; color: var(--c1) !important; background: linear-gradient(90deg, var(--cl), #fff) !important; border-left: 6px solid var(--c2) !important; border-radius: 8px; padding: 6px 12px !important; margin: 10px 0 10px !important; }
+html body .bk-page.clr .card h2::after { display: none !important; }
+html body .bk-page.clr h3 { color: var(--c1) !important; font-size: 17.5px !important; border-bottom: 2px solid var(--cl) !important; padding-bottom: 3px; }
+html body .bk-page.clr h4 { color: var(--c1) !important; font-size: 16px !important; }
+html body .bk-page.clr .src { color: var(--c2) !important; font-size: 12.5px !important; }
+html body .bk-page.clr .note { color: #5f5145 !important; font-size: 13.5px !important; }
+html body .bk-page.clr b, html body .bk-page.clr strong { color: #1d130b; }
+/* तालिका */
+html body .bk-page.clr table { font-size: 14px !important; border-collapse: separate !important; border-spacing: 0; border: 1.5px solid var(--c2) !important; border-radius: 10px; overflow: hidden; }
+html body .bk-page.clr th { background: var(--c1) !important; color: #fff !important; border: 0 !important; padding: 7px 8px !important; font-weight: 600; }
+html body .bk-page.clr td { border: 0 !important; border-top: 1px solid var(--cl) !important; padding: 6px 8px !important; background: #fff; }
+html body .bk-page.clr tbody tr:nth-child(even) td { background: var(--cl2) !important; }
+html body .bk-page.clr tr.now td { background: #fff3c4 !important; font-weight: 700; }
+html body .bk-page.clr tr.k0 td { background: var(--cl) !important; }
+/* खाने / कार्ड */
+html body .bk-page.clr .sc, html body .bk-page.clr .area, html body .bk-page.clr .bk-det, html body .bk-page.clr .ycard, html body .bk-page.clr .planet-phala, html body .bk-page.clr .bk-btn, html body .bk-page.clr .sbtn, html body .bk-page.clr .dial { background: var(--cl2) !important; border: 1px solid var(--cl) !important; border-top: 4px solid var(--c2) !important; border-radius: 10px !important; box-shadow: none !important; }
+html body .bk-page.clr .yoga { border-radius: 10px !important; border: 1px solid #e5e0d8 !important; border-left: 6px solid var(--c2) !important; background: var(--cl2) !important; }
+html body .bk-page.clr .yoga.good { border-left-color: #16a34a !important; background: #f1fbf4 !important; }
+html body .bk-page.clr .yoga.bad { border-left-color: #dc2626 !important; background: #fff4f4 !important; }
+html body .bk-page.clr .bk-sum { color: var(--c1) !important; font-weight: 700; background: var(--cl); padding: 4px 10px; border-radius: 8px 8px 0 0; }
+html body .bk-page.clr .pram { background: #fff8e6 !important; border-left: 3px solid #d9a441 !important; border-radius: 6px; padding: 3px 8px !important; font-size: 13px !important; }
+html body .bk-page.clr .pram-l { color: #9a5b06 !important; }
+html body .bk-page.clr .ts { color: var(--c2) !important; }
+html body .bk-page.clr .ts.grh { color: #fff !important; background: var(--c2) !important; border-color: var(--c1) !important; }
+html body .bk-page.clr .chartbox { background: #fffaf0; border: 1.5px solid #f0d9a8; border-radius: 12px; padding: 8px; }
+/* अनुक्रमणिका */
+html body .bk-page.clr .bk-toc h2 { text-align: center; border-left: 0 !important; background: linear-gradient(120deg, var(--c1), var(--c2)) !important; color: #fff !important; font-size: 26px !important; }
+html body .bk-page.clr .bk-tr { padding: 8px 10px; border-radius: 8px; }
+html body .bk-page.clr .bk-tr:nth-child(odd) { background: var(--cl2); }
+html body .bk-page.clr .bk-tr .n { color: var(--c2) !important; }
+html body .bk-page.clr .bk-tr .t { color: #22180f !important; font-size: 17px; }
+html body .bk-page.clr .bk-tr .p { color: #fff !important; background: var(--c1); border-radius: 999px; padding: 0 10px; }
+html body .bk-page.clr .bk-tail { background: var(--cl2); border: 1px solid var(--cl); border-radius: 12px; padding: 10px 14px; }
