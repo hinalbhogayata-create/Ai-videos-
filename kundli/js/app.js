@@ -117,11 +117,11 @@
     for (let k = 1; k <= 12; k++) {
       const sign = (lagnaSign + k - 1) % 12;
       const [sx, sy] = SIGN_POS[k];
-      svg += `<text x="${nx(sx)}" y="${ny(sy) + 9}" text-anchor="middle" font-size="27" font-weight="700" fill="#b0581a">${sign + 1}</text>`;
+      svg += `<text x="${nx(sx)}" y="${ny(sy) + 9}" text-anchor="middle" font-size="32" font-weight="700" fill="#b0581a">${sign + 1}</text>`;
       const side = [3, 5, 9, 11].includes(k), tri = [2, 6, 8, 12].includes(k);
       let items = groups[k] || [];
       if (items.length > (side ? 1 : tri ? 2 : 4) || (side && items.some((o) => o.t.length > 7))) items = items.map((o) => ({ ...o, t: o.t.replace(/ \d+°/, "") }));
-      const fs = items.length > 4 ? 30 : items.length > 2 ? 34 : 38;
+      const fs = items.length > 4 ? 34 : items.length > 2 ? 40 : 46;
       const lh = fs + 4;
       const cols = tri && items.length > 2 ? 2 : (k === 1 || k === 4 || k === 7 || k === 10) && items.length > 4 ? 2 : 1;
       const rows = Math.ceil(items.length / cols);
@@ -129,7 +129,7 @@
       const ox = nx(cx), oy = ny(cy);
       items.forEach((txt, i) => {
         const col = i % cols, row = Math.floor(i / cols);
-        const x = ox + (cols === 2 ? (col === 0 ? -64 : 64) : 0);
+        const x = ox + (cols === 2 ? (col === 0 ? -72 : 72) : 0);
         const y = oy - ((rows - 1) * lh) / 2 + row * lh + fs / 3;
         svg += `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${txt.color}">${esc(txt.t)}</text>`;
       });
