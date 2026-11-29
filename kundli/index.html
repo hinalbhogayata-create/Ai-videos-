@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Rozha+One&family=Eczar:wght@500;600;700&family=Hind:wght@400;500;600;700&family=Cinzel+Decorative:wght@700&family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;600;700&family=Cinzel:wght@600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=968e3be">
+<link rel="stylesheet" href="css/style.css?v=ad594cb">
 <script>window.__titles = { hi: "नियति ज्योतिष कार्यालय | Niyati Jyotish Karyalaya — जन्म कुंडली एवं फलादेश", en: "Niyati Jyotish Karyalaya — Janma Kundli, Phaladesh, Gun Milan & Prashna" };</script>
 <script>try { const q = new URLSearchParams(location.search).get("logo"); document.documentElement.dataset.logo = (q === "wide" || q === "round") ? q : "both"; } catch (e) { document.documentElement.dataset.logo = "both"; }</script>
 <script>try { if (localStorage.getItem("niyati-acharya") === "726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97") document.documentElement.classList.add("is-acharya"); } catch (e) { /* */ }</script>
@@ -47,6 +47,7 @@
       <div class="lang" role="group" aria-label="Language / भाषा">
         <button type="button" data-setlang="hi" class="on">हिन्दी</button>
         <button type="button" data-setlang="en">English</button>
+        <button type="button" data-setlang="gu">ગુજરાતી</button>
       </div>
     </div>
   </nav>
@@ -128,6 +129,9 @@
   </button>
   <button type="button" class="tab svc" data-view="muhurtaView">
     <span class="svc-ic">🗓️</span><span class="svc-t" data-en="Muhurta">मुहूर्त</span><span class="svc-s" data-en="16 Samskaras · Vivah · Griha Pravesh">षोडश संस्कार · विवाह · गृहप्रवेश</span>
+  </button>
+  <button type="button" class="tab svc" data-view="bhutView">
+    <span class="svc-ic">◷</span><span class="svc-t" data-en="Past events">भूतकाल विचार</span><span class="svc-s" data-en="What has already happened">क्या-क्या हो चुका है</span>
   </button>
 </nav>
 <section id="requestView" class="only-public">
@@ -350,6 +354,34 @@
   </section>
   <div id="muhurtaReport" hidden></div>
  </div>
+ <div id="bhutView" hidden>
+  <section class="card form-card" id="bhutForm">
+    <h2 data-en="◷ Past events — what has already happened">◷ भूतकाल विचार — क्या-क्या हो चुका है</h2>
+    <p class="hint" data-en="Enter the birth details: from the completed dashas, the events in them and Saturn's Sade Sati/Dhaiya, a short list of what has probably already happened — with the granth source for each line.">जन्म-विवरण भरें — बीती दशाओं, उनमें घटे प्रसंगों और शनि की साढ़ेसाती/ढैय्या से संक्षेप में बताया जाएगा कि अब तक क्या-क्या हुआ होगा — हर पंक्ति के साथ ग्रंथ का प्रमाण।</p>
+    <form id="uForm" autocomplete="off">
+      <div class="grid">
+        <label><span data-en="Name">नाम</span><input id="u_name" placeholder="जैसे: राहुल शर्मा" data-en-ph="e.g. Rahul Sharma"></label>
+        <label><span data-en="Gender">लिंग</span><select id="u_gender"><option value="M" data-en="Male">पुरुष</option><option value="F" data-en="Female">स्त्री</option></select></label>
+        <label><span data-en="Date of birth">जन्म तिथि</span><input id="u_dob" type="date" required></label>
+        <label><span data-en="Time of birth">जन्म समय</span><input id="u_tob" type="time" required></label>
+        <label class="wide"><span data-en="Place of birth">जन्म स्थान</span>
+          <input id="u_place" placeholder="गाँव/शहर का नाम लिखें" data-en-ph="Type the village/town">
+          <div id="u_placeInfo" class="place-ok" hidden></div>
+        </label>
+        <details class="adv wide"><summary><span data-en="Latitude · Longitude · Time zone">अक्षांश · देशान्तर · समय-क्षेत्र</span> <span class="note" data-en="(automatic)">(स्वतः)</span></summary>
+          <div class="grid">
+            <label><span data-en="Latitude">अक्षांश</span><input id="u_lat" type="number" step="0.0001"></label>
+            <label><span data-en="Longitude">देशान्तर</span><input id="u_lon" type="number" step="0.0001"></label>
+            <label><span data-en="UTC offset (hours)">UTC अन्तर (घण्टे)</span><input id="u_tz" type="number" step="0.25" value="5.5"></label>
+          </div>
+        </details>
+        <input type="hidden" id="u_tzName" value="Asia/Kolkata">
+      </div>
+      <div class="actions"><button type="submit" class="primary" data-en="See the past ◷">भूतकाल देखें ◷</button></div>
+    </form>
+  </section>
+  <div id="bhutReport" hidden></div>
+ </div>
 </main>
 
 <footer class="foot" id="contact">
@@ -358,59 +390,61 @@
   <p class="foot-brand">नियति ज्योतिष कार्यालय · Niyati Jyotish Karyalaya<br><span data-en="Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)">आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)</span></p>
   <p class="foot-contact"><span data-en="Contact">संपर्क</span>: <a href="mailto:hinalbhogayata@gmail.com">hinalbhogayata@gmail.com</a></p>
   <p class="foot-social"><a class="soc fb" href="https://www.facebook.com/share/19thWwqmyD/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg> <span data-en="Follow us on Facebook">Facebook पर जुड़ें</span></a></p>
-  <p class="ver">v 968e3be · 29-11-2026 17:54</p>
+  <p class="ver">v ad594cb · 29-11-2026 18:25</p>
   <p class="disclaimer" data-en="⚠️ These are general predictions based on the tradition of Jyotisha, not a scientific guarantee. For important decisions about health, money or marriage, always consult a qualified expert.">⚠️ यह ज्योतिष-परम्परा पर आधारित सामान्य फलादेश है, कोई वैज्ञानिक गारण्टी नहीं। स्वास्थ्य, धन या विवाह जैसे महत्वपूर्ण निर्णयों में योग्य विशेषज्ञ से परामर्श अवश्य लें।</p>
 </footer>
 <button type="button" id="homeFab" class="home-fab no-print" title="Home" aria-label="Home">🏠</button>
 
-<script src="js/i18n.js?v=968e3be"></script>
-<script src="js/anim.js?v=968e3be"></script>
-<script src="js/astro.js?v=968e3be"></script>
-<script src="js/jyotish.js?v=968e3be"></script>
-<script src="js/phala.js?v=968e3be"></script>
-<script src="js/phala-en.js?v=968e3be"></script>
-<script src="js/granth.js?v=968e3be"></script>
-<script src="js/granth-en.js?v=968e3be"></script>
-<script src="js/bhrigu.js?v=968e3be"></script>
-<script src="js/lp/0.js?v=968e3be"></script>
-<script src="js/lp/1.js?v=968e3be"></script>
-<script src="js/lp/2.js?v=968e3be"></script>
-<script src="js/lp/3.js?v=968e3be"></script>
-<script src="js/lp/4.js?v=968e3be"></script>
-<script src="js/lp/5.js?v=968e3be"></script>
-<script src="js/lp/6.js?v=968e3be"></script>
-<script src="js/lp/7.js?v=968e3be"></script>
-<script src="js/lp/8.js?v=968e3be"></script>
-<script src="js/lp/9.js?v=968e3be"></script>
-<script src="js/lp/10.js?v=968e3be"></script>
-<script src="js/lp/11.js?v=968e3be"></script>
-<script src="js/lagna-phal.js?v=968e3be"></script>
-<script src="js/nivaran.js?v=968e3be"></script>
-<script src="js/yogdosh.js?v=968e3be"></script>
-<script src="js/vishesh.js?v=968e3be"></script>
-<script src="js/gochar.js?v=968e3be"></script>
-<script src="js/milan.js?v=968e3be"></script>
-<script src="js/prashna.js?v=968e3be"></script>
-<script src="js/muhurta.js?v=968e3be"></script>
-<script src="js/muhurta-ref.js?v=968e3be"></script>
-<script src="js/cities.js?v=968e3be"></script>
-<script src="js/places-in.js?v=968e3be"></script>
-<script src="js/tz-anchors.js?v=968e3be"></script>
-<script src="js/place-search.js?v=968e3be"></script>
+<script src="js/i18n.js?v=ad594cb"></script>
+<script src="js/anim.js?v=ad594cb"></script>
+<script src="js/astro.js?v=ad594cb"></script>
+<script src="js/jyotish.js?v=ad594cb"></script>
+<script src="js/phala.js?v=ad594cb"></script>
+<script src="js/phala-en.js?v=ad594cb"></script>
+<script src="js/granth.js?v=ad594cb"></script>
+<script src="js/granth-en.js?v=ad594cb"></script>
+<script src="js/bhrigu.js?v=ad594cb"></script>
+<script src="js/lp/0.js?v=ad594cb"></script>
+<script src="js/lp/1.js?v=ad594cb"></script>
+<script src="js/lp/2.js?v=ad594cb"></script>
+<script src="js/lp/3.js?v=ad594cb"></script>
+<script src="js/lp/4.js?v=ad594cb"></script>
+<script src="js/lp/5.js?v=ad594cb"></script>
+<script src="js/lp/6.js?v=ad594cb"></script>
+<script src="js/lp/7.js?v=ad594cb"></script>
+<script src="js/lp/8.js?v=ad594cb"></script>
+<script src="js/lp/9.js?v=ad594cb"></script>
+<script src="js/lp/10.js?v=ad594cb"></script>
+<script src="js/lp/11.js?v=ad594cb"></script>
+<script src="js/lagna-phal.js?v=ad594cb"></script>
+<script src="js/nivaran.js?v=ad594cb"></script>
+<script src="js/yogdosh.js?v=ad594cb"></script>
+<script src="js/vishesh.js?v=ad594cb"></script>
+<script src="js/gochar.js?v=ad594cb"></script>
+<script src="js/milan.js?v=ad594cb"></script>
+<script src="js/prashna.js?v=ad594cb"></script>
+<script src="js/muhurta.js?v=ad594cb"></script>
+<script src="js/muhurta-ref.js?v=ad594cb"></script>
+<script src="js/cities.js?v=ad594cb"></script>
+<script src="js/places-in.js?v=ad594cb"></script>
+<script src="js/tz-anchors.js?v=ad594cb"></script>
+<script src="js/place-search.js?v=ad594cb"></script>
 <script>
   // भाषा स्क्रिप्ट-लोड के समय ही लागू करें, ताकि आगे के मॉड्यूल सही भाषा में बनें
   window.I18N.apply();
 </script>
-<script src="js/jeevan.js?v=968e3be"></script>
-<script src="js/app.js?v=968e3be"></script>
-<script src="js/milan-ui.js?v=968e3be"></script>
-<script src="js/prashna-ui.js?v=968e3be"></script>
-<script src="js/muhurta-ui.js?v=968e3be"></script>
-<script src="js/access.js?v=968e3be"></script>
-<script src="js/extras.js?v=968e3be"></script>
-<script src="js/book.js?v=968e3be"></script>
-<script src="js/home.js?v=968e3be"></script>
-<script src="js/paramparik.js?v=968e3be"></script>
+<script src="js/jeevan.js?v=ad594cb"></script>
+<script src="js/app.js?v=ad594cb"></script>
+<script src="js/milan-ui.js?v=ad594cb"></script>
+<script src="js/prashna-ui.js?v=ad594cb"></script>
+<script src="js/muhurta-ui.js?v=ad594cb"></script>
+<script src="js/bhut-ui.js?v=ad594cb"></script>
+<script src="js/access.js?v=ad594cb"></script>
+<script src="js/extras.js?v=ad594cb"></script>
+<script src="js/book.js?v=ad594cb"></script>
+<script src="js/home.js?v=ad594cb"></script>
+<script src="js/paramparik.js?v=ad594cb"></script>
+<script src="js/gujarati.js?v=ad594cb"></script>
 <script>
   for (const b of document.querySelectorAll("[data-setlang]")) b.addEventListener("click", () => window.I18N.setLang(b.dataset.setlang));
   window.I18N.applyStatic();

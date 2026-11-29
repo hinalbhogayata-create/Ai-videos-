@@ -825,7 +825,7 @@ main .card:hover { box-shadow: inset 0 0 0 5px #fffdf7, inset 0 0 0 6px #e8cf9c,
 .bk-page .rating { font-size: 11px; }
 .bk-page .ps-list, .bk-page .tb-btns { display: none; }
 /* मुखपृष्ठ */
-.bk-cover .bc-frame { position: absolute; inset: 26px; border: 3px double #b5441b; outline: 1.5px solid #d9a441; outline-offset: -10px; border-radius: 6px; padding: 54px 46px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: radial-gradient(circle at 50% 30%, #fff8e6, #fdf0d6 60%, #f8e3bb); }
+.bk-cover .bc-frame { position: absolute; inset: 34px; border: 3px double #b5441b; outline: 1.5px solid #d9a441; outline-offset: -10px; border-radius: 6px; padding: 54px 46px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: radial-gradient(circle at 50% 30%, #fff8e6, #fdf0d6 60%, #f8e3bb); }
 .bk-cover .bc-inv { font-family: "Tiro Devanagari Hindi", serif; color: #8a1c12; font-size: 18px; }
 .bk-cover .bc-ganesha { width: 130px; height: auto; opacity: .9; }
 .bk-cover .bc-title { font-family: "Tiro Devanagari Hindi", serif; font-size: 34px; color: #6b1410; }
@@ -1475,7 +1475,7 @@ h2 .ts, h3 .ts { color: #b06a1c; margin-right: 2px; }
 
 /* ============ PDF — पारम्परिक ग्रंथ-शैली (हर पृष्ठ पर किनारी, बड़ा व स्पष्ट अक्षर) ============ */
 .bk-page.plain { background: #fffaf0; font-family: "Tiro Devanagari Hindi", "Mukta", serif; font-size: 15.5px; line-height: 1.62; color: #2a160c; }
-.bk-page.plain .bk-frame { inset: 16px; border: 2.5px solid #8a1f10; outline: 1px solid #c9973c; outline-offset: -8px; border-radius: 2px; }
+.bk-page.plain .bk-frame { inset: 34px; border: 2.5px solid #8a1f10; outline: 1px solid #c9973c; outline-offset: -8px; border-radius: 2px; }
 .bk-page.plain .bk-corner { position: absolute; width: 44px; height: 44px; z-index: 2; }
 .bk-page.plain .bk-corner.tl { left: 3px; top: 3px; } .bk-page.plain .bk-corner.tr { right: 3px; top: 3px; }
 .bk-page.plain .bk-corner.bl { left: 3px; bottom: 3px; } .bk-page.plain .bk-corner.br { right: 3px; bottom: 3px; }
@@ -1541,3 +1541,23 @@ h2 .ts, h3 .ts { color: #b06a1c; margin-right: 2px; }
 #report .note { font-size: 14px; }
 #report table { font-size: 15.5px; }
 #report .card { margin-bottom: 18px; }
+/* PDF — गोल प्रगति-चक्र */
+.pdf-ring { display: flex; align-items: center; gap: 18px; }
+.pdf-ring svg circle:nth-child(2) { transition: stroke-dashoffset .35s ease; }
+.pdf-ring-t b { display: block; color: #7a1f0c; font-size: 17px; }
+.pdf-ring-t small { color: #8a6a4a; font-size: 14px; }
+.bk-page.plain .bk-body { padding: 14px 40px 6px; }
+/* सार-सारणी */
+table.saar-t { width: 100%; border-collapse: collapse; }
+table.saar-t th, table.saar-t td { border-bottom: 1px solid #e8cf9f; padding: 7px 8px; vertical-align: top; text-align: left; }
+table.saar-t tbody th { width: 22%; color: #7a1f0c; font-weight: 700; white-space: nowrap; }
+table.saar-t td:last-child { width: 1%; white-space: nowrap; }
+table.saar-t thead th { background: #f6e3c0; color: #6b1410; }
+.bk-page.plain table.saar-t { font-size: 13.5px; }
+.bk-page.plain table.saar-t th, .bk-page.plain table.saar-t td { padding: 5px 6px; }
+/* भूतकाल विचार */
+table.bhut-t td { vertical-align: top; padding: 8px; border-bottom: 1px solid #ecd9ad; }
+table.bhut-t td:first-child { white-space: nowrap; font-weight: 700; color: #7a1f0c; }
+table.bhut-t tr.k0 td { background: #fffaf0; }
+table.bhut-t tr.now td { background: #fff3dc; }
+table.bhut-t .pram { margin-top: 4px !important; font-size: 12.5px; }
