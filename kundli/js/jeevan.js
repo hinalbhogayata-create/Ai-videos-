@@ -222,34 +222,56 @@
     const tone = q >= 1 ? L("शुभ", "good") : q <= -1 ? L("संघर्षपूर्ण", "difficult") : L("मिश्रित", "mixed");
     return past ? L(`${tone} काल रहा होगा — ${res}। मुख्य विषय: ${th}।`, `A ${tone} period — ${res}. Main themes: ${th}.`) : L(`(अभी चल रही) ${tone} — ${res}। विषय: ${th}।`, `(running now) ${tone} — ${res}. Themes: ${th}.`);
   }
+  function childText(r, p) {
+    const q = qual(r, p), en = root.I18N && root.I18N.lang === "en", c = CHILD[p];
+    return q >= 1 ? c[0][en ? 1 : 0] : q <= -1 ? c[1][en ? 1 : 0] : `${c[0][en ? 1 : 0]}${L("; कुछ समय ", "; at times ")}${c[1][en ? 1 : 0]}`;
+  }
+  // कारण: अन्तर्दशानाथ कहाँ बैठा है, किन भावों का स्वामी है
+  function reason(r, p) {
+    const x = r.planets[p], own = ownH(r, p);
+    return L(`${G(p)} — ${ORD(x.house)} भाव में (${x.dignity.label})${own.length ? `, ${own.map(ORD).join(" व ")} भाव का स्वामी` : ""}`, `${G(p)} — in the ${ORD(x.house)} house (${x.dignity.label})${own.length ? `, lord of the ${own.map(ORD).join(" & ")} house` : ""}`);
+  }
   function pastHtml(r, nowJd) {
     const b = r.chart.jd, Y = J.YEAR_DAYS, tz = r.input.tzOffsetMin, en = root.I18N && root.I18N.lang === "en";
     const fd = (jd) => (H && H.fmtDate ? H.fmtDate(jd, tz) : new Date((jd - 2440587.5) * 864e5).toISOString().slice(0, 10));
+    const yr = (jd) => new Date((jd - 2440587.5) * 864e5 + tz * 60000).getUTCFullYear();
+    const yrs = (a, c) => (yr(a) === yr(c) ? `${yr(a)}` : `${yr(a)}–${yr(c)}`);
     const age = (jd) => Math.max(0, Math.floor((jd - b) / Y));
+    const ages = (a, c) => (age(a) === age(c) ? `${age(a)}` : `${age(a)}–${age(c)}`);
     const items = [];
     const SRC_MD = L("BPHS — दशाफलाध्याय; फलदीपिका अ. 19", "BPHS — dasha-phala; Phaladeepika ch. 19");
+    const SRC_AD = L("BPHS — अन्तर्दशा-फलाध्याय (महादशानाथ से अन्तर्नाथ का भाव-सम्बन्ध); फलदीपिका अ. 20", "BPHS — antardasha results (relation of the sub-lord to the dasha lord); Phaladeepika ch. 20");
+    const SRC_EV = L("BPHS — भावेश-दशा फल (भाव-स्वामी की दशा में उस भाव का फल)", "BPHS — results of house-lord dashas");
+    // प्रमुख प्रसंग (अन्तर्दशा अनुसार)
+    const ev = {};
+    if (H && H.periodRating) for (const x of momentRows(r, nowJd, H.periodRating)) if (x.ad.start < nowJd) ev[x.ad.start] = x;
     for (const md of r.dasha.list) {
       if (md.end < b || md.start > nowJd) continue;
-      const st = Math.max(md.start, b);
-      const child = (Math.min(md.end, nowJd) - b) / Y < 16;
-      items.push({ k: 0, st, en: Math.min(md.end, nowJd), ic: "❖", t: `<b>${G(md.lord)} ${L("महादशा", "Mahadasha")}</b> — ${mdShort(r, md.lord, md.end < nowJd, child)}`, src: child ? L("BPHS — दशाफल व ग्रह-कारकत्व (बाल्यावस्था में कारक-सम्बन्धी फल)", "BPHS — dasha results and planetary significations (childhood)") : SRC_MD, now: md.end >= nowJd });
-    }
-    if (H && H.periodRating) for (const x of momentRows(r, nowJd, H.periodRating)) {
-      if (!x.past) continue;
-      const t = x.good && x.e.g ? x.e.g : x.e.bp || x.e.b;
-      items.push({ k: 1, st: Math.max(x.ad.start, b), en: x.ad.end, ic: x.e.ic, t: `${t[en ? 1 : 0]} ${L("— हुआ होगा", "— likely happened")} <span class="note">(${G(x.md.lord)}–${G(x.ad.lord)})</span>`, src: L("BPHS — भावेश-दशा फल (भाव-स्वामी की दशा में उस भाव का फल)", "BPHS — results of house-lord dashas") });
+      const st = Math.max(md.start, b), en0 = Math.min(md.end, nowJd);
+      const child = (en0 - b) / Y < 16;
+      items.push({ k: 0, st, en: en0, ic: "❖", t: `<b>${L(`वर्ष ${yrs(st, en0)}`, `Years ${yrs(st, en0)}`)} · ${G(md.lord)} ${L("महादशा", "Mahadasha")}</b> — ${mdShort(r, md.lord, md.end < nowJd, child)}`, why: reason(r, md.lord), src: child ? L("BPHS — दशाफल व ग्रह-कारकत्व (बाल्यावस्था में कारक-सम्बन्धी फल)", "BPHS — dasha results and planetary significations (childhood)") : SRC_MD, now: md.end >= nowJd });
+      // अन्तर्दशा-क्रम: हर अवधि के वर्ष में क्या हुआ होगा
+      for (const ad of md.antar) {
+        if (ad.end < b || ad.start > nowJd) continue;
+        const a0 = Math.max(ad.start, b), a1 = Math.min(ad.end, nowJd), run = ad.end >= nowJd;
+        const kid = (a1 - b) / Y < 16;
+        const x = ev[ad.start];
+        const evTxt = x ? (() => { const t = x.good && x.e.g ? x.e.g : x.e.bp || x.e.b; return `<div class="bh-ev"><span class="ts">${x.e.ic}</span> <b>${L("प्रमुख प्रसंग", "Key event")}:</b> ${t[en ? 1 : 0]} ${L("— हुआ होगा", "— likely happened")}</div>`; })() : "";
+        const body = kid ? `${childText(r, ad.lord)}${L("।", ".")}` : antarText(r, md.lord, ad.lord, { past: true });
+        items.push({ k: 1, st: a0, en: a1, ic: "", t: `<b>${L(`वर्ष ${yrs(a0, a1)} में`, `In ${yrs(a0, a1)}`)}</b> <span class="note">(${G(md.lord)}–${G(ad.lord)} ${L("अन्तर्दशा", "antardasha")}${run ? L(", अभी चल रही", ", running now") : ""})</span> — ${body}${evTxt}`, why: reason(r, ad.lord), src: x ? `${SRC_AD}; ${SRC_EV}` : SRC_AD, now: run });
+      }
     }
     const GC = root.Gochar;
     if (GC) {
       const ss = GC.sadeSati(r, b, nowJd + 1);
-      for (const c of ss.cycles) if (c.start < nowJd) items.push({ k: 2, st: c.start, en: Math.min(c.end, nowJd), ic: "♄", t: L(`शनि की साढ़ेसाती${c.end > nowJd ? " (अभी चल रही)" : ""} — मानसिक दबाव, खर्च, स्वास्थ्य/परिवार की परीक्षा और अधिक परिश्रम रहा होगा; अन्त में स्थिरता।`, `Saturn's Sade Sati${c.end > nowJd ? " (running)" : ""} — mental pressure, expenses, tests in health/family and extra effort; stability at the end.`), src: L("फलदीपिका — गोचराध्याय (चन्द्र से 12/1/2 शनि)", "Phaladeepika — transits (Saturn 12/1/2 from the Moon)") });
-      for (const d of ss.dhaiya) if (d.start < nowJd) items.push({ k: 2, st: d.start, en: Math.min(d.end, nowJd), ic: "♄", t: L(`शनि ढैय्या (${d.kind}) — ${/अष्टम|8/.test(d.kind) ? "स्वास्थ्य, अचानक बाधा या चिन्ता" : "घर, माता, सम्पत्ति या मन की अशान्ति"} का समय रहा होगा।`, `Saturn Dhaiya (${d.kind}) — a time of ${/अष्टम|8/.test(d.kind) ? "health issues, sudden obstacles or worry" : "trouble with home, mother, property or peace of mind"}.`), src: L("फलदीपिका — गोचराध्याय (चन्द्र से 4/8 शनि)", "Phaladeepika — transits (Saturn 4/8 from the Moon)") });
+      for (const c of ss.cycles) if (c.start < nowJd) { const e1 = Math.min(c.end, nowJd); items.push({ k: 2, st: c.start, en: e1, ic: "♄", t: `<b>${L(`वर्ष ${yrs(c.start, e1)}`, `Years ${yrs(c.start, e1)}`)}</b> — ` + L(`शनि की साढ़ेसाती${c.end > nowJd ? " (अभी चल रही)" : ""} — मानसिक दबाव, खर्च, स्वास्थ्य/परिवार की परीक्षा और अधिक परिश्रम रहा होगा; अन्त में स्थिरता।`, `Saturn's Sade Sati${c.end > nowJd ? " (running)" : ""} — mental pressure, expenses, tests in health/family and extra effort; stability at the end.`), why: L("गोचर शनि — जन्म-चन्द्र से 12, 1, 2 भाव में", "transit Saturn — 12th, 1st, 2nd from the natal Moon"), src: L("फलदीपिका — गोचराध्याय (चन्द्र से 12/1/2 शनि)", "Phaladeepika — transits (Saturn 12/1/2 from the Moon)") }); }
+      for (const d of ss.dhaiya) if (d.start < nowJd) { const e1 = Math.min(d.end, nowJd); items.push({ k: 2, st: d.start, en: e1, ic: "♄", t: `<b>${L(`वर्ष ${yrs(d.start, e1)}`, `Years ${yrs(d.start, e1)}`)}</b> — ` + L(`शनि ढैय्या (${d.kind}) — ${/अष्टम|8/.test(d.kind) ? "स्वास्थ्य, अचानक बाधा या चिन्ता" : "घर, माता, सम्पत्ति या मन की अशान्ति"} का समय रहा होगा।`, `Saturn Dhaiya (${d.kind}) — a time of ${/अष्टम|8/.test(d.kind) ? "health issues, sudden obstacles or worry" : "trouble with home, mother, property or peace of mind"}.`), why: L("गोचर शनि — जन्म-चन्द्र से 4 या 8 भाव में", "transit Saturn — 4th or 8th from the natal Moon"), src: L("फलदीपिका — गोचराध्याय (चन्द्र से 4/8 शनि)", "Phaladeepika — transits (Saturn 4/8 from the Moon)") }); }
     }
     items.sort((a, c) => a.st - c.st || a.k - c.k);
-    const rows = items.map((x) => `<tr class="k${x.k}${x.now ? " now" : ""}"><td>${age(x.st) === age(x.en) ? age(x.st) : `${age(x.st)}–${age(x.en)}`}</td><td class="hide-sm">${fd(x.st)} – ${fd(x.en)}</td><td><span class="ts">${x.ic}</span> ${x.t}<div class="pram"><span class="pram-l">${L("प्रमाण", "Source")}:</span> ${x.src}</div></td></tr>`).join("");
-    return `<section class="card bhut-card"><h2>◷ ${L("भूतकाल — क्या-क्या हो चुका होगा", "The past — what has probably happened")}</h2>
-      <p class="note">${L("जन्म से आज तक का क्रमवार निचोड़ — बीती महादशाएँ, उनमें घटे प्रमुख प्रसंग और शनि की साढ़ेसाती/ढैय्या। बीती बातें मिलें तो जन्म-समय व आगे का फलादेश दोनों पर विश्वास पक्का होता है।", "A chronological digest from birth to today — completed mahadashas, the main events in them and Saturn's Sade Sati/Dhaiya. When the past matches, both the birth time and the forecast can be trusted.")}</p>
-      <div class="scroll"><table class="bhut-t"><thead><tr><th>${L("आयु", "Age")}</th><th class="hide-sm">${L("अवधि", "Period")}</th><th>${L("क्या हुआ होगा", "What probably happened")}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    const rows = items.map((x) => `<tr class="k${x.k}${x.now ? " now" : ""}"><td class="bh-y">${yrs(x.st, x.en)}<small>${L("आयु", "age")} ${ages(x.st, x.en)}</small></td><td class="hide-sm">${fd(x.st)} – ${fd(x.en)}</td><td>${x.ic ? `<span class="ts">${x.ic}</span> ` : ""}${x.t}<div class="pram"><span class="pram-l">${L("कारण", "Reason")}:</span> ${x.why}</div><div class="pram"><span class="pram-l">${L("प्रमाण", "Source")}:</span> ${x.src}</div></td></tr>`).join("");
+    return `<section class="card bhut-card"><h2>◷ ${L("भूतकाल — वर्ष-वार क्या-क्या हुआ होगा", "The past — year by year, what has probably happened")}</h2>
+      <p class="note">${L("जन्म से आज तक का वर्ष-वार क्रम — हर महादशा, उसकी प्रत्येक अन्तर्दशा के वर्ष, उनमें घटे प्रमुख प्रसंग और शनि की साढ़ेसाती/ढैय्या; हर पंक्ति के साथ ज्योतिषीय कारण व ग्रन्थ-प्रमाण। बीती बातें मिलें तो जन्म-समय व आगे का फलादेश दोनों पर विश्वास पक्का होता है।", "A year-by-year sequence from birth to today — each mahadasha, the years of each antardasha, the main events in them and Saturn's Sade Sati/Dhaiya; each row has its astrological reason and textual source. When the past matches, both the birth time and the forecast can be trusted.")}</p>
+      <div class="scroll"><table class="bhut-t"><thead><tr><th>${L("वर्ष / आयु", "Year / age")}</th><th class="hide-sm">${L("अवधि", "Period")}</th><th>${L("इस वर्ष में क्या हुआ होगा", "What probably happened in these years")}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   }
 
   root.Jeevan = { init, dashaText, antarText, sadeText, rupHtml, moments, pastHtml };

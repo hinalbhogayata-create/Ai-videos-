@@ -1561,3 +1561,53 @@ table.bhut-t td:first-child { white-space: nowrap; font-weight: 700; color: #7a1
 table.bhut-t tr.k0 td { background: #fffaf0; }
 table.bhut-t tr.now td { background: #fff3dc; }
 table.bhut-t .pram { margin-top: 4px !important; font-size: 12.5px; }
+/* ===== पारम्परिक रेखा-चिह्न ===== */
+svg.ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; color: #9a4a12; }
+.sh-link svg.ic { width: 18px; height: 18px; color: #b0581a; }
+.sh-link.on svg.ic, .sh-link:hover svg.ic { color: #7a1f0c; }
+.btn-main svg.ic, button.primary svg.ic { color: #ffe9b0; }
+.btn-out svg.ic { color: inherit; }
+.card h2 svg.ic, .card h2 .ts svg.ic { width: 1.05em; height: 1.05em; color: #b0581a; margin-right: 4px; }
+.svc-ic svg.ic { width: 30px; height: 30px; color: #8a1f10; }
+.home-fab svg.ic { width: 26px; height: 26px; color: #ffe9b0; }
+legend svg.ic { color: #8a1f10; }
+.tbtn svg.ic { width: 16px; height: 16px; color: inherit; }
+.disclaimer svg.ic { color: #b3261e; }
+.ts svg.ic { width: 1em; height: 1em; vertical-align: -0.15em; }
+.rtabs svg.ic { width: 18px; height: 18px; margin-right: 4px; }
+/* ===== उपकरण — फ़ोल्डर-शैली; जन्म कुंडली मुख्य फ़ोल्डर ===== */
+.services { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 12px; padding-top: 12px; }
+.tab.svc { position: relative; border-radius: 4px 16px 16px 16px; background: #fbf1dc; border: 1.5px solid #d9b56c; box-shadow: 0 4px 12px rgba(94, 15, 11, .07); overflow: visible; }
+.tab.svc::before { content: ""; position: absolute; left: -1.5px; top: -12px; width: 44%; height: 12px; background: inherit; border: 1.5px solid #d9b56c; border-bottom: 0; border-radius: 10px 14px 0 0; }
+.tab.svc:first-child { grid-column: 1 / -1; min-height: 92px; padding: 18px 22px; background: linear-gradient(135deg, #fff8e8, #f6e2b8); border-color: #c9973c; }
+.tab.svc:first-child::before { width: 26%; background: #fff8e8; border-color: #c9973c; }
+.tab.svc:first-child .svc-t { font-size: 26px; }
+.tab.svc:first-child .svc-s { font-size: 15px; }
+.tab.svc:first-child .svc-ic { width: 60px; height: 60px; }
+.tab.svc:first-child .svc-ic svg.ic { width: 36px; height: 36px; }
+.svc-main { position: absolute; right: 16px; top: 12px; font-size: 12.5px; letter-spacing: 1px; color: #fff; background: #8a1f10; padding: 2px 10px; border-radius: 999px; }
+.tab.svc.active, .tab.svc:first-child.active { background: linear-gradient(160deg, #6b1410, #8a1c12 60%, #a8441a); border-color: #c9973c; }
+.tab.svc.active::before { background: #6b1410; border-color: #c9973c; }
+.tab.svc.active .svc-ic svg.ic { color: #8a1f10; }
+.tab.svc .svc-ic { background: radial-gradient(circle at 35% 30%, #fffaf0, #f3dca6); }
+@media (max-width: 900px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.about-wrap { margin: 18px 0; }
+.ts.tsi svg.ic { color: #a3561a; }
+/* भूतकाल — वर्ष-वार */
+.bhut-t td.bh-y { white-space: nowrap; font-weight: 700; color: #7a1f0c; }
+.bhut-t td.bh-y small { display: block; font-weight: 400; color: #8a6a4a; font-size: .82em; }
+.bhut-t tr.k0 td { background: #f8ecd2; }
+.bhut-t tr.k1 td:last-child { padding-left: 18px; }
+.bhut-t .bh-ev { margin-top: 4px; color: #5e0f0b; }
+.bhut-dl { text-align: center; margin: 18px 0 8px; }
+/* फ़ोल्डर-शैली — अन्तिम रूप (सब उपकरणों के रंग, 4 स्तम्भ) */
+.tab.svc[data-view="muhurtaView"] { --sc1: #8a4b0f; --sc2: #d08a2c; --scl: #fdf4e6; }
+.tab.svc[data-view="bhutView"] { --sc1: #5b2a86; --sc2: #9a6cc8; --scl: #f5effb; }
+.services { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.tab.svc { border-top: 0 !important; border: 1.5px solid color-mix(in srgb, var(--sc2) 55%, #fff) !important; border-radius: 4px 16px 16px 16px !important; }
+.tab.svc::before { background: var(--scl); border-color: color-mix(in srgb, var(--sc2) 55%, #fff); }
+.tab.svc.active::before { background: var(--sc1); border-color: var(--sc1); }
+.tab.svc .svc-ic svg.ic { color: var(--sc1); }
+.tab.svc:first-child { grid-column: 1 / -1; }
+.tab.svc:first-child::before { width: 24%; }
+@media (max-width: 900px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }

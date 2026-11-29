@@ -13,6 +13,8 @@
     const born = `${String(d.day).padStart(2, "0")}-${String(d.month).padStart(2, "0")}-${d.year}, ${String(d.hour).padStart(2, "0")}:${String(d.minute).padStart(2, "0")}`;
     $("bhutReport").innerHTML = `<section class="card person-card"><div class="person"><div class="pk">${tt("भूतकाल विचार", "Past events")}</div><h2>${esc(d.name)}</h2>
       <p>${d.gender === "F" ? tt("स्त्री", "Female") : tt("पुरुष", "Male")} · ${tt("जन्म", "Born")}: ${born} · ${esc(d.place || "")} · ${tt("लग्न", "Lagna")} ${J.RASHI[r.lagnaSign]} · ${tt("राशि", "Moon sign")} ${J.RASHI[r.moonSign]} · ${tt("नक्षत्र", "Nakshatra")} ${r.moonNk.name}</p></div></section>` + window.Jeevan.pastHtml(r, nowJd);
+    $("bhutReport").insertAdjacentHTML("beforeend", `<div class="bhut-dl no-print"><button type="button" class="primary pdf-dl" id="bhutPdf">${window.Icon ? window.Icon("download") : ""} ${tt("भूतकाल PDF डाउनलोड", "Download past-events PDF")}</button></div>`);
+    $("bhutPdf").onclick = () => window.KundliBook && window.KundliBook.download("brief", { rep: $("bhutReport"), title: tt("भूतकाल विचार", "Past events"), suffix: tt("भूतकाल", "Past") });
     $("bhutReport").hidden = false;
     $("bhutReport").scrollIntoView({ behavior: "smooth", block: "start" });
   }
