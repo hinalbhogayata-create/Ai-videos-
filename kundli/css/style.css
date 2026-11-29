@@ -1644,3 +1644,11 @@ html body .bk-page.hand.hand .note, html body .bk-page.hand.hand .pram, html bod
 html body .bk-page.hand.hand table { font-size: 16px !important; }
 html body .bk-page.hand.hand p, html body .bk-page.hand.hand li, html body .bk-page.hand.hand td { font-size: inherit; }
 html body .bk-page.hand.hand .bk-head, html body .bk-page.hand.hand .bk-foot { font-size: 15px !important; }
+/* ग्रंथ-2 तालिकाएँ */
+.g2t { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.g2t th, .g2t td { border: 1px solid #ead3a6; padding: 5px 8px; vertical-align: top; text-align: left; }
+.g2t th { background: #fbf1dc; color: #7a1f0c; }
+.g2t tr.now td { background: #fff3d6; font-weight: 600; }
+.g2t tr.past td { color: #6b5a48; }
+.g2-cat tr.st-n td:nth-child(n+2) { color: #8a7a6a; }
+.g2-cat tr.st-u b { color: #1f6b33; }
