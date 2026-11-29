@@ -172,18 +172,18 @@
     const cover = newPage(st, info, { cls: "bk-cover", raw: `<div class="bc-frame">${coverSrc ? coverSrc.innerHTML : ""}</div>` });
     pages.push(cover);
     // अनुक्रमणिका (पृष्ठ संख्या बाद में भरेंगे)
-    const toc = newPage(st, info, { cls: "bk-tocpage" });
+    const toc = newPage(st, info, { cls: "bk-tocpage plain" });
     pages.push(toc);
     const chapters = chaptersFor(rep, mode);
     const tocRows = [];
     const ctx = {
       page: null, chain: [], live: [], livePage: null, placed: false,
       chapTitle: "",
-      next() { cleanupEmpty(this.page); this.page = newPage(st, info); this.page.querySelector(".bk-chap").textContent = this.chapTitle; pages.push(this.page); this.placed = false; },
+      next() { cleanupEmpty(this.page); this.page = newPage(st, info, { cls: "plain" }); this.page.querySelector(".bk-chap").textContent = this.chapTitle; pages.push(this.page); this.placed = false; },
     };
     chapters.forEach((ch, ci) => {
       ctx.chapTitle = ch.title;
-      const needNew = !ctx.page || mode !== "brief" || bodyOf(ctx.page).scrollHeight > bodyOf(ctx.page).clientHeight * 0.62;
+      const needNew = true; // हर अध्याय नए पृष्ठ से (पुस्तक-परम्परा)
       if (needNew) ctx.next();
       const h = document.createElement("div");
       h.className = "bk-chh";
@@ -458,7 +458,8 @@
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const name = ((rep.querySelector(".person h2") || {}).textContent || "").trim();
     infoRef = { name }; modeRef = mode; pdfCache = null;
-    pagesRef = buildPlain(rep, mode, infoRef);
+    pagesRef = build(rep, mode, infoRef);
+    if (window.Paramparik) pagesRef.forEach((pg) => window.Paramparik.apply(pg));
     viewer = box;
     await downloadPdf();
     busy = false;
