@@ -73,13 +73,18 @@
   // ---------- पृष्ठ बनाना ----------
   function newPage(st, info, opt = {}) {
     const p = document.createElement("div");
-    p.className = "bk-page hand" + (opt.cls ? " " + opt.cls : "");
+    // मुखपृष्ठ — पहले जैसा (हस्तलिखित शैली); बाकी सब पृष्ठ रंगीन, हर अध्याय का अपना रंग
+    const cover = /\bbk-cover\b/.test(opt.cls || "");
+    p.className = "bk-page " + (cover ? "hand" : "clr") + (opt.cls ? " " + opt.cls : "");
+    if (!cover) p.dataset.ck = opt.ck || "sum";
     const corners = /\bplain\b/.test(opt.cls || "") ? ["tl", "tr", "bl", "br"].map((k) => `<img class="bk-corner ${k}" src="img/corner-${k}.svg" alt="">`).join("") : "";
     p.innerHTML = opt.raw ? opt.raw : `<div class="bk-frame">${corners}<div class="bk-head"><span class="bk-hl"><img src="img/favicon.png" alt="">${tt("नियति ज्योतिष कार्यालय", "Niyati Jyotish Karyalaya")}</span><span>${esc(info.name)} — ${esc(info.title || tt("जन्म कुंडली", "Janma Kundli"))}</span></div><div class="bk-body"></div><div class="bk-foot"><span class="bk-chap"></span><span class="bk-no"></span><span>NIYATI JYOTISH KARYALAYA</span></div></div>`;
-    // पुराना हाथ-बना कागज़
-    const paper = document.createElement("img");
-    paper.className = "bk-paper"; paper.src = "img/paper.jpg"; paper.alt = "";
-    p.insertBefore(paper, p.firstChild);
+    // पुराना हाथ-बना कागज़ (केवल मुखपृष्ठ)
+    if (cover) {
+      const paper = document.createElement("img");
+      paper.className = "bk-paper"; paper.src = "img/paper.jpg"; paper.alt = "";
+      p.insertBefore(paper, p.firstChild);
+    }
     st.appendChild(p);
     return p;
   }
@@ -87,7 +92,7 @@
   function handJitter(pages) {
     let seed = 11;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; };
-    for (const pg of pages) for (const el of pg.querySelectorAll(".bk-body p, .bk-body li, .bk-body h2, .bk-body h3, .bk-body h4, .bk-body .bk-sum, .bk-body .pram, .bk-body td > b, .bk-body .note")) {
+    for (const pg of pages.filter((x) => x.classList.contains("hand"))) for (const el of pg.querySelectorAll(".bk-body p, .bk-body li, .bk-body h2, .bk-body h3, .bk-body h4, .bk-body .bk-sum, .bk-body .pram, .bk-body td > b, .bk-body .note")) {
       if (el.closest("svg, .chartbox, .dial")) continue;
       el.style.transform = `rotate(${(rnd() * 0.5).toFixed(2)}deg) translateX(${(rnd() * 2.4).toFixed(1)}px)`;
       el.style.transformOrigin = "left center";
@@ -200,17 +205,17 @@
     const cover = newPage(st, info, { cls: "bk-cover", raw: `<div class="bc-frame">${coverSrc ? coverSrc.innerHTML : ""}</div>` });
     pages.push(cover);
     // अनुक्रमणिका (पृष्ठ संख्या बाद में भरेंगे)
-    const toc = newPage(st, info, { cls: "bk-tocpage plain" });
+    const toc = newPage(st, info, { cls: "bk-tocpage plain", ck: "toc" });
     pages.push(toc);
     const chapters = chaptersFor(rep, mode);
     const tocRows = [];
     const ctx = {
       page: null, chain: [], live: [], livePage: null, placed: false,
-      chapTitle: "",
-      next() { cleanupEmpty(this.page); this.page = newPage(st, info, { cls: "plain" }); this.page.querySelector(".bk-chap").textContent = this.chapTitle; pages.push(this.page); this.placed = false; },
+      chapTitle: "", ck: "sum",
+      next() { cleanupEmpty(this.page); this.page = newPage(st, info, { cls: "plain", ck: this.ck }); this.page.querySelector(".bk-chap").textContent = this.chapTitle; pages.push(this.page); this.placed = false; },
     };
     chapters.forEach((ch, ci) => {
-      ctx.chapTitle = ch.title;
+      ctx.chapTitle = ch.title; ctx.ck = ch.k;
       const needNew = true; // हर अध्याय नए पृष्ठ से (पुस्तक-परम्परा)
       if (needNew) ctx.next();
       const h = document.createElement("div");
@@ -396,7 +401,7 @@
       clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
       // SVG के भीतर पाठ के लिए फ़ॉन्ट शैली
       const st = document.createElementNS("http://www.w3.org/2000/svg", "style");
-      st.textContent = (clone.querySelector("text") ? await handFontCss() : "") + "text{font-family:'Kalam','Farsan','Mukta','Noto Sans Devanagari',cursive !important}" + (svg.closest(".bk-page.hand") ? "text{font-weight:700 !important}" : "");
+      st.textContent = svg.closest(".bk-page.hand") ? (clone.querySelector("text") ? await handFontCss() : "") + "text{font-family:'Kalam','Farsan','Mukta','Noto Sans Devanagari',cursive !important}text{font-weight:700 !important}" : "text{font-family:'Mukta','Noto Sans Devanagari','Kohinoor Devanagari',sans-serif}";
       clone.insertBefore(st, clone.firstChild);
       // हाथ से खींची रेखाएँ: हल्की लहर (feTurbulence) व स्याही-रंग
       const hand = svg.closest(".bk-page.hand");
@@ -541,7 +546,7 @@
     const pages = [];
     const ctx = {
       page: null, chain: [], live: [], livePage: null, placed: false, chapTitle: info.title || "",
-      next() { cleanupEmpty(this.page); this.page = newPage(st, info, { cls: "plain" }); this.page.querySelector(".bk-chap").textContent = this.chapTitle; pages.push(this.page); this.placed = false; },
+      next() { cleanupEmpty(this.page); this.page = newPage(st, info, { cls: "plain", ck: "bhut" }); this.page.querySelector(".bk-chap").textContent = this.chapTitle; pages.push(this.page); this.placed = false; },
     };
     ctx.next();
     for (const s of rep.children) {
