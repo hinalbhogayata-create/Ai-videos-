@@ -87,62 +87,50 @@
   const ownedHouses = (r, p) => r.houses.filter((h) => h.lord === p).map((h) => h.h);
   const HOUSE = () => tt("भाव", "house");
 
-  // ---------------- उत्तर भारतीय चार्ट (केसरिया, घुमावदार ओगी-रेखाएँ, गणेश व मण्डल) ----------------
-  // निर्देशांक मूल डिज़ाइन-चित्र (1075×850) के अनुसार; चार्ट-आयत (82,114)–(980,752)
-  const FX = 82, FY = 114, FW = 898, FH = 638;
+  // ---------------- उत्तर भारतीय चार्ट — पारम्परिक रूप: सीधी विकर्ण रेखाएँ व मध्य-चतुर्भुज, दोहरी किनारी ----------------
+  const FX = 24, FY = 24, FW = 952, FH = 752;
   const nx = (x) => FX + x * FW, ny = (y) => FY + y * FH;
-  // एक चतुर्थांश (ऊपर-बायाँ) का वक्र: मध्य-ऊपर → विकर्ण-बिन्दु → मध्य-बायाँ, शेष तीन दर्पण-प्रतिबिम्ब
-  const QCURVE = [[0.5, 0], [0.5, 0.09], [0.33, 0.14], [0.25, 0.25], [0.15, 0.33], [0.07, 0.5], [0, 0.5]];
-  function curvePath(fx, fy) {
-    const pt = ([x, y]) => `${nx(fx ? 1 - x : x).toFixed(1)} ${ny(fy ? 1 - y : y).toFixed(1)}`;
-    const c = QCURVE;
-    return `M${pt(c[0])}C${pt(c[1])} ${pt(c[2])} ${pt(c[3])}C${pt(c[4])} ${pt(c[5])} ${pt(c[6])}`;
-  }
-  // भावों के लेबल-केन्द्र, राशि-अंक की जगह और ग्रह-सूची का प्रकार
+  // भावों के ग्रह-केन्द्र व राशि-अंक की जगह (इकाई वर्ग में)
   const HOUSE_POS = {
-    1: [0.5, 0.36], 2: [0.25, 0.085], 3: [0.085, 0.27], 4: [0.25, 0.5], 5: [0.085, 0.73], 6: [0.25, 0.915],
-    7: [0.5, 0.73], 8: [0.75, 0.915], 9: [0.915, 0.73], 10: [0.75, 0.5], 11: [0.915, 0.27], 12: [0.75, 0.085],
+    1: [0.5, 0.235], 2: [0.25, 0.085], 3: [0.088, 0.25], 4: [0.25, 0.5], 5: [0.088, 0.75], 6: [0.25, 0.915],
+    7: [0.5, 0.765], 8: [0.75, 0.915], 9: [0.912, 0.75], 10: [0.75, 0.5], 11: [0.912, 0.25], 12: [0.75, 0.085],
   };
   const SIGN_POS = {
-    1: [0.5, 0.455], 2: [0.25, 0.195], 3: [0.19, 0.25], 4: [0.425, 0.5], 5: [0.19, 0.75], 6: [0.25, 0.805],
-    7: [0.5, 0.56], 8: [0.75, 0.805], 9: [0.81, 0.75], 10: [0.575, 0.5], 11: [0.81, 0.25], 12: [0.75, 0.195],
+    1: [0.5, 0.445], 2: [0.25, 0.2], 3: [0.205, 0.25], 4: [0.445, 0.5], 5: [0.205, 0.75], 6: [0.25, 0.8],
+    7: [0.5, 0.555], 8: [0.75, 0.8], 9: [0.795, 0.75], 10: [0.555, 0.5], 11: [0.795, 0.25], 12: [0.75, 0.2],
   };
   let chartSeq = 0;
   function northChart(title, lagnaSign, houseOf, labelOf) {
-    const id = "k" + (++chartSeq);
+    ++chartSeq;
     const groups = {};
     for (const p of A.PLANETS) { const hh = houseOf(p); (groups[hh] = groups[hh] || []).push(labelOf(p)); }
-    const STROKE = "#e5721f", FILL = "#fdc477";
-    const house1 = `M${nx(0.5)} ${ny(0)}C${nx(0.5)} ${ny(0.09)} ${nx(0.33)} ${ny(0.14)} ${nx(0.25)} ${ny(0.25)}L${nx(0.5)} ${ny(0.5)}L${nx(0.75)} ${ny(0.25)}C${nx(0.67)} ${ny(0.14)} ${nx(0.5)} ${ny(0.09)} ${nx(0.5)} ${ny(0)}Z`;
-    let svg = `<svg class="kchart" viewBox="30 40 1015 775" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(title)}">`;
-    svg += `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fecb82"/><stop offset="1" stop-color="#fcbf72"/></linearGradient></defs>`;
-    svg += `<image href="img/mandala-tl.png" x="0" y="0" width="420" height="409" opacity=".95"/>`;
-    svg += `<image href="img/mandala-br.png" x="660" y="420" width="412" height="413" opacity=".95"/>`;
-    svg += `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#${id}g)"/>`;
-    svg += `<path d="${house1}" fill="#ffd89e" opacity=".55"/>`;
-    svg += `<image href="img/ganesha.png" x="${nx(0.5) - 52}" y="${ny(0.075)}" width="104" height="116" opacity=".72"/>`;
-    svg += `<g fill="none" stroke="${STROKE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">`;
+    const INK = "#7a1f0c";
+    let svg = `<svg class="kchart" viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(title)}">`;
+    svg += `<rect x="6" y="6" width="988" height="788" fill="#fffaf0" stroke="${INK}" stroke-width="3"/>`;
+    svg += `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="#fff6e4"/>`;
+    // प्रथम भाव (लग्न) हल्का केसरिया
+    svg += `<polygon points="${nx(0.5)},${ny(0)} ${nx(0.75)},${ny(0.25)} ${nx(0.5)},${ny(0.5)} ${nx(0.25)},${ny(0.25)}" fill="#fbe2bd"/>`;
+    svg += `<g fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round">`;
+    svg += `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" stroke-width="5"/>`;
     svg += `<path d="M${nx(0)} ${ny(0)}L${nx(1)} ${ny(1)}M${nx(1)} ${ny(0)}L${nx(0)} ${ny(1)}"/>`;
-    svg += [[0, 0], [1, 0], [0, 1], [1, 1]].map(([fx, fy]) => `<path d="${curvePath(fx, fy)}"/>`).join("");
-    svg += `<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" stroke-width="7"/></g>`;
+    svg += `<path d="M${nx(0.5)} ${ny(0)}L${nx(1)} ${ny(0.5)}L${nx(0.5)} ${ny(1)}L${nx(0)} ${ny(0.5)}Z"/></g>`;
     for (let k = 1; k <= 12; k++) {
       const sign = (lagnaSign + k - 1) % 12;
       const [sx, sy] = SIGN_POS[k];
-      svg += `<text x="${nx(sx)}" y="${ny(sy) + 11}" text-anchor="middle" font-size="31" font-weight="700" fill="#a3260f">${sign + 1}</text>`;
-      const side = [3, 5, 9, 11].includes(k), flat = [2, 6, 8, 12].includes(k);
+      svg += `<text x="${nx(sx)}" y="${ny(sy) + 9}" text-anchor="middle" font-size="27" font-weight="700" fill="#b0581a">${sign + 1}</text>`;
+      const side = [3, 5, 9, 11].includes(k), tri = [2, 6, 8, 12].includes(k);
       let items = groups[k] || [];
-      if (items.length > (side ? 1 : flat ? 2 : 4) || (side && items.some((o) => o.t.length > 7))) items = items.map((o) => ({ ...o, t: o.t.replace(/ \d+°/, "") }));
-      const fs = items.length > 4 ? 32 : items.length > 2 ? 36 : 40;
-      const lh = fs + 5;
-      const cols = flat && items.length > 2 ? 2 : (k === 1 || k === 4 || k === 7 || k === 10) && items.length > 4 ? 2 : 1;
+      if (items.length > (side ? 1 : tri ? 2 : 4) || (side && items.some((o) => o.t.length > 7))) items = items.map((o) => ({ ...o, t: o.t.replace(/ \d+°/, "") }));
+      const fs = items.length > 4 ? 30 : items.length > 2 ? 34 : 38;
+      const lh = fs + 4;
+      const cols = tri && items.length > 2 ? 2 : (k === 1 || k === 4 || k === 7 || k === 10) && items.length > 4 ? 2 : 1;
       const rows = Math.ceil(items.length / cols);
-      let [cx, cy] = HOUSE_POS[k];
-      let ox = nx(cx), oy = ny(cy);
-      if (k === 1) oy = ny(0.355) - ((rows - 1) * lh) / 2 + (rows > 2 ? lh * 0.6 : 0);
+      const [cx, cy] = HOUSE_POS[k];
+      const ox = nx(cx), oy = ny(cy);
       items.forEach((txt, i) => {
         const col = i % cols, row = Math.floor(i / cols);
-        const x = ox + (cols === 2 ? (col === 0 ? -68 : 68) : 0);
-        const y = (k === 1 ? oy : oy - ((rows - 1) * lh) / 2) + row * lh + fs / 3;
+        const x = ox + (cols === 2 ? (col === 0 ? -64 : 64) : 0);
+        const y = oy - ((rows - 1) * lh) / 2 + row * lh + fs / 3;
         svg += `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${txt.color}">${esc(txt.t)}</text>`;
       });
     }
@@ -566,7 +554,7 @@
       ${northChart(tt("लग्न कुंडली (D1)", "Lagna chart (D1)"), r.lagnaSign, (p) => P[p].house, (p) => planetLabel(r, p, true), true)}
       ${northChart(tt("चन्द्र कुंडली", "Chandra chart"), r.moonSign, (p) => J.houseFrom(r.moonSign, P[p].sign), (p) => planetLabel(r, p, false), true)}
       ${northChart(tt("नवांश कुंडली (D9)", "Navamsa chart (D9)"), r.ascNav, (p) => J.houseFrom(r.ascNav, P[p].navamsa), (p) => ({ t: J.GRAHA_SHORT[p] + (P[p].vargottama ? "*" : ""), color: "#4a1606" }), true)}
-      </div><p class="note">${tt("अंक = राशि (1 मेष … 12 मीन)। (व) वक्री, (अ) अस्त, ↑ उच्च, ↓ नीच, * वर्गोत्तम। ऊपर का मध्य कोष्ठ (गणेश जी वाला) प्रथम भाव (लग्न) है; भाव वामावर्त (anticlockwise) चलते हैं।", "Numbers = signs (1 Aries … 12 Pisces). (R) retrograde, (C) combust, ↑ exalted, ↓ debilitated, * vargottama. The top centre box (with Shri Ganesha) is the 1st house (Lagna); houses run anticlockwise.")}</p></section>`;
+      </div><p class="note">${tt("अंक = राशि (1 मेष … 12 मीन)। (व) वक्री, (अ) अस्त, ↑ उच्च, ↓ नीच, * वर्गोत्तम। ऊपर का मध्य कोष्ठ (हल्का केसरिया) प्रथम भाव (लग्न) है; भाव वामावर्त (anticlockwise) चलते हैं।", "Numbers = signs (1 Aries … 12 Pisces). (R) retrograde, (C) combust, ↑ exalted, ↓ debilitated, * vargottama. The top centre box (light saffron) is the 1st house (Lagna); houses run anticlockwise.")}</p></section>`;
 
     TB.chart += `<section class="card"><h2>${tt("ग्रह स्पष्ट", "Planetary positions")}</h2><div class="scroll"><table><thead><tr><th>${tt("ग्रह", "Planet")}</th><th>${tt("राशि", "Sign")}</th><th>${tt("अंश", "Degree")}</th><th>${tt("नक्षत्र (चरण)", "Nakshatra (pada)")}</th><th class="hide-sm">${tt("नक्षत्र स्वामी", "Nak. lord")}</th><th>${tt("भाव", "House")}</th><th>${tt("स्थिति", "Dignity")}</th><th>${tt("बल", "Strength")}</th></tr></thead><tbody>
       <tr><td><b>${tt("लग्न", "Lagna")}</b></td><td>${J.RASHI[r.lagnaSign]}</td><td>${J.dms(r.chart.ascendant.deg)}</td><td>${r.ascNk.name} (${r.ascNk.pada})</td><td class="hide-sm">${G[r.ascNk.lord]}</td><td>1</td><td></td><td></td></tr>
