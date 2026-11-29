@@ -74,7 +74,8 @@
   function newPage(st, info, opt = {}) {
     const p = document.createElement("div");
     p.className = "bk-page" + (opt.cls ? " " + opt.cls : "");
-    p.innerHTML = opt.raw ? opt.raw : `<div class="bk-frame"><div class="bk-head"><span class="bk-hl"><img src="img/favicon.png" alt="">${tt("नियति ज्योतिष कार्यालय", "Niyati Jyotish Karyalaya")}</span><span>${esc(info.name)} — ${tt("जन्म कुंडली", "Janma Kundli")}</span></div><div class="bk-body"></div><div class="bk-foot"><span class="bk-chap"></span><span class="bk-no"></span><span>NIYATI JYOTISH KARYALAYA</span></div></div>`;
+    const corners = /\bplain\b/.test(opt.cls || "") ? ["tl", "tr", "bl", "br"].map((k) => `<img class="bk-corner ${k}" src="img/corner-${k}.svg" alt="">`).join("") : "";
+    p.innerHTML = opt.raw ? opt.raw : `<div class="bk-frame">${corners}<div class="bk-head"><span class="bk-hl"><img src="img/favicon.png" alt="">${tt("नियति ज्योतिष कार्यालय", "Niyati Jyotish Karyalaya")}</span><span>${esc(info.name)} — ${tt("जन्म कुंडली", "Janma Kundli")}</span></div><div class="bk-body"></div><div class="bk-foot"><span class="bk-chap"></span><span class="bk-no"></span><span>NIYATI JYOTISH KARYALAYA</span></div></div>`;
     st.appendChild(p);
     return p;
   }
@@ -367,10 +368,17 @@
   // फ़ाइल-नाम = जिस नाम से कुंडली बनी, जैसे “राहुल शर्मा - जन्म कुंडली.pdf”
   function pdfName() {
     const nm = String((infoRef && infoRef.name) || "").replace(/[\\/:*?"<>|#%{}~&]+/g, " ").replace(/\s+/g, " ").trim() || tt("जातक", "Jatak");
-    const kind = modeRef === "brief" ? tt("जन्म कुंडली", "Janma Kundli") : tt("सम्पूर्ण कुंडली", "Complete Kundli");
-    return `${nm.slice(0, 80)} - ${kind}.pdf`;
+    // फ़ाइल-नाम = जातक का नाम (सम्पूर्ण पुस्तक में “सम्पूर्ण” जुड़ता है)
+    return `${nm.slice(0, 80)}${modeRef === "brief" ? "" : tt(" सम्पूर्ण", " Complete")}.pdf`;
   }
   let pdfCache = null; // { key, blob, fname }
+  let saveHandle = null, savedWhere = ""; // कंप्यूटर पर “सहेजें” खिड़की से चुनी गई फ़ाइल
+  async function writeOut(blob, fname) {
+    if (saveHandle) {
+      try { const w = await saveHandle.createWritable(); await w.write(blob); await w.close(); savedWhere = "picker"; return; } catch (e) { /* फिर सामान्य डाउनलोड */ }
+    }
+    saveBlob(blob, fname); savedWhere = "downloads";
+  }
   function saveBlob(blob, fname) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -383,12 +391,17 @@
     const { blob, fname } = pdfCache;
     const file = new File([blob], fname, { type: "application/pdf" });
     const share = canShareFile(file);
-    show(`✅ ${tt(`PDF तैयार — <b>${esc(fname)}</b> (${(blob.size / 1048576).toFixed(1)} MB)`, `PDF ready — <b>${esc(fname)}</b> (${(blob.size / 1048576).toFixed(1)} MB)`)}
-      <div class="bkv-msg-acts"><button type="button" class="primary bkv-again">⬇️ ${tt("फिर से डाउनलोड", "Download again")}</button>${share ? ` <button type="button" class="ghost bkv-share">📤 ${tt("शेयर करें (WhatsApp आदि)", "Share (WhatsApp etc.)")}</button>` : ""} <button type="button" class="ghost bkv-okx">✕</button></div>
-      <small>${tt("फ़ोन पर: Downloads / “फ़ाइलें” ऐप में देखें।", "On a phone: look in Downloads / the Files app.")}</small>`);
+    const mob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const where = savedWhere === "picker" ? tt("आपके चुने हुए फ़ोल्डर में सहेजी गई।", "Saved in the folder you chose.")
+      : ios ? tt("iPhone पर: “फ़ाइलें (Files)” ऐप → “डाउनलोड्स (Downloads)” में मिलेगी। तुरन्त देखने/सहेजने हेतु नीचे का बटन दबाएँ।", "On iPhone: Files app → Downloads. To view/save right away, use the button below.")
+      : mob ? tt("फ़ोन के “Downloads / डाउनलोड” फ़ोल्डर में सहेजी गई (ऊपर सूचना-पट्टी में भी दिखेगी)।", "Saved in the phone's Downloads folder (also shown in the notification bar).")
+      : tt("कंप्यूटर के “Downloads / डाउनलोड” फ़ोल्डर में सहेजी गई।", "Saved in the computer's Downloads folder.");
+    show(`<div class="pdf-ok"><b>✓ ${tt("PDF तैयार व सहेजी गई", "PDF ready and saved")}</b><div class="pdf-file">📄 ${esc(fname)} <small>(${(blob.size / 1048576).toFixed(1)} MB)</small></div><p>${where}</p></div>
+      <div class="bkv-msg-acts"><button type="button" class="primary bkv-open">${tt("PDF खोलें", "Open PDF")}</button>${share ? ` <button type="button" class="primary bkv-share">${tt("फ़ाइल सहेजें / भेजें", "Save / send file")}</button>` : ""} <button type="button" class="ghost bkv-again">${tt("फिर से डाउनलोड", "Download again")}</button> <button type="button" class="ghost bkv-okx">✕ ${tt("बंद करें", "Close")}</button></div>`);
     const box = viewer && viewer.querySelector(".bkv-msg");
     if (!box) return;
     box.querySelector(".bkv-again").onclick = () => saveBlob(blob, fname);
+    box.querySelector(".bkv-open").onclick = () => { const u = URL.createObjectURL(blob); const w = window.open(u, "_blank"); if (!w) location.href = u; setTimeout(() => URL.revokeObjectURL(u), 120000); };
     box.querySelector(".bkv-okx").onclick = () => { box.hidden = true; };
     const sb = box.querySelector(".bkv-share");
     if (sb) sb.onclick = () => navigator.share({ files: [file], title: fname }).catch(() => {});
@@ -431,7 +444,7 @@
       }
       const blob = pdf.output("blob");
       pdfCache = { key, blob, fname };
-      saveBlob(blob, fname);
+      await writeOut(blob, fname);
       readyMsg(show);
     } catch (e) {
       console.error(e);
@@ -443,6 +456,14 @@
   async function downloadDirect(mode) {
     const rep = document.getElementById("report");
     if (!rep || rep.hidden) return;
+    // कंप्यूटर (Chrome/Edge): पहले ही “सहेजें” खिड़की — फ़ाइल-नाम जातक का नाम, स्थान आप चुनें
+    infoRef = { name: ((rep.querySelector(".person h2") || {}).textContent || "").trim() }; modeRef = mode;
+    saveHandle = null; savedWhere = "";
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (window.showSaveFilePicker && !mobile) {
+      try { saveHandle = await window.showSaveFilePicker({ suggestedName: pdfName(), types: [{ description: "PDF", accept: { "application/pdf": [".pdf"] } }] }); }
+      catch (e) { if (e && e.name === "AbortError") return; saveHandle = null; }
+    }
     let box = document.getElementById("pdfBox");
     if (box) box.remove();
     box = document.createElement("div");
