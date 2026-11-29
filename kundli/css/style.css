@@ -1423,3 +1423,8 @@ table.mu-meth td { padding: 5px 0; border-bottom: 1px solid #f0e2c4; }
 .mu-ref span.n { background: #f6ece0; color: #9b8a70; }
 .mu-ref.none { opacity: .85; }
 .mu-refmiss { background: #fff7e6; border: 1px dashed #e3c88e; border-radius: 10px; padding: 8px 10px; }
+.mu-uref, .mu-sum { margin-top: 12px; border: 1px solid #ead6ad; border-radius: 12px; padding: 8px 12px; background: #fffcf4; }
+.mu-uref > summary, .mu-sum > summary { cursor: pointer; font-weight: 600; color: var(--maroon); }
+.mu-uref textarea { width: 100%; font: inherit; border: 1px solid #dcc18c; border-radius: 10px; padding: 8px; }
+.mu-uitem { display: inline-block; margin: 3px 10px 3px 0; }
+.linkbtn { background: none; border: 0; color: #a32a14; cursor: pointer; text-decoration: underline; padding: 0 4px; font: inherit; }
