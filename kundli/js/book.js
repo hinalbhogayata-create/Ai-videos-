@@ -218,7 +218,7 @@
   let viewer = null, cur = 0, pagesRef = [], infoRef = null, modeRef = "brief";
   function spreadMode() { return window.innerWidth >= 1000; }
   function openViewer(pages, info, mode) {
-    pagesRef = pages; infoRef = info; modeRef = mode; cur = 0;
+    pagesRef = pages; infoRef = info; modeRef = mode; cur = 0; pdfCache = null;
     if (viewer) viewer.remove();
     viewer = document.createElement("div");
     viewer.className = "bk-viewer no-print";
@@ -332,42 +332,79 @@
       svg.replaceWith(out);
     }
   }
+  // फ़ाइल-नाम = जिस नाम से कुंडली बनी, जैसे “राहुल शर्मा - जन्म कुंडली.pdf”
+  function pdfName() {
+    const nm = String((infoRef && infoRef.name) || "").replace(/[\\/:*?"<>|#%{}~&]+/g, " ").replace(/\s+/g, " ").trim() || tt("जातक", "Jatak");
+    const kind = modeRef === "brief" ? tt("जन्म कुंडली", "Janma Kundli") : tt("सम्पूर्ण कुंडली", "Complete Kundli");
+    return `${nm.slice(0, 80)} - ${kind}.pdf`;
+  }
+  let pdfCache = null; // { key, blob, fname }
+  function saveBlob(blob, fname) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = fname; a.rel = "noopener"; a.style.display = "none";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+  function canShareFile(file) { try { return !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { return false; } }
+  function readyMsg(show) {
+    const { blob, fname } = pdfCache;
+    const file = new File([blob], fname, { type: "application/pdf" });
+    const share = canShareFile(file);
+    show(`✅ ${tt(`PDF तैयार — <b>${esc(fname)}</b> (${(blob.size / 1048576).toFixed(1)} MB)`, `PDF ready — <b>${esc(fname)}</b> (${(blob.size / 1048576).toFixed(1)} MB)`)}
+      <div class="bkv-msg-acts"><button type="button" class="primary bkv-again">⬇️ ${tt("फिर से डाउनलोड", "Download again")}</button>${share ? ` <button type="button" class="ghost bkv-share">📤 ${tt("शेयर करें (WhatsApp आदि)", "Share (WhatsApp etc.)")}</button>` : ""} <button type="button" class="ghost bkv-okx">✕</button></div>
+      <small>${tt("फ़ोन पर: Downloads / “फ़ाइलें” ऐप में देखें।", "On a phone: look in Downloads / the Files app.")}</small>`);
+    const box = viewer && viewer.querySelector(".bkv-msg");
+    if (!box) return;
+    box.querySelector(".bkv-again").onclick = () => saveBlob(blob, fname);
+    box.querySelector(".bkv-okx").onclick = () => { box.hidden = true; };
+    const sb = box.querySelector(".bkv-share");
+    if (sb) sb.onclick = () => navigator.share({ files: [file], title: fname }).catch(() => {});
+  }
   async function downloadPdf() {
     const msg = viewer && viewer.querySelector(".bkv-msg");
     const show = (t) => { if (msg) { msg.hidden = false; msg.innerHTML = t; } };
     const btn = viewer && viewer.querySelector(".bkv-dl");
+    const fname = pdfName(), key = `${fname}|${pagesRef.length}|${window.I18N ? window.I18N.lang : ""}`;
+    if (pdfCache && pdfCache.key === key) { saveBlob(pdfCache.blob, pdfCache.fname); readyMsg(show); return; }
     if (btn) btn.disabled = true;
+    const host = document.createElement("div");
     try {
-      show(`⏳ ${tt("PDF तैयार हो रही है…", "Preparing the PDF…")}`);
+      show(`⏳ ${tt("PDF तैयार हो रही है…", "Preparing the PDF…")}<div class="bkv-prog"><i style="width:2%"></i></div>`);
       await loadScript("js/vendor/html2canvas.min.js");
       await loadScript("js/vendor/jspdf.umd.min.js");
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
-      pdf.setProperties({ title: `${infoRef.name} — Janma Kundli · Niyati Jyotish Karyalaya`, author: "Niyati Jyotish Karyalaya", creator: "Niyati Jyotish Karyalaya" });
+      pdf.setProperties({ title: fname.replace(/\.pdf$/, ""), subject: "Janma Kundli", author: "Niyati Jyotish Karyalaya", creator: "Niyati Jyotish Karyalaya" });
       pdf.setDisplayMode("fullpage", "tworight"); // पुस्तक-जैसा: मुखपृष्ठ दाईं ओर, फिर आमने-सामने
-      const host = document.createElement("div");
       host.className = "bk-stage bk-render";
       document.body.appendChild(host);
-      for (let i = 0; i < pagesRef.length; i++) {
-        show(`⏳ ${tt("PDF तैयार हो रही है…", "Preparing the PDF…")} ${tt("पृष्ठ", "page")} ${DEVA(i + 1)} / ${DEVA(pagesRef.length)}`);
+      // फ़ोन पर स्मृति कम — थोड़ा कम रिज़ॉल्यूशन (पाठ फिर भी स्पष्ट)
+      const small = Math.min(screen.width, screen.height) < 700;
+      const scale = small ? 1.45 : 1.6;
+      const n = pagesRef.length;
+      for (let i = 0; i < n; i++) {
+        show(`⏳ ${tt("PDF तैयार हो रही है…", "Preparing the PDF…")} ${tt("पृष्ठ", "page")} ${DEVA(i + 1)} / ${DEVA(n)}<div class="bkv-prog"><i style="width:${Math.round(((i + 1) / n) * 100)}%"></i></div>`);
         host.innerHTML = "";
         const pg = pagesRef[i].cloneNode(true);
         host.appendChild(pg);
         await rasterSvgs(pg);
-        const canvas = await window.html2canvas(pg, { scale: 1.75, backgroundColor: "#ffffff", useCORS: true, logging: false, width: PW, height: PH, windowWidth: PW });
-        const img = canvas.toDataURL("image/jpeg", 0.86);
+        let canvas = await window.html2canvas(pg, { scale, backgroundColor: "#ffffff", useCORS: true, logging: false, width: PW, height: PH, windowWidth: PW });
+        const img = canvas.toDataURL("image/jpeg", 0.8);
+        canvas.width = canvas.height = 0; canvas = null; // स्मृति मुक्त करें
         if (i) pdf.addPage("a4", "portrait");
         pdf.addImage(img, "JPEG", 0, 0, 210, 297, undefined, "FAST");
+        await new Promise((r) => setTimeout(r, 0)); // स्क्रीन अटके नहीं
       }
-      host.remove();
-      const fname = `Kundli-${String(infoRef.name || "jatak").replace(/[\\/:*?"<>|]+/g, "").trim().replace(/\s+/g, "-")}${modeRef === "brief" ? "" : "-sampurna"}.pdf`;
-      pdf.save(fname);
-      show(`✅ ${tt(`PDF तैयार — “${esc(fname)}” डाउनलोड हो गई। iPhone पर: “फ़ाइलें / Files” ऐप में Downloads देखें।`, `PDF ready — “${esc(fname)}” downloaded. On iPhone: see Downloads in the Files app.`)}`);
+      const blob = pdf.output("blob");
+      pdfCache = { key, blob, fname };
+      saveBlob(blob, fname);
+      readyMsg(show);
     } catch (e) {
       console.error(e);
-      show(`⚠️ ${tt("PDF नहीं बन सकी — कृपया पृष्ठ ताज़ा करके फिर प्रयास करें।", "Could not create the PDF — please refresh and try again.")}`);
-    } finally { if (btn) btn.disabled = false; }
+      show(`⚠️ ${tt("PDF नहीं बन सकी — कृपया पृष्ठ ताज़ा करके फिर प्रयास करें। फ़ोन पर समस्या हो तो “संक्षिप्त पुस्तक” चुनें।", "Could not create the PDF — please refresh and try again. On a phone, try the “Short book”.")}`);
+    } finally { host.remove(); if (btn) btn.disabled = false; }
   }
 
   // ---------- सार्वजनिक ----------
