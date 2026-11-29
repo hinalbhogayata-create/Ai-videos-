@@ -689,6 +689,7 @@
     html += CH.map(([k, l], i) => `<div class="rpanel" data-panel="${k}" ${k === lastTab || lastTab === "all" ? "" : "hidden"}><h2 class="ptitle chapter-h"><span class="ch-no">${tt("अध्याय", "Chapter")} ${num(i + 1)}</span><span class="ch-t">${l.replace(/^<svg[\s\S]*?<\/svg>\s*/, "").replace(/^\p{Extended_Pictographic}\S*\s/u, "")}</span></h2>${TB[k]}</div>`).join("");
     html += `<section class="card basis"><p class="note">${tt("ग्रंथ-आधार: बृहत् पाराशर होरा शास्त्र (पराशर), बृहज्जातक (वराहमिहिर), फलदीपिका (मंत्रेश्वर), सारावली (कल्याणवर्मा), जातक पारिजात (वैद्यनाथ दीक्षित)। गणना-विधि: ग्रहों के सायन भोगांश खगोलीय कक्षीय सूत्रों से (सटीकता ~1-3 कला), लाहिरी (चित्रपक्ष) अयनांश, सम्पूर्ण-राशि भाव पद्धति (पाराशरी), मध्यम राहु। फलादेश इन ग्रंथों के सिद्धान्तों का सरल सार है; अन्तिम निर्णय में सम्पूर्ण कुंडली का समग्र विचार आवश्यक है।", "Textual basis: Brihat Parashara Hora Shastra (Parashara), Brihat Jataka (Varahamihira), Phaladeepika (Mantreshwara), Saravali (Kalyanavarma), Jataka Parijata (Vaidyanatha Dikshita). Method: tropical longitudes from orbital formulae (accuracy ~1–3′), Lahiri (Chitrapaksha) ayanamsa, whole-sign houses (Parashari), mean Rahu. The predictions summarise these texts' principles; a final judgement needs a holistic view of the whole chart.")}</p></section>`;
 
+    if (window.Saral) { try { html += window.Saral.html(r, { FF, cur, nowJd, areas, DR: DRall, houseScore, tier, periodRating, fmtDate, RATING_TEXT, chart: northChart(tt("लग्न कुंडली", "Lagna chart"), r.lagnaSign, (p) => P[p].house, (p) => planetLabel(r, p, true), true) }); } catch (e) { console.error(e); } }
     const rep = $("report");
     rep.innerHTML = html;
     rep.hidden = false;
@@ -717,7 +718,7 @@
     m = document.createElement("div");
     m.id = "printMenu"; m.className = "pmenu no-print"; m.setAttribute("role", "dialog");
     m.innerHTML = `<div class="pm-box"><h3>⬇️ ${tt("कुंडली PDF डाउनलोड", "Download Kundli PDF")}</h3>
-      <button type="button" class="pm-opt" data-k="brief"><b>📋 ${tt("संक्षिप्त PDF", "Short PDF")}</b><small>${tt("सारांश, समय-घड़ी, कुंडली चक्र, ग्रह स्पष्ट, उपस्थित दोष व निवारण, वर्तमान दशा, ग्रह फल", "Summary, time dials, charts, planet table, doshas present with remedies, current dasha, planet results")}</small></button>
+      <button type="button" class="pm-opt" data-k="brief"><b>📋 ${tt("मुख्य बातें PDF (सरल)", "Key points PDF (simple)")}</b><small>${tt("बड़े अक्षर, सरल शब्द — बारह भाव, स्वभाव, मुख्य विषय, दशा, योग-दोष व उपाय (लगभग 10–12 पृष्ठ)", "Large letters, simple words — twelve houses, nature, main matters, dasha, yogas/doshas and remedies (about 10–12 pages)")}</small></button>
       <button type="button" class="pm-opt" data-k="full"><b>📄 ${tt("सम्पूर्ण PDF", "Complete PDF")}</b><small>${tt("सभी अध्याय — योग, सभी दोष, पूरी दशा, वर्ष-वार गोचर, ग्रंथ अनुसार फलादेश", "All chapters — yogas, all doshas, full dasha, year-wise transits, predictions by the granthas")}</small></button>
       <p class="note">${tt("चुनते ही साधारण A4 PDF बनकर सीधे डाउनलोड होगी — फ़ाइल का नाम जातक के नाम से।", "Choose one and a plain A4 PDF is created and downloaded directly — the file is named after the person.")}</p>
       <button type="button" class="ghost pm-x">${tt("रद्द करें", "Cancel")}</button></div>`;
