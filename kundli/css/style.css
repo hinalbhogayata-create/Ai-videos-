@@ -1472,3 +1472,53 @@ table.mom td .note { margin-left: 6px; }
 .ts { font-family: "Noto Sans Symbols 2", "Noto Sans Symbols", "Segoe UI Symbol", "DejaVu Sans", serif; font-style: normal; font-weight: 700; color: #a3561a; display: inline-block; min-width: 1.05em; text-align: center; line-height: 1; }
 h2 .ts, h3 .ts { color: #b06a1c; margin-right: 2px; }
 .ts.grh { font-family: "Tiro Devanagari Hindi", "Mukta", serif; font-weight: 400; font-size: .78em; color: #7a1f0c; border: 1.4px solid #c9973c; border-radius: 50%; width: 1.75em; height: 1.75em; line-height: 1.7em; min-width: 0; background: #fff8e8; vertical-align: middle; margin-right: 4px; }
+
+/* ============ PDF — पारम्परिक ग्रंथ-शैली (हर पृष्ठ पर किनारी, बड़ा व स्पष्ट अक्षर) ============ */
+.bk-page.plain { background: radial-gradient(ellipse at 50% 40%, #fffdf6 0%, #fff8ea 70%, #fbefd6 100%); font-family: "Tiro Devanagari Hindi", "Mukta", serif; font-size: 15.5px; line-height: 1.62; color: #2a160c; }
+.bk-page.plain .bk-frame { inset: 16px; border: 2.5px solid #8a1f10; outline: 1px solid #c9973c; outline-offset: -8px; border-radius: 2px; }
+.bk-page.plain .bk-corner { position: absolute; width: 44px; height: 44px; z-index: 2; }
+.bk-page.plain .bk-corner.tl { left: 3px; top: 3px; } .bk-page.plain .bk-corner.tr { right: 3px; top: 3px; }
+.bk-page.plain .bk-corner.bl { left: 3px; bottom: 3px; } .bk-page.plain .bk-corner.br { right: 3px; bottom: 3px; }
+.bk-page.plain .bk-head { height: 40px; padding: 0 52px; border-bottom: 1px solid #d9b56c; font-family: "Tiro Devanagari Hindi", serif; font-size: 13px; color: #7a1f0c; position: relative; }
+.bk-page.plain .bk-head::after { content: "॥ श्री ॥"; position: absolute; left: 50%; transform: translateX(-50%); color: #a3561a; font-size: 13.5px; }
+.bk-page.plain .bk-head img { width: 24px !important; height: 24px !important; }
+.bk-page.plain .bk-body { padding: 14px 48px 6px; }
+.bk-page.plain .bk-foot { height: 34px; padding: 0 52px; border-top: 1px solid #d9b56c; font-family: "Tiro Devanagari Hindi", serif; }
+.bk-page.plain .bk-foot .bk-no { font-size: 14px; color: #7a1f0c; letter-spacing: 1px; }
+.bk-page.plain .bk-foot span:last-child { font-size: 9.5px; }
+/* अध्याय-शीर्षक: लाल स्याही, अलंकरण सहित */
+.bk-page.plain .bk-chh { border-bottom: 0; margin: 6px 0 18px; padding-bottom: 0; }
+.bk-page.plain .bk-chh span { font-size: 13px; letter-spacing: 3px; color: #a3561a; }
+.bk-page.plain .bk-chh b { font-size: 34px; color: #8a1f10; display: block; margin: 2px 0 6px; }
+.bk-page.plain .bk-chh::after { content: ""; display: block; height: 16px; background: var(--orn) center / 220px 16px no-repeat; }
+/* शीर्षक व पाठ */
+.bk-page.plain .card h2 { font-family: "Tiro Devanagari Hindi", serif; font-size: 21px; color: #8a1f10; font-weight: 400; margin: 8px 0 10px; }
+.bk-page.plain .card h2::after { background-size: 150px 11px; }
+.bk-page.plain h3 { font-family: "Tiro Devanagari Hindi", serif; font-size: 17.5px; color: #8a1f10; font-weight: 400; }
+.bk-page.plain h4 { font-size: 16px; }
+.bk-page.plain p { margin: 5px 0 8px; }
+.bk-page.plain .note { font-size: 13px; color: #6b4a2a; }
+.bk-page.plain table { font-size: 14px; font-family: "Mukta", "Tiro Devanagari Hindi", sans-serif; }
+.bk-page.plain th { background: #f6e3c0 !important; color: #6b1410; font-weight: 600; }
+.bk-page.plain th, .bk-page.plain td { padding: 6px 8px; border-bottom: 1px solid #e8cf9f; }
+/* कार्ड: सादा हाथी-दाँत रंग, लाल-सुनहरी किनारी (रंग-बिरंगे नहीं) */
+.bk-page.plain .sc, .bk-page.plain .area, .bk-page.plain .yoga, .bk-page.plain .ycard, .bk-page.plain .planet-phala, .bk-page.plain .bk-det, .bk-page.plain .kv2 > div, .bk-page.plain .sbtn, .bk-page.plain .bk-btn, .bk-page.plain .dial {
+  background: #fffcf4 !important; border: 1px solid #ddbd85 !important; box-shadow: none !important; }
+.bk-page.plain .sc b, .bk-page.plain .area h4 { font-size: 16px; color: #3b1a0c; }
+.bk-page.plain .bk-sum { background: #f8e8c8 !important; font-size: 15.5px; color: #6b1410; }
+.bk-page.plain .dp-item { border-left-color: #c9973c; }
+.bk-page.plain .dp-item h3 { font-size: 17px; }
+/* चिह्न बड़े */
+.bk-page.plain .ts { font-size: 1.22em; }
+.bk-page.plain .ts.grh { font-size: .92em; width: 1.9em; height: 1.9em; line-height: 1.85em; border-width: 1.6px; }
+/* कुंडली-चक्र बड़ा */
+.bk-page.plain .charts { grid-template-columns: repeat(2, 1fr); gap: 16px 22px; }
+.bk-page.plain .chartbox h3 { font-size: 18px; margin-bottom: 6px; }
+.bk-page.plain .chartbox .bk-svgimg { max-width: 100% !important; width: 100% !important; height: auto !important; }
+/* अनुक्रमणिका */
+.bk-page.plain .bk-toc h2 { font-size: 34px; }
+.bk-page.plain .bk-tr { font-size: 18px; padding: 10px 0; }
+/* प्रगति/सहेजा-गया खिड़की */
+.pdf-ok b { color: #2f6a1c; font-size: 17px; }
+.pdf-file { margin: 8px 0 4px; padding: 8px 12px; border: 1px dashed #c9973c; border-radius: 10px; background: #fffaf0; font-weight: 600; word-break: break-all; }
+.pdf-ok p { margin: 6px 0 0; font-size: 14px; color: #5c3a1c; }
