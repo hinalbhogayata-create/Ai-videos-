@@ -173,11 +173,11 @@
     list.setAttribute("role", "listbox");
     list.hidden = true;
     wrap.appendChild(list);
-    let items = [], active = -1, timer = null, picked = null;
+    let items = [], active = -1, timer = null, netTimer = null, picked = null;
 
     function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
     function draw(note) {
-      list.innerHTML = items.map((e, i) => `<li role="option" data-i="${i}" class="${i === active ? "on" : ""}" style="animation-delay:${i * 30}ms"><span class="ps-pin">📍</span><span><b>${esc(showName(e))}</b>${e.label !== e.en ? ` <i>${esc(T(e.en, e.label))}</i>` : ""}<small>${esc(showRegion(e) || "")}</small></span></li>`).join("")
+      list.innerHTML = items.map((e, i) => `<li role="option" data-i="${i}" class="${i === active ? "on" : ""}" style="animation-delay:${i * 30}ms"><span class="ps-pin">${e.online ? "🌐" : "📍"}</span><span><b>${esc(showName(e))}</b>${e.label !== e.en ? ` <i>${esc(T(e.en, e.label))}</i>` : ""}<small>${esc(showRegion(e) || "")}</small></span></li>`).join("")
         + (note ? `<li class="ps-note">${note}</li>` : "");
       list.hidden = !items.length && !note;
       input.setAttribute("aria-expanded", String(!list.hidden));
@@ -186,28 +186,84 @@
       picked = e;
       input.value = e.label === e.en ? `${e.en}${showRegion(e) ? ", " + showRegion(e) : ""}` : T(`${e.label} (${e.en})`, `${e.en} (${e.label})`);
       close();
+      if (e.osm && !e.tz) {
+        e.tz = nearestTz(e.lat, e.lon); // तुरन्त अनुमान, फिर सटीक
+        onPick(e);
+        resolveTz(e).then((z) => { if (z && picked === e && z !== e.tz) { e.tz = z; onPick(e); } });
+        return;
+      }
       onPick(e);
     }
-    async function online(q) {
+    // ---- विश्वव्यापी ऑनलाइन खोज (हर गाँव): Open-Meteo (GeoNames) + OpenStreetMap (Nominatim) ----
+    let seq = 0, lastOsm = 0;
+    async function online(q, local) {
+      const my = ++seq;
+      const lang = isIndic(q) ? "hi" : "en";
+      let res = [];
       try {
-        const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=hi&format=json`);
+        const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=${lang}&format=json`);
         const d = await r.json();
-        if (input.value.trim() !== q || !d.results) return;
-        items = d.results.map((x) => ({ label: x.name, en: x.name, region: [x.admin1, x.country].filter(Boolean).join(", "), lat: x.latitude, lon: x.longitude, tz: x.timezone }));
-        active = 0; draw(items.length ? T("🌐 इंटरनेट से", "🌐 from the internet") : "");
-      } catch (err) {
-        if (input.value.trim() === q) { items = []; draw(T("कोई स्थान नहीं मिला। पास के बड़े शहर का नाम लिखें, या नीचे अक्षांश-देशान्तर स्वयं भरें।", "No place found. Type a nearby larger town, or fill in latitude/longitude below.")); }
+        res = (d.results || []).map((x) => ({ label: x.name, en: x.name, region: [x.admin2, x.admin1, x.country].filter(Boolean).join(", "), lat: x.latitude, lon: x.longitude, tz: x.timezone, cc: x.country_code, online: true }));
+      } catch (e) { /* */ }
+      if (my !== seq) return;
+      if (res.length < 4 && !isIndic(q)) {
+        try {
+          const wait = 1100 - (Date.now() - lastOsm); // OSM नियम: प्रति सेकंड अधिकतम 1 अनुरोध
+          if (wait > 0) await new Promise((ok) => setTimeout(ok, wait));
+          if (my !== seq) return;
+          lastOsm = Date.now();
+          const r = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=jsonv2&addressdetails=1&limit=8&accept-language=en`);
+          const d = await r.json();
+          for (const x of d || []) {
+            if (!["place", "boundary"].includes(x.category) && x.addresstype !== "village" && x.addresstype !== "town" && x.addresstype !== "city" && x.addresstype !== "hamlet") continue;
+            const a = x.address || {};
+            const nm = x.name || (x.display_name || "").split(",")[0];
+            res.push({ label: nm, en: nm, region: [a.county || a.state_district, a.state, a.country].filter(Boolean).filter((v, k, arr) => arr.indexOf(v) === k).join(", "), lat: +x.lat, lon: +x.lon, tz: null, cc: (a.country_code || "").toUpperCase(), county: a.county, state: a.state, online: true, osm: true });
+          }
+        } catch (e) { /* */ }
       }
+      if (my !== seq || input.value.trim() !== q) return;
+      // दोहराव हटाएँ (एक ही स्थान ~3 किमी के भीतर)
+      const all = [];
+      for (const e of [...local, ...res]) if (!all.some((o) => o.en.toLowerCase() === e.en.toLowerCase() && Math.abs(o.lat - e.lat) < 0.03 && Math.abs(o.lon - e.lon) < 0.03)) all.push(e);
+      const ql = plain(q);
+      const exact = (e) => plain(e.en) === ql || plain(e.label) === ql;
+      all.sort((a, b) => (exact(b) ? 1 : 0) - (exact(a) ? 1 : 0));
+      items = all.slice(0, 12);
+      active = items.length ? 0 : -1;
+      draw(items.length ? T("🌐 विश्व के सभी शहर व गाँव — इंटरनेट से भी खोजा गया", "🌐 All cities & villages worldwide — also searched online") : T("कोई स्थान नहीं मिला। पास के बड़े शहर का नाम लिखें, या नीचे अक्षांश-देशान्तर स्वयं भरें।", "No place found. Type a nearby larger town, or fill the latitude/longitude below."));
+    }
+    // OSM परिणाम का समय-क्षेत्र: Open-Meteo से (वही स्थान/काउंटी/राज्य), अन्यथा निकटतम सन्दर्भ-बिन्दु
+    function nearestTz(lat, lon) {
+      let best = null, bd = 1e9;
+      for (const [a, b, z] of root.TZ_ANCHORS || []) { const d = (a - lat) ** 2 + ((b - lon) * Math.cos(lat * Math.PI / 180)) ** 2; if (d < bd) { bd = d; best = z; } }
+      for (const c of root.CITIES || []) { const d = (c.lat - lat) ** 2 + ((c.lon - lon) * Math.cos(lat * Math.PI / 180)) ** 2; if (d < bd) { bd = d; best = c.tz; } }
+      return best || `Etc/GMT${lon >= 0 ? "-" : "+"}${Math.round(Math.abs(lon) / 15)}`;
+    }
+    async function resolveTz(e) {
+      for (const nm of [e.en, e.county, e.state].filter(Boolean)) {
+        try {
+          const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nm)}&count=10&language=en&format=json${e.cc ? `&countryCode=${e.cc}` : ""}`);
+          const d = await r.json();
+          const hit = (d.results || []).filter((x) => x.timezone).sort((a, b) => ((a.latitude - e.lat) ** 2 + (a.longitude - e.lon) ** 2) - ((b.latitude - e.lat) ** 2 + (b.longitude - e.lon) ** 2))[0];
+          if (hit && Math.abs(hit.latitude - e.lat) < 3 && Math.abs(hit.longitude - e.lon) < 4) return hit.timezone;
+        } catch (er) { /* */ }
+      }
+      return null;
     }
     input.addEventListener("input", () => {
       picked = null;
       clearTimeout(timer);
       const q = input.value.trim();
       timer = setTimeout(() => {
-        items = search(q);
+        const local = search(q);
+        items = local;
         active = items.length ? 0 : -1;
-        if (!items.length && q.length >= 3) { draw(T("खोज रहे हैं…", "Searching…")); online(q); }
-        else draw("");
+        if (q.length >= 3) {
+          draw(T("🌐 विश्व भर में खोज रहे हैं…", "🌐 Searching worldwide…"));
+          clearTimeout(netTimer);
+          netTimer = setTimeout(() => online(q, local), 380);
+        } else draw("");
       }, 120);
     });
     input.addEventListener("keydown", (ev) => {
@@ -226,6 +282,10 @@
       // सबमिट से पहले: स्थान लिखा है पर चुना नहीं — सबसे अच्छा मेल स्वयं चुन लें
       ensure() {
         if (picked) return true;
+        // इंटरनेट से आए सुझाव में ठीक यही नाम हो तो वही चुनें
+        const typed = plain(input.value.split(",")[0].trim());
+        const hit = items.find((e) => plain(e.en) === typed || plain(e.label) === typed);
+        if (hit) { pick(hit); return true; }
         const r = search(input.value.replace(/\s*\(.*\)\s*$/, "").split(",")[0], 1);
         if (r.length) { pick(r[0]); return true; }
         return false;
@@ -237,7 +297,7 @@
   // ---------- फ़ॉर्म से जोड़ना: pre+"place", "lat", "lon", "tz", "tzName", "dob", "tob", "placeInfo" ----------
   function bindPlace(pre) {
     const $ = (id) => document.getElementById(pre + id);
-    let manualTz = false;
+    let manualTz = false, autoCoords = false;
     const fmt = (min) => `${min >= 0 ? "+" : "−"}${Math.floor(Math.abs(min) / 60)}:${String(Math.abs(min) % 60).padStart(2, "0")}`;
     function updateTz() {
       const tzName = $("tzName").value;
@@ -259,14 +319,15 @@
       $("lat").value = (+e.lat).toFixed(4);
       $("lon").value = (+e.lon).toFixed(4);
       $("tzName").value = e.tz || "";
-      manualTz = false;
+      manualTz = false; autoCoords = true;
       updateTz(); info();
     }
     const ctl = attach($("place"), set);
-    $("place").addEventListener("input", () => { const b = $("placeInfo"); if (b) b.hidden = true; });
+    // नया स्थान लिखते ही पुराने अक्षांश-देशान्तर हटाएँ — ताकि ग़लत स्थान के निर्देशांक न रह जाएँ
+    $("place").addEventListener("input", () => { const b = $("placeInfo"); if (b) b.hidden = true; if (autoCoords) { $("lat").value = ""; $("lon").value = ""; autoCoords = false; } });
     ["dob", "tob"].forEach((f) => $(f) && $(f).addEventListener("change", updateTz));
     $("tz").addEventListener("input", () => { manualTz = true; info(); });
-    ["lat", "lon"].forEach((f) => $(f).addEventListener("input", info));
+    ["lat", "lon"].forEach((f) => $(f).addEventListener("input", () => { autoCoords = false; info(); }));
     return {
       // सबमिट से पहले: स्थान चुना न गया हो तो सबसे अच्छा मेल लें; सफल होने पर true
       ensure() {
