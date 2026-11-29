@@ -110,7 +110,7 @@
     // एक विषय एक ही पृष्ठ पर: यदि पूरा खण्ड नए पृष्ठ में समा सकता है, तो उसे बीच से न तोड़ें — अगले पृष्ठ पर ले जाएँ
     const bodyH = bodyOf(ctx.page).clientHeight;
     const elH = el.nodeType === 1 ? el.getBoundingClientRect().height : 0;
-    const keepWhole = ctx.placed && el.nodeType === 1 && depth <= 4 && elH > 0 && elH <= bodyH * 0.6 && !(el.tagName === "TABLE" && elH > bodyH * 0.5);
+    const keepWhole = ctx.placed && el.nodeType === 1 && depth <= 4 && elH > 0 && elH <= bodyH * 0.45 && !(el.tagName === "TABLE" && elH > bodyH * 0.5);
     t.removeChild(el);
     const rows = el.tagName === "TABLE" && el.tBodies[0] ? [...el.tBodies[0].rows] : null;
     const kids = [...el.childNodes].filter((k) => k.nodeType === 1 || (k.nodeType === 3 && k.textContent.trim()));
@@ -448,7 +448,7 @@
       document.body.appendChild(host);
       // फ़ोन पर स्मृति कम — थोड़ा कम रिज़ॉल्यूशन (पाठ फिर भी स्पष्ट)
       const small = Math.min(screen.width, screen.height) < 700;
-      const scale = small ? 1.9 : 2.3; // उच्च गुणवत्ता (≈ 180–220 dpi) — छपाई में स्पष्ट, फ़ाइल भी हल्की
+      const scale = small ? 1.8 : modeRef === "brief" ? 2.3 : 2.0; // उच्च गुणवत्ता (≈ 180–220 dpi) — छपाई में स्पष्ट, फ़ाइल भी हल्की
       const n = pagesRef.length;
       for (let i = 0; i < n; i++) {
         show(ring(Math.round(((i + 1) / n) * 100), `${tt("पृष्ठ", "page")} ${DEVA(i + 1)} / ${DEVA(n)}`));

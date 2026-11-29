@@ -47,6 +47,7 @@
       <div class="lang" role="group" aria-label="Language / भाषा">
         <button type="button" data-setlang="hi" class="on">हिन्दी</button>
         <button type="button" data-setlang="en">English</button>
+        <button type="button" data-setlang="gu">ગુજરાતી</button>
       </div>
     </div>
   </nav>
@@ -443,6 +444,7 @@
 <script src="js/book.js"></script>
 <script src="js/home.js"></script>
 <script src="js/paramparik.js"></script>
+<script src="js/gujarati.js"></script>
 <script>
   for (const b of document.querySelectorAll("[data-setlang]")) b.addEventListener("click", () => window.I18N.setLang(b.dataset.setlang));
   window.I18N.applyStatic();

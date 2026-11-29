@@ -7,15 +7,19 @@
 (function (root) {
   "use strict";
   const KEY = "kundli-lang";
-  let lang = "hi";
+  let lang = "hi", gu = false;
   try { lang = localStorage.getItem(KEY) || "hi"; } catch (e) { /* */ }
+  // ગુજરાતી: गणना/पाठ हिन्दी में बनता है, फिर gujarati.js उसे गुजराती लिपि व शब्दों में बदलता है
+  if (lang === "gu") { gu = true; lang = "hi"; }
   const subs = [];
 
   const I18N = {
     get lang() { return lang; },
+    get gu() { return gu; },
     L: (hi, en) => (lang === "en" ? en : hi),
     onChange(fn) { subs.push(fn); },
     setLang(l) {
+      if (l === "gu" || gu) { try { localStorage.setItem(KEY, l === "gu" ? "gu" : l === "en" ? "en" : "hi"); } catch (e) { /* */ } if (!(l === "gu" && gu)) location.reload(); return; }
       lang = l === "en" ? "en" : "hi";
       try { localStorage.setItem(KEY, lang); } catch (e) { /* */ }
       I18N.apply();
@@ -38,7 +42,7 @@
         if (el.dataset.hiTitle === undefined) el.dataset.hiTitle = el.getAttribute("title") || "";
         el.setAttribute("title", lang === "en" ? el.dataset.enTitle : el.dataset.hiTitle);
       }
-      for (const b of document.querySelectorAll("[data-setlang]")) b.classList.toggle("on", b.dataset.setlang === lang);
+      for (const b of document.querySelectorAll("[data-setlang]")) b.classList.toggle("on", b.dataset.setlang === (gu ? "gu" : lang));
       if (document.title && root.__titles) document.title = lang === "en" ? root.__titles.en : root.__titles.hi;
     },
     apply() {
