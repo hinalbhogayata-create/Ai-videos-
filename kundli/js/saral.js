@@ -26,7 +26,7 @@
   ];
   const sents = (t) => String(t || "").replace(/<[^>]+>/g, "").split(/[।.]\s*/).map((x) => x.trim()).filter(Boolean);
   const TECH = /का स्वामी|स्थित हैं|स्थित है|नीच|उच्च|मित्र राशि|शत्रु राशि|सम राशि|स्वराशि|मूलत्रिकोण|कारक|lord|is in the|are in the|occupy|debilitated|exalted|own sign|friendly|enemy sign|neutral sign|significator/i;
-  const simple = (t, n) => { const a = sents(t).filter((s) => !TECH.test(s)).slice(0, n); return a.length ? a.join(L("। ", ". ")) + L("।", ".") : ""; };
+  const simple = (t, n) => { const a = sents(t).filter((s) => !TECH.test(s) && !/स्वामी|ruler|^lord/i.test(s) && s.length > 14).slice(0, n); return a.length ? a.join(L("। ", ". ")) + L("।", ".") : ""; };
 
   function html(r, h) {
     const FF = h.FF, tz = r.input.tzOffsetMin, P = r.planets, av = r.avakhada, cur = h.cur, nowJd = h.nowJd;
@@ -72,7 +72,25 @@
     const weak = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"].sort((a, b) => r.strength[a] - r.strength[b]).slice(0, 2);
     const ups = [...new Set([cur ? cur.md.lord : null, ...weak].filter(Boolean))].filter((p) => FF.REMEDY && FF.REMEDY[p]);
     out.push({ ck: "granth", t: L("आपके लिए सरल उपाय", "Simple remedies for you"), body: ups.map((p) => { const R = FF.REMEDY[p]; return `<div class="sb-card" style="--bc:#b8860b"><h3>${G(p)} ${cur && p === cur.md.lord ? L("(चल रही दशा का ग्रह)", "(current dasha planet)") : L("(कमज़ोर ग्रह)", "(weak planet)")}</h3><ul class="sb-ul"><li><b>${L("व्रत / पूजा", "Fast / worship")}:</b> ${R.vrat}</li><li><b>${L("दान", "Charity")}:</b> ${R.daan}</li><li><b>${L("मन्त्र", "Mantra")}:</b> ${R.mantra}</li></ul></div>`; }).join("") + `<p class="sb-lead">${L("रत्न केवल आचार्य श्री की सलाह से ही पहनें।", "Wear gemstones only on Acharya Shri's advice.")}</p>` });
-    return `<div class="saral-src" hidden>${out.map((c) => `<section class="sb-ch" data-ck="${c.ck}" data-t="${c.t.replace(/"/g, "&quot;")}">${c.body}</section>`).join("")}</div>`;
+    // 8. संक्षिप्त फलादेश — अन्त में पूरी कुंडली का निचोड़
+    {
+      const sc = r.houses.map((hs) => ({ h: hs.h, s: h.houseScore(r, hs.h) })).sort((a, b) => b.s - a.s);
+      const best = sc.slice(0, 3).map((x) => B[x.h - 1][0]), weakH = sc.filter((x) => x.s < 40).slice(-3).map((x) => B[x.h - 1][0]);
+      const A = (id) => h.areas.find((a) => a.id === id);
+      const word = (a) => (a ? h.tier(a.s).label : "");
+      const nat = simple(String(FF.LAGNA[r.lagnaSign]).replace(/^[^:]*:\s*/, ""), 1);
+      const pts = [];
+      if (nat) pts.push(`<b>${L("स्वभाव", "Nature")}:</b> ${nat}`);
+      pts.push(`<b>${L("सबसे अच्छे क्षेत्र", "Strongest areas")}:</b> ${best.join("; ")}${L("।", ".")}`);
+      if (weakH.length) pts.push(`<b>${L("ध्यान देने योग्य", "Needs attention")}:</b> ${weakH.join("; ")}${L(" — इनके लिए उपाय करें।", " — do remedies for these.")}`);
+      pts.push(`<b>${L("स्वास्थ्य", "Health")}:</b> ${word(A("health"))} · <b>${L("धन", "Wealth")}:</b> ${word(A("wealth"))} · <b>${L("करियर", "Career")}:</b> ${word(A("career"))} · <b>${L("विवाह", "Marriage")}:</b> ${word(A("marriage"))} · <b>${L("संतान", "Children")}:</b> ${word(A("children"))}`);
+      if (cur) { const pr = h.periodRating(r, cur.md.lord, cur.ad.lord); pts.push(`<b>${L("अभी का समय", "Now")}:</b> ${G(cur.md.lord)}–${G(cur.ad.lord)} ${L("दशा", "dasha")} (${h.fmtDate(cur.ad.end, tz)} ${L("तक", "till")}) — ${pr.label}${L("।", ".")}`); }
+      if (good.length) pts.push(`<b>${L("आगे का शुभ समय", "Next good period")}:</b> ${good[0].replace(/<\/?li>/g, "")}`);
+      pts.push(`<b>${L("दोष", "Doshas")}:</b> ${D.length ? D.map((d) => d.name.replace(/\s*\(.*\)/, "")).join(", ") + L(" — उपाय सहित ऊपर दिए हैं।", " — remedies given above.") : L("कोई बड़ा दोष नहीं।", "no major dosha.")}`);
+      if (ups.length) { const R = FF.REMEDY[ups[0]]; pts.push(`<b>${L("मुख्य उपाय", "Main remedy")}:</b> ${G(ups[0])} — ${R.vrat}${L("।", ".")}`); }
+      out.push({ ck: "toc", t: L("संक्षिप्त फलादेश", "Brief prediction"), last: 1, body: `<div class="sb-card sb-final"><ul class="sb-ul sb-sum">${pts.map((x) => `<li>${x}</li>`).join("")}</ul></div><p class="sb-lead sb-bless">${L("॥ शुभं भवतु ॥ — ईश्वर आपको सुख, स्वास्थ्य और समृद्धि दें।", "May you be blessed with happiness, health and prosperity.")}</p>` });
+    }
+    return `<div class="saral-src" hidden>${out.map((c) => `<section class="sb-ch" data-ck="${c.ck}"${c.last ? " data-last=\"1\"" : ""} data-t="${c.t.replace(/"/g, "&quot;")}">${c.body}</section>`).join("")}</div>`;
   }
   root.Saral = { html };
 })(window);
