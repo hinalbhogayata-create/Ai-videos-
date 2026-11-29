@@ -931,3 +931,30 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
 .jharokha img.brand-mark { top: 22px !important; bottom: auto !important; }
 @media (max-width: 980px) { .scene-stage svg { top: 330px; bottom: auto; width: 230%; opacity: .13; } .scene-cap { top: 300px; bottom: auto; } }
 @media (max-width: 980px) { .scene-cap { display: none; } }
+
+
+/* v14 — real-photo hero background (replaces line-art scenes) */
+.hero2::before { display: none; }
+.scene-stage.real { overflow: hidden; }
+.scene-stage.real .scene { position: absolute; inset: -4%; background-size: cover; opacity: 0;
+  transition: opacity 2.2s ease; transform: scale(1.05); will-change: transform, opacity;
+  filter: saturate(.85) contrast(1.05); }
+.scene-stage.real .scene.on { opacity: .26; animation: kenBurns 10s ease-out forwards; }
+.scene-stage.real .scene:nth-child(odd).on  { animation-name: kenBurnsA; }
+.scene-stage.real .scene:nth-child(even).on { animation-name: kenBurnsB; }
+@keyframes kenBurnsA { from { transform: scale(1.05) translate(0, 0); } to { transform: scale(1.18) translate(-2%, -1.5%); } }
+@keyframes kenBurnsB { from { transform: scale(1.18) translate(-2%, 1%); } to { transform: scale(1.05) translate(1%, 0); } }
+/* keep the text side darker so it stays readable */
+.scene-stage.real::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(42,5,12,.88) 0%, rgba(63,8,18,.62) 45%, rgba(107,16,32,.30) 75%, rgba(107,16,32,.45) 100%),
+              linear-gradient(0deg, rgba(42,5,12,.55), transparent 35%); }
+.scene-stage.real .scene-cap { z-index: 3; bottom: 92px; color: rgba(241,207,115,.7); }
+@media (max-width: 980px) {
+  .scene-stage.real::after { background: linear-gradient(180deg, rgba(42,5,12,.72), rgba(63,8,18,.70) 60%, rgba(42,5,12,.8)); }
+  .scene-stage.real .scene.on { opacity: .30; }
+}
+@media (prefers-reduced-motion: reduce) { .scene-stage.real .scene.on { animation: none; } }
+@media (max-width: 980px) {
+  .scene-stage.real::after { background: linear-gradient(180deg, rgba(42,5,12,.55), rgba(63,8,18,.58) 60%, rgba(42,5,12,.72)); }
+  .scene-stage.real .scene.on { opacity: .42; }
+}
