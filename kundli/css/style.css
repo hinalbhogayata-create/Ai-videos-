@@ -1373,3 +1373,47 @@ html[data-logo="both"] .sh-corner .sh-logo { position: static; width: 68px !impo
 .nadi-box { border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; border: 1px solid; }
 .nb-good { background: #f1f9f3; border-color: #bfe1c9; } .nb-mid { background: #fff8e8; border-color: #ecd08a; } .nb-bad { background: #fdf0ef; border-color: #f0bdb6; }
 @media (max-width: 720px) { .vsum, .vcols { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- मुहूर्त ---------- */
+.mu-prog { height: 8px; background: #f1e3c6; border-radius: 6px; overflow: hidden; margin-top: 8px; }
+.mu-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #a32a14, #d0661c); transition: width .2s; }
+.mu-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
+table.mu-tab { font-size: 13.5px; min-width: 760px; }
+table.mu-tab th, table.mu-tab td { text-align: center; padding: 5px 4px; border-bottom: 1px solid #efdcb6; }
+table.mu-tab tbody th { text-align: left; white-space: nowrap; font-weight: 600; color: var(--maroon); position: sticky; left: 0; background: #fffbf2; }
+table.mu-tab thead th { background: #7a1a10; color: #fff3d6; font-weight: 600; }
+table.mu-tab .mu-mn { display: none; }
+table.mu-tab td.nil { color: #c9b28a; }
+table.mu-tab td.tot { font-weight: 700; color: var(--maroon); }
+table.mu-tab td button { min-width: 34px; min-height: 30px; border-radius: 8px; border: 1px solid #d9b46a; background: #fff6df; color: #7a1a10; font-weight: 700; cursor: pointer; padding: 2px 6px; }
+table.mu-tab td button:hover, table.mu-tab td.on button { background: linear-gradient(135deg, #7a1a10, #c45a16); color: #fff; border-color: #7a1a10; }
+.mu-mnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 12px; flex-wrap: wrap; }
+.mu-days { display: grid; gap: 10px; }
+.mu-day { display: flex; gap: 12px; border: 1px solid #e8d3a8; border-radius: 14px; padding: 10px 12px; background: #fffdf8; }
+.mu-day.uttam { border-color: #c9952e; background: linear-gradient(180deg, #fffaf0, #fff3dc); box-shadow: 0 2px 10px rgba(201, 149, 46, .15); }
+.mu-date { flex: 0 0 56px; text-align: center; border-right: 1px dashed #e0c896; padding-right: 10px; }
+.mu-date .d { display: block; font-size: 26px; font-weight: 800; color: var(--maroon); line-height: 1.1; }
+.mu-date .w { font-size: 13px; color: var(--muted); }
+.mu-body { flex: 1; min-width: 0; }
+.mu-body ul { margin: 4px 0; padding-left: 18px; }
+.mu-body li { margin: 3px 0; }
+.mu-grade { font-weight: 700; color: #8a5a00; }
+.mu-lag { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.mu-lag span { font-size: 12px; border-radius: 10px; padding: 1px 8px; background: #f3ead8; color: #6b5a3a; }
+.mu-lag span.g { background: #e1f0d8; color: #2f6a1c; font-weight: 600; }
+.mu-lag span.m { background: #fdf1d6; color: #8a5a00; }
+.mu-bal { display: inline-block; font-size: 12.5px; margin: 4px 8px 0 0; padding: 2px 8px; border-radius: 10px; background: #eef5ea; }
+.mu-bal.bad { background: #fbe9e5; }
+.mu-bal sub { font-size: 10px; color: var(--muted); }
+table.mu-meth { font-size: 14px; margin: 6px 0; }
+table.mu-meth th { text-align: left; width: 30%; color: var(--maroon); vertical-align: top; padding: 5px 8px 5px 0; }
+table.mu-meth td { padding: 5px 0; border-bottom: 1px solid #f0e2c4; }
+.mu-method h3 { color: var(--maroon); margin: 14px 0 4px; }
+.mu-all > summary, .mu-all details > summary { cursor: pointer; font-weight: 600; color: var(--maroon); padding: 6px 0; }
+.mu-all details { margin-left: 10px; border-bottom: 1px dashed #ead6ad; }
+@media (max-width: 640px) {
+  .mu-day { padding: 8px; gap: 8px; }
+  .mu-date { flex-basis: 44px; padding-right: 6px; }
+  table.mu-meth th { width: 38%; }
+}
+@media print { .mu-mnav, #muCopy { display: none; } }
