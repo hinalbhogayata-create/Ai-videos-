@@ -539,6 +539,38 @@
   }
 
   // सीधे डाउनलोड: पुस्तक-दर्शक के बिना, एक छोटी प्रगति-खिड़की में
+  // "मुख्य बातें" सरल PDF: मुखपृष्ठ + सरल अध्याय (बड़े अक्षर), हर अध्याय नए पृष्ठ से, अपने रंग में
+  function buildSaral(rep, info) {
+    const st = getStage();
+    st.classList.toggle("en", window.I18N && window.I18N.lang === "en");
+    const pages = [];
+    const coverSrc = rep.querySelector(".book-cover .bc-frame");
+    pages.push(newPage(st, info, { cls: "bk-cover", raw: `<div class="bc-frame">${coverSrc ? coverSrc.innerHTML : ""}</div>` }));
+    const ctx = {
+      page: null, chain: [], live: [], livePage: null, placed: false, chapTitle: "", ck: "sum",
+      next() { cleanupEmpty(this.page); this.page = newPage(st, info, { cls: "plain saral", ck: this.ck }); this.page.querySelector(".bk-chap").textContent = this.chapTitle; pages.push(this.page); this.placed = false; },
+    };
+    [...rep.querySelectorAll(".saral-src > .sb-ch")].forEach((sec, ci) => {
+      ctx.chapTitle = sec.dataset.t; ctx.ck = sec.dataset.ck;
+      ctx.next();
+      const h = document.createElement("div");
+      h.className = "bk-chh";
+      h.innerHTML = `<span>${tt("भाग", "Part")} ${DEVA(ci + 1)}</span><b>${esc(sec.dataset.t)}</b>`;
+      bodyOf(ctx.page).appendChild(h);
+      ctx.placed = true;
+      for (const k of [...cleanClone(sec).children]) flow(k, ctx);
+    });
+    const tail = document.createElement("div");
+    tail.className = "bk-tail";
+    tail.innerHTML = `<p>${tt("यह कुंडली की मुख्य बातें हैं। पूरा विस्तार “सम्पूर्ण PDF” में है। महत्वपूर्ण निर्णयों में आचार्य श्री से व्यक्तिगत परामर्श अवश्य लें।", "These are the key points of the kundli. Full detail is in the “Complete PDF”. For important decisions please consult Acharya Shri personally.")}</p>
+      <p class="bk-contact">${tt("आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)", "Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)")}<br>hinalbhogayata@gmail.com · www.niyatiweddings.co.uk/kundli</p>`;
+    flow(tail, ctx);
+    cleanupEmpty(ctx.page);
+    for (let i = pages.length - 1; i >= 1; i--) { const b = bodyOf(pages[i]); if (b && !b.textContent.replace(/\s+/g, "").length && !b.querySelector("img, svg, canvas")) { pages[i].remove(); pages.splice(i, 1); } }
+    pages.forEach((p, i) => { const n = p.querySelector(".bk-no"); if (n) n.textContent = `— ${DEVA(i + 1)} —`; });
+    return pages;
+  }
+
   // किसी भी रिपोर्ट-पात्र (जैसे भूतकाल) की सादी PDF: नाम-पत्र + सभी खण्ड क्रम से
   function buildSection(rep, info) {
     const st = getStage();
@@ -594,7 +626,7 @@
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     infoRef = mkInfo(); modeRef = mode; pdfCache = null;
     await handFonts();
-    pagesRef = opt.rep ? buildSection(rep, infoRef) : build(rep, mode, infoRef);
+    pagesRef = opt.rep ? buildSection(rep, infoRef) : mode === "brief" && rep.querySelector(".saral-src") ? buildSaral(rep, infoRef) : build(rep, mode, infoRef);
     handJitter(pagesRef);
     if (window.Paramparik) pagesRef.forEach((pg) => window.Paramparik.apply(pg));
     viewer = box;

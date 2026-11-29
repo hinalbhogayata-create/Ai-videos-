@@ -1713,3 +1713,36 @@ html body .bk-page.clr .bk-tr .n { color: var(--c2) !important; }
 html body .bk-page.clr .bk-tr .t { color: #22180f !important; font-size: 17px; }
 html body .bk-page.clr .bk-tr .p { color: #fff !important; background: var(--c1); border-radius: 999px; padding: 0 10px; }
 html body .bk-page.clr .bk-tail { background: var(--cl2); border: 1px solid var(--cl); border-radius: 12px; padding: 10px 14px; }
+/* ===== "मुख्य बातें" सरल PDF — बड़े अक्षर, गहरे रंग ===== */
+html body .bk-page.clr.saral { font-size: 19px; line-height: 1.6; }
+html body .bk-page.clr.saral .bk-chh b { font-size: 36px !important; }
+html body .bk-page.clr.saral .bk-chh span { font-size: 15px !important; }
+.bk-page.saral .sb-lead { font-size: 17px; margin: 4px 0 12px; }
+.bk-page.saral .sb-badge { display: inline-block; color: #fff !important; font-size: 15px; font-weight: 700; padding: 2px 14px; border-radius: 999px; margin-left: 6px; vertical-align: middle; font-family: "Mukta", sans-serif !important; }
+.bk-page.saral .sb-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.bk-page.saral .sb-tile { background: var(--c1); color: #fff; border-radius: 12px; padding: 10px 14px; }
+.bk-page.saral .sb-tile small { display: block; color: #fff; opacity: .85; font-size: 14px; }
+.bk-page.saral .sb-tile b { color: #fff !important; font-size: 21px; }
+.bk-page.saral .sb-chart { max-width: 560px; margin: 0 auto; }
+.bk-page.saral .sb-chart h3 { text-align: center; }
+html body .bk-page.saral .sb-card { --bc: var(--c2); background: #fff; border: 2px solid var(--bc); border-left: 10px solid var(--bc); border-radius: 12px; padding: 10px 16px; margin: 0 0 12px; }
+html body .bk-page.saral .sb-card h3 { font-size: 21px !important; color: #1d130b !important; border: 0 !important; margin: 0 0 6px; padding: 0; }
+.bk-page.saral .sb-card p { margin: 4px 0; }
+.bk-page.saral .sb-bh { --bc: var(--c2); display: flex; gap: 14px; align-items: flex-start; border: 2px solid var(--bc); border-radius: 14px; padding: 10px 14px; margin: 0 0 12px; background: #fff; }
+.bk-page.saral .sb-no { flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--bc); color: #fff; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.bk-page.saral .sb-bt { flex: 1; }
+html body .bk-page.saral .sb-bt h3 { font-size: 20px !important; color: #1d130b !important; border: 0 !important; margin: 0 0 4px; padding: 0; }
+.bk-page.saral .sb-bt p { margin: 2px 0; }
+.bk-page.saral .sb-small { font-size: 15.5px; color: #4a3b2e; }
+.bk-page.saral .sb-upay { display: inline-block; font-size: 16px; background: #fff3c4; border-radius: 8px; padding: 2px 10px; margin-top: 4px; }
+.bk-page.saral .sb-ul { margin: 4px 0; padding-left: 22px; }
+.bk-page.saral .sb-ul li { margin: 4px 0; }
+html body .bk-page.saral .sb-h3 { font-size: 21px !important; }
+html body .bk-page.saral table.sb-t { width: 100%; font-size: 17px !important; margin-bottom: 14px; }
+html body .bk-page.saral .sb-now { --bc: #b8860b; background: #fffaf0; }
+html body .bk-page.saral .bk-tail { font-size: 16px; }
+/* सभी रंगीन पृष्ठ — रंग अधिक गहरे (स्क्रीन व फ़ोन पर स्पष्ट) */
+html body .bk-page.clr h2, html body .bk-page.clr .pl-chh { background: var(--c1) !important; color: #fff !important; border-left: 0 !important; }
+html body .bk-page.clr h2 * { color: #fff !important; }
+html body .bk-page.clr tbody tr:nth-child(even) td { background: var(--cl) !important; }
+html body .bk-page.clr .bk-frame { border-width: 3px !important; }
