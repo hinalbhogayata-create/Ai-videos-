@@ -1,6 +1,7 @@
 /* app.js — UI, कुंडली चार्ट (उत्तर भारतीय शैली) और फलादेश रिपोर्ट (हिन्दी / English) */
 (function () {
   "use strict";
+  const Icon = (n) => (window.Icon ? window.Icon(n) : "");
   const A = window.Astro, J = window.Jyotish;
   const F = () => window.Phala;
   const G = J.GRAHA, ORD = J.ORD;
@@ -660,7 +661,7 @@
       ${r.houses.map((hs) => { const t = tier(houseScore(r, hs.h)); return `<tr><td><b>${hs.h}</b> ${FF.BHAVA[hs.h - 1].name}</td><td>${J.RASHI[hs.sign]}</td><td class="note">${FF.BHAVA[hs.h - 1].k}</td><td>${hs.occupants.map((p) => G[p]).join(", ") || "—"}</td><td><b>${tt(`भावेश ${G[hs.lord]} ${ORD(P[hs.lord].house)} भाव में`, `Lord ${G[hs.lord]} in the ${ORD(P[hs.lord].house)}`)}</b> — ${window.Granth.BHAVESH[hs.h - 1][P[hs.lord].house - 1]} <span class="note">(${tt("पराशर", "Parashara")})</span></td><td><span class="rating" style="background:${t.color}">${t.label}</span></td></tr>`; }).join("")}
       </tbody></table></div></section>`;
 
-    const TABS = [["all", `📚 ${tt("सम्पूर्ण फलादेश", "Complete report")}`], ["sum", `📋 ${tt("सारांश", "Summary")}`], ["vishesh", `🎯 ${tt("विशेष विचार", "Special analysis")}`], ["chart", `🪐 ${tt("कुंडली", "Charts")}`], ["yoga", `🌟 ${tt("योग", "Yogas")}`], ["dosha", `⚠️ ${tt("दोष एवं निवारण", "Doshas & Remedies")}`], ["phala", `📖 ${tt("फलादेश", "Phaladesh")}`], ["dasha", `⏳ ${tt("दशा", "Dasha")}`], ["gochar", `🪐 ${tt("गोचर / साढ़ेसाती", "Transits / Sade Sati")}`], ["granth", `📜 ${tt("ग्रंथ अनुसार", "By the Granthas")}`], ["saar", `📊 ${tt("सार-सारणी", "Summary table")}`]];
+    const TABS = [["all", `${Icon("books")} ${tt("सम्पूर्ण फलादेश", "Complete report")}`], ["sum", `${Icon("scroll")} ${tt("सारांश", "Summary")}`], ["vishesh", `${Icon("lotus")} ${tt("विशेष विचार", "Special analysis")}`], ["chart", `${Icon("kundli")} ${tt("कुंडली", "Charts")}`], ["yoga", `${Icon("star")} ${tt("योग", "Yogas")}`], ["dosha", `${Icon("shield")} ${tt("दोष एवं निवारण", "Doshas & Remedies")}`], ["phala", `${Icon("book")} ${tt("फलादेश", "Phaladesh")}`], ["dasha", `${Icon("hourglass")} ${tt("दशा", "Dasha")}`], ["gochar", `${Icon("orbit")} ${tt("गोचर / साढ़ेसाती", "Transits / Sade Sati")}`], ["granth", `${Icon("granth")} ${tt("ग्रंथ अनुसार", "By the Granthas")}`], ["saar", `${Icon("table")} ${tt("सार-सारणी", "Summary table")}`]];
     TB.all = "";
     if (!TABS.some(([k]) => k === lastTab)) lastTab = "sum";
     const CH = TABS.filter(([k]) => k !== "all");
