@@ -62,6 +62,17 @@ button{width:100%;padding:.85rem;border:0;border-radius:40px;background:linear-g
 .grp.big .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .grp.big .lnk{flex-direction:column;text-align:center;padding:1.3rem .8rem;border-left:0;border-top:4px solid #e8731a;background:linear-gradient(180deg,#fff8ec,#fbeed8)}
 .grp.big .lnk .ic{width:62px;height:62px;font-size:2rem;background:#fff;box-shadow:0 0 0 3px #f1cf73}
+#portal{max-width:860px}
+.grp.main .grid{grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.grp.main .lnk{padding:2.4rem 1rem 2rem;border-radius:24px}
+.grp.main .lnk .ic{width:96px;height:96px;font-size:3rem;margin-bottom:.4rem}
+.grp.main .lnk b{font-size:1.8rem !important}
+.grp.main .lnk span{font-size:.85rem}
+.grp.main .lnk:nth-child(2){border-top-color:#f7a8b8;background:linear-gradient(180deg,#fff6f0,#ffe7dc)}
+details.more{margin-top:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(212,164,55,.35);border-radius:16px;padding:.9rem 1.1rem}
+details.more summary{cursor:pointer;color:var(--gl);font-size:.95rem}
+details.more .grp{margin:1.2rem 0 .4rem}
+@media(max-width:560px){.grp.main .grid{grid-template-columns:1fr}}
 .grp.big .lnk b{font-family:'Tiro Devanagari Hindi',serif;font-weight:400;font-size:1.15rem}
 </style>
 </head>
@@ -98,10 +109,12 @@ async function decrypt(pw) {
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function show(groups) {
-  document.getElementById('list').innerHTML = groups.map(g =>
-    `<section class="grp${g.big ? ' big' : ''}"><h3>${esc(g.group)}</h3><div class="grid">` +
-    g.links.map(l => `<a class="lnk" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="ic">${esc(l.icon)}</span><div><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></div></a>`).join('') +
-    `</div></section>`).join('');
+  const card = (l, main) => `<a class="lnk" href="${esc(l.url)}"${main ? '' : ' target="_blank" rel="noopener"'}><span class="ic">${esc(l.icon)}</span><div><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></div></a>`;
+  const main = groups.filter(g => g.main), fold = groups.filter(g => !g.main);
+  document.getElementById('list').innerHTML =
+    main.map(g => `<section class="grp big main"><div class="grid">${g.links.map(l => card(l, true)).join('')}</div></section>`).join('') +
+    (fold.length ? `<details class="more"><summary>⚙️ अन्य लिंक · Other links (वेबसाइट, सोशल मीडिया, प्रचार)</summary>` +
+      fold.map(g => `<section class="grp"><h3>${esc(g.group)}</h3><div class="grid">${g.links.map(l => card(l, false)).join('')}</div></section>`).join('') + `</details>` : '');
   document.getElementById('lock').style.display = 'none';
   document.getElementById('portal').style.display = 'block';
 }
@@ -109,6 +122,11 @@ async function tryOpen(pw, remember) {
   try {
     const data = await decrypt(pw);
     if (remember) localStorage.setItem('niyatiPortal', pw);
+    try {  // same password unlocks the Kundli app and Namkaran page (their Acharya session)
+      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('niyati-jyotish-karyalaya:' + pw.trim()));
+      const h = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+      if (h === '726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97') localStorage.setItem('niyati-acharya', h);
+    } catch (e) {}
     show(data); return true;
   } catch (e) { return false; }
 }
@@ -118,7 +136,7 @@ document.getElementById('f').addEventListener('submit', async e => {
   const ok = await tryOpen(document.getElementById('pw').value, document.getElementById('rem').checked);
   err.textContent = ok ? '' : 'Wrong password · पासवर्ड ग़लत है';
 });
-document.getElementById('out').addEventListener('click', () => { localStorage.removeItem('niyatiPortal'); location.reload(); });
+document.getElementById('out').addEventListener('click', () => { localStorage.removeItem('niyatiPortal'); localStorage.removeItem('niyati-acharya'); location.reload(); });
 const saved = localStorage.getItem('niyatiPortal');
 if (saved) tryOpen(saved, true).then(ok => { if (!ok) localStorage.removeItem('niyatiPortal'); });
 </script>

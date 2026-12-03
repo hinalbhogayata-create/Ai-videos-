@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>नामकरण संस्कार · Niyati</title>
+<link rel="icon" href="../images/favicon.png" type="image/png" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="namkaran.css" />
+</head>
+<body>
+
+<!-- ===== Lock ===== -->
+<div class="lock" id="lock">
+  <form class="lock-box" id="lockForm">
+    <img src="../images/niyati-brand.webp" alt="Niyati" />
+    <h1>नामकरण संस्कार</h1>
+    <p class="en">Namkaran Sanskar · Pandit Portal</p>
+    <p class="muted">पंडित पासवर्ड डालें · Enter the priest password</p>
+    <input type="password" id="lockPw" placeholder="Password" autocomplete="current-password" required />
+    <button type="submit" class="btn">🔓 खोलें · Open</button>
+    <p class="err" id="lockErr"></p>
+    <a class="back" href="../portal.html">← Pandit Portal</a>
+  </form>
+</div>
+
+<div id="app" hidden>
+<!-- ===== Header ===== -->
+<header class="top">
+  <a href="../portal.html" class="top-back" title="Pandit Portal">←</a>
+  <img src="../images/niyati-brand.webp" alt="" class="top-logo" />
+  <div class="top-t"><b>नामकरण संस्कार</b><small>Namkaran Sanskar · Niyati Pandit Portal</small></div>
+</header>
+
+<section class="hero">
+  <div class="cradle" aria-hidden="true">👶</div>
+  <p class="shloka">॥ आयुर्वर्चोऽभिवृद्ध्यर्थं व्यवहारसिद्धये नामकरणं करिष्ये ॥</p>
+  <h1>शिशु का नामकरण</h1>
+  <p class="sub">जन्म विवरण दें · नामाक्षर, शुभ मुहूर्त और विधि एक ही जगह</p>
+</section>
+
+<main class="wrap">
+  <!-- Step 1: input -->
+  <form class="card form" id="nkForm">
+    <h2><span class="step">१</span> शिशु का जन्म विवरण <small>Birth details</small></h2>
+    <div class="grid">
+      <label>शिशु / परिवार का नाम <small>(वैकल्पिक)</small><input id="fName" placeholder="जैसे: पटेल परिवार" /></label>
+      <label>शिशु <select id="fGender"><option value="b">बालक · Boy</option><option value="g">बालिका · Girl</option></select></label>
+      <label>जन्म तिथि <small>Date of birth</small><input type="date" id="fDate" required /></label>
+      <label>जन्म समय <small>Time (नामाक्षर हेतु)</small><input type="time" id="fTime" /></label>
+      <label class="wide">स्थान <small>Place</small>
+        <select id="fPlace"></select>
+      </label>
+      <label>नामकरण कब से देखें <small>From which day</small>
+        <select id="fFrom"><option value="11">जन्म से 11वाँ दिन</option><option value="12" selected>जन्म से 12वाँ दिन (बारसा)</option><option value="10">जन्म से 10वाँ दिन</option></select>
+      </label>
+      <label>कितने दिन तक <small>Search period</small>
+        <select id="fSpan"><option value="21">3 सप्ताह</option><option value="45" selected>लगभग डेढ़ मास</option><option value="90">3 मास</option></select>
+      </label>
+    </div>
+    <div class="custom-place" id="customPlace" hidden>
+      <label>अक्षांश Lat<input id="fLat" type="number" step="0.0001" /></label>
+      <label>देशान्तर Lon<input id="fLon" type="number" step="0.0001" /></label>
+      <label>समय-क्षेत्र Time zone<input id="fZone" placeholder="Europe/London" /></label>
+    </div>
+    <button class="btn big" type="submit">🪔 नामकरण विवरण देखें</button>
+  </form>
+
+  <div id="out"></div>
+
+  <!-- Vidhi (always visible) -->
+  <section class="card vidhi">
+    <h2><span class="step">३</span> नामकरण विधि एवं परम्परा <small>Vidhi & tradition</small></h2>
+    <div class="trad-tabs" id="tradTabs">
+      <button class="on" data-t="north">उत्तर भारत परम्परा</button>
+      <button data-t="guj">ગુજરાતી પરંપરા · गुजराती</button>
+      <button data-t="samagri">पूजा सामग्री</button>
+    </div>
+    <div class="trad on" data-t="north">
+      <ol class="steps">
+        <li><b>शुद्धि एवं संकल्प</b> — सूतक-निवृत्ति के बाद माता-शिशु का स्नान; पिता द्वारा तिथि-वार-गोत्र सहित संकल्प।</li>
+        <li><b>गणेश-गौरी पूजन, पुण्याहवाचन</b> — कलश स्थापना एवं मातृका पूजन।</li>
+        <li><b>नवग्रह पूजन</b> — शिशु के जन्म-नक्षत्र के देवता का विशेष पूजन।</li>
+        <li><b>नाम-लेखन</b> — काँसे की थाली में चावल / कुमकुम पर सोने की सलाई से नाम लिखना।</li>
+        <li><b>कर्ण में नाम-श्रवण</b> — पिता शिशु के <b>दाहिने कान</b> में मन्त्र सहित तीन बार नाम बोलते हैं।</li>
+        <li><b>चार नाम</b> — परम्परा अनुसार नक्षत्र-नाम, मास-नाम, देवता-नाम और व्यावहारिक (प्रचलित) नाम।</li>
+        <li><b>हवन (वैकल्पिक) एवं आशीर्वाद</b> — आयु, आरोग्य और यश हेतु आहुति; बड़ों का आशीर्वाद, मिष्ठान्न वितरण।</li>
+      </ol>
+      <p class="note">बालक के नाम में सम अक्षर (2, 4) और बालिका के नाम में विषम अक्षर (3, 5) शुभ माने गए हैं (गृह्यसूत्र)।</p>
+    </div>
+    <div class="trad" data-t="guj">
+      <ol class="steps">
+        <li><b>છઠ્ઠી (षष्ठी पूजन)</b> — छठे दिन विधाता (छठ्ठी माता) का पूजन; रात को कागज़-कलम रखी जाती है।</li>
+        <li><b>બારસું (बारसा)</b> — प्रायः <b>12वें दिन</b> नामकरण; घर की शुद्धि के बाद गणेश पूजन।</li>
+        <li><b>ફોઈ નામ પાડે</b> — शिशु की <b>फोई (बुआ)</b> नाम रखती हैं; यही इस परम्परा की विशेषता है।</li>
+        <li><b>ઓળી ઝોળી</b> — शिशु को कपड़े की झोली में पीपल के पत्ते के साथ रखकर चार बच्चे झुलाते हैं और गाते हैं:
+          <em>“ઓળી ઝોળી પીપળ પાન, ફોઈએ પાડ્યું <b>___</b> નામ”</em></li>
+        <li><b>राशि-अक्षर</b> — गुजराती परिवार प्रायः <b>जन्म-राशि के अक्षर</b> से नाम रखते हैं (नीचे “राशि अक्षर” देखें)।</li>
+        <li><b>भेंट एवं आशीर्वाद</b> — फोई को साड़ी/भेंट, शिशु को चाँदी की वस्तु, परिवार में मिठाई।</li>
+      </ol>
+    </div>
+    <div class="trad" data-t="samagri">
+      <ul class="samagri">
+        <li>कलश, नारियल, आम के पत्ते</li><li>रोली, कुमकुम, हल्दी, अक्षत (चावल)</li><li>काँसे / स्टील की थाली (नाम-लेखन हेतु)</li>
+        <li>पान, सुपारी, लौंग, इलायची</li><li>पुष्प, माला, दूर्वा, तुलसी</li><li>दीपक, घी, धूप, कपूर</li>
+        <li>नवग्रह हेतु अनाज (नौ प्रकार)</li><li>पंचामृत, मिष्ठान्न, फल</li><li>नया वस्त्र (शिशु हेतु), चाँदी का सिक्का</li>
+        <li>हवन हो तो: हवन कुंड, समिधा, हवन सामग्री</li><li>गुजराती परम्परा: पीपल के पत्ते, झोली हेतु कपड़ा</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="../images/niyati-brand.webp" alt="" />
+  <p>Powered by <b>Niyati</b> · Hindu Religious Work Service</p>
+  <p class="muted">गणना: मुहूर्त चिन्तामणि (नामकरण प्रकरण) — नक्षत्र, तिथि, वार, योग, भद्रा, राहुकाल व लग्न। अन्तिम निर्णय आचार्य स्वयं करें।</p>
+</footer>
+</div>
+
+<script src="lib/astro.js"></script>
+<script src="lib/muhurta.js"></script>
+<script src="namkaran.js"></script>
+</body>
+</html>
