@@ -119,3 +119,13 @@ tr.uttam td { background: #f3fbf3; } tr.madhyam td { background: #fff8ee; } tr.n
   body { background: #fff; } .card { box-shadow: none; border: 0; }
   details.all { display: block; } details.all > * { display: block; }
 }
+
+/* mode tabs + full portal */
+.mode-tabs { display: flex; justify-content: center; gap: .5rem; padding: .9rem 1rem 0; flex-wrap: wrap; }
+.mode-tabs button { border: 2px solid var(--pk); background: #fff; color: var(--m); border-radius: 40px; padding: .6rem 1.3rem; font: inherit; font-weight: 500; cursor: pointer; }
+.mode-tabs button.on { background: linear-gradient(135deg, #f59e0b, var(--sf)); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(232,115,26,.3); }
+#fullPortal { width: min(1200px, 98%); margin: 1rem auto 2rem; }
+#fullPortal[hidden], #simpleMode[hidden] { display: none; }
+.fp-note { text-align: center; color: var(--mu); font-size: .85rem; margin-bottom: .7rem; }
+#fpFrame { width: 100%; height: calc(100vh - 170px); min-height: 620px; border: 2px solid var(--pk); border-radius: 18px; background: #fff; }
+@media print { .mode-tabs { display: none !important; } }
