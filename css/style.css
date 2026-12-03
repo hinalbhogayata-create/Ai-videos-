@@ -1018,3 +1018,21 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
 @media (max-width: 560px) { .h2-round { width: 140px; } .rp-frame { width: 140px; height: 140px; }
   .rp-ring { top: 70px; width: 166px; height: 166px; margin: -83px 0 0 -83px; } }
 @media (prefers-reduced-motion: reduce) { .rp-ring { animation: none; } }
+
+
+/* v19 — country flags; Kundli links */
+.r-flag { overflow: hidden; padding: 0; }
+.r-flag img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.ctry-row { line-height: 1.9; }
+.ctry { white-space: nowrap; }
+.ctry .fl { width: 20px; height: 15px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.nav-kundli { white-space: nowrap; }
+.svc-grid { grid-template-columns: repeat(4, 1fr); }
+.kundli-bg { background: url(../images/mandala.svg) center/120% no-repeat, radial-gradient(circle at 50% 45%, #a8400a, var(--maroon-d)); }
+.svc-kundli .svc-ico { font-size: 1.6rem; }
+.kundli-btn { margin-top: .9rem; align-self: center; }
+@media (max-width: 1180px) { .nav-links { gap: .75rem; font-size: .93rem; } }
+@media (max-width: 560px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.portal-link { display: inline-block; font-size: .8rem; opacity: .35; margin-top: .2rem; transition: opacity .3s; }
+.portal-link:hover { opacity: .9; }
