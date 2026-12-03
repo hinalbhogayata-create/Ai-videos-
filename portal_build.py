@@ -24,7 +24,7 @@ HTML = """<!DOCTYPE html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Acharya Portal · Niyati</title>
+<title>Pandit Portal · Niyati</title>
 <link rel="icon" href="images/favicon.png" type="image/png" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
 <style>
@@ -59,14 +59,18 @@ button{width:100%;padding:.85rem;border:0;border-radius:40px;background:linear-g
 .lnk .ic{font-size:1.7rem;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fbeed8;flex-shrink:0}
 .lnk b{display:block;color:var(--m);font-family:'Cormorant Garamond',serif;font-size:1.2rem}
 .lnk span{font-size:.8rem;color:var(--mu)}
+.grp.big .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.grp.big .lnk{flex-direction:column;text-align:center;padding:1.3rem .8rem;border-left:0;border-top:4px solid #e8731a;background:linear-gradient(180deg,#fff8ec,#fbeed8)}
+.grp.big .lnk .ic{width:62px;height:62px;font-size:2rem;background:#fff;box-shadow:0 0 0 3px #f1cf73}
+.grp.big .lnk b{font-family:'Tiro Devanagari Hindi',serif;font-weight:400;font-size:1.15rem}
 </style>
 </head>
 <body>
 <div class="lock" id="lock">
   <form class="box" id="f">
     <img src="images/niyati-brand.webp" alt="Niyati" />
-    <h1>Acharya Portal</h1>
-    <p class="hi">आचार्य पोर्टल · केवल अधिकृत उपयोग</p>
+    <h1>Pandit Portal</h1>
+    <p class="hi">पंडित पोर्टल · केवल पुरोहितों के उपयोग हेतु</p>
     <p class="sub">Private links for Niyati. Enter your password to open.</p>
     <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required />
     <label class="rem"><input type="checkbox" id="rem" /> Remember on this device</label>
@@ -77,7 +81,7 @@ button{width:100%;padding:.85rem;border:0;border-radius:40px;background:linear-g
 </div>
 <div id="portal">
   <div class="top">
-    <div class="brand"><img src="images/niyati-brand.webp" alt="" /><div><h2>Acharya Portal</h2><small>आचार्य पोर्टल · Niyati Hindu Religious Work Service</small></div></div>
+    <div class="brand"><img src="images/niyati-brand.webp" alt="" /><div><h2>Pandit Portal</h2><small>पंडित पोर्टल · Only for priests · Niyati</small></div></div>
     <button class="out" id="out">🔒 Lock</button>
   </div>
   <div id="list"></div>
@@ -95,7 +99,7 @@ async function decrypt(pw) {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function show(groups) {
   document.getElementById('list').innerHTML = groups.map(g =>
-    `<section class="grp"><h3>${esc(g.group)}</h3><div class="grid">` +
+    `<section class="grp${g.big ? ' big' : ''}"><h3>${esc(g.group)}</h3><div class="grid">` +
     g.links.map(l => `<a class="lnk" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="ic">${esc(l.icon)}</span><div><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></div></a>`).join('') +
     `</div></section>`).join('');
   document.getElementById('lock').style.display = 'none';

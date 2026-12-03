@@ -1036,3 +1036,33 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
 
 .portal-link { display: inline-block; font-size: .8rem; opacity: .35; margin-top: .2rem; transition: opacity .3s; }
 .portal-link:hover { opacity: .9; }
+
+/* v20 — Pandit Portal button (priests only) */
+.priest-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .28rem .8rem .28rem .45rem; border-radius: 30px;
+  background: linear-gradient(135deg, #3f0812, #6b1020); color: var(--gold-l); border: 1px solid var(--gold); white-space: nowrap; transition: transform .2s; }
+.priest-btn:hover { transform: translateY(-2px); }
+.pb-ic { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(241,207,115,.15); font-size: .95rem; }
+.pb-t { display: flex; flex-direction: column; line-height: 1.05; }
+.pb-t b { font-family: var(--f-serif); font-size: .92rem; font-weight: 700; }
+.pb-t small { font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: #e9d6c0; }
+@media (max-width: 1280px) { .pb-t small { display: none; } }
+@media (max-width: 1180px) { .pb-t { display: none; } .priest-btn { padding: .25rem; } }
+.nav-links a, .nav-links .btn { white-space: nowrap; }
+@media (max-width: 1500px) and (min-width: 981px) {
+  .nav { width: min(1400px, 96%); }
+  .logo-tag { font-size: .85rem; } .logo-sub { display: none; }
+  .nav-links { gap: .85rem; font-size: .95rem; }
+  .nav-links .btn-maroon { padding: .45rem .8rem; }
+  .pb-t small { display: none; }
+}
+@media (max-width: 1320px) and (min-width: 981px) {
+  .nav-links .btn-maroon span { display: none; }
+  .logo-tag { display: none; }
+}
+@media (min-width: 981px) {
+  .nav { width: min(1400px, 96%); }
+  .logo { flex-shrink: 0; } .logo-text { white-space: nowrap; }
+  .logo-sub { display: none; }
+  .nav-links { gap: .9rem; }
+  .pb-t small { display: none; }
+}
