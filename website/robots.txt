@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /portal.html
+Disallow: /muhurat/
 
 Sitemap: https://www.niyatiweddings.co.uk/sitemap.xml
