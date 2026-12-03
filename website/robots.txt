@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /portal.html
+
 Sitemap: https://www.niyatiweddings.co.uk/sitemap.xml
