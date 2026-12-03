@@ -89,6 +89,16 @@ function openView(v) {
   const d = $('frame').contentDocument;
   const btn = d && d.querySelector(`[data-view="${v}"]`);
   if (btn) { btn.click(); const t = d.getElementById('tools'); (t || btn).scrollIntoView({ block: 'start' }); }
+  const type = params.get('type');
+  if (v === 'muhurtaView' && type && d) {   // pre-select the samskara (e.g. namkaran)
+    let k = 0; const iv = setInterval(() => {
+      const sel = d.getElementById('m_type');
+      if (sel && [...sel.options].some(o => o.value === type)) {
+        clearInterval(iv); sel.value = type; sel.dispatchEvent(new Event('change', { bubbles: true }));
+        const mv = d.getElementById('muhurtaView'); mv && mv.scrollIntoView({ block: 'start' });
+      } else if (++k > 40) clearInterval(iv);
+    }, 150);
+  }
 }
 function start() {
   $('lock').style.display = 'none';
