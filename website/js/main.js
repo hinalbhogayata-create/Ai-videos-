@@ -187,3 +187,18 @@ toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion 
     if (cap) { cap.classList.add('fade'); setTimeout(() => { cap.textContent = imgs[i].dataset.cap; cap.classList.remove('fade'); }, 450); }
   }, 3500);
 })();
+
+
+// ---------- 3D tilt with light spot (mouse devices only) ----------
+if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  $$('.svc, .card, .ex-tile, .ac-card, .region, .pkg, .step').forEach(el => {
+    el.classList.add('tilt');
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--ry', `${(x - .5) * 8}deg`); el.style.setProperty('--rx', `${(.5 - y) * 8}deg`);
+      el.style.setProperty('--mx', `${x * 100}%`); el.style.setProperty('--my', `${y * 100}%`);
+      el.classList.add('tilting');
+    });
+    el.addEventListener('mouseleave', () => el.classList.remove('tilting'));
+  });
+}

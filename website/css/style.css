@@ -1073,3 +1073,40 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
 .gf-photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 260px 300px; gap: 1rem; }
 .gf-photos .gf-main { grid-column: span 2; }
 @media (max-width: 980px) { .gf-grid { grid-template-columns: 1fr; } .gf-photos { grid-template-rows: 220px 240px; } }
+
+
+/* =====================================================================
+   v21 — modern effects: page transitions, 3D tilt, button shine,
+   heading shimmer, glowing photo borders
+   ===================================================================== */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vtOut .35s ease both; }
+::view-transition-new(root) { animation: vtIn .45s ease both; }
+@keyframes vtOut { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(10px); } }
+
+.tilt { transform-style: preserve-3d; transition: transform .25s ease, box-shadow .3s ease; will-change: transform; }
+.tilt.tilting { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); box-shadow: 0 22px 44px rgba(107,16,32,.22); }
+.tilt::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,236,180,.35), transparent 45%); }
+.tilt.tilting::before { opacity: 1; }
+.region.tilt, .pkg.tilt, .ac-card.tilt, .step.tilt, .svc.tilt { position: relative; }
+
+.btn, .btn-google, .priest-btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::after, .btn-google::after, .priest-btn::after { content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; z-index: 1; pointer-events: none;
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); }
+.btn:hover::after, .btn-google:hover::after, .priest-btn:hover::after { left: 130%; transition: left .8s ease; }
+
+.section-head h2, .h2, .dest-h { background-image: linear-gradient(100deg, currentColor 40%, #f1cf73 50%, currentColor 60%); background-size: 250% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; }
+.section-head.show h2, .show .h2, .show .dest-h, .show.h2 { -webkit-text-fill-color: transparent; animation: shimmer 1.6s .35s ease both; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+.g-item, .svc, .film, .ex-tile, .wed-photo, .dest-photo, .puja-setups figure { transition: box-shadow .4s ease, transform .4s ease; }
+.g-item:hover, .film:hover, .puja-setups figure:hover { box-shadow: 0 0 0 2px rgba(241,207,115,.9), 0 0 28px rgba(245,158,11,.45), var(--shadow); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .tilt.tilting { transform: none; }
+  .section-head.show h2, .show .h2, .show .dest-h { animation: none; -webkit-text-fill-color: currentColor; }
+}
