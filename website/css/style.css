@@ -1110,3 +1110,8 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
   .tilt.tilting { transform: none; }
   .section-head.show h2, .show .h2, .show .dest-h { animation: none; -webkit-text-fill-color: currentColor; }
 }
+
+/* gallery filters on dark gallery background */
+.gal-filters { margin-bottom: 1.8rem; }
+.theme-gallery .gal-filters .chip { background: rgba(255,255,255,.06); color: var(--gold-l); border-color: rgba(212,164,55,.6); }
+.theme-gallery .gal-filters .chip.active, .theme-gallery .gal-filters .chip:hover { background: var(--gold); color: #2a1a12; }

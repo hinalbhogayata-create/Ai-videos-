@@ -202,3 +202,16 @@ if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').mat
     el.addEventListener('mouseleave', () => el.classList.remove('tilting'));
   });
 }
+
+
+// ---------- Gallery category filter (?g=ganesh opens a category directly) ----------
+(function () {
+  const bar = $('#galFilters'); if (!bar) return;
+  const items = $$('#galleryGrid .g-item');
+  function show(g) {
+    $$('#galFilters .chip').forEach(c => c.classList.toggle('active', c.dataset.g === g));
+    items.forEach(it => { it.style.display = (g === 'all' || it.dataset.cat === g) ? '' : 'none'; });
+  }
+  bar.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) show(c.dataset.g); });
+  const g = new URLSearchParams(location.search).get('g'); if (g) show(g);
+})();
