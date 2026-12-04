@@ -1208,3 +1208,24 @@ body.sheet-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .pex-tile, .pitem { opacity: 1; transform: none; animation: none; } }
 .pd-btns .btn { white-space: nowrap; min-width: 130px; padding-left: 1rem; padding-right: 1rem; }
+
+
+/* v23 — photo-free puja explorer + request form */
+.ph-bg.ph-plain { background: url(../images/mandala.svg) right center / 520px no-repeat, linear-gradient(135deg, var(--th-d), var(--th)); }
+.pex-tile { height: 170px; background: linear-gradient(150deg, #fff, #fdf0db); color: var(--maroon); border: 1px solid #f0dcbc; }
+.pex-tile::after { display: none; }
+.pex-tile::before { content: ""; position: absolute; right: -40px; bottom: -40px; width: 150px; height: 150px; background: url(../images/mandala.svg) center/contain no-repeat; opacity: .12; transition: transform .8s; }
+.pex-tile:hover::before { transform: rotate(60deg); }
+.pex-tile .big-ic { position: absolute; left: 1.1rem; top: 1rem; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 1.8rem; background: #fff; border: 2px solid var(--gold); box-shadow: 0 0 0 4px rgba(212,164,55,.15); }
+.pex-tile b { color: var(--maroon); }
+.pex-tile small { color: var(--saffron-d); }
+.pex-tile .cnt { background: var(--maroon); color: var(--gold-l); }
+.pitem { padding: .75rem 1rem; }
+.pd-link { margin: .8rem 0 0; display: inline-block; }
+.req-form { margin-top: 1.2rem; }
+.req-form select optgroup { font-weight: 600; }
+.sheet-form { padding: 1.1rem; box-shadow: none; border: 1px solid #f0dcbc; border-top: 4px solid var(--gold); }
+@media (max-width: 560px) { .pex-tile { height: 140px; } .pex-tile .big-ic { width: 46px; height: 46px; font-size: 1.4rem; } }
+.req-form, .req-form label, .req-form .row > * { min-width: 0; }
+.req-form select, .req-form input, .req-form textarea { width: 100%; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 560px) { .sheet-form .row { grid-template-columns: 1fr; } .sheet-form { padding: .9rem; } }
