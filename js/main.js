@@ -44,7 +44,7 @@ $('#timeline li')?.classList.add('open');
 
 // ---------- Booking form (Contact page) ----------
 const sel = $('#ceremonySelect');
-if (sel && params.get('pkg')) sel.value = params.get('pkg');
+if (sel && params.get('pkg')) { const v = params.get('pkg'); if (![...sel.options].some(o => o.value === v || o.text === v)) sel.add(new Option(v, v), 1); sel.value = v; }
 $('#bookForm')?.addEventListener('submit', e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
@@ -214,4 +214,77 @@ if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').mat
   }
   bar.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) show(c.dataset.g); });
   const g = new URLSearchParams(location.search).get('g'); if (g) show(g);
+})();
+
+
+// ---------- Puja explorer (Pujas page) ----------
+(function () {
+  const grid = $('#pexGrid'), CATS = window.PUJA_CATS;
+  if (!grid || !CATS) return;
+  const sheet = $('#sheet'), body = $('#sheetBody'), title = $('#sheetTitle'), back = $('#sheetBack');
+  const img = (n) => `images/photos/${n}.jpg`;
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  grid.innerHTML = CATS.map((c) => {
+    const ph = c.p[0];
+    return `<button class="pex-tile${ph ? '' : ' nophoto'}" data-c="${c.id}">
+      <span class="bg"${ph ? ` style="background-image:url(${img(ph)})"` : ''}></span>
+      <span class="cnt">${c.items.length}</span>
+      <span class="in-t"><span class="ic">${c.ic}</span><b>${c.hi}</b><small>${c.en}</small></span></button>`;
+  }).join('');
+  const tiles = $$('.pex-tile', grid);
+  const tio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { tiles.forEach((t, i) => setTimeout(() => t.classList.add('in'), i * 110)); tio.disconnect(); }
+  }), { threshold: 0.15 });
+  tio.observe(grid);
+
+  let curCat = null;
+  function open() { sheet.hidden = false; document.body.classList.add('sheet-open'); }
+  function close() { sheet.hidden = true; document.body.classList.remove('sheet-open'); if (location.hash.startsWith('#p=')) history.replaceState(null, '', location.pathname + location.search); }
+  function showCat(c, push) {
+    curCat = c; open(); back.hidden = true;
+    title.innerHTML = `${c.ic} ${c.hi} <small style="font-family:var(--f-serif);color:#f3e3d0">· ${c.en}</small>`;
+    body.innerHTML = `<div class="plist view-anim">${c.items.map((it, i) => {
+      const ph = (it.p && it.p[0]) || c.p[0];
+      return `<button class="pitem" data-i="${i}" style="animation-delay:${i * 45}ms">
+        <span class="th"${ph ? ` style="background-image:url(${img(ph)})"` : ''}>${ph ? '' : c.ic}</span>
+        <span><b>${it.hi}</b><span>${it.en}</span></span><span class="go">›</span></button>`;
+    }).join('')}</div>`;
+    $$('.pitem', body).forEach((b) => b.addEventListener('click', () => showItem(c, c.items[+b.dataset.i], true)));
+    if (push) history.replaceState(null, '', `#p=${c.id}`);
+  }
+  function showItem(c, it, push) {
+    open(); back.hidden = false; curCat = c;
+    title.textContent = `${c.ic} ${it.hi}`;
+    const photos = (it.p && it.p.length ? it.p : c.p);
+    const gal = photos.length ? `<div class="pd-gal">${photos.map((n) => `<img src="${img(n)}" alt="${esc(it.en)}" loading="lazy" />`).join('')}</div>` : `<div class="pd-nophoto">${c.ic}</div>`;
+    const msg = encodeURIComponent(`🙏 Namaste! I would like to book: ${it.en} (${it.hi}).`);
+    const book = it.link
+      ? `<a class="btn" href="${it.link}">${it.link.startsWith('kundli') ? '🪐 Open Kundli' : '💍 View details'}</a>`
+      : `<a class="btn" href="contact.html?pkg=${encodeURIComponent(it.en)}#book">🙏 Book this Puja</a>`;
+    body.innerHTML = `<div class="view-anim">${gal}
+      <h4 class="pd-name">${it.hi}</h4><p class="pd-en">${it.en}</p>
+      <p class="pd-desc">${esc(it.d)}</p>${it.t && it.t !== '—' ? `<span class="pd-dur">⏱ ${esc(it.t)}</span>` : ''}
+      <div class="pd-btns">${book}<a class="btn btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>`;
+    body.scrollTop = 0;
+    if (push) history.replaceState(null, '', `#p=${c.id}/${slug(it.en)}`);
+  }
+  tiles.forEach((t) => t.addEventListener('click', () => showCat(CATS.find((c) => c.id === t.dataset.c), true)));
+  back.addEventListener('click', () => curCat && showCat(curCat, true));
+  $$('[data-close]', sheet).forEach((b) => b.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) close(); });
+
+  // deep links: #p=deva or #p=deva/ganesh-puja ; old ?cat= links from home page
+  const CATMAP = { puja: 'deva', home: 'home', shanti: 'havan', life: 'sanskar' };
+  const h = location.hash.match(/^#p=([a-z]+)(?:\/([a-z0-9-]+))?/);
+  const qc = new URLSearchParams(location.search).get('cat');
+  const startCat = h ? h[1] : (qc && CATMAP[qc]);
+  if (startCat) {
+    const c = CATS.find((x) => x.id === startCat);
+    if (c) {
+      const it = h && h[2] && c.items.find((x) => slug(x.en) === h[2]);
+      setTimeout(() => (it ? showItem(c, it) : showCat(c)), 350);
+    }
+  }
 })();

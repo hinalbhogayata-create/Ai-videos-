@@ -1136,3 +1136,75 @@ img.brand-mark, .g-item img.brand-mark, .film img.brand-mark, .puja-setups img.b
 .pl-group li span { font-size: .72rem; color: var(--muted); }
 .pl-cta { text-align: center; margin-top: 2rem; display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
 @media (max-width: 400px) { .pl-group ul { grid-template-columns: 1fr; } }
+
+
+/* =====================================================================
+   v22 — Puja explorer: category tiles -> puja list -> puja detail
+   ===================================================================== */
+.pex { background: linear-gradient(180deg, #fff3e0, var(--cream)); }
+.pex-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+.pex-tile { position: relative; height: 210px; border-radius: 20px; overflow: hidden; cursor: pointer; border: 0; padding: 0; text-align: left;
+  color: #fff; background: var(--maroon-d); box-shadow: var(--shadow); font: inherit;
+  opacity: 0; transform: translateY(30px) scale(.96); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+.pex-tile.in { opacity: 1; transform: none; }
+.pex-tile:hover { box-shadow: 0 0 0 2px var(--gold-l), 0 18px 36px rgba(107,16,32,.3); }
+.pex-tile .bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .8s ease; }
+.pex-tile:hover .bg { transform: scale(1.08); }
+.pex-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(63,8,18,.05) 20%, rgba(63,8,18,.92)); }
+.pex-tile.nophoto .bg { background: url(../images/mandala.svg) center/140% no-repeat, radial-gradient(circle at 50% 40%, #a8400a, var(--maroon-d)); }
+.pex-tile .in-t { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1rem 1.1rem; }
+.pex-tile .ic { font-size: 1.6rem; }
+.pex-tile b { display: block; font-family: var(--f-hi); font-weight: 400; font-size: 1.35rem; line-height: 1.2; }
+.pex-tile small { color: var(--gold-l); font-family: var(--f-serif); font-size: 1rem; }
+.pex-tile .cnt { position: absolute; top: .8rem; right: .8rem; z-index: 2; background: rgba(255,248,236,.92); color: var(--maroon); border-radius: 20px; padding: .1rem .6rem; font-size: .75rem; font-weight: 600; }
+
+body.sheet-open { overflow: hidden; }
+.sheet { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; }
+.sheet[hidden] { display: none; }
+.sheet-bg { position: absolute; inset: 0; background: rgba(30,4,10,.6); backdrop-filter: blur(4px); animation: fadeIn .3s ease; }
+.sheet-panel { position: relative; width: min(760px, 94vw); max-height: 88vh; display: flex; flex-direction: column; background: var(--cream);
+  border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); animation: popIn .4s cubic-bezier(.2,.8,.2,1); }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(30px) scale(.97); } }
+.sheet-top { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; background: linear-gradient(135deg, var(--maroon-d), var(--maroon)); color: #fff; }
+.sheet-top h3 { flex: 1; font-family: var(--f-hi); font-weight: 400; font-size: 1.25rem; color: var(--gold-l); }
+.sheet-top button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(212,164,55,.6); background: transparent; color: var(--gold-l); font-size: 1.05rem; cursor: pointer; }
+.sheet-back[hidden] { visibility: hidden; display: block; }
+.sheet-body { overflow-y: auto; padding: 1.2rem; }
+.view-anim { animation: slideIn .35s ease; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(24px); } }
+
+.plist { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.pitem { display: flex; align-items: center; gap: .8rem; padding: .6rem; border-radius: 14px; background: #fff; border: 1px solid #f0dcbc; cursor: pointer; text-align: left; font: inherit; color: inherit;
+  opacity: 0; transform: translateY(12px); animation: itemIn .45s ease forwards; transition: border-color .2s, box-shadow .2s; }
+.pitem:hover { border-color: var(--gold); box-shadow: 0 8px 18px rgba(107,16,32,.12); }
+@keyframes itemIn { to { opacity: 1; transform: none; } }
+.pitem .th { width: 54px; height: 54px; border-radius: 12px; flex-shrink: 0; background: var(--sand) center/cover; display: grid; place-items: center; font-size: 1.4rem; }
+.pitem b { display: block; font-family: var(--f-hi); font-weight: 400; color: var(--maroon); font-size: 1.02rem; line-height: 1.2; }
+.pitem span { font-size: .75rem; color: var(--muted); }
+.pitem .go { margin-left: auto; color: var(--saffron); }
+
+.pd-gal { display: flex; gap: .6rem; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 16px; margin-bottom: 1rem; }
+.pd-gal img { flex: 0 0 82%; height: 260px; object-fit: cover; border-radius: 16px; scroll-snap-align: center; }
+.pd-gal img:only-child { flex-basis: 100%; }
+.pd-nophoto { height: 150px; border-radius: 16px; margin-bottom: 1rem; display: grid; place-items: center; font-size: 3.5rem;
+  background: url(../images/mandala.svg) center/80% no-repeat, radial-gradient(circle, #a8400a, var(--maroon-d)); }
+.pd-name { font-family: var(--f-hi); font-weight: 400; color: var(--maroon); font-size: 1.7rem; line-height: 1.2; }
+.pd-en { font-family: var(--f-serif); color: var(--saffron-d); font-size: 1.15rem; }
+.pd-desc { color: var(--muted); margin: .5rem 0 .3rem; }
+.pd-dur { display: inline-block; font-size: .8rem; background: var(--sand); color: var(--maroon); padding: .2rem .7rem; border-radius: 20px; }
+.pd-btns { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.1rem; }
+.pd-btns .btn { flex: 1; min-width: 150px; }
+.btn-wa { background: #25d366; }
+
+@media (max-width: 980px) { .pex-grid { grid-template-columns: repeat(2, 1fr); } .pex-tile { height: 180px; } }
+@media (max-width: 560px) {
+  .pex-grid { gap: .7rem; } .pex-tile { height: 150px; border-radius: 16px; } .pex-tile b { font-size: 1.1rem; } .pex-tile small { font-size: .85rem; }
+  .sheet { align-items: flex-end; }
+  .sheet-panel { width: 100%; max-height: 90vh; border-radius: 22px 22px 0 0; animation: sheetUp .4s cubic-bezier(.2,.8,.2,1); }
+  @keyframes sheetUp { from { transform: translateY(100%); } }
+  .plist { grid-template-columns: 1fr; }
+  .pd-gal img { height: 220px; }
+}
+@media (prefers-reduced-motion: reduce) { .pex-tile, .pitem { opacity: 1; transform: none; animation: none; } }
+.pd-btns .btn { white-space: nowrap; min-width: 130px; padding-left: 1rem; padding-right: 1rem; }
