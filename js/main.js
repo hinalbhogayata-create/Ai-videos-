@@ -217,27 +217,42 @@ if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').mat
 })();
 
 
-// ---------- Puja explorer (Pujas page) ----------
+// ---------- Puja explorer (Pujas page) — names only, request via WhatsApp ----------
 (function () {
   const grid = $('#pexGrid'), CATS = window.PUJA_CATS;
   if (!grid || !CATS) return;
   const sheet = $('#sheet'), body = $('#sheetBody'), title = $('#sheetTitle'), back = $('#sheetBack');
-  const img = (n) => `images/photos/${n}.jpg`;
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-  grid.innerHTML = CATS.map((c) => {
-    const ph = c.p[0];
-    return `<button class="pex-tile${ph ? '' : ' nophoto'}" data-c="${c.id}">
-      <span class="bg"${ph ? ` style="background-image:url(${img(ph)})"` : ''}></span>
-      <span class="cnt">${c.items.length}</span>
-      <span class="in-t"><span class="ic">${c.ic}</span><b>${c.hi}</b><small>${c.en}</small></span></button>`;
-  }).join('');
+  grid.innerHTML = CATS.map((c) => `<button class="pex-tile" data-c="${c.id}">
+      <span class="cnt">${c.items.length}</span><span class="big-ic">${c.ic}</span>
+      <span class="in-t"><b>${c.hi}</b><small>${c.en}</small></span></button>`).join('');
   const tiles = $$('.pex-tile', grid);
   const tio = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { tiles.forEach((t, i) => setTimeout(() => t.classList.add('in'), i * 110)); tio.disconnect(); }
   }), { threshold: 0.15 });
   tio.observe(grid);
+
+  // shared request form (used in the sheet and on the page)
+  const opts = (sel) => CATS.map((c) => `<optgroup label="${c.ic} ${c.hi} · ${c.en}">${c.items.map((it) =>
+    `<option value="${esc(it.en)} (${esc(it.hi)})"${sel === it ? ' selected' : ''}>${it.hi} · ${it.en}</option>`).join('')}</optgroup>`).join('');
+  const formHtml = (sel) => `
+    <label>पूजा · Puja<select name="puja" required><option value="">— चुनें · Select —</option>${opts(sel)}</select></label>
+    <div class="row"><label>नाम · Name<input name="name" required /></label><label>फ़ोन · Phone<input name="phone" type="tel" required /></label></div>
+    <div class="row"><label>तिथि · Date<input name="date" type="date" /></label><label>शहर / स्थान · City<input name="city" /></label></div>
+    <label>संदेश · Message <small>(वैकल्पिक)</small><textarea name="msg" rows="2"></textarea></label>
+    <button class="btn btn-wa" type="submit">💬 WhatsApp पर अनुरोध भेजें · Send request</button>`;
+  function wire(form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      const text = `🙏 Namaste! Puja request:\n\nPuja: ${d.puja}\nName: ${d.name}\nPhone: ${d.phone}\nDate: ${d.date || 'Not decided'}\nCity: ${d.city || '-'}` + (d.msg ? `\nMessage: ${d.msg}` : '');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    });
+  }
+  const page = $('#reqForm');
+  if (page) { page.innerHTML = formHtml(null); wire(page); }
 
   let curCat = null;
   function open() { sheet.hidden = false; document.body.classList.add('sheet-open'); }
@@ -245,28 +260,20 @@ if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').mat
   function showCat(c, push) {
     curCat = c; open(); back.hidden = true;
     title.innerHTML = `${c.ic} ${c.hi} <small style="font-family:var(--f-serif);color:#f3e3d0">· ${c.en}</small>`;
-    body.innerHTML = `<div class="plist view-anim">${c.items.map((it, i) => {
-      const ph = (it.p && it.p[0]) || c.p[0];
-      return `<button class="pitem" data-i="${i}" style="animation-delay:${i * 45}ms">
-        <span class="th"${ph ? ` style="background-image:url(${img(ph)})"` : ''}>${ph ? '' : c.ic}</span>
-        <span><b>${it.hi}</b><span>${it.en}</span></span><span class="go">›</span></button>`;
-    }).join('')}</div>`;
+    body.innerHTML = `<div class="plist view-anim">${c.items.map((it, i) =>
+      `<button class="pitem" data-i="${i}" style="animation-delay:${i * 40}ms"><span><b>${it.hi}</b><span>${it.en}</span></span><span class="go">›</span></button>`).join('')}</div>`;
     $$('.pitem', body).forEach((b) => b.addEventListener('click', () => showItem(c, c.items[+b.dataset.i], true)));
     if (push) history.replaceState(null, '', `#p=${c.id}`);
   }
   function showItem(c, it, push) {
     open(); back.hidden = false; curCat = c;
     title.textContent = `${c.ic} ${it.hi}`;
-    const photos = (it.p && it.p.length ? it.p : c.p);
-    const gal = photos.length ? `<div class="pd-gal">${photos.map((n) => `<img src="${img(n)}" alt="${esc(it.en)}" loading="lazy" />`).join('')}</div>` : `<div class="pd-nophoto">${c.ic}</div>`;
-    const msg = encodeURIComponent(`🙏 Namaste! I would like to book: ${it.en} (${it.hi}).`);
-    const book = it.link
-      ? `<a class="btn" href="${it.link}">${it.link.startsWith('kundli') ? '🪐 Open Kundli' : '💍 View details'}</a>`
-      : `<a class="btn" href="contact.html?pkg=${encodeURIComponent(it.en)}#book">🙏 Book this Puja</a>`;
-    body.innerHTML = `<div class="view-anim">${gal}
+    const extra = it.link ? `<a class="btn btn-outline-dark pd-link" href="${it.link}">${it.link.startsWith('kundli') ? '🪐 Open Kundli' : '💍 Wedding details'}</a>` : '';
+    body.innerHTML = `<div class="view-anim">
       <h4 class="pd-name">${it.hi}</h4><p class="pd-en">${it.en}</p>
-      <p class="pd-desc">${esc(it.d)}</p>${it.t && it.t !== '—' ? `<span class="pd-dur">⏱ ${esc(it.t)}</span>` : ''}
-      <div class="pd-btns">${book}<a class="btn btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>`;
+      <p class="pd-desc">${esc(it.d)}</p>${it.t && it.t !== '—' ? `<span class="pd-dur">⏱ ${esc(it.t)}</span>` : ''}${extra}
+      <form class="book-form req-form sheet-form">${formHtml(it)}</form></div>`;
+    wire($('.sheet-form', body));
     body.scrollTop = 0;
     if (push) history.replaceState(null, '', `#p=${c.id}/${slug(it.en)}`);
   }
@@ -275,16 +282,12 @@ if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').mat
   $$('[data-close]', sheet).forEach((b) => b.addEventListener('click', close));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) close(); });
 
-  // deep links: #p=deva or #p=deva/ganesh-puja ; old ?cat= links from home page
   const CATMAP = { puja: 'deva', home: 'home', shanti: 'havan', life: 'sanskar' };
   const h = location.hash.match(/^#p=([a-z]+)(?:\/([a-z0-9-]+))?/);
   const qc = new URLSearchParams(location.search).get('cat');
   const startCat = h ? h[1] : (qc && CATMAP[qc]);
   if (startCat) {
     const c = CATS.find((x) => x.id === startCat);
-    if (c) {
-      const it = h && h[2] && c.items.find((x) => slug(x.en) === h[2]);
-      setTimeout(() => (it ? showItem(c, it) : showCat(c)), 350);
-    }
+    if (c) { const it = h && h[2] && c.items.find((x) => slug(x.en) === h[2]); setTimeout(() => (it ? showItem(c, it) : showCat(c)), 350); }
   }
 })();
