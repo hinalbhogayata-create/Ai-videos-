@@ -7,3 +7,4 @@ Disallow: /granthalaya/
 Disallow: /demo/
 
 Sitemap: https://www.niyatiweddings.co.uk/sitemap.xml
+Disallow: /preview-b.html
