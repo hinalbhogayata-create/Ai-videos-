@@ -71,7 +71,7 @@
     { id: "antyeshti", grp: "s", n: 16, calc: false, hi: "अन्त्येष्टि", en: "Antyeshti", ic: "🪔" },
     { id: "grihapravesh", grp: "o", calc: true, hi: "गृहप्रवेश (नूतन गृह)", en: "Griha Pravesh (new home)", ic: "🏠",
       nak: [3, 4, 11, 13, 16, 20, 25, 26], ts: [2, 3, 5, 7, 10, 11, 12, 13], tk: [1, 2, 3, 5, 7, 10, 11], vg: [1, 3, 4, 5, 6], vm: [],
-      mu: [1, 2, 10, 11], mm: [7, 8], ast: 1, adh: 1, night: 1, noYK: 1, noRahu: 1, lg: [1, 4, 7, 10], lm: [2, 5, 8, 11],
+      mu: [1, 2, 10, 11], mm: [7, 8], ast: 1, kh: 1, adh: 1, night: 1, noYK: 1, noRahu: 1, lg: [1, 4, 7, 10], lm: [2, 5, 8, 11],
       when: ["माघ, फाल्गुन, वैशाख, ज्येष्ठ श्रेष्ठ; कार्तिक, मार्गशीर्ष मध्यम", "Magha, Phalguna, Vaishakha, Jyeshtha best; Kartika, Margashirsha medium"] },
     { id: "bhoomipujan", grp: "o", calc: true, hi: "भूमिपूजन / गृहारम्भ (शिलान्यास)", en: "Bhoomi Pujan / foundation", ic: "🧱",
       nak: [0, 3, 4, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], ts: [2, 3, 5, 7, 10, 11, 12, 13, 15], tk: [2, 3, 5, 7], vg: [1, 3, 4, 5], vm: [6],

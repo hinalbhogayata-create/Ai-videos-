@@ -153,31 +153,9 @@
     out.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  // ---------- mode tabs: simple page vs the Kundli app's full Muhurat portal ----------
-  let fpLoaded = false;
-  function openFull() {
-    const fr = $("fpFrame");
-    if (fpLoaded) return; fpLoaded = true;
-    fr.onload = () => {
-      let n = 0;
-      const iv = setInterval(() => {
-        const d = fr.contentDocument, btn = d && d.querySelector('[data-view="muhurtaView"]');
-        const sel = d && d.getElementById("m_type");
-        if (btn && sel && [...sel.options].some((o) => o.value === "namkaran")) {
-          clearInterval(iv); btn.click();
-          sel.value = "namkaran"; sel.dispatchEvent(new Event("change", { bubbles: true }));
-          (d.getElementById("muhurtaView") || btn).scrollIntoView({ block: "start" });
-        } else if (++n > 60) clearInterval(iv);
-      }, 150);
-    };
-    fr.src = "../kundli/";
-  }
+  // ---------- mode tabs: the full Muhurat & Panchang portal is a separate page ----------
   document.querySelectorAll("#modeTabs button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("#modeTabs button").forEach((x) => x.classList.toggle("on", x === b));
-    const full = b.dataset.m === "full";
-    $("fullPortal").hidden = !full; $("simpleMode").hidden = full;
-    if (full) openFull();
-    window.scrollTo({ top: 0 });
+    if (b.dataset.m === "full") location.href = "../muhurat/?t=namkaran";
   }));
 
   // ---------- tradition tabs ----------
