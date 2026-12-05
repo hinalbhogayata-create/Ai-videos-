@@ -1313,3 +1313,46 @@ body.sheet-open { overflow: hidden; }
 .meaning-word.niyati-card { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
 .meaning-grid:has(.niyati-card) > * { min-width: 0; }
 @media (max-width: 520px) { .meaning-word.niyati-card { grid-template-columns: minmax(0,1fr); width: 100%; } .nc-photo { height: 210px; aspect-ratio: auto; } }
+
+/* ===== v28: hero — continuous ring of round photos around the video ===== */
+.ob-box { --r: -230px; }
+.ob-ring { position: absolute; inset: 0; animation: spin 70s linear infinite; }
+.ob-ring span { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px;
+  transform: rotate(var(--a)) translateY(var(--r)) rotate(calc(var(--a) * -1)); }
+.ob-ring img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #fff8ec; box-shadow: var(--media-shadow); animation: spin 70s linear infinite reverse; }
+.ob-circle { z-index: 2; }
+@media (max-width: 1100px) { .ob-box { --r: -200px; } .ob-ring span { width: 60px; height: 60px; margin: -30px 0 0 -30px; } }
+@media (max-width: 560px) { .ob-box { --r: -145px; } .ob-ring span { width: 46px; height: 46px; margin: -23px 0 0 -23px; } .ob-ring img { border-width: 2px; } }
+@media (max-width: 350px) { .ob-box { --r: -125px; } .ob-ring span { width: 40px; height: 40px; margin: -20px 0 0 -20px; } }
+@media (prefers-reduced-motion: reduce) { .ob-ring, .ob-ring img { animation: none; } }
+
+/* ===== v28: Explore Niyati — compact portal ===== */
+.ex-sub { font-family: var(--f-caps); letter-spacing: .14em; font-size: .82rem; color: var(--saffron-d); text-transform: uppercase; margin: -.1rem 0 .2rem; }
+.ex-sub span { font-family: var(--f-hi-display, inherit); letter-spacing: 0; text-transform: none; font-size: .95rem; }
+.portal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; max-width: 960px; margin: 0 auto; }
+.pt { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .25rem; padding: 1.3rem .6rem 1.1rem; background: #fff; border-radius: 18px;
+  border: 1px solid rgba(212,164,55,.45); box-shadow: 0 6px 18px rgba(107,16,32,.08); color: var(--ink); text-decoration: none; transition: transform .3s, box-shadow .3s, border-color .3s; }
+.pt:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(107,16,32,.16); border-color: var(--gold); }
+.pt-ph { width: 92px; height: 92px; border-radius: 50%; overflow: hidden; border: 3px solid var(--gold); box-shadow: 0 0 0 4px #fff, 0 0 0 5px rgba(212,164,55,.35), var(--media-shadow); margin-bottom: .55rem; display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--maroon-d), var(--maroon)); }
+.pt-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pt-k { font-size: 2.4rem; }
+.pt b { font-family: var(--f-serif); font-size: 1.12rem; color: var(--maroon); line-height: 1.15; }
+.pt small { font-family: var(--f-hi-display, inherit); color: var(--saffron-d); font-size: .82rem; }
+@media (max-width: 640px) {
+  .portal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+  .pt { padding: .7rem .2rem .6rem; border-radius: 14px; background: transparent; border: 0; box-shadow: none; }
+  .pt-ph { width: 62px; height: 62px; border-width: 2px; box-shadow: 0 0 0 3px #fff8ec, 0 0 0 4px rgba(212,164,55,.35), var(--media-shadow); margin-bottom: .35rem; }
+  .pt-k { font-size: 1.7rem; }
+  .pt b { font-size: .8rem; }
+  .pt small { font-size: .62rem; }
+  .ex-sub { font-size: .66rem; letter-spacing: .08em; }
+}
+.h2-art.orbit { gap: 3.2rem; padding-top: 2.2rem; }
+.ex-sub i { font-style: normal; }
+@media (max-width: 560px) { .h2-art.orbit { gap: 2.3rem; padding-top: 1.6rem; } }
+@media (max-width: 640px) { .ex-sub i { display: none; } .ex-sub span { display: block; margin-top: .25rem; font-size: .9rem; } }
+.h2-grid > * { min-width: 0; }
+@media (max-width: 560px) { .ob-cap { white-space: normal; text-align: center; max-width: 92%; letter-spacing: .12em; line-height: 1.4; justify-content: center; } }
+.ob-cap em { font-style: normal; }
+@media (max-width: 400px) { .ob-cap em { display: none; } .ob-cap { white-space: nowrap; } }
