@@ -1406,3 +1406,6 @@ img[src*="images/photos/"], img[src*="images/round/"], video, .lightbox img:not(
 .nc-photo > .brand-mark { top: 10px; right: 10px; width: 46px; }
 .ac-strip > .brand-mark { top: -14px; right: -10px; width: 40px; }
 @media (max-width: 560px) { .ob-circle > .brand-mark { width: 34px; bottom: 6px; } .nc-photo > .brand-mark { width: 38px; } }
+@media (max-width: 560px) { .hero2 { padding-bottom: 4.2rem; } .h2-art.orbit { gap: 2rem; } }
+.ob-circle { -webkit-mask-image: none; mask-image: none; transform: translateZ(0); }
+.ob-circle video { border-radius: 50%; }
