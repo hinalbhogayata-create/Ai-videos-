@@ -8,7 +8,26 @@ $('#year') && ($('#year').textContent = new Date().getFullYear());
 
 // ---------- Mobile menu ----------
 const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
-menuBtn?.addEventListener('click', () => navLinks.classList.toggle('open'));
+const setMenu = open => {
+  if (!navLinks || !menuBtn) return;
+  navLinks.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+  menuBtn.textContent = open ? '✕' : '☰';
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menuBtn.setAttribute('aria-expanded', open);
+};
+menuBtn?.addEventListener('click', e => { e.stopPropagation(); setMenu(!navLinks.classList.contains('open')); });
+// close when tapping anywhere outside the menu, choosing a link, scrolling, or pressing Esc
+const closeOutside = e => { if (navLinks?.classList.contains('open') && !navLinks.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); };
+document.addEventListener('click', closeOutside);
+document.addEventListener('touchstart', closeOutside, { passive: true });
+navLinks?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+let menuScrollY = 0;
+window.addEventListener('scroll', () => {
+  if (!navLinks?.classList.contains('open')) { menuScrollY = scrollY; return; }
+  if (Math.abs(scrollY - menuScrollY) > 60) setMenu(false);
+}, { passive: true });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 $$('#navLinks a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
 // ---------- Language toggle (English <-> Hindi) ----------
