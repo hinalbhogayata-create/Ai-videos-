@@ -1356,3 +1356,23 @@ body.sheet-open { overflow: hidden; }
 @media (max-width: 560px) { .ob-cap { white-space: normal; text-align: center; max-width: 92%; letter-spacing: .12em; line-height: 1.4; justify-content: center; } }
 .ob-cap em { font-style: normal; }
 @media (max-width: 400px) { .ob-cap em { display: none; } .ob-cap { white-space: nowrap; } }
+
+/* ===== v29: Pujas page — faint Om mandala behind sections + card shadows ===== */
+#rituals, #request, #sanskaras { position: relative; overflow: hidden; isolation: isolate; }
+#rituals::before, #request::before, #rituals::after, #request::after { content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 560px; height: 560px; background: url(../images/mandala.svg) center / contain no-repeat; opacity: .13; }
+#rituals::before { right: -220px; top: -120px; animation: spin 140s linear infinite; }
+#rituals::after  { left: -240px; bottom: -260px; animation: spin 160s linear infinite reverse; }
+#request::before { left: -230px; top: 50%; margin-top: -280px; animation: spin 150s linear infinite; }
+#request::after  { right: -230px; top: 50%; margin-top: -280px; animation: spin 150s linear infinite reverse; }
+#sanskaras .wheel-bg { opacity: .2; }
+.pex-tile { box-shadow: 0 10px 26px rgba(107,16,32,.16); }
+.pex-tile:hover { box-shadow: 0 16px 36px rgba(107,16,32,.24); }
+.sanskara-grid > div { box-shadow: 0 8px 20px rgba(107,16,32,.12); }
+#request .book-form { box-shadow: 0 16px 40px rgba(107,16,32,.18); }
+@media (max-width: 640px) {
+  #rituals::before, #request::before, #rituals::after, #request::after { width: 380px; height: 380px; opacity: .17; }
+  #rituals::before { right: -190px; top: -60px; } #rituals::after { left: -200px; bottom: -160px; }
+  #request::before { left: -210px; margin-top: -190px; } #request::after { right: -210px; margin-top: -190px; }
+}
+@media (prefers-reduced-motion: reduce) { #rituals::before, #request::before, #rituals::after, #request::after { animation: none; } }
