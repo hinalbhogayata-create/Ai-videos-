@@ -16,8 +16,8 @@ LOCK_HEAD = '''<meta name="robots" content="noindex, nofollow">
 .nbar{position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:6px}.nbar a{background:#3f0812;color:#f1cf73;border:1px solid #d4a437;border-radius:30px;padding:8px 14px;text-decoration:none;font:600 14px Mukta,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.3)}</style>
 '''
 LOCK_BODY = '''<div id="nLock"><form id="nLockF"><img src="../../images/niyati-brand.webp" alt="Niyati"><h1>ग्रंथालय · Granthalaya</h1><p>केवल पुरोहितों के लिए · Priests only</p>
-<input type="password" id="nLockP" placeholder="Password" autocomplete="current-password" required><button type="submit">🔓 खोलें · Open</button><p class="e" id="nLockE"></p><a href="../../portal.html">← Pandit Portal</a></form></div>
-<div class="nbar"><a href="../../portal.html">← Pandit Portal</a><a href="../">📚 ग्रंथालय</a></div>
+<input type="password" id="nLockP" placeholder="Password" autocomplete="current-password" required><button type="submit">🔓 खोलें · Open</button><p class="e" id="nLockE"></p><a href="../../index.html">🏠 Home</a> · <a href="../../portal.html">← Pandit Portal</a></form></div>
+<div class="nbar"><a href="../../index.html">🏠 Home</a><a href="../../portal.html">🔐 Portal</a><a href="../">📚 ग्रंथालय</a></div>
 <script>document.getElementById("nLockF").addEventListener("submit",async e=>{e.preventDefault();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("niyati-jyotish-karyalaya:"+document.getElementById("nLockP").value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h==="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97"){localStorage.setItem("niyati-acharya",h);document.documentElement.classList.remove("nlock")}else document.getElementById("nLockE").textContent="पासवर्ड ग़लत है · Wrong password"}catch(x){document.getElementById("nLockE").textContent="https से खोलें"}});</script>
 '''
 s = open(f'{SRC}/index.html', encoding='utf-8').read()
