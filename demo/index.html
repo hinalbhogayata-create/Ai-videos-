@@ -84,6 +84,81 @@ hr{border:0;height:1px;background:#e5d3b8;max-width:1000px;margin:2rem auto}
 .nc p{font-family:'Cormorant Garamond';font-style:italic;font-size:1.45rem;color:#2b1a12}
 .nc small{display:block;margin-top:.4rem;font-family:Cinzel;letter-spacing:.2em;color:var(--mu);font-size:.75rem}
 
+
+/* ===== VIDEO D: phone "story" frame ===== */
+.vd{display:flex;justify-content:center;align-items:center;gap:2rem;flex-wrap:wrap}
+.vd .phone{width:250px;aspect-ratio:9/18.5;border-radius:38px;background:#111;padding:10px;box-shadow:0 0 0 3px var(--g),0 30px 60px rgba(0,0,0,.5);position:relative}
+.vd .scr{width:100%;height:100%;border-radius:30px;overflow:hidden;position:relative;background:#000}
+.vd .scr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:story 12s infinite}
+.vd .scr>*:nth-child(2){animation-delay:4s}.vd .scr>*:nth-child(3){animation-delay:8s}
+@keyframes story{0%,30%{opacity:1}34%,100%{opacity:0}}
+.vd .bars{position:absolute;top:18px;left:18px;right:18px;display:flex;gap:4px;z-index:3}
+.vd .bars i{flex:1;height:3px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+.vd .bars i::after{content:"";display:block;height:100%;background:#fff;transform-origin:left;animation:bar 12s infinite}
+.vd .bars i:nth-child(2)::after{animation-delay:4s}.vd .bars i:nth-child(3)::after{animation-delay:8s}
+@keyframes bar{0%{transform:scaleX(0)}33%{transform:scaleX(1)}34%,100%{transform:scaleX(0)}}
+.vd .who{position:absolute;top:30px;left:20px;z-index:3;display:flex;align-items:center;gap:6px;color:#fff;font-size:.75rem}
+.vd .who img{width:26px;height:26px;border-radius:50%}
+.vd .txt{color:#fff;text-align:left;max-width:260px}
+.vd .txt b{font-family:'Cormorant Garamond';font-size:2rem;color:var(--gl);line-height:1.1;display:block}
+.vd .txt p{color:#f3e3d0;font-size:.9rem;margin-top:.5rem}
+
+/* ===== VIDEO E: diya-lit arch + moving film strip ===== */
+.ve{text-align:center}
+.ve .arch{width:300px;aspect-ratio:3/4;margin:0 auto;border-radius:150px 150px 16px 16px;overflow:hidden;border:4px solid var(--g);position:relative;box-shadow:0 0 70px rgba(245,158,11,.45)}
+.ve .arch video{width:100%;height:100%;object-fit:cover}
+.ve .diyas{display:flex;justify-content:center;gap:110px;margin-top:-34px;position:relative;z-index:2}
+.ve .diyas img{width:64px;filter:drop-shadow(0 0 18px rgba(255,201,60,.9));animation:flick 2s ease-in-out infinite alternate}
+@keyframes flick{to{filter:drop-shadow(0 0 30px rgba(255,201,60,1))}}
+.ve .strip{margin-top:1.6rem;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ve .track{display:flex;gap:10px;width:max-content;animation:mq 30s linear infinite}
+.ve .track img{width:120px;height:84px;object-fit:cover;border-radius:10px;border:2px solid rgba(241,207,115,.6)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== VIDEO F: full-width video with curved mask + glass card ===== */
+.vf{position:relative;height:420px;border-radius:22px;overflow:hidden}
+.vf video{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 120% 95% at 70% 40%,#000 55%,transparent 75%);mask-image:radial-gradient(ellipse 120% 95% at 70% 40%,#000 55%,transparent 75%)}
+.vf .card{position:absolute;left:24px;bottom:24px;max-width:300px;text-align:left;padding:1.1rem 1.2rem;border-radius:18px;background:rgba(63,8,18,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(241,207,115,.4);color:#fff}
+.vf .card small{color:var(--gl);font-size:.75rem;letter-spacing:.1em}
+.vf .card b{display:block;font-family:'Cormorant Garamond';font-size:1.6rem;line-height:1.15;margin:.2rem 0}
+.vf .card span{font-size:.82rem;color:#f3e3d0}
+.vf .live{position:absolute;top:18px;right:18px;background:#d32f2f;color:#fff;font-size:.72rem;padding:.25rem .7rem;border-radius:20px;display:flex;align-items:center;gap:6px}
+.vf .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* ===== NIYATI D: manuscript scroll ===== */
+.nd{max-width:640px;margin:0 auto;position:relative;padding:0 26px}
+.nd::before,.nd::after{content:"";position:absolute;top:-10px;bottom:-10px;width:30px;border-radius:15px;background:linear-gradient(90deg,#7a4a1a,#c99a4a,#7a4a1a);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.nd::before{left:0}.nd::after{right:0}
+.nd .paper{background:linear-gradient(#f7e6c2,#efd7a4);padding:2rem 2.2rem;text-align:center;box-shadow:inset 0 0 40px rgba(122,74,26,.35);border-top:2px solid #b8862a;border-bottom:2px solid #b8862a}
+.nd .paper .o{font-family:'Tiro Devanagari Hindi';color:#8a1a2c}
+.nd .paper b{display:block;font-family:'Yatra One';font-weight:400;font-size:3.6rem;color:#4a0718;line-height:1.1}
+.nd .paper img{width:140px;height:140px;border-radius:50%;object-fit:cover;object-position:40% 30%;margin:.8rem auto;border:4px double #8a1a2c}
+.nd .paper p{font-family:'Cormorant Garamond';font-style:italic;font-size:1.3rem;color:#3a2418}
+.nd .seal{width:58px;height:58px;border-radius:50%;margin:.8rem auto 0;background:radial-gradient(circle at 35% 35%,#d32f2f,#7a0c1e);color:#fff;display:grid;place-items:center;font-family:'Tiro Devanagari Hindi';font-size:1.4rem;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+
+/* ===== NIYATI E: lotus frame ===== */
+.ne{display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
+.ne .lotus{width:300px;aspect-ratio:1;-webkit-mask:url(#lotusMask);mask:url(#lotusMask);position:relative}
+.ne .lotus svg{width:100%;height:100%}
+.ne .txt{text-align:left;max-width:320px}
+.ne .txt b{font-family:'Yatra One';font-weight:400;font-size:3.4rem;color:var(--m);display:block;line-height:1}
+.ne .txt p{font-family:'Cormorant Garamond';font-style:italic;font-size:1.3rem;margin:.4rem 0}
+.ne .txt small{font-family:Cinzel;letter-spacing:.2em;color:var(--sf)}
+
+/* ===== NIYATI F: letter-by-letter reveal ===== */
+.nf{display:flex;align-items:center;justify-content:center;gap:2.2rem;flex-wrap:wrap;padding:1rem}
+.nf .ph{width:190px;height:190px;border-radius:50%;object-fit:cover;object-position:40% 30%;border:4px solid var(--g);box-shadow:0 0 0 10px rgba(212,164,55,.15)}
+.nf .w{text-align:left}
+.nf .w .l{display:flex;gap:.1rem}
+.nf .w .l span{font-family:'Yatra One';font-size:4.6rem;color:var(--m);opacity:0;transform:translateY(30px);animation:up 6s infinite}
+.nf .w .l span:nth-child(2){animation-delay:.3s}.nf .w .l span:nth-child(3){animation-delay:.6s}
+@keyframes up{8%,85%{opacity:1;transform:none}95%,100%{opacity:0;transform:translateY(-10px)}}
+.nf .w p{font-family:'Cormorant Garamond';font-style:italic;font-size:1.3rem;border-left:3px solid var(--sf);padding-left:.8rem;margin-top:.3rem}
+.nf .w small{display:block;font-family:'Tiro Devanagari Hindi';color:var(--sf);margin-top:.5rem}
+@media(max-width:640px){.vf{height:340px}.nf .w .l span{font-size:3.6rem}}
+
+body{overflow-x:hidden}
 @media(max-width:640px){.na{grid-template-columns:1fr}.na .w b{font-size:3.4rem}.va{min-height:380px}.va .gop{width:200px}.va .pol{width:120px;margin:0 -24px 20px}
  .vc{grid-template-rows:150px 150px}}
 </style>
@@ -114,6 +189,28 @@ hr{border:0;height:1px;background:#e5d3b8;max-width:1000px;margin:2rem auto}
   <div class="row2"><div><img src="../images/photos/h-shiv-puja.jpg" alt=""></div><div class="stat"><b>UK</b><span>& All Countries</span></div></div>
 </div></div></div>
 
+
+<div class="opt"><h2>विकल्प D — मोबाइल "स्टोरी" फ़्रेम</h2><p class="d">फ़ोन जैसे फ़्रेम में Instagram स्टोरी की तरह बदलते वीडियो और फ़ोटो</p>
+<div class="stage dark"><div class="vd">
+  <div class="phone"><div class="scr"><video autoplay muted loop playsinline poster="../videos/mandap-loop.jpg"><source src="../videos/mandap-loop.mp4" type="video/mp4"></video><img src="../images/photos/wedding-havan.jpg" alt=""><img src="../images/photos/h-shiv-puja.jpg" alt=""></div>
+    <div class="bars"><i></i><i></i><i></i></div><div class="who"><img src="../images/niyati-brand.webp" alt="">niyati_weddings</div></div>
+  <div class="txt"><b>Moments from our ceremonies</b><p>Real weddings and pujas — just like a story on your phone.</p></div>
+</div></div></div>
+
+<div class="opt"><h2>विकल्प E — दीपों वाला मेहराब + फ़ोटो पट्टी</h2><p class="d">मेहराब में वीडियो, नीचे दो जलते दीये, और नीचे लगातार सरकती फ़ोटो पट्टी</p>
+<div class="stage dark"><div class="ve">
+  <div class="arch"><video autoplay muted loop playsinline poster="../videos/mandap-loop.jpg"><source src="../videos/mandap-loop.mp4" type="video/mp4"></video></div>
+  <div class="diyas"><img src="../images/diya.svg" alt=""><img src="../images/diya.svg" alt=""></div>
+  <div class="strip"><div class="track"><img src="../images/photos/wedding-havan.jpg" alt=""><img src="../images/photos/aarti-2.jpg" alt=""><img src="../images/photos/havan-1.jpg" alt=""><img src="../images/photos/h-shiv-puja.jpg" alt=""><img src="../images/photos/v-satyanarayan.jpg" alt=""><img src="../images/photos/h-rath-aarti.jpg" alt=""><img src="../images/photos/ganesh-kalash-pujan.jpg" alt=""><img src="../images/photos/abhishek-milk.jpg" alt=""><img src="../images/photos/wedding-havan.jpg" alt=""><img src="../images/photos/aarti-2.jpg" alt=""><img src="../images/photos/havan-1.jpg" alt=""><img src="../images/photos/h-shiv-puja.jpg" alt=""><img src="../images/photos/v-satyanarayan.jpg" alt=""><img src="../images/photos/h-rath-aarti.jpg" alt=""><img src="../images/photos/ganesh-kalash-pujan.jpg" alt=""><img src="../images/photos/abhishek-milk.jpg" alt=""></div></div>
+</div></div></div>
+
+<div class="opt"><h2>विकल्प F — पूरा चौड़ा वीडियो + कांच कार्ड</h2><p class="d">पूरी चौड़ाई में वीडियो, किनारे धुंधले, ऊपर "From our weddings" चिह्न और नीचे कांच जैसा कार्ड</p>
+<div class="stage dark" style="padding:1rem"><div class="vf">
+  <video autoplay muted loop playsinline poster="../videos/mandap-loop.jpg"><source src="../videos/mandap-loop.mp4" type="video/mp4"></video>
+  <span class="live">FROM OUR WEDDINGS</span>
+  <div class="card"><small>VEDIC · DESTINATION</small><b>Your wedding, anywhere in the world</b><span>Sanskrit mantras, explained in English.</span></div>
+</div></div></div>
+
 <hr>
 <div style="text-align:center"><span class="label">🕉️ "नियति" वाला हिस्सा · Niyati card</span></div>
 
@@ -131,6 +228,25 @@ hr{border:0;height:1px;background:#e5d3b8;max-width:1000px;margin:2rem auto}
 
 <div class="opt"><h2>विकल्प C — बड़ा अक्षर, हल्की फ़ोटो</h2><p class="d">पीछे हल्की आरती फ़ोटो, बीच में बड़ा सुनहरा-मैरून "नियति"</p>
 <div class="nc"><img src="../images/photos/aarti-2.jpg" alt=""><div class="in"><p class="s">॥ नियतं कुरु कर्म त्वम् ॥</p><b>नियति</b><div class="ln"></div><p>Destiny — the sacred order that shapes every life.</p><small>NI · YA · TI</small></div></div></div>
+
+
+<div class="opt"><h2>विकल्प D — ताम्रपत्र / पोथी स्क्रॉल</h2><p class="d">पुरानी पोथी जैसा कागज़, दोनों ओर लकड़ी के बेलन, नीचे लाल मुहर</p>
+<div class="nd"><div class="paper"><p class="o">॥ श्री ॥</p><b>नियति</b><img src="../images/photos/aarti-2.jpg" alt=""><p>Destiny — the sacred order that shapes every life.</p><div class="seal">ॐ</div></div></div></div>
+
+<div class="opt"><h2>विकल्प E — कमल फ़्रेम</h2><p class="d">फ़ोटो कमल के फूल के आकार में, साथ में "नियति"</p>
+<div class="ne">
+  <svg width="0" height="0" style="position:absolute"><defs><clipPath id="lotusClip" clipPathUnits="objectBoundingBox">
+    <path d="M.5,.04 C.62,.2 .64,.38 .5,.62 C.36,.38 .38,.2 .5,.04Z M.5,.62 C.62,.38 .8,.24 .97,.3 C.92,.5 .74,.62 .5,.66Z M.5,.62 C.38,.38 .2,.24 .03,.3 C.08,.5 .26,.62 .5,.66Z M.08,.62 C.3,.56 .44,.62 .5,.7 C.56,.62 .7,.56 .92,.62 C.84,.86 .66,.96 .5,.96 C.34,.96 .16,.86 .08,.62Z"/></clipPath></defs></svg>
+  <div style="width:300px;aspect-ratio:1;position:relative;filter:drop-shadow(0 10px 24px rgba(107,16,32,.35))">
+    <img src="../images/photos/aarti-2.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:40% 30%;clip-path:url(#lotusClip)">
+  </div>
+  <div class="txt"><small>NI · YA · TI</small><b>नियति</b><p>Destiny — the sacred order that shapes every life.</p></div>
+</div></div>
+
+<div class="opt"><h2>विकल्प F — अक्षर-दर-अक्षर उभरता नाम</h2><p class="d">नि · य · ति एक-एक करके ऊपर आते हैं, साथ में गोल फ़ोटो</p>
+<div class="nf"><img class="ph" src="../images/photos/aarti-2.jpg" alt="">
+  <div class="w"><div class="l"><span>नि</span><span>य</span><span>ति</span></div><p>Destiny — the sacred order that shapes every life.</p><small>संस्कार, जो आपकी नियति गढ़ते हैं</small></div>
+</div></div>
 
 <p style="text-align:center;color:#6e5a4c;font-size:.85rem;padding:2rem 1rem 3rem">यह डेमो पेज है — मुख्य वेबसाइट अभी नहीं बदली है।</p>
 </body>
