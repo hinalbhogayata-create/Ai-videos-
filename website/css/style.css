@@ -1384,3 +1384,25 @@ body.sheet-open { overflow: hidden; }
 .pex-om { opacity: .28; }
 @media (max-width: 640px) { .pex-om { opacity: .26; } }
 @media (max-width: 640px) { .pex-om { width: 560px; height: 560px; margin: -280px 0 0 -280px; opacity: .34; } }
+
+/* ===== v31: one professional look for every photo & video ===== */
+:root { --media-shadow: 0 18px 42px rgba(35, 4, 10, .48); --media-shadow-hover: 0 24px 54px rgba(35, 4, 10, .56); }
+/* same warm colour grade on all ritual photos & videos */
+img[src*="images/photos/"], img[src*="images/round/"], video, .lightbox img:not(.brand-mark) {
+  filter: saturate(1.08) contrast(1.06) brightness(1.03) sepia(.07);
+}
+/* darker card shadows (Pujas page, sanskaras, forms, portal) */
+.pex-tile, #rituals .pex-tile { box-shadow: 0 14px 32px rgba(60, 8, 20, .30); }
+.pex-tile:hover { box-shadow: 0 20px 42px rgba(60, 8, 20, .40); }
+.sanskara-grid > div { box-shadow: 0 10px 24px rgba(60, 8, 20, .22); }
+.book-form, #request .book-form { box-shadow: 0 20px 48px rgba(60, 8, 20, .30); }
+.pt { box-shadow: 0 10px 26px rgba(60, 8, 20, .18); }
+.pt:hover { box-shadow: 0 16px 36px rgba(60, 8, 20, .28); }
+@media (max-width: 640px) { .pt { box-shadow: none; } }
+.ac-strip img { box-shadow: 0 8px 18px rgba(35, 4, 10, .40); }
+/* Niyati logo on the remaining photos & videos */
+.nc-photo, .ac-strip { position: relative; }
+.ob-circle > .brand-mark { top: auto; bottom: 10px; right: 50%; transform: translateX(50%); width: 46px; }
+.nc-photo > .brand-mark { top: 10px; right: 10px; width: 46px; }
+.ac-strip > .brand-mark { top: -14px; right: -10px; width: 40px; }
+@media (max-width: 560px) { .ob-circle > .brand-mark { width: 34px; bottom: 6px; } .nc-photo > .brand-mark { width: 38px; } }

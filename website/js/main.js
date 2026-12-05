@@ -124,7 +124,7 @@ requestAnimationFrame(() => document.body.classList.add('loaded'));
 
 // ---------- Brand watermark on every ritual photo & video ----------
 const BRAND_SRC = 'images/niyati-brand.webp';
-$$('.g-item, .svc, .film, .puja-setups figure, .wed-photo, .dest-photo, .arch-frame, .ex-tile, .meaning-photo-wrap, .jharokha, .h2-float, .lightbox figure')
+$$('.g-item, .svc, .film, .puja-setups figure, .wed-photo, .dest-photo, .arch-frame, .ex-tile, .meaning-photo-wrap, .jharokha, .h2-float, .lightbox figure, .ob-circle, .nc-photo, .ac-strip')
   .forEach(el => {
     if ([...el.children].some(c => c.classList.contains('brand-mark'))) return;
     const m = document.createElement('img');
