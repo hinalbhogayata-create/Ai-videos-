@@ -69,6 +69,9 @@ button{width:100%;padding:.85rem;border:0;border-radius:40px;background:linear-g
 .grp.main .lnk b{font-size:1.8rem !important}
 .grp.main .lnk span{font-size:.85rem}
 .grp.main .lnk:nth-child(2){border-top-color:#f7a8b8;background:linear-gradient(180deg,#fff6f0,#ffe7dc)}
+.grp.lib{margin-top:1.6rem}
+.grp.lib h3{font-size:1.25rem}
+.grp.lib .lnk{border-left-color:#e8731a}
 details.more{margin-top:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(212,164,55,.35);border-radius:16px;padding:.9rem 1.1rem}
 details.more summary{cursor:pointer;color:var(--gl);font-size:.95rem}
 details.more .grp{margin:1.2rem 0 .4rem}
@@ -110,9 +113,10 @@ async function decrypt(pw) {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function show(groups) {
   const card = (l, main) => `<a class="lnk" href="${esc(l.url)}"${main ? '' : ' target="_blank" rel="noopener"'}><span class="ic">${esc(l.icon)}</span><div><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></div></a>`;
-  const main = groups.filter(g => g.main), fold = groups.filter(g => !g.main);
+  const main = groups.filter(g => g.main), lib = groups.filter(g => g.lib), fold = groups.filter(g => !g.main && !g.lib);
   document.getElementById('list').innerHTML =
     main.map(g => `<section class="grp big main"><div class="grid">${g.links.map(l => card(l, true)).join('')}</div></section>`).join('') +
+    lib.map(g => `<section class="grp lib"><h3>${esc(g.group)}</h3><div class="grid">${g.links.map(l => card(l, false)).join('')}</div></section>`).join('') +
     (fold.length ? `<details class="more"><summary>⚙️ अन्य लिंक · Other links (वेबसाइट, सोशल मीडिया, प्रचार)</summary>` +
       fold.map(g => `<section class="grp"><h3>${esc(g.group)}</h3><div class="grid">${g.links.map(l => card(l, false)).join('')}</div></section>`).join('') + `</details>` : '');
   document.getElementById('lock').style.display = 'none';
