@@ -1,0 +1,43 @@
+/* Muhurat portal — additions on top of ../namkaran/namkaran.css */
+.hero { position: relative; overflow: hidden; }
+.mh-om { position: absolute; left: 50%; top: 50%; width: 340px; margin: -170px 0 0 -170px; opacity: .14; z-index: -1; animation: mhspin 90s linear infinite; pointer-events: none; }
+@keyframes mhspin { to { transform: rotate(360deg); } }
+.drow { display: flex; gap: .4rem; align-items: center; }
+.drow input { flex: 1; min-width: 0; }
+.nav-d { width: 40px; height: 44px; flex-shrink: 0; border-radius: 12px; border: 1px solid #ecd3bd; background: #fff; color: var(--m); font-size: 1.3rem; cursor: pointer; }
+.pg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; margin-top: .9rem; }
+.pg-grid > div { background: #fff; border: 1px solid #f3dcc8; border-radius: 14px; padding: .7rem .8rem; box-shadow: 0 4px 12px rgba(122,31,43,.05); }
+.pg-grid h4 { font-size: .72rem; color: var(--mu); font-weight: 500; margin-bottom: .3rem; }
+.pg-grid p { font-size: .92rem; line-height: 1.45; }
+.pg-grid b { color: var(--m); font-weight: 600; }
+.pg-grid small { color: var(--mu); font-size: .72rem; }
+.pg-grid.sm { grid-template-columns: repeat(3, 1fr); }
+.j-out { margin-top: .2rem; }
+.j-out .gu { font-size: 1.15rem; }
+.check { display: flex; align-items: center; gap: .5rem; margin: 1.2rem 0 .8rem; font-weight: 400; cursor: pointer; }
+.check input { width: auto; }
+#bBox[hidden] { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { border: 1px solid #f3dcc8; background: #fff; border-radius: 30px; padding: .45rem .9rem; font: inherit; font-size: .85rem; color: var(--m); cursor: pointer; }
+.chip small { color: var(--mu); font-size: .72rem; }
+.chip.uttam { border-color: #a5d6a7; background: #f3fbf3; }
+.when { margin-top: 1rem; background: #fff7ec; border-left: 4px solid var(--g); border-radius: 10px; padding: .6rem .9rem; font-size: .88rem; }
+.when:empty { display: none; }
+.bar { height: 6px; background: #f3dcc8; border-radius: 6px; margin-top: .7rem; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gl), var(--sf)); transition: width .2s; }
+.win { margin-top: .35rem; font-size: .86rem; }
+.win b { color: var(--m); }
+.win small { color: var(--mu); }
+.lg { font-size: .74rem; color: var(--mu); margin-top: .15rem; line-height: 1.7; }
+.lg span, .note .lg-u, .note .lg-m { display: inline-block; padding: 0 .35rem; border-radius: 6px; background: #f6efe8; margin-right: .2rem; }
+.lg .lg-u, .note .lg-u { background: #dff2e0; color: #1b5e20; }
+.lg .lg-m, .note .lg-m { background: #fff1c9; color: #7a5a00; }
+.bala { display: block; font-size: .78rem; margin-top: .35rem; color: #3a2418; }
+.bala small { color: var(--mu); }
+.best-c .win:first-of-type { margin-top: .5rem; }
+@media (max-width: 720px) {
+  .pg-grid, .pg-grid.sm { grid-template-columns: 1fr 1fr; }
+  table thead { display: none; } table, tbody, tr, td { display: block; width: 100%; }
+  tr { border-bottom: 2px solid #f3dcc8; padding: .4rem 0; } td { border: 0; padding: .25rem .4rem; }
+}
+@media print { .mh-om, .check, #bBox, .chips { display: none !important; } }

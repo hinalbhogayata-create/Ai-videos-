@@ -1,4 +1,131 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8" /><meta name="robots" content="noindex, nofollow" />
-<meta http-equiv="refresh" content="0; url=../portal.html" /><title>Pandit Portal · Niyati</title></head>
-<body><p><a href="../portal.html">Pandit Portal</a></p><script>location.replace('../portal.html')</script></body></html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>मुहूर्त एवं पंचांग · Niyati</title>
+<link rel="icon" href="../images/favicon.png" type="image/png" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../namkaran/namkaran.css?v=20261205" />
+<link rel="stylesheet" href="muhurat.css?v=20261205" />
+</head>
+<body>
+
+<!-- ===== Lock ===== -->
+<div class="lock" id="lock">
+  <form class="lock-box" id="lockForm">
+    <img src="../images/niyati-brand.webp" alt="Niyati" />
+    <h1>मुहूर्त एवं पंचांग</h1>
+    <p class="en">Muhurat &amp; Panchang · Pandit Portal</p>
+    <p class="muted">पंडित पासवर्ड डालें · Enter the priest password</p>
+    <input type="password" id="lockPw" placeholder="Password" autocomplete="current-password" required />
+    <button type="submit" class="btn">🔓 खोलें · Open</button>
+    <p class="err" id="lockErr"></p>
+    <a class="back" href="../index.html">🏠 Home</a> · <a class="back" href="../portal.html">← Pandit Portal</a>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header class="top">
+  <a href="../portal.html" class="top-back" title="Pandit Portal">←</a>
+  <a href="../index.html" class="top-back" title="Home">🏠</a>
+  <img src="../images/niyati-brand.webp" alt="" class="top-logo" />
+  <div class="top-t"><b>मुहूर्त एवं पंचांग</b><small>Muhurat &amp; Panchang · Niyati Pandit Portal</small></div>
+</header>
+
+<section class="hero">
+  <img src="../images/mandala.svg" class="mh-om" alt="" aria-hidden="true" />
+  <p class="shloka">॥ तिथिर्वारश्च नक्षत्रं योगः करणमेव च ॥</p>
+  <h1>शुभ मुहूर्त</h1>
+  <p class="sub">पंचांग देखें · जन्म नक्षत्र जानें · हर शुभ कार्य के लिए तिथियाँ अपने-आप पाएँ</p>
+</section>
+
+<main class="wrap">
+  <!-- 1. Panchang -->
+  <section class="card">
+    <h2><span class="step">१</span> दैनिक पंचांग <small>Daily Panchang · Lahiri / Drik method</small></h2>
+    <div class="grid">
+      <label>दिनांक <small>Date</small>
+        <span class="drow"><button type="button" class="nav-d" id="pPrev" aria-label="Previous day">‹</button><input type="date" id="pDate" /><button type="button" class="nav-d" id="pNext" aria-label="Next day">›</button><button type="button" class="btn sm ghost" id="pToday">आज</button></span>
+      </label>
+      <label>स्थान (कार्य-स्थल) <small>Place of the ceremony</small><input id="pPlace" list="cityList" placeholder="शहर लिखें · Type a city" autocomplete="off" /></label>
+    </div>
+    <div class="custom-place" id="pCustom" hidden>
+      <label>अक्षांश Lat<input id="pLat" type="number" step="0.0001" /></label>
+      <label>देशान्तर Lon<input id="pLon" type="number" step="0.0001" /></label>
+      <label>समय-क्षेत्र Time zone<input id="pZone" placeholder="Europe/London" /></label>
+    </div>
+    <div id="pOut"></div>
+  </section>
+
+  <!-- 2. Janma -->
+  <section class="card">
+    <h2><span class="step">२</span> जातक का जन्म विवरण <small>Birth details — nakshatra appears automatically</small></h2>
+    <div class="grid">
+      <label>नाम <small>(वैकल्पिक)</small><input id="aName" placeholder="जैसे: राजेश पटेल" /></label>
+      <label>जन्म स्थान <small>Birth place</small><input id="aPlace" list="cityList" placeholder="शहर लिखें · Type a city" autocomplete="off" /></label>
+      <label>जन्म तिथि <small>Date of birth</small><input type="date" id="aDate" /></label>
+      <label>जन्म समय <small>Time of birth</small><input type="time" id="aTime" /></label>
+    </div>
+    <div class="custom-place" id="aCustom" hidden>
+      <label>अक्षांश Lat<input id="aLat" type="number" step="0.0001" /></label>
+      <label>देशान्तर Lon<input id="aLon" type="number" step="0.0001" /></label>
+      <label>समय-क्षेत्र Time zone<input id="aZone" placeholder="Europe/London" /></label>
+    </div>
+    <div id="aOut" class="j-out"></div>
+
+    <label class="check"><input type="checkbox" id="twoP" /> दूसरा व्यक्ति भी जोड़ें (विवाह में कन्या / पति-पत्नी दोनों) <small>Add a second person</small></label>
+    <div id="bBox" hidden>
+      <div class="grid">
+        <label>नाम <small>(वैकल्पिक)</small><input id="bName" /></label>
+        <label>जन्म स्थान<input id="bPlace" list="cityList" placeholder="शहर लिखें · Type a city" autocomplete="off" /></label>
+        <label>जन्म तिथि<input type="date" id="bDate" /></label>
+        <label>जन्म समय<input type="time" id="bTime" /></label>
+      </div>
+      <div class="custom-place" id="bCustom" hidden>
+        <label>अक्षांश Lat<input id="bLat" type="number" step="0.0001" /></label>
+        <label>देशान्तर Lon<input id="bLon" type="number" step="0.0001" /></label>
+        <label>समय-क्षेत्र Time zone<input id="bZone" placeholder="Europe/London" /></label>
+      </div>
+      <div id="bOut" class="j-out"></div>
+    </div>
+  </section>
+
+  <!-- 3. Muhurat -->
+  <form class="card form" id="muhurtForm">
+    <h2><span class="step">३</span> शुभ मुहूर्त खोजें <small>Find auspicious dates</small></h2>
+    <div class="grid">
+      <label class="wide">कार्य / संस्कार <small>Ceremony</small><select id="mType"></select></label>
+      <label>कब से <small>From</small><input type="date" id="mFrom" /></label>
+      <label>कितने समय तक <small>Search period</small>
+        <select id="mSpan"><option value="30">1 मास</option><option value="90" selected>3 मास</option><option value="180">6 मास</option><option value="365">1 वर्ष</option></select>
+      </label>
+      <label class="wide">पंचांग परम्परा <small>Tradition</small>
+        <select id="mTrad"><option value="north">उत्तर भारत व गुजरात (हिन्दी / गुजराती पंचांग)</option><option value="south">महाराष्ट्र व दक्षिण भारत</option></select>
+      </label>
+    </div>
+    <p class="when" id="mWhen"></p>
+    <p class="note" id="roleNote" hidden>विवाह: पहला व्यक्ति = <b>वर</b> (सूर्य-बल), दूसरा = <b>कन्या</b> (गुरु-बल)। दोनों का चन्द्र-बल व तारा-बल भी देखा जाता है।</p>
+    <button class="btn big" type="submit">🪔 शुभ मुहूर्त देखें</button>
+    <p class="note">स्थान ऊपर पंचांग वाला ही लिया जाता है। जन्म विवरण भरा हो तो हर तिथि पर जातक का चन्द्र-बल व तारा-बल भी जाँचा जाता है।</p>
+  </form>
+
+  <div id="mOut"></div>
+</main>
+
+<datalist id="cityList"></datalist>
+</div>
+
+<footer class="foot">
+  <img src="../images/niyati-brand.webp" alt="" />
+  <p>Powered by <b>Niyati</b> · Hindu Religious Work Service</p>
+  <p class="muted">गणना: निरयण (लाहिड़ी अयनांश) — तिथि, नक्षत्र, योग, करण, वार; मुहूर्त चिन्तामणि अनुसार भद्रा, राहुकाल, गण्डान्त, लग्न, गुरु-शुक्र अस्त, खरमास, चातुर्मास, अधिक मास व होलाष्टक। अन्य पंचांगों से समय में कुछ मिनट का अन्तर सम्भव। अन्तिम निर्णय आचार्य स्वयं करें।</p>
+</footer>
+
+<script src="../namkaran/lib/astro.js"></script>
+<script src="../namkaran/lib/muhurta.js"></script>
+<script src="cities.js"></script>
+<script src="muhurat.js?v=20261205"></script>
+</body>
+</html>
