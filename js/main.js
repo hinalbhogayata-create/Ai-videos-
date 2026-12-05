@@ -291,3 +291,12 @@ if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').mat
     if (c) { const it = h && h[2] && c.items.find((x) => slug(x.en) === h[2]); setTimeout(() => (it ? showItem(c, it) : showCat(c)), 350); }
   }
 })();
+
+// ---------- Autoplay fallback (iOS Low Power Mode blocks autoplay) ----------
+(function () {
+  const vids = $$('video[autoplay]');
+  if (!vids.length) return;
+  const tryPlay = () => vids.forEach(v => { v.muted = true; v.setAttribute('playsinline', ''); const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+  tryPlay();
+  ['touchstart', 'scroll', 'click'].forEach(ev => addEventListener(ev, tryPlay, { once: true, passive: true }));
+})();

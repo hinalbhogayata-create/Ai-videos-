@@ -1229,3 +1229,8 @@ body.sheet-open { overflow: hidden; }
 .req-form, .req-form label, .req-form .row > * { min-width: 0; }
 .req-form select, .req-form input, .req-form textarea { width: 100%; max-width: 100%; box-sizing: border-box; }
 @media (max-width: 560px) { .sheet-form .row { grid-template-columns: 1fr; } .sheet-form { padding: .9rem; } }
+
+/* iOS: never show the big native play overlay on decorative autoplay videos */
+.jharokha video::-webkit-media-controls, .jharokha video::-webkit-media-controls-start-playback-button,
+.jharokha video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+.jharokha video { pointer-events: none; }
