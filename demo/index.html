@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Design Demo · Niyati</title>
+<link rel="icon" href="../images/favicon.png" type="image/png" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet" />
+<style>
+:root{--m:#6b1020;--md:#3f0812;--g:#d4a437;--gl:#f1cf73;--sf:#e8731a;--c:#fff8ec;--mu:#6e5a4c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;background:#f6efe4;color:#2b1a12}
+img,video{display:block}
+.intro{background:var(--md);color:var(--gl);text-align:center;padding:1.4rem 1rem}
+.intro h1{font-family:'Cormorant Garamond',serif;font-size:1.9rem}
+.intro p{color:#f3e3d0;font-size:.9rem}
+.label{display:inline-block;margin:2.4rem auto 1rem;background:var(--sf);color:#fff;border-radius:30px;padding:.35rem 1.1rem;font-weight:500}
+.opt{padding:0 1rem 1rem;text-align:center}
+.opt h2{font-family:'Tiro Devanagari Hindi',serif;font-weight:400;color:var(--m);font-size:1.4rem;margin-bottom:.2rem}
+.opt .d{color:var(--mu);font-size:.85rem;margin-bottom:1rem}
+.stage{max-width:1000px;margin:0 auto;border-radius:24px;overflow:hidden}
+.dark{background:linear-gradient(155deg,#2a050c,var(--md) 45%,var(--m));padding:3rem 1rem}
+.light{background:var(--c);padding:3rem 1rem;border:1px solid #f0dcbc}
+hr{border:0;height:1px;background:#e5d3b8;max-width:1000px;margin:2rem auto}
+
+/* ===== VIDEO A: Gopuram frame + fanned polaroids ===== */
+.va{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;min-height:470px}
+.va .gop{position:relative;width:280px;aspect-ratio:9/15;clip-path:polygon(50% 0,64% 7%,78% 9%,88% 16%,100% 22%,100% 100%,0 100%,0 22%,12% 16%,22% 9%,36% 7%);background:linear-gradient(#f1cf73,#a8781f);padding:8px;z-index:2}
+.va .gop video{width:100%;height:100%;object-fit:cover;clip-path:inherit}
+.va .gop::after{content:"ॐ";position:absolute;top:4%;left:50%;transform:translateX(-50%);color:var(--md);font-family:'Tiro Devanagari Hindi';font-size:1.5rem}
+.va .pol{width:170px;background:#fff;padding:8px 8px 26px;box-shadow:0 14px 30px rgba(0,0,0,.45);position:relative;margin:0 -30px 30px}
+.va .pol img{width:100%;aspect-ratio:1;object-fit:cover}
+.va .pol span{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond';font-style:italic;color:#555;font-size:.9rem}
+.va .p1{transform:rotate(-10deg)}.va .p2{transform:rotate(9deg)}
+
+/* ===== VIDEO B: Mandala circle with orbiting photos ===== */
+.vb{position:relative;width:min(440px,92vw);aspect-ratio:1;margin:0 auto}
+.vb .ring{position:absolute;inset:0;background:url(../images/mandala.svg) center/contain;opacity:.35;animation:spin 60s linear infinite}
+.vb .circ{position:absolute;inset:14%;border-radius:50%;overflow:hidden;border:6px solid var(--g);box-shadow:0 0 0 10px rgba(212,164,55,.2),0 0 60px rgba(245,158,11,.4)}
+.vb .circ video{width:100%;height:100%;object-fit:cover}
+.vb .orb{position:absolute;inset:0;animation:spin 40s linear infinite}
+.vb .orb img{position:absolute;width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid var(--gl);box-shadow:0 6px 16px rgba(0,0,0,.4);animation:spin 40s linear infinite reverse}
+.vb .orb img:nth-child(1){top:-2%;left:43%}.vb .orb img:nth-child(2){top:44%;right:-4%}.vb .orb img:nth-child(3){bottom:-2%;left:43%}.vb .orb img:nth-child(4){top:44%;left:-4%}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== VIDEO C: Bento grid ===== */
+.vc{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:200px 200px;gap:12px;max-width:620px;margin:0 auto}
+.vc>*{border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(241,207,115,.4)}
+.vc .v{grid-row:span 2}.vc video,.vc img{width:100%;height:100%;object-fit:cover}
+.vc .chip{position:absolute;left:10px;bottom:10px;background:rgba(63,8,18,.85);color:var(--gl);border-radius:20px;padding:.25rem .7rem;font-size:.78rem}
+.vc .stat{background:linear-gradient(135deg,var(--gl),var(--g));color:var(--md);display:grid;place-content:center;text-align:center}
+.vc .stat b{font-family:'Cinzel';font-size:2rem}.vc .stat span{font-size:.85rem;font-weight:500}
+.vc .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;border-radius:0}
+.vc .row2>*{border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(241,207,115,.4)}
+
+/* ===== NIYATI A: split dictionary card ===== */
+.na{display:grid;grid-template-columns:1fr 1fr;max-width:820px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(107,16,32,.18)}
+.na .w{background:linear-gradient(160deg,var(--md),var(--m));color:#fff;padding:2.4rem 2rem;text-align:left;display:flex;flex-direction:column;justify-content:center}
+.na .w b{font-family:'Yatra One';font-weight:400;font-size:4.2rem;color:var(--gl);line-height:1}
+.na .w .pr{font-family:Cinzel;letter-spacing:.2em;font-size:.8rem;color:#f3d9a8;margin:.6rem 0 1rem}
+.na .w p{font-family:'Cormorant Garamond';font-style:italic;font-size:1.35rem}
+.na .w small{display:block;margin-top:1rem;font-family:'Tiro Devanagari Hindi';color:#f3d9a8}
+.na img{width:100%;height:100%;object-fit:cover;object-position:40% 35%;min-height:300px}
+
+/* ===== NIYATI B: medallion with rotating text ring ===== */
+.nb{position:relative;width:min(380px,88vw);aspect-ratio:1;margin:0 auto}
+.nb svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 30s linear infinite}
+.nb .ph{position:absolute;inset:15%;border-radius:50%;overflow:hidden;border:5px solid var(--g);box-shadow:0 18px 40px rgba(107,16,32,.3)}
+.nb .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 35%}
+.nb .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(63,8,18,.85))}
+.nb .t{position:absolute;left:0;right:0;bottom:24%;text-align:center;color:#fff;z-index:2}
+.nb .t b{font-family:'Yatra One';font-weight:400;font-size:2.6rem;color:var(--gl);line-height:1}
+.nb .t span{display:block;font-family:'Cormorant Garamond';font-style:italic;font-size:1rem}
+
+/* ===== NIYATI C: typographic over faded photo ===== */
+.nc{position:relative;max-width:820px;margin:0 auto;border-radius:22px;overflow:hidden;min-height:340px;display:grid;place-items:center;text-align:center}
+.nc img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 35%;filter:saturate(.8)}
+.nc::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle,rgba(255,248,236,.86) 30%,rgba(255,248,236,.55))}
+.nc .in{position:relative;z-index:2;padding:2rem}
+.nc .s{font-family:'Tiro Devanagari Hindi';color:var(--sf);font-size:1rem}
+.nc b{display:block;font-family:'Yatra One';font-weight:400;font-size:clamp(4rem,12vw,6.5rem);color:var(--m);line-height:1.1;background:linear-gradient(180deg,#8a1a2c,#4a0718);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nc .ln{width:180px;height:2px;margin:.6rem auto;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+.nc p{font-family:'Cormorant Garamond';font-style:italic;font-size:1.45rem;color:#2b1a12}
+.nc small{display:block;margin-top:.4rem;font-family:Cinzel;letter-spacing:.2em;color:var(--mu);font-size:.75rem}
+
+@media(max-width:640px){.na{grid-template-columns:1fr}.na .w b{font-size:3.4rem}.va{min-height:380px}.va .gop{width:200px}.va .pol{width:120px;margin:0 -24px 20px}
+ .vc{grid-template-rows:150px 150px}}
+</style>
+</head>
+<body>
+<div class="intro"><h1>Design Demo · डिज़ाइन विकल्प</h1><p>अपनी पसंद का विकल्प बताइए — जैसे “वीडियो B और नियति A”</p></div>
+
+<div style="text-align:center"><span class="label">🎬 वीडियो वाला हिस्सा · Video section</span></div>
+
+<div class="opt"><h2>विकल्प A — मंदिर गोपुरम फ़्रेम</h2><p class="d">वीडियो मंदिर के शिखर जैसे सुनहरे फ़्रेम में, दोनों ओर पोलरॉइड फ़ोटो</p>
+<div class="stage dark"><div class="va">
+  <div class="pol p1"><img src="../images/photos/aarti-2.jpg" alt=""><span>Aarti</span></div>
+  <div class="gop"><video autoplay muted loop playsinline poster="../videos/mandap-loop.jpg"><source src="../videos/mandap-loop.mp4" type="video/mp4"></video></div>
+  <div class="pol p2"><img src="../images/photos/wedding-havan.jpg" alt=""><span>Vivah Homa</span></div>
+</div></div></div>
+
+<div class="opt"><h2>विकल्प B — मंडल चक्र</h2><p class="d">गोल वीडियो, चारों ओर धीरे घूमता मंडल और घूमती छोटी फ़ोटो</p>
+<div class="stage dark"><div class="vb">
+  <div class="ring"></div>
+  <div class="circ"><video autoplay muted loop playsinline poster="../videos/mandap-loop.jpg"><source src="../videos/mandap-loop.mp4" type="video/mp4"></video></div>
+  <div class="orb"><img src="../images/photos/havan-1.jpg" alt=""><img src="../images/photos/h-shiv-puja.jpg" alt=""><img src="../images/photos/wedding-havan.jpg" alt=""><img src="../images/photos/aarti-2.jpg" alt=""></div>
+</div></div></div>
+
+<div class="opt"><h2>विकल्प C — आधुनिक ग्रिड (Bento)</h2><p class="d">बड़ा वीडियो, साथ में फ़ोटो और "UK & All Countries" सुनहरा कार्ड</p>
+<div class="stage dark"><div class="vc">
+  <div class="v"><video autoplay muted loop playsinline poster="../videos/mandap-loop.jpg"><source src="../videos/mandap-loop.mp4" type="video/mp4"></video><span class="chip">🎥 Live wedding</span></div>
+  <div><img src="../images/photos/wedding-havan.jpg" alt=""><span class="chip">Vivah Homa</span></div>
+  <div class="row2"><div><img src="../images/photos/h-shiv-puja.jpg" alt=""></div><div class="stat"><b>UK</b><span>& All Countries</span></div></div>
+</div></div></div>
+
+<hr>
+<div style="text-align:center"><span class="label">🕉️ "नियति" वाला हिस्सा · Niyati card</span></div>
+
+<div class="opt"><h2>विकल्प A — दो भाग वाला कार्ड</h2><p class="d">बाईं ओर मैरून पर सुनहरा "नियति", दाईं ओर फ़ोटो</p>
+<div class="na"><div class="w"><b>नियति</b><p class="pr">NI·YA·TI | NOUN</p><p>Destiny — the sacred order that shapes every life.</p><small>संस्कार, जो आपकी नियति गढ़ते हैं</small></div><img src="../images/photos/aarti-2.jpg" alt=""></div></div>
+
+<div class="opt"><h2>विकल्प B — घूमती मोहर (Medallion)</h2><p class="d">गोल फ़ोटो के चारों ओर घूमता लिखा "NIYATI · DESTINY · नियति"</p>
+<div class="nb">
+  <svg viewBox="0 0 300 300"><defs><path id="cp" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
+  <circle cx="150" cy="150" r="142" fill="none" stroke="#d4a437" stroke-width="1.5" stroke-dasharray="3 6"/>
+  <text font-family="Cinzel" font-size="15" fill="#6b1020"><textPath href="#cp" textLength="800" lengthAdjust="spacing">NIYATI · DESTINY · THE SACRED ORDER · NIYATI · DESTINY · THE SACRED ORDER ·</textPath></text></svg>
+  <div class="ph"><img src="../images/photos/aarti-2.jpg" alt=""></div>
+  <div class="t"><b>नियति</b><span>the sacred order</span></div>
+</div></div>
+
+<div class="opt"><h2>विकल्प C — बड़ा अक्षर, हल्की फ़ोटो</h2><p class="d">पीछे हल्की आरती फ़ोटो, बीच में बड़ा सुनहरा-मैरून "नियति"</p>
+<div class="nc"><img src="../images/photos/aarti-2.jpg" alt=""><div class="in"><p class="s">॥ नियतं कुरु कर्म त्वम् ॥</p><b>नियति</b><div class="ln"></div><p>Destiny — the sacred order that shapes every life.</p><small>NI · YA · TI</small></div></div></div>
+
+<p style="text-align:center;color:#6e5a4c;font-size:.85rem;padding:2rem 1rem 3rem">यह डेमो पेज है — मुख्य वेबसाइट अभी नहीं बदली है।</p>
+</body>
+</html>

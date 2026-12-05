@@ -4,5 +4,6 @@ Disallow: /portal.html
 Disallow: /muhurat/
 Disallow: /namkaran/
 Disallow: /granthalaya/
+Disallow: /demo/
 
 Sitemap: https://www.niyatiweddings.co.uk/sitemap.xml
