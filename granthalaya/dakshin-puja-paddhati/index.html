@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script>try{if(localStorage.getItem("niyati-acharya")!=="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97")document.documentElement.classList.add("nlock")}catch(e){document.documentElement.classList.add("nlock")}</script>
+<style>html.nlock body>*:not(#nLock){display:none!important}#nLock{display:none}html.nlock #nLock{display:grid;min-height:100vh;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 70%);font-family:Mukta,sans-serif}
+#nLock form{width:min(400px,100%);background:#fff8ec;border-radius:22px;padding:2rem;text-align:center;border-top:5px solid #d4a437;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+#nLock img{width:90px}#nLock h1{color:#6b1020;font-family:"Yatra One",serif;font-weight:400;font-size:1.6rem;margin:.4rem 0}#nLock p{color:#6e5a4c;font-size:.9rem;margin:0 0 1rem}
+#nLock input{width:100%;padding:.8rem;border:1px solid #e3cfb5;border-radius:10px;font:inherit;font-size:1rem}#nLock button{width:100%;margin-top:.8rem;padding:.8rem;border:0;border-radius:40px;background:linear-gradient(135deg,#f59e0b,#c4570b);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#nLock .e{color:#b3261e;min-height:1.2em;margin:.6rem 0 0}#nLock a{color:#6b1020;font-size:.85rem}
+.nbar{position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:6px}.nbar a{background:#3f0812;color:#f1cf73;border:1px solid #d4a437;border-radius:30px;padding:8px 14px;text-decoration:none;font:600 14px Mukta,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.3)}</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>दक्षिण भारतीय वैदिक पूजा पद्धति · Niyati ग्रंथालय</title><link rel="icon" href="../../images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Sanskrit&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE devotional, festive, readable while doing puja
+   IDEA a South Indian pooja vidhanam booklet: kumkum covers, turmeric borders, kolam dots
+   PICTURE lit brass kuthuvilakku over kolam; Sri Chakra drawn for Lalita; emblems per deity
+   COLOUR kumkum red, turmeric gold, banana-leaf green, sandal paper; auto-filled panchang in gold highlight
+   TYPE Yatra One display, Tiro Devanagari Sanskrit shlokas, Mukta text
+   LAYOUT hero band; sticky chapter row; panchang+sankalpa two columns; puja steps one column; stotra cards grid */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#1a0b0d);--paper:light-dark(#ffffff,#26121a);--ink:light-dark(#2a1210,#f7e8d8);--soft:light-dark(#6d4a3c,#cfb3a0);--red:light-dark(#b3122e,#e0485f);--redd:light-dark(#8e0b22,#5c0a18);--gold:#f2b705;--leaf:light-dark(#1f7a3a,#5cc47c);--pink:light-dark(#b0105c,#f06aa8);--line:light-dark(#ecd6b4,#4a2a30);--hi:light-dark(#ffe58a,#6b4a00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Devanagari",sans-serif;overflow-x:clip;--sz:21px}
+h1,h2,h3{font-family:"Yatra One",Mukta,serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="nLock"><form id="nLockF"><img src="../../images/niyati-brand.webp" alt="Niyati"><h1>ग्रंथालय · Granthalaya</h1><p>केवल पुरोहितों के लिए · Priests only</p>
+<input type="password" id="nLockP" placeholder="Password" autocomplete="current-password" required><button type="submit">🔓 खोलें · Open</button><p class="e" id="nLockE"></p><a href="../../portal.html">← Pandit Portal</a></form></div>
+<div class="nbar"><a href="../../portal.html">← Pandit Portal</a><a href="../">📚 ग्रंथालय</a></div>
+<script>document.getElementById("nLockF").addEventListener("submit",async e=>{e.preventDefault();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("niyati-jyotish-karyalaya:"+document.getElementById("nLockP").value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h==="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97"){localStorage.setItem("niyati-acharya",h);document.documentElement.classList.remove("nlock")}else document.getElementById("nLockE").textContent="पासवर्ड ग़लत है · Wrong password"}catch(x){document.getElementById("nLockE").textContent="https से खोलें"}});</script>
+
+
+<style>
+.hero{position:relative;background:#5c0a18;color:#fff6e6;border-bottom:8px solid var(--gold);overflow:hidden}
+.toran{position:absolute;top:0;left:0;width:100%;height:54px;z-index:3;pointer-events:none}
+.ph{position:absolute;top:0;right:0;bottom:0;width:min(56%,760px);background:#5c0a18 url(acharya.jpg) 50% 12%/cover no-repeat}
+.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#5c0a18 0%,#5c0a18d9 14%,#5c0a1800 46%)}
+.ph span{position:absolute;right:14px;bottom:12px;background:#5c0a18d0;border:1px solid #f2b705;color:#fff6e6;font-family:"Yatra One",serif;font-size:20px;padding:4px 14px;border-radius:6px}
+.hero .wrap{position:relative;z-index:2;min-height:clamp(440px,48vw,560px);display:flex;align-items:center}
+.hero .txt{max-width:min(560px,52%);padding-top:40px}
+.hero small{display:block;color:var(--gold);font-weight:700;font-size:17px;margin-bottom:8px}
+.hero h1{font-size:clamp(36px,5vw,56px);text-wrap:balance}
+.hero p{font-size:18px;color:#ffe9c7;margin:14px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{display:inline-flex;align-items:center;gap:8px;background:#fff6e6;color:#5c0a18;text-decoration:none;font-weight:700;padding:8px 14px 8px 10px;border-radius:40px;min-height:44px}
+.chips svg{width:26px;height:26px}
+@media(max-width:760px){.ph{position:relative;width:100%;height:380px;background-position:50% 8%}.ph::before{background:linear-gradient(0deg,#5c0a18 0%,#5c0a1800 40%)}.hero .wrap{min-height:0}.hero .txt{max-width:none;padding:0 0 8px}}
+</style>
+<header class="hero">
+<svg class="toran" aria-hidden="true" id="toran"></svg>
+<div class="ph" role="img" aria-label="आचार्य श्री, पूजा वेदी के सामने नमस्कार मुद्रा में"><span>आचार्य श्री</span></div>
+<div class="wrap band">
+<div class="txt">
+<h1>दक्षिण भारतीय वैदिक पूजा पद्धति</h1>
+<p>स्थान के अनुसार अपने-आप बनने वाला पंचांग और संकल्प, और श्री अय्यप्पा, श्री सुब्रह्मण्य, श्री वेङ्कटेश्वर तथा श्री ललिता देवी (श्रीचक्राभिषेक) की सम्पूर्ण पूजा।</p>
+<nav class="chips" aria-label="देवता">
+<a href="#ayyappa"><svg viewBox="0 0 32 32"><path d="M4 28h24v-3H8v-3h16v-3H11v-3h10v-3h-7v-3h4" fill="none" stroke="#b3122e" stroke-width="2.4"/><path d="M16 3c2 3 0 4 0 4s-2-1 0-4" fill="#f2b705"/></svg>अय्यप्पा</a>
+<a href="#murugan"><svg viewBox="0 0 32 32"><path d="M16 2c5 6 5 11 0 15c-5-4-5-9 0-15z" fill="#b3122e"/><rect x="14.8" y="16" width="2.4" height="14" rx="1" fill="#8a5a1a"/></svg>सुब्रह्मण्य</a>
+<a href="#venkatesha"><svg viewBox="0 0 32 32"><path d="M7 4v13a9 9 0 0 0 18 0V4h-4v13a5 5 0 0 1-10 0V4z" fill="#e8e0d0" stroke="#5c0a18" stroke-width="1"/><rect x="14.5" y="6" width="3" height="20" rx="1.5" fill="#d8191f"/></svg>वेङ्कटेश्वर</a>
+<a href="#lalita"><svg viewBox="0 0 32 32"><path d="M16 5L28 26H4z" fill="none" stroke="#b0105c" stroke-width="2"/><path d="M16 28L4 8h24z" fill="none" stroke="#b0105c" stroke-width="2"/><circle cx="16" cy="17" r="2.2" fill="#b3122e"/></svg>ललिता देवी</a>
+</nav>
+</div>
+</div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:4px;align-items:center;padding:6px max(3vw,12px);overflow-x:auto}
+.bar a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
+.bar a:hover{background:color-mix(in srgb,var(--gold) 28%,transparent)}
+.fs{margin-left:auto;display:flex;gap:4px;flex:none}
+.fs button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font-weight:700}
+</style>
+<div class="bar"><div class="wrap">
+<a href="#sankalpa">पंचांग व संकल्प</a><a href="#vidhi">पूजा विधान</a><a href="#ayyappa">अय्यप्पा</a><a href="#murugan">सुब्रह्मण्य</a><a href="#venkatesha">वेङ्कटेश्वर</a><a href="#lalita">ललिता</a>
+<div class="fs"><button id="fsm" aria-label="श्लोक का अक्षर छोटा करें">अ−</button><button id="fsp" aria-label="श्लोक का अक्षर बड़ा करें">अ+</button></div>
+</div></div>
+
+<style>
+.sec h2{font-size:clamp(30px,4vw,44px);color:var(--red);margin-bottom:6px}
+.lead{color:var(--soft);max-width:48em;margin:0 0 22px}
+.sk{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px;align-items:start}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+.full{grid-column:1/-1}
+select,input{font:16px Mukta,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.seg{display:flex;border:2px solid var(--red);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;color:var(--red);font-weight:700;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.row{display:flex;gap:8px;align-items:end}
+.now{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 14px;font-weight:700;flex:none}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.pg div{background:var(--paper);padding:8px 12px}
+.pg small{display:block;color:var(--soft);font-size:13px}
+.pg b{font-weight:700}
+.pg i{display:block;font-style:normal;font-size:13px;color:var(--soft)}
+.out{position:sticky;top:70px;background:var(--paper);border:2px solid var(--gold);border-radius:14px;padding:20px;box-shadow:0 6px 0 color-mix(in srgb,var(--gold) 40%,transparent)}
+.out h3{font-size:24px;color:var(--leaf);margin-bottom:8px}
+.sh{font-family:"Tiro Devanagari Sanskrit",serif;font-size:var(--sz);line-height:1.8;white-space:pre-line;margin:0}
+.au{background:var(--hi);border-bottom:2px dashed var(--red);padding:0 2px;border-radius:3px}
+.us{color:var(--leaf);font-weight:700}
+.pr{color:var(--soft);font-family:Mukta,sans-serif;font-size:.8em;font-style:italic}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:0 0 10px;color:var(--soft)}
+.copy{min-height:44px;padding:6px 16px;border:0;border-radius:8px;background:var(--leaf);color:#fff;font-weight:700;margin-top:12px}
+.note{font-size:15px;color:var(--soft);margin-top:10px}
+.fh{font-family:Mukta,sans-serif;font-weight:700;color:var(--red);font-size:17px;margin:8px 0 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.fh:first-child{margin-top:0}
+.kam{display:flex;flex-wrap:wrap;gap:8px}
+.kam label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:30px;padding:6px 12px;min-height:42px;background:var(--bg);font-size:15px;color:var(--ink);font-weight:600;cursor:pointer}
+.kam input{width:18px;height:18px;min-height:0;accent-color:var(--red);margin:0}
+.kam label:has(input:checked){background:color-mix(in srgb,var(--gold) 38%,var(--bg));border-color:#d49a00}
+.km{color:var(--pink);font-weight:700}
+.out{background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(45deg,var(--gold) 0 10px,var(--red) 10px 20px) border-box;border:6px solid transparent}
+.out h3{font-size:28px;color:var(--red);text-align:center;margin-bottom:4px}
+.out .sub{text-align:center;color:var(--soft);font-size:14px;margin:0 0 10px}
+@media(max-width:860px){.sk{grid-template-columns:1fr}.out{position:static}}
+@media(max-width:420px){.form{grid-template-columns:1fr}}
+</style>
+<section id="sankalpa" class="band sec"><div class="wrap">
+<h2>पंचांग और संकल्प</h2>
+<p class="lead">स्थान और समय चुनें। हिन्दू मास, पक्ष, तिथि, वार, नक्षत्र, योग, करण, ऋतु, अयन, संवत्सर और स्थान-वाक्य (देश, नदी, नगर) संकल्प में अपने-आप भर जाते हैं। गोत्र और नाम पूजा के समय स्वयं बोलें।</p>
+<div class="sk">
+<div>
+<div class="box form" id="form">
+<h4 class="fh full">१. स्थान और समय</h4>
+<label class="full">पूजा का स्थान<select id="loc"></select></label>
+<div class="full row"><label style="flex:1">पूजा की तारीख और समय<input type="datetime-local" id="dt"></label><button class="now" id="nowb">अभी</button></div>
+<div class="full seg" role="group" aria-label="मास गणना" id="mseg"><button data-m="a">अमान्त मास (दक्षिण भारत)</button><button data-m="p">पूर्णिमान्त (उत्तर भारत)</button></div>
+<h4 class="fh full">२. संकल्प का प्रकार</h4>
+<div class="full seg" role="group" aria-label="संकल्प का प्रकार" id="kseg"><button data-k="laghu">लघु</button><button data-k="std">संकल्प</button><button data-k="maha">महासंकल्प</button></div>
+<div class="full seg" role="group" aria-label="यजमान" id="yseg"><button data-y="s">स्वयं / परिवार</button><button data-y="c">सामूहिक (मन्दिर)</button></div>
+<label class="full">देवता<select id="deity"></select></label>
+<label class="full">पूजा का प्रकार<select id="ptype"></select></label>
+<h4 class="fh full">३. कामना (फल-संकल्प)</h4>
+<div class="full kam" id="kam"></div>
+</div>
+<div class="pg" id="pg" aria-live="polite"></div>
+<p class="note">पंचांग खगोलीय गणना से (लाहिरी अयनांश) बनता है; समाप्ति-समय में कुछ मिनट का अन्तर हो सकता है। वार सूर्योदय से बदलता है। विशेष पर्व के लिए मन्दिर के पंचांग से मिला लें।</p>
+</div>
+<div class="out">
+<h3 id="outt">संकल्प</h3><p class="sub">दाहिने हाथ में जल, अक्षत और पुष्प लेकर बोलें; अन्त में जल पात्र में छोड़ें।</p>
+<p class="legend"><span><span class="au">पीला</span> = पंचांग और स्थान से अपने-आप</span><span><span class="km">गुलाबी</span> = आपकी चुनी कामनाएँ</span><span><span class="pr">(कोष्ठक)</span> = यहाँ अपना गोत्र और नाम बोलें</span></p>
+<p class="sh" id="sktext"></p>
+<button class="copy" id="skcopy">संकल्प कॉपी करें</button>
+<p class="note">उसी दिन उसी स्थान पर दूसरी पूजा हो तो "लघु" चुनें। मन्दिर में सबकी ओर से पूजा हो तो "सामूहिक" चुनें।</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.alt{background:color-mix(in srgb,var(--gold) 14%,var(--bg));border-block:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{min-height:48px;padding:0 18px;border-radius:40px;border:2px solid var(--red);background:var(--paper);color:var(--red);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.step{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--leaf);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.step b{font-family:"Yatra One",serif;font-weight:400;color:var(--red);font-size:22px;min-width:2ch;text-align:right}
+.step h4{margin:0;font-size:18px}
+.step .sh{grid-column:2/4}
+.step .m{grid-column:2/4;margin:0;font-size:15px;color:var(--soft)}
+.mini{border:1px solid var(--line);background:transparent;color:var(--leaf);border-radius:8px;min-height:40px;padding:0 12px;font-weight:700}
+.grp{font-size:24px;color:var(--leaf);margin:28px 0 10px}
+.ch>.grp{display:flex;align-items:center;gap:12px;background:var(--redd);color:#fff6e6;padding:10px 16px;border-radius:10px;border-left:8px solid var(--gold);margin-top:34px}
+.ch>.grp span{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:50%;background:var(--gold);color:#5c0a18;font-size:20px}
+.chx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.chx a{font-size:15px;font-weight:600;text-decoration:none;color:var(--red);border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:8px 12px;min-height:40px}
+details.ash{background:var(--paper);border:2px solid var(--gold);border-radius:12px;padding:12px 16px}
+details.ash summary{cursor:pointer;font-weight:700;font-size:18px;min-height:40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.names{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 18px;counter-reset:n}
+.names li{counter-increment:n;font-family:"Tiro Devanagari Sanskrit",serif;font-size:calc(var(--sz) - 2px);padding:5px 0;border-bottom:1px dotted var(--line);display:grid;grid-template-columns:2.6em minmax(0,1fr);overflow-wrap:anywhere}
+.names li::before{content:counter(n);color:var(--red);font-family:Mukta,sans-serif;font-weight:700;text-align:right;padding-right:.6em;font-size:15px;padding-top:4px}
+</style>
+<section id="vidhi" class="band sec alt"><div class="wrap">
+<h2>सम्पूर्ण पूजा विधान</h2>
+<p class="lead">देवता चुनें। हर देवता का अपना ध्यान, अभिषेक, षोडशोपचार, पूरी १०८ नामावली और अलग मन्त्रपुष्पाञ्जलि यहाँ पहले से भरी है।</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="puja"></div>
+</div></section>
+
+<style>
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.dhead svg{width:64px;height:64px;flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-family:Mukta,sans-serif;font-weight:700;font-size:18px;color:var(--red)}
+.card .m{font-size:15px;color:var(--soft);margin:0}
+.card .mini{align-self:flex-start;margin-top:auto}
+.ghosh{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;margin-top:10px}
+.ghosh div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:"Tiro Devanagari Sanskrit",serif;font-size:19px}
+.ghosh span{color:var(--red)}
+.d2{background:color-mix(in srgb,var(--leaf) 10%,var(--bg))}
+.d3{background:color-mix(in srgb,var(--red) 7%,var(--bg))}
+.d4{background:color-mix(in srgb,var(--pink) 9%,var(--bg))}
+.d4 h2,.d4 .card h3{color:var(--pink)}.d4 .card{border-top-color:var(--pink)}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-bottom:22px}
+.sc svg{width:100%;max-width:360px;aspect-ratio:1;display:block;margin:auto}
+.av{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.av li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.av b{color:var(--pink);font-family:"Yatra One",serif;font-weight:400;font-size:20px}
+.av span{color:var(--soft);font-size:14px;white-space:nowrap}
+@media(max-width:760px){.sc{grid-template-columns:1fr}}
+</style>
+<section id="ayyappa" class="band sec"><div class="wrap">
+<div class="dhead"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a1a2e"/><path d="M8 56h48v-5H14v-5h36v-5H20v-5h24v-5H26v-5h12" fill="none" stroke="#f2b705" stroke-width="3"/><path d="M32 8c5 6 3 10 0 11c-3-1-5-5 0-11z" fill="#ff8a00"/></svg><h2>श्री अय्यप्पा स्वामी</h2></div>
+<p class="lead">श्री हरिहरपुत्र धर्मशास्ता। सबरीमला की पवित्र १८ सीढ़ियाँ (पतिनेट्टाम् पडि) और मकर ज्योति के स्वामी।</p>
+<div class="cards" id="c-ayyappa"></div>
+<h3 class="grp">शरणघोष</h3><div class="ghosh" id="g-ayyappa"></div>
+</div></section>
+
+<section id="murugan" class="band sec d2"><div class="wrap">
+<div class="dhead"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f7a3a"/><path d="M32 6c9 10 9 19 0 26c-9-7-9-16 0-26z" fill="#f2b705"/><path d="M32 12c4 6 4 11 0 15c-4-4-4-9 0-15z" fill="#b3122e"/><rect x="30" y="30" width="4" height="28" rx="2" fill="#fff6e6"/></svg><h2>श्री सुब्रह्मण्य स्वामी</h2></div>
+<p class="lead">कार्तिकेय, मुरुगन, स्कन्द, षण्मुख। श्री वल्ली देवसेना समेत, मयूरवाहन, शक्ति-वेल धारी।</p>
+<div class="cards" id="c-murugan"></div>
+<h3 class="grp">जयघोष</h3><div class="ghosh" id="g-murugan"></div>
+</div></section>
+
+<section id="venkatesha" class="band sec d3"><div class="wrap">
+<div class="dhead"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14213d"/><path d="M16 10v24a16 16 0 0 0 32 0V10h-7v24a9 9 0 0 1-18 0V10z" fill="#fff6e6"/><rect x="29" y="14" width="6" height="36" rx="3" fill="#e0242b"/></svg><h2>श्री वेङ्कटेश्वर स्वामी</h2></div>
+<p class="lead">श्री श्रीनिवास, बालाजी, तिरुमला के ईश्वर। श्री पद्मावती (अलमेलुमङ्गा) समेत।</p>
+<div class="cards" id="c-venkatesha"></div>
+<h3 class="grp">गोविन्द नामावली</h3><div class="ghosh" id="g-venkatesha"></div>
+</div></section>
+
+<section id="lalita" class="band sec d4"><div class="wrap">
+<div class="dhead"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#7a0c3e"/><path d="M32 12L52 48H12z" fill="none" stroke="#f2b705" stroke-width="3"/><path d="M32 54L12 18h40z" fill="none" stroke="#f2b705" stroke-width="3"/><circle cx="32" cy="33" r="4" fill="#ff4d6d"/></svg><h2>श्री ललिता देवी और श्रीचक्राभिषेक</h2></div>
+<p class="lead">श्री ललिता महात्रिपुरसुन्दरी, श्रीचक्रराज-निवासिनी। श्रीचक्राभिषेक की पूरी विधि ऊपर "सम्पूर्ण पूजा विधान" में "ललिता देवी" चुनने पर मिलेगी; नीचे श्रीचक्र के नौ आवरण हैं।</p>
+<div class="sc">
+<svg id="sri" viewBox="0 0 200 200" role="img" aria-label="श्रीचक्र (प्रतीकात्मक चित्र)"></svg>
+<div><h3 class="grp" style="margin-top:0">श्रीचक्र के नवावरण</h3><ol class="av" id="avarana"></ol><p class="note">चित्र प्रतीकात्मक है। नवावरण पूजा दीक्षा-परम्परा से होती है; यहाँ केवल नाम-नमस्कार दिए हैं।</p></div>
+</div>
+<div class="cards" id="c-lalita"></div>
+<h3 class="grp">जयघोष</h3><div class="ghosh" id="g-lalita"></div>
+</div></section>
+
+<style>
+footer{background:var(--redd);color:#ffe9c7;border-top:8px solid var(--gold)}
+footer p{margin:0 0 8px;max-width:62em}
+footer b{color:#fff}
+</style>
+<footer class="band"><div class="wrap">
+<p><b>टिप्पणी:</b> सभी श्लोक, वैदिक मन्त्र और नामावलियाँ परम्परागत पाठ हैं। संकल्प और उपचारों के शब्द सम्प्रदाय (तमिल स्मार्त, तेलुगु, कन्नड़, केरल तान्त्रिक) के अनुसार थोड़े बदलते हैं; अपने गुरु या मन्दिर के पुरोहित की पद्धति को प्राथमिकता दें।</p>
+<p>विदेश के स्थान-वाक्य (जैसे "जम्बूद्वीपे यूरोपखण्डे … स्कॉटलैण्डदेशे फोर्थ्-नदीमुखस्य दक्षिणतीरे एडिनबरानगरे") प्रवासी पुरोहितों की प्रचलित पद्धति पर आधारित हैं; इसमें "मेरोः दक्षिणे पार्श्वे" नहीं बोला जाता।</p>
+<p>॥ सर्वे जनाः सुखिनो भवन्तु ॥</p>
+</div></footer>
+
+<script>
+const ASH={
+ayyappa:'महाशास्त्रे महादेवाय महादेवसुताय अव्ययाय लोककर्त्रे लोकभर्त्रे लोकहर्त्रे परात्पराय त्रिलोकरक्षकाय धन्विने तपस्विने भूतसैनिकाय मन्त्रवेदिने महावेदिने मारुताय जगदीश्वराय लोकाध्यक्षाय अग्रण्ये श्रीमते अप्रमेयपराक्रमाय सिंहारूढाय गजारूढाय हयारूढाय महेश्वराय नानाशस्त्रधराय अनर्घाय नानाविद्याविशारदाय नानारूपधराय वीराय नानाप्राणिनिषेविताय भूतेशाय भूतिदाय भृत्याय भुजङ्गाभरणोज्ज्वलाय इक्षुधन्विने पुष्पबाणाय महारूपाय महाप्रभवे मायादेवीसुताय मान्याय महनीयाय महागुणाय महाशैवाय महारुद्राय वैष्णवाय विष्णुपूजकाय विघ्नेशाय वीरभद्रेशाय भैरवाय षण्मुखप्रियाय मेरुशृङ्गसमासीनाय मुनिसङ्घनिषेविताय देवाय भद्राय जगन्नाथाय गणनाथाय गणेश्वराय महायोगिने महामायिने महाज्ञानिने महास्थिराय देवशास्त्रे भूतशास्त्रे भीमहासपराक्रमाय नागहाराय नागकेशाय व्योमकेशाय सनातनाय सगुणाय निर्गुणाय नित्याय नित्यतृप्ताय निराश्रयाय लोकाश्रयाय गणाधीशाय चतुःषष्टिकलामयाय ऋग्यजुःसामाथर्वात्मने मल्लकासुरभञ्जनाय त्रिमूर्तये दैत्यमथनाय प्रकृतये पुरुषोत्तमाय कालज्ञानिने महाज्ञानिने कामदाय कमलेक्षणाय कल्पवृक्षाय महावृक्षाय विद्यावृक्षाय विभूतिदाय संसारतापविच्छेत्रे पशुलोकभयङ्कराय रोगहन्त्रे प्राणदात्रे परगर्वविभञ्जनाय सर्वशास्त्रार्थतत्त्वज्ञाय नीतिमते पापभञ्जनाय पुष्कलापूर्णासंयुक्ताय परमात्मने सताङ्गतये अनन्तादित्यसङ्काशाय सुब्रह्मण्यानुजाय बलिने भक्तानुकम्पिने देवेशाय भगवते भक्तवत्सलाय',
+murugan:'स्कन्दाय गुहाय षण्मुखाय भालनेत्रसुताय प्रभवे पिङ्गलाय कृत्तिकासूनवे शिखिवाहनाय द्विषड्भुजाय द्विषण्णेत्राय शक्तिधराय पिशिताशप्रभञ्जनाय तारकासुरसंहर्त्रे रक्षोबलविमर्दनाय मत्ताय प्रमत्ताय उन्मत्ताय सुरसैन्यसुरक्षकाय देवसेनापतये प्राज्ञाय कृपालवे भक्तवत्सलाय उमासुताय शक्तिधराय कुमाराय क्रौञ्चदारणाय सेनान्ये अग्निजन्मने विशाखाय शङ्करात्मजाय शिवस्वामिने गणस्वामिने सर्वस्वामिने सनातनाय अनन्तशक्तये अक्षोभ्याय पार्वतीप्रियनन्दनाय गङ्गासुताय शरोद्भूताय आहुताय पावकात्मजाय जृम्भाय प्रजृम्भाय उज्जृम्भाय कमलासनसंस्तुताय एकवर्णाय द्विवर्णाय त्रिवर्णाय सुमनोहराय चतुर्वर्णाय पञ्चवर्णाय प्रजापतये अहस्पतये अग्निगर्भाय शमीगर्भाय विश्वरेतसे सुरारिघ्ने हरिद्वर्णाय शुभकराय वसुमते वटुवेषभृते पूष्णे गभस्तये गहनाय चन्द्रवर्णाय कलाधराय मायाधराय महामायिने कैवल्याय शङ्करात्मजाय विश्वयोनये अमेयात्मने तेजोनिधये अनामयाय परमेष्ठिने परब्रह्मणे वेदगर्भाय विराट्सुताय पुलिन्दकन्याभर्त्रे महासारस्वतव्रताय आश्रिताखिलदात्रे चोरघ्नाय रोगनाशनाय अनन्तमूर्तये आनन्दाय शिखण्डिकृतकेतनाय डम्भाय परमडम्भाय महाडम्भाय वृषाकपये कारणोपात्तदेहाय कारणातीतविग्रहाय अनीश्वराय अमृताय प्राणाय प्राणायामपरायणाय विरुद्धहन्त्रे वीरघ्नाय रक्तश्यामगलाय श्यामकन्धराय महते सुब्रह्मण्याय गुहप्रीताय ब्रह्मण्याय ब्राह्मणप्रियाय वेदवेद्याय अक्षयफलप्रदाय वल्लीदेवसेनासमेतश्रीसुब्रह्मण्यस्वामिने',
+venkatesha:'श्रीवेङ्कटेशाय श्रीनिवासाय लक्ष्मीपतये अनामयाय अमृतांशाय जगद्वन्द्याय गोविन्दाय शाश्वताय प्रभवे शेषाद्रिनिलयाय देवाय केशवाय मधुसूदनाय अमृताय माधवाय कृष्णाय श्रीहरये ज्ञानपञ्जराय श्रीवत्सवक्षसे सर्वेशाय गोपालाय पुरुषोत्तमाय गोपीश्वराय परञ्ज्योतिषे वैकुण्ठपतये अव्ययाय सुधातनवे यादवेन्द्राय नित्ययौवनरूपवते चतुर्वेदात्मकाय विष्णवे अच्युताय पद्मिनीप्रियाय धरापतये सुरपतये निर्मलाय देवपूजिताय चतुर्भुजाय चक्रधराय त्रिधाम्ने त्रिगुणाश्रयाय निर्विकल्पाय निष्कलङ्काय निरान्तकाय निरञ्जनाय निराभासाय नित्यतृप्ताय निरुपद्रवाय गदाधराय शार्ङ्गपाणये नन्दकिने शङ्खधारकाय अनेकमूर्तये अव्यक्ताय कटिहस्ताय वरप्रदाय अनेकात्मने दीनबन्धवे आर्तलोकाभयप्रदाय आकाशराजवरदाय योगिहृत्पद्ममन्दिराय दामोदराय जगत्पालाय पापघ्नाय भक्तवत्सलाय त्रिविक्रमाय शिंशुमाराय जटामकुटशोभिताय शङ्खमध्योल्लसन्मञ्जुकिङ्किण्याढ्यकरण्डकाय नीलमेघश्यामतनवे बिल्वपत्रार्चनप्रियाय जगद्व्यापिने जगत्कर्त्रे जगत्साक्षिणे जगत्पतये चिन्तितार्थप्रदाय जिष्णवे दाशरथाय दशरूपवते देवकीनन्दनाय शौरये हयग्रीवाय जनार्दनाय कन्याश्रवणतारेज्याय पीताम्बरधराय अनघाय वनमालिने पद्मनाभाय मृगयासक्तमानसाय अश्वारूढाय खड्गधारिणे धनार्जनसमुत्सुकाय घनसारलसन्मध्यकस्तूरीतिलकोज्ज्वलाय सच्चिदानन्दरूपाय जगन्मङ्गलदायकाय यज्ञरूपाय यज्ञभोक्त्रे चिन्मयाय परमेश्वराय परमार्थप्रदायकाय शान्ताय श्रीमते दोर्दण्डविक्रमाय परात्पराय परब्रह्मणे श्रीविभवे जगदीश्वराय शेषशैलाय',
+lalita:'रजताचलशृङ्गाग्रमध्यस्थायै हिमाचलमहावंशपावनायै शङ्करार्धाङ्गसौन्दर्यशरीरायै लसन्मरकतस्वच्छविग्रहायै महातिशयसौन्दर्यलावण्यायै शशाङ्कशेखरप्राणवल्लभायै सदापञ्चदशात्मैक्यस्वरूपायै वज्रमाणिक्यकटककिरीटायै कस्तूरीतिलकोल्लासनिटिलायै भस्मरेखाङ्कितलसन्मस्तकायै विकचाम्भोरुहदललोचनायै शरच्चाम्पेयपुष्पाभनासिकायै लसत्काञ्चनताटङ्कयुगलायै मणिदर्पणसङ्काशकपोलायै ताम्बूलपूरितस्मेरवदनायै सुपक्वदाडिमीबीजरदनायै कम्बुपूगसमच्छायकन्धरायै स्थूलमुक्ताफलोदारसुहारायै गिरीशबद्धमाङ्गल्यमङ्गलायै पद्मपाशाङ्कुशलसत्कराब्जायै पद्मकैरवमन्दारसुमालिन्यै सुवर्णकुम्भयुग्माभसुकुचायै रमणीयचतुर्बाहुसंयुक्तायै कनकाङ्गदकेयूरभूषितायै बृहत्सौवर्णसौन्दर्यवसनायै बृहन्नितम्बविलसज्जघनायै सौभाग्यजातशृङ्गारमध्यमायै दिव्यभूषणसन्दोहरञ्जितायै पारिजातगुणाधिक्यपदाब्जायै सुपद्मरागसङ्काशचरणायै कामकोटिमहापद्मपीठस्थायै श्रीकण्ठनेत्रकुमुदचन्द्रिकायै सचामररमावाणीवीजितायै भक्तरक्षणदाक्षिण्यकटाक्षायै भूतेशालिङ्गनोद्भूतपुलकाङ्ग्यै अनङ्गजनकापाङ्गवीक्षणायै ब्रह्मोपेन्द्रशिरोरत्नरञ्जितायै शचीमुख्यामरवधूसेवितायै लीलाकल्पितब्रह्माण्डमण्डलायै अमृतादिमहाशक्तिसंवृतायै एकातपत्रसाम्राज्यदायिकायै सनकादिसमाराध्यपादुकायै देवर्षिभिःस्तूयमानवैभवायै कलशोद्भवदुर्वासःपूजितायै मत्तेभवक्त्रषड्वक्त्रवत्सलायै चक्रराजमहायन्त्रमध्यवर्तिन्यै चिदग्निकुण्डसम्भूतसुदेहायै शशाङ्कखण्डसंयुक्तमकुटायै मत्तहंसवधूमन्दगमनायै वन्दारुजनसन्दोहवन्दितायै अन्तर्मुखजनानन्दफलदायै पतिव्रताङ्गनाभीष्टफलदायै अव्याजकरुणापूरपूरितायै नितान्तसच्चिदानन्दसंयुक्तायै सहस्रसूर्यसंयुक्तप्रकाशायै रत्नचिन्तामणिगृहमध्यस्थायै हानिवृद्धिगुणाधिक्यरहितायै महापद्माटवीमध्यनिवासायै जाग्रत्स्वप्नसुषुप्तीनांसाक्षिभूत्यै महापापौघपापानांविनाशिन्यै दुष्टभीतिमहाभीतिभञ्जनायै समस्तदेवदनुजप्रेरकायै समस्तहृदयाम्भोजनिलयायै अनाहतमहापद्ममन्दिरायै सहस्रारसरोजातवासितायै पुनरावृत्तिरहितपुरस्थायै वाणीगायत्रीसावित्रीसन्नुतायै रमाभूमिसुताराध्यपदाब्जायै लोपामुद्रार्चितश्रीमच्चरणायै सहस्ररतिसौन्दर्यशरीरायै भावनामात्रसन्तुष्टहृदयायै सत्यसम्पूर्णविज्ञानसिद्धिदायै श्रीलोचनकृतोल्लासफलदायै श्रीसुधाब्धिमणिद्वीपमध्यगायै दक्षाध्वरविनिर्भेदसाधनायै श्रीनाथसोदरीभूतशोभितायै चन्द्रशेखरभक्तार्तिभञ्जनायै सर्वोपाधिविनिर्मुक्तचैतन्यायै नामपारायणाभीष्टफलदायै सृष्टिस्थितितिरोधानसङ्कल्पायै श्रीषोडशाक्षरीमन्त्रमध्यगायै अनाद्यन्तस्वयम्भूतदिव्यमूर्त्यै भक्तहंसपरीमुख्यवियोगायै मातृमण्डलसंयुक्तललितायै भण्डदैत्यमहासत्त्वनाशनायै क्रूरभण्डशिरच्छेदनिपुणायै धात्र्यच्युतसुराधीशसुखदायै चण्डमुण्डनिशुम्भादिखण्डनायै रक्ताक्षरक्तजिह्वादिशिक्षणायै महिषासुरदोर्वीर्यनिग्रहायै अभ्रकेशमहोत्साहकारणायै महेशयुक्तनटनतत्परायै निजभर्तृमुखाम्भोजचिन्तनायै वृषभध्वजविज्ञानभावनायै जन्ममृत्युजरारोगभञ्जनायै विधेयमुक्तिविज्ञानसिद्धिदायै कामक्रोधादिषड्वर्गनाशनायै राजराजार्चितपदसरोजायै सर्ववेदान्तसंसिद्धसुतत्त्वायै श्रीवीरभक्तविज्ञानविधानायै अशेषदुष्टदनुजसूदनायै साक्षाच्छ्रीदक्षिणामूर्तिमनोज्ञायै हयमेधाग्रसम्पूज्यमहिमायै दक्षप्रजापतिसुतवेषाढ्यायै सुमबाणेक्षुकोदण्डमण्डितायै नित्ययौवनमाङ्गल्यमङ्गलायै महादेवसमायुक्तशरीरायै महादेवरतौत्सुक्यमहादेव्यै'
+};
+
+
+const PANCH=(()=>{
+const R=Math.PI/180,n=x=>((x%360)+360)%360,sin=x=>Math.sin(x*R),cos=x=>Math.cos(x*R);
+const jd=t=>t/864e5+2440587.5;
+const TT=t=>(jd(t)+69.5/86400-2451545)/36525;
+function sun(t){const T=TT(t);const L0=280.46646+36000.76983*T+.0003032*T*T;const M=357.52911+35999.05029*T-.0001537*T*T;
+ const C=(1.914602-.004817*T-.000014*T*T)*sin(M)+(.019993-.000101*T)*sin(2*M)+.000289*sin(3*M);const Om=125.04-1934.136*T;return n(L0+C-.00569-.00478*sin(Om))}
+const MT=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487]];
+function moon(t){const T=TT(t);
+ const Lp=218.3164477+481267.88123421*T-.0015786*T*T+T**3/538841;
+ const D=297.8501921+445267.1114034*T-.0018819*T*T+T**3/545868;
+ const M=357.5291092+35999.0502909*T-.0001536*T*T;
+ const Mp=134.9633964+477198.8675055*T+.0087414*T*T+T**3/69699;
+ const F=93.272095+483202.0175233*T-.0036539*T*T;
+ const E=1-.002516*T-.0000074*T*T;
+ let s=0;for(const [a,b,c,d,k] of MT){let e=Math.abs(b)===1?E:Math.abs(b)===2?E*E:1;s+=k*e*sin(a*D+b*M+c*Mp+d*F)}
+ s+=3958*sin(119.75+131.849*T)+1962*sin(Lp-F)+318*sin(53.09+479264.29*T);
+ const Om=125.04-1934.136*T;return n(Lp+s/1e6-.00478*sin(Om))}
+const ayan=t=>23.857+(jd(t)-2451545)/365.25*.0139694;
+const el=t=>n(moon(t)-sun(t));
+const sid=(x,t)=>n(x-ayan(t));
+const idx={tithi:t=>Math.floor(el(t)/12),nak:t=>Math.floor(sid(moon(t),t)/(40/3)),yoga:t=>Math.floor(n(sid(moon(t),t)+sid(sun(t),t))/(40/3)),kar:t=>Math.floor(el(t)/6)};
+function end(f,t){const v=f(t);let a=t,b=t+36e5;let g=0;while(f(b)===v&&g<80){a=b;b+=36e5;g++}for(let i=0;i<14;i++){const m=(a+b)/2;if(f(m)===v)a=m;else b=m}return b}
+function newMoon(t){let x=t;for(let i=0;i<8;i++){const d=((el(x)+180)%360)-180;x-=d/12.1907*864e5}return x}
+function prevNM(t){let x=t-el(t)/12.1907*864e5;x=newMoon(x);if(x>t)x=newMoon(x-29.5*864e5);return x}
+function sunTimes(y,m,d,lat,lon){const Jn=Date.UTC(y,m-1,d,12)/864e5+2440587.5;const N=Math.round(Jn-2451545+.0008);const Js=N-lon/360;
+ const M=n(357.5291+.98560028*Js);const C=1.9148*sin(M)+.02*sin(2*M)+.0003*sin(3*M);const L=n(M+C+180+102.9372);
+ const Jt=2451545+Js+.0053*sin(M)-.0069*sin(2*L);const sd=sin(L)*sin(23.4397);const cd=Math.cos(Math.asin(sd));
+ const cw=(sin(-.833)-sin(lat)*sd)/(cos(lat)*cd);const w=Math.acos(Math.max(-1,Math.min(1,cw)))/R;
+ const toMs=J=>(J-2440587.5)*864e5;return {rise:toMs(Jt-w/360),set:toMs(Jt+w/360),noon:toMs(Jt)}}
+return {sun,moon,ayan,el,sid,idx,end,prevNM,newMoon,sunTimes};
+})();
+
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const BL='______';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const LOCS={
+ edinburgh:{n:'एडिनबरा, स्कॉटलैण्ड',lat:55.9533,lon:-3.1883,tz:'Europe/London',ph:'जम्बूद्वीपे यूरोपखण्डे ब्रिटिशद्वीपसमूहे स्कॉटलैण्डदेशे फोर्थ्-नदीमुखस्य दक्षिणतीरे लीथ्-नदीतटे एडिनबरानगरे'},
+ glasgow:{n:'ग्लास्गो, स्कॉटलैण्ड',lat:55.8642,lon:-4.2518,tz:'Europe/London',ph:'जम्बूद्वीपे यूरोपखण्डे ब्रिटिशद्वीपसमूहे स्कॉटलैण्डदेशे क्लाइड्-नद्याः तीरे ग्लास्गोनगरे'},
+ dundee:{n:'डण्डी, स्कॉटलैण्ड',lat:56.462,lon:-2.9707,tz:'Europe/London',ph:'जम्बूद्वीपे यूरोपखण्डे ब्रिटिशद्वीपसमूहे स्कॉटलैण्डदेशे टे-नद्याः उत्तरतीरे डण्डीनगरे'},
+ aberdeen:{n:'एबर्डीन, स्कॉटलैण्ड',lat:57.1497,lon:-2.0943,tz:'Europe/London',ph:'जम्बूद्वीपे यूरोपखण्डे ब्रिटिशद्वीपसमूहे स्कॉटलैण्डदेशे डी-डॉन्-नद्योः मध्यदेशे एबर्डीन्नगरे'},
+ london:{n:'लन्दन, इंग्लैण्ड',lat:51.5074,lon:-.1278,tz:'Europe/London',ph:'जम्बूद्वीपे यूरोपखण्डे ब्रिटिशद्वीपसमूहे आङ्ग्लदेशे टेम्स्-नद्याः तीरे लण्डन्नगरे'},
+ chennai:{n:'चेन्नई, भारत',lat:13.0827,lon:80.2707,tz:'Asia/Kolkata',ph:'जम्बूद्वीपे भारतवर्षे भरतखण्डे मेरोः दक्षिणे पार्श्वे'}
+};
+const D={
+ ayyappa:{tab:'अय्यप्पा',n:'श्री अय्यप्पा स्वामी (धर्मशास्ता)',nama:'श्री हरिहरपुत्राय धर्मशास्त्रे नमः',pr:'श्री हरिहरपुत्र धर्मशास्तृ (अय्यप्प स्वामि) प्रीत्यर्थं',f:'श्री हरिहरपुत्रः धर्मशास्ता सुप्रीतः सुप्रसन्नः वरदो भवतु',pe:'परमेश्वर',
+  pt:['अभिषेकपूर्वक षोडशोपचार पूजां','यथाशक्ति ध्यानावाहनादि षोडशोपचार पूजां','अष्टोत्तरशतनामार्चनां','मण्डलव्रत पूजां'],
+  dh:['भूतनाथ सदानन्द सर्वभूतदयापर।\nरक्ष रक्ष महाबाहो शास्त्रे तुभ्यं नमो नमः॥\nलोकवीरं महापूज्यं सर्वरक्षाकरं विभुम्।\nपार्वतीहृदयानन्दं शास्तारं प्रणमाम्यहम्॥'],
+  ab:['shuddha','kshira','dadhi','neyyu','madhu','sharkara','panchamrita','ikshu','narikela','vibhuti','chandana','pushpa','shuddha2'],
+  abn:'मुख्य अभिषेक नेय्याभिषेकम् (घी) है; इरुमुडि का घी इसी समय चढ़ाया जाता है।',
+  mp:'ॐ भूतनाथाय विद्महे भवपुत्राय धीमहि। तन्नः शास्ता प्रचोदयात्॥\nविप्रपूज्यं विश्ववन्द्यं विष्णुशम्भोः प्रियं सुतम्।\nक्षिप्रप्रसादनिरतं शास्तारं प्रणमाम्यहम्॥',
+  end:'स्वामियेऽऽ शरणम् अय्यप्पा॥ (तीन बार)\nमन्दिर में अन्त में "हरिवरासनम्" गाकर कपाट बन्द होते हैं।'},
+ murugan:{tab:'सुब्रह्मण्य',n:'श्री सुब्रह्मण्य स्वामी (मुरुगन)',nama:'श्री वल्लीदेवसेनासमेत श्री सुब्रह्मण्यस्वामिने नमः',pr:'श्री वल्ली देवसेना समेत श्री सुब्रह्मण्य स्वामि प्रीत्यर्थं',f:'श्री वल्लीदेवसेनासमेतः श्री सुब्रह्मण्यस्वामी सुप्रीतः सुप्रसन्नः वरदो भवतु',pe:'परमेश्वर',
+  pt:['अभिषेकपूर्वक षोडशोपचार पूजां','यथाशक्ति ध्यानावाहनादि षोडशोपचार पूजां','अष्टोत्तरशतनामार्चनां','स्कन्दषष्ठी व्रत पूजां'],
+  dh:['शक्तिहस्तं विरूपाक्षं शिखिवाहं षडाननम्।\nदारुणं रिपुघोरघ्नं भावये कुक्कुटध्वजम्॥'],
+  ab:['shuddha','kshira','dadhi','ghrita','madhu','sharkara','panchamrita','phala','ikshu','narikela','vibhuti','chandana','panneer','pushpa','shuddha2'],
+  abn:'पळनि परम्परा में पञ्चामृत (केला, गुड़, शहद, घी, इलायची का मिश्रण) और विभूति अभिषेक विशेष हैं।',
+  mp:'ॐ तत्पुरुषाय विद्महे महासेनाय धीमहि। तन्नः षण्मुखः प्रचोदयात्॥\nषडाननं कुङ्कुमरक्तवर्णं महामतिं दिव्यमयूरवाहनम्।\nरुद्रस्य सूनुं सुरसैन्यनाथं गुहं सदाहं शरणं प्रपद्ये॥',
+  end:'वेट्रिवेल् मुरुगनुक्कु अरोहरा॥ (तीन बार)'},
+ venkatesha:{tab:'वेङ्कटेश्वर',n:'श्री वेङ्कटेश्वर स्वामी',nama:'श्री पद्मावतीसमेत श्री वेङ्कटेश्वरस्वामिने नमः',pr:'श्री अलमेलुमङ्गा पद्मावती समेत श्री वेङ्कटेश्वर स्वामि प्रीत्यर्थं',f:'श्री पद्मावतीसमेतः श्री वेङ्कटेश्वरस्वामी सुप्रीतः सुप्रसन्नः वरदो भवतु',pe:'परमेश्वर',
+  pt:['अभिषेकपूर्वक षोडशोपचार पूजां','यथाशक्ति ध्यानावाहनादि षोडशोपचार पूजां','अष्टोत्तरशतनाम तुलसी अर्चनां','शुक्रवार तिरुमञ्जन पूजां'],
+  dh:['कमलाकुचचूचुककुङ्कुमतो नियतारुणितातुलनीलतनो।\nकमलायतलोचन लोकपते विजयी भव वेङ्कटशैलपते॥'],
+  ab:['shuddha','kshira','dadhi','madhu','narikela','haridra','chandana','pushpa','shuddha2'],
+  abn:'तिरुमञ्जनम् (अभिषेक) के समय पुरुषसूक्त, श्रीसूक्त, भूसूक्त और नीलासूक्त का पाठ होता है। पुरुषसूक्त का पहला मन्त्र: सहस्रशीर्षा पुरुषः सहस्राक्षः सहस्रपात्। स भूमिं विश्वतो वृत्वा अत्यतिष्ठद्दशाङ्गुलम्॥ अर्चना तुलसी से करें।',
+  mp:'ॐ निरञ्जनाय विद्महे निराभासाय धीमहि। तन्नः श्रीनिवासः प्रचोदयात्॥\nश्रियः कान्ताय कल्याणनिधये निधयेऽर्थिनाम्।\nश्रीवेङ्कटनिवासाय श्रीनिवासाय मङ्गलम्॥',
+  end:'गोविन्दा गोविन्दा॥ (तीन बार)'},
+ lalita:{tab:'ललिता देवी',n:'श्री ललिता महात्रिपुरसुन्दरी (श्रीचक्र)',nama:'ॐ ऐं ह्रीं श्रीं श्री ललितामहात्रिपुरसुन्दर्यै नमः',pr:'श्री ललिता महात्रिपुरसुन्दरी प्रीत्यर्थं',f:'श्री ललिता महात्रिपुरसुन्दरी सुप्रीता सुप्रसन्ना वरदा भवतु',pe:'परमेश्वरि',
+  pt:['श्रीचक्राभिषेकपूर्वक षोडशोपचार पूजां','कुङ्कुमार्चनपूर्वक षोडशोपचार पूजां','अष्टोत्तरशतनाम कुङ्कुमार्चनां','सहस्रनाम कुङ्कुमार्चनां'],
+  dh:['सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्\nतारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम्।\nपाणिभ्यामलिपूर्णरत्नचषकं रक्तोत्पलं बिभ्रतीं\nसौम्यां रत्नघटस्थरक्तचरणां ध्यायेत्परामम्बिकाम्॥','अरुणां करुणातरङ्गिताक्षीं धृतपाशाङ्कुशपुष्पबाणचापाम्।\nअणिमादिभिरावृतां मयूखैरहमित्येव विभावये भवानीम्॥'],
+  ab:['shuddha','kshira','dadhi','ghrita','madhu','sharkara','ikshu','phala','narikela','haridra','kumkuma','chandana','pushpa','shuddha2'],
+  abn:'श्रीचक्र को थाली में पीठ पर रखकर अभिषेक करें। अभिषेक के समय श्रीसूक्त, ललिता त्रिशती या ललिता सहस्रनाम का पाठ चलता रहे। अन्त में श्रीचक्र को पोंछकर कुङ्कुम और पुष्प से अलङ्कृत करें।',
+  mp:'श्रीमाता श्रीमहाराज्ञी श्रीमत्सिंहासनेश्वरी।\nचिदग्निकुण्डसम्भूता देवकार्यसमुद्यता॥\nसर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके।\nशरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते॥',
+  end:'शिवशक्त्यैक्यरूपिण्यै ललिताम्बिकायै नमः॥'}
+};
+const V={
+ AP:'आपो हि ष्ठा मयोभुवः। ता न ऊर्जे दधातन। महे रणाय चक्षसे।\nयो वः शिवतमो रसः। तस्य भाजयतेह नः। उशतीरिव मातरः।\nतस्मा अरं गमाम वः। यस्य क्षयाय जिन्वथ। आपो जनयथा च नः॥',
+ KS:'आप्यायस्व समेतु ते विश्वतः सोम वृष्ण्यम्। भवा वाजस्य सङ्गथे॥',
+ DA:'दधिक्राव्णो अकारिषं जिष्णोरश्वस्य वाजिनः।\nसुरभि नो मुखा करत् प्र ण आयूंषि तारिषत्॥',
+ GH:'शुक्रमसि ज्योतिरसि तेजोऽसि देवो वः सविता उत्पुनात्वच्छिद्रेण पवित्रेण वसोः सूर्यस्य रश्मिभिः॥',
+ MA:'मधु वाता ऋतायते मधु क्षरन्ति सिन्धवः। माध्वीर्नः सन्त्वोषधीः॥\nमधु नक्तमुतोषसो मधुमत्पार्थिवं रजः। मधु द्यौरस्तु नः पिता॥\nमधुमान्नो वनस्पतिर्मधुमाँ अस्तु सूर्यः। माध्वीर्गावो भवन्तु नः॥',
+ SH:'स्वादुः पवस्व दिव्याय जन्मने स्वादुरिन्द्राय सुहवीतु नाम्ने।\nस्वादुर्मित्राय वरुणाय वायवे बृहस्पतये मधुमाँ अदाभ्यः॥',
+ PH:'याः फलिनीर्या अफला अपुष्पा याश्च पुष्पिणीः।\nबृहस्पतिप्रसूतास्ता नो मुञ्चन्त्वंहसः॥',
+ GA:'गन्धद्वारां दुराधर्षां नित्यपुष्टां करीषिणीम्।\nईश्वरीं सर्वभूतानां तामिहोपह्वये श्रियम्॥'
+};
+const MS='मा नस्तोके तनये मा न आयुषि मा नो गोषु मा नो अश्वेषु रीरिषः।\nवीरान्मा नो रुद्र भामितो वधीर्हविष्मन्तो नमसा विधेम ते॥';
+const DR={
+ udv:['उद्वर्तन स्नान (सुगन्धित लेप/तैल)','उद्वर्तन',MS,'नानासुगन्धिद्रव्यं च चन्दनं रजनीयुतम्।\nउद्वर्तनं मया दत्तं स्नानार्थं प्रतिगृह्यताम्॥','वैदिक: तैत्तिरीय संहिता (रुद्र) • श्लोक: पूजा-पद्धति'],
+ shuddha:['शुद्धोदक स्नान','शुद्धोदक',V.AP,'गङ्गा सरस्वती रेवा पयोष्णी नर्मदाजलैः।\nस्नापितोऽसि मया देव तथा शान्तिं कुरुष्व मे॥','वैदिक: आपो हि ष्ठा (ऋग्वेद/तैत्तिरीय) • श्लोक: पूजा-पद्धति'],
+ panchamrita:['पञ्चामृत स्नान','पञ्चामृत','','पयो दधि घृतं चैव मधु च शर्करायुतम्।\nपञ्चामृतं मयानीतं स्नानार्थं प्रतिगृह्यताम्॥','श्लोक: पूजा-पद्धति • इसके बाद पाँचों द्रव्य अलग-अलग'],
+ kshira:['क्षीर (दूध) स्नान','क्षीर',V.KS,'कामधेनुसमुद्भूतं सर्वेषां जीवनं परम्।\nपावनं यज्ञहेतुश्च पयः स्नानाय गृह्यताम्॥','वैदिक: आप्यायस्व (तैत्तिरीय संहिता) • श्लोक: पूजा-पद्धति'],
+ dadhi:['दधि (दही) स्नान','दधि',V.DA,'पयसस्तु समुद्भूतं मधुराम्लं शशिप्रभम्।\nदध्यानीतं मया देव स्नानार्थं प्रतिगृह्यताम्॥','वैदिक: दधिक्राव्णो (ऋग्वेद/तैत्तिरीय) • श्लोक: पूजा-पद्धति'],
+ ghrita:['घृत (घी) स्नान','घृत',V.GH,'नवनीतसमुत्पन्नं सर्वसन्तोषकारकम्।\nघृतं तुभ्यं प्रदास्यामि स्नानार्थं प्रतिगृह्यताम्॥','वैदिक: शुक्रमसि (तैत्तिरीय) • श्लोक: पूजा-पद्धति'],
+ madhu:['मधु (शहद) स्नान','मधु',V.MA,'पुष्परेणुसमुद्भूतं सुस्वादु मधुरं मधु।\nतेजःपुष्टिकरं दिव्यं स्नानार्थं प्रतिगृह्यताम्॥','वैदिक: मधु वाता (ऋग्वेद) • श्लोक: पूजा-पद्धति'],
+ sharkara:['शर्करा स्नान','शर्करा',V.SH,'इक्षुसारसमुद्भूता शर्करा पुष्टिकारिका।\nमलापहारिका दिव्या स्नानार्थं प्रतिगृह्यताम्॥','वैदिक: स्वादुः पवस्व (ऋग्वेद) • श्लोक: पूजा-पद्धति'],
+ phala:['फलोदक (फलरस) स्नान','फलोदक',V.PH,'','वैदिक: याः फलिनीः (ऋग्वेद/तैत्तिरीय)'],
+ ikshu:['इक्षुरस (गन्ने का रस) स्नान','इक्षुरस','अपां रसमुद्वयसं सूर्ये सन्तं समाहितम्।\nअपां रसस्य यो रसस्तं वो गृह्णाम्युत्तमम्॥','','वैदिक: अपां रसम् (यजुर्वेद) — रसाभिषेक का मन्त्र'],
+ narikela:['नारिकेलोदक (नारियल पानी) स्नान','नारिकेलोदक',V.PH,'','वैदिक: याः फलिनीः — फल-द्रव्य का मन्त्र'],
+ haridra:['हरिद्रोदक (हल्दी जल) स्नान','हरिद्रोदक','हिरण्यवर्णां हरिणीं सुवर्णरजतस्रजाम्।\nचन्द्रां हिरण्मयीं लक्ष्मीं जातवेदो म आवह॥','','वैदिक: श्रीसूक्त (ऋग्वेद खिल), प्रथम मन्त्र'],
+ kumkuma:['कुङ्कुमोदक स्नान','कुङ्कुमोदक','','कुङ्कुमं कान्तिदं दिव्यं कामिनीकामसम्भवम्।\nकुङ्कुमेनार्चितो देव प्रसीद परमेश्वर॥','श्लोक: पूजा-पद्धति'],
+ bhasma:['भस्म (विभूति) स्नान','भस्म','अग्निरिति भस्म। वायुरिति भस्म। जलमिति भस्म। स्थलमिति भस्म।\nव्योमेति भस्म। देवा भस्म। ऋषयो भस्म॥\n'+MS,'','वैदिक: भस्मजाबाल उपनिषद् में बताए मन्त्र'],
+ chandana:['गन्धोदक (चन्दन जल) स्नान','गन्धोदक',V.GA,'मलयाचलसम्भूतचन्दनेन विमिश्रितम्।\nइदं गन्धोदकस्नानं कुङ्कुमाक्तं च गृह्यताम्॥','वैदिक: गन्धद्वारां (श्रीसूक्त) • श्लोक: पूजा-पद्धति'],
+ pushpa:['पुष्पोदक स्नान','पुष्पोदक','योऽपां पुष्पं वेद। पुष्पवान् प्रजावान् पशुमान् भवति॥','','वैदिक: तैत्तिरीय आरण्यक (मन्त्रपुष्प)'],
+ shuddha2:['अन्तिम शुद्धोदक स्नान','शुद्धोदक',V.AP,'','वैदिक: आपो हि ष्ठा']};
+const ALL=['udv','shuddha','panchamrita','kshira','dadhi','ghrita','madhu','sharkara','phala','ikshu','narikela','haridra','kumkuma','bhasma','chandana','pushpa','shuddha2'];
+const fem=s=>s.replace('स्नापितोऽसि मया देव','स्नापितासि मया देवि').replace(' मया देव ',' मया देवि ').replace('कुङ्कुमेनार्चितो देव प्रसीद परमेश्वर','कुङ्कुमेनार्चिते देवि प्रसीद परमेश्वरि');
+const MPC='योऽपां पुष्पं वेद। पुष्पवान् प्रजावान् पशुमान् भवति।\nचन्द्रमा वा अपां पुष्पम्। पुष्पवान् प्रजावान् पशुमान् भवति।\nय एवं वेद। योऽपामायतनं वेद। आयतनवान् भवति॥\nॐ राजाधिराजाय प्रसह्यसाहिने। नमो वयं वैश्रवणाय कुर्महे।\nस मे कामान् कामकामाय मह्यम्। कामेश्वरो वैश्रवणो ददातु।\nकुबेराय वैश्रवणाय। महाराजाय नमः॥\nॐ तद्ब्रह्म। ॐ तद्वायुः। ॐ तदात्मा। ॐ तत्सत्यम्। ॐ तत्सर्वम्। ॐ तत्पुरोर्नमः॥';
+
+const sams='प्रभव विभव शुक्ल प्रमोदूत प्रजोत्पत्ति आङ्गीरस श्रीमुख भाव युव धातृ ईश्वर बहुधान्य प्रमाथी विक्रम वृष चित्रभानु स्वभानु तारण पार्थिव व्यय सर्वजित् सर्वधारी विरोधी विकृति खर नन्दन विजय जय मन्मथ दुर्मुखी हेविलम्बी विलम्बी विकारी शार्वरी प्लव शुभकृत् शोभकृत् क्रोधी विश्वावसु पराभव प्लवङ्ग कीलक सौम्य साधारण विरोधिकृत् परिधावी प्रमादी आनन्द राक्षस नल पिङ्गल कालयुक्ति सिद्धार्थी रौद्र दुर्मति दुन्दुभि रुधिरोद्गारी रक्ताक्षी क्रोधन अक्षय'.split(' ');
+const ritus='वसन्त ग्रीष्म वर्ष शरद् हेमन्त शिशिर'.split(' '),rituL=['वसन्तऋतौ','ग्रीष्मऋतौ','वर्षऋतौ','शरदृतौ','हेमन्तऋतौ','शिशिरऋतौ'];
+const chandra='चैत्र वैशाख ज्येष्ठ आषाढ श्रावण भाद्रपद आश्वयुज कार्तिक मार्गशीर्ष पुष्य माघ फाल्गुन'.split(' ');
+const rasis='मेष वृषभ मिथुन कर्कटक सिंह कन्या तुला वृश्चिक धनुर् मकर कुम्भ मीन'.split(' ');
+const tamil='चित्तिरै वैकासि आनि आडि आवणि पुरट्टासि ऐप्पसि कार्तिगै मार्गऴि तै मासि पङ्गुनि'.split(' ');
+const tN='प्रतिपदा द्वितीया तृतीया चतुर्थी पञ्चमी षष्ठी सप्तमी अष्टमी नवमी दशमी एकादशी द्वादशी त्रयोदशी चतुर्दशी'.split(' ');
+const tL='प्रथमायां द्वितीयायां तृतीयायां चतुर्थ्यां पञ्चम्यां षष्ठ्यां सप्तम्यां अष्टम्यां नवम्यां दशम्यां एकादश्यां द्वादश्यां त्रयोदश्यां चतुर्दश्यां'.split(' ');
+const varas=[['भानुवासर','रविवार'],['इन्दुवासर','सोमवार'],['भौमवासर','मंगलवार'],['सौम्यवासर','बुधवार'],['गुरुवासर','गुरुवार'],['भृगुवासर','शुक्रवार'],['स्थिरवासर','शनिवार']];
+const naks='अश्विनी भरणी कृत्तिका रोहिणी मृगशीर्ष आर्द्रा पुनर्वसु पुष्य आश्लेषा मघा पूर्वफल्गुनी उत्तरफल्गुनी हस्त चित्रा स्वाती विशाखा अनूराधा ज्येष्ठा मूल पूर्वाषाढा उत्तराषाढा श्रवण धनिष्ठा शतभिषक् पूर्वप्रोष्ठपदा उत्तरप्रोष्ठपदा रेवती'.split(' ');
+const yogas='विष्कम्भ प्रीति आयुष्मान् सौभाग्य शोभन अतिगण्ड सुकर्म धृति शूल गण्ड वृद्धि ध्रुव व्याघात हर्षण वज्र सिद्धि व्यतीपात वरीयान् परिघ शिव सिद्ध साध्य शुभ शुक्ल ब्रह्म ऐन्द्र वैधृति'.split(' ');
+const karM='बव बालव कौलव तैतिल गरज वणिज विष्टि'.split(' ');
+const karN=k=>k===0?'किंस्तुघ्न':k===57?'शकुनि':k===58?'चतुष्पाद':k===59?'नाग':karM[(k-1)%7];
+
+const KAM=[
+ ['ayu','दीर्घायु','दीर्घायुष्य अभिवृद्ध्यर्थं'],
+ ['arogya','आरोग्य','सर्वरोग निवृत्तिपूर्वक सम्पूर्ण आरोग्य प्राप्त्यर्थं'],
+ ['mano','मनोकामना','मनोवाञ्छित सकल फल सिद्ध्यर्थं'],
+ ['ashta','अष्ट महालक्ष्मी','आदिलक्ष्मी धान्यलक्ष्मी धैर्यलक्ष्मी गजलक्ष्मी सन्तानलक्ष्मी विजयलक्ष्मी विद्यालक्ष्मी धनलक्ष्मी इति अष्टमहालक्ष्मी कटाक्ष सिद्ध्यर्थं'],
+ ['dhana','धन-धान्य, ऐश्वर्य','धनधान्य ऐश्वर्य समृद्ध्यर्थं'],
+ ['santana','सन्तान','सत्सन्तान प्राप्त्यर्थं, पुत्रपौत्राभिवृद्ध्यर्थं'],
+ ['vivaha','विवाह','शीघ्रमेव अनुकूल विवाह सिद्ध्यर्थं'],
+ ['saubhagya','अखण्ड सौभाग्य','अखण्ड सौमङ्गल्य सौभाग्य अभिवृद्ध्यर्थं'],
+ ['vidya','विद्या-बुद्धि','विद्या बुद्धि मेधा अभिवृद्ध्यर्थं'],
+ ['udyoga','नौकरी-व्यापार','उद्योगे व्यापारे च उत्तरोत्तर अभिवृद्ध्यर्थं'],
+ ['graha','ग्रहदोष शान्ति','जन्मराशेः जन्मनक्षत्रात् च ये ये ग्रहाः अनिष्टस्थानेषु स्थिताः तेषां सर्वेषां ग्रहाणाम् आनुकूल्य सिद्ध्यर्थं'],
+ ['shatru','शत्रु-भय निवारण','सर्वशत्रु भय निवृत्त्यर्थं'],
+ ['apamrtyu','अपमृत्यु निवारण','अपमृत्यु परिहारार्थं, सर्वारिष्ट शान्त्यर्थं'],
+ ['griha','गृह सुख-शान्ति','गृहे नित्यं सुखशान्ति सौहार्द अभिवृद्ध्यर्थं'],
+ ['moksha','ज्ञान-भक्ति-मोक्ष','ज्ञान वैराग्य भक्ति मोक्ष प्राप्त्यर्थं'],
+ ['loka','लोक कल्याण','लोकक्षेमार्थं, सर्वेषां प्राणिनां सुखशान्त्यर्थं']];
+const dn=n=>String(n).replace(/[0-9]/g,c=>'०१२३४५६७८९'[c]);
+const opt=(v,l)=>{const o=document.createElement('option');o.value=v;o.textContent=l;return o};
+Object.entries(LOCS).forEach(([k,l])=>$('loc').append(opt(k,l.n)));
+Object.entries(D).forEach(([k,d])=>$('deity').append(opt(k,d.n)));
+
+let kind='maha',yj='s',kam=['ayu','arogya','mano','ashta'],mm='a',deity='ayyappa',when=null;
+const ids=['loc','deity','ptype'];
+let saved={};try{saved=JSON.parse(localStorage.getItem('pujaForm4')||'{}')}catch(e){}
+if(saved.kind)kind=saved.kind;if(saved.yj)yj=saved.yj;if(Array.isArray(saved.kam))kam=saved.kam;if(saved.mm==='a'||saved.mm==='p')mm=saved.mm;if(saved.deity&&D[saved.deity])deity=saved.deity;
+if(saved.sz)document.body.style.setProperty('--sz',saved.sz);
+if(saved.loc)$('loc').value=saved.loc;
+if(!LOCS[$('loc').value])$('loc').value='edinburgh';
+$('deity').value=deity;
+function fillPt(){const s=$('ptype');s.innerHTML='';D[deity].pt.forEach(p=>s.append(opt(p,p.replace(/ां$/,'ा').replace(/ां /,'ा '))));if(saved.ptype&&D[deity].pt.includes(saved.ptype))s.value=saved.ptype}
+fillPt();
+$('kam').innerHTML=KAM.map(k=>`<label><input type="checkbox" value="${k[0]}" ${kam.includes(k[0])?'checked':''}>${esc(k[1])}</label>`).join('');
+$('kam').addEventListener('change',()=>{kam=[...$('kam').querySelectorAll('input:checked')].map(i=>i.value);render()});
+
+const parts=(ms,tz)=>{const o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',weekday:'short'}).formatToParts(ms).forEach(p=>o[p.type]=p.value);return {y:+o.year,m:+o.month,d:+o.day,h:+o.hour%24,mi:+o.minute,wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday)}};
+const off=(ms,tz)=>{const p=parts(ms,tz);return Date.UTC(p.y,p.m-1,p.d,p.h,p.mi)-Math.floor(ms/6e4)*6e4};
+const toUTC=(y,m,d,h,mi,tz)=>{const b=Date.UTC(y,m-1,d,h,mi);let g=b-off(b,tz);return b-off(g,tz)};
+const pad=x=>String(x).padStart(2,'0');
+const hm=(ms,tz)=>{const p=parts(ms,tz);return pad(p.h)+':'+pad(p.mi)};
+const fmt=(ms,tz,ref)=>{const p=parts(ms,tz),r=parts(ref,tz);const same=p.y===r.y&&p.m===r.m&&p.d===r.d;return pad(p.h)+':'+pad(p.mi)+(same?'':' ('+p.d+'/'+p.m+')')};
+function setNow(){const l=LOCS[$('loc').value];const p=parts(Date.now(),l.tz);$('dt').value=`${p.y}-${pad(p.m)}-${pad(p.d)}T${pad(p.h)}:${pad(p.mi)}`}
+setNow();
+
+function panch(){
+ const l=LOCS[$('loc').value];const v=$('dt').value.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);
+ const t=v?toUTC(+v[1],+v[2],+v[3],+v[4],+v[5],l.tz):Date.now();
+ const p=parts(t,l.tz);const st=PANCH.sunTimes(p.y,p.m,p.d,l.lat,l.lon);
+ const wd=t<st.rise?(p.wd+6)%7:p.wd;
+ const I=PANCH.idx,ti=I.tithi(t),nk=I.nak(t),yg=I.yoga(t),kr=I.kar(t);
+ const nm=PANCH.prevNM(t),nn=PANCH.newMoon(nm+29.53*864e5);
+ const r1=Math.floor(PANCH.sid(PANCH.sun(nm),nm)/30),r2=Math.floor(PANCH.sid(PANCH.sun(nn),nn)/30);
+ const cm=(r1+1)%12,adhika=r1===r2;
+ const sr=Math.floor(PANCH.sid(PANCH.sun(t),t)/30);
+ const ri=Math.floor(cm/2);const pm=ti<15?cm:(cm+1)%12;const mi=mm==='a'?cm:pm;
+ const utt=[9,10,11,0,1,2].includes(sr);
+ const ly=p.y-((p.m<=5&&cm>=8)?1:0);const sam=sams[((ly-1987)%60+60)%60];
+ const pk=ti<15?'शुक्ल':'कृष्ण';const tx=ti%15;
+ const tName=tx===14?(ti<15?'पूर्णिमा':'अमावास्या'):tN[tx];
+ const tLoc=tx===14?(ti<15?'पौर्णमास्यां':'अमावास्यायां'):tL[tx];
+ const day=st.set-st.rise,part=k=>[st.rise+(k-1)*day/8,st.rise+k*day/8];
+ const rk=part([8,2,7,5,6,4,3][p.wd]),yg2=part([5,4,3,2,1,7,6][p.wd]),gl=part([7,6,5,4,3,2,1][p.wd]);
+ const ab=[(st.rise+st.set)/2-day/30,(st.rise+st.set)/2+day/30];
+ return {l,t,st,wd,ti,pm,mi,ly,tName,tLoc,pk,nk,yg,kr,cm,adhika,sr,ri,utt,sam,rk,yg2,gl,ab,
+  e:{ti:PANCH.end(I.tithi,t),nk:PANCH.end(I.nak,t),yg:PANCH.end(I.yoga,t),kr:PANCH.end(I.kar,t)}};
+}
+
+function renderPanch(P){
+ const tz=P.l.tz,f=ms=>fmt(ms,tz,P.t),rg=a=>hm(a[0],tz)+' – '+hm(a[1],tz);
+ const cells=[['सूर्योदय',hm(P.st.rise,tz),''],['सूर्यास्त',hm(P.st.set,tz),''],['वार',varas[P.wd][1],varas[P.wd][0]],
+  ['तिथि',P.pk+' '+P.tName,f(P.e.ti)+' तक'],['नक्षत्र',naks[P.nk],f(P.e.nk)+' तक'],['योग',yogas[P.yg],f(P.e.yg)+' तक'],['करण',karN(P.kr),f(P.e.kr)+' तक'],
+  ['हिन्दू मास',(P.adhika&&mm==='a'?'अधिक ':'')+chandra[P.mi]+' मास',mm==='a'?'उत्तर भारत में: '+chandra[P.pm]:'दक्षिण भारत में: '+chandra[P.cm]],['पक्ष',P.pk+' पक्ष',''],['सौरमास',rasis[P.sr],'तमिल: '+tamil[P.sr]],['ऋतु',ritus[P.ri]+' ऋतु',''],
+  ['अयन',P.utt?'उत्तरायण':'दक्षिणायन',''],['संवत्सर',sams.indexOf(P.sam)>=0?P.sam:'',''],
+  ['राहुकाल',rg(P.rk),'शुभ कार्य न करें'],['अभिजित् मुहूर्त',rg(P.ab),'शुभ समय']];
+ const g=$('pg');g.textContent='';
+ cells.forEach(([a,b,c])=>{const d=document.createElement('div');const s=document.createElement('small');s.textContent=a;const bb=document.createElement('b');bb.textContent=b;d.append(s,bb);if(c){const i=document.createElement('i');i.textContent=c;d.append(i)}g.append(d)});
+}
+
+function sankalpaSegs(P){
+ const dt=D[deity],l=P.l;
+ const masa=(P.adhika&&mm==='a'?'अधिक':'')+chandra[P.mi]+'मासे';
+ const karta=yj==='c'?[['अस्मिन् देवालये समागतानां सर्वेषां भक्तजनानां सहकुटुम्बानां\n']]:[['(अपना गोत्र)','pr'],[' गोत्रोद्भवस्य '],['(अपना नाम)','pr'],[' नामधेयस्य '],['(सपत्नीकस्य)','pr'],[' मम सहकुटुम्बस्य\n']];
+ const kms=KAM.filter(k=>kam.includes(k[0])).map(k=>[k[2]+',\n','km']);
+ const phala=[['क्षेम स्थैर्य धैर्य वीर्य विजय आयुरारोग्य ऐश्वर्याणाम् अभिवृद्ध्यर्थं,\nधर्मार्थकाममोक्ष चतुर्विधफल पुरुषार्थ सिद्ध्यर्थं,\n'],...kms,[kind==='maha'?'समस्त दुरितोपशान्त्यर्थं, समस्त मङ्गलावाप्त्यर्थं,\n':'']];
+ const end=[[dt.pr+',\n'+$('ptype').value,'us'],[' करिष्ये॥\n'+(kind==='laghu'?'':'आदौ निर्विघ्नपरिसमाप्त्यर्थं श्री महागणपति पूजां करिष्ये।\n')+'तदङ्गत्वेन कलशपूजां शङ्खपूजां घण्टापूजां च करिष्ये॥']];
+ if(kind==='laghu')return [['ममोपात्त समस्त दुरितक्षयद्वारा श्रीपरमेश्वरप्रीत्यर्थं,\nपूर्वोक्त एवङ्गुण विशेषण विशिष्टायाम् अस्यां शुभतिथौ,\n'],...karta,...phala,...end];
+ const head=kind==='maha'
+  ?'ममोपात्त समस्त दुरितक्षयद्वारा श्रीपरमेश्वरप्रीत्यर्थं,\nशुभे शोभने मुहूर्ते, श्रीमद्भगवतो महापुरुषस्य विष्णोराज्ञया प्रवर्तमानस्य,\nअद्य ब्रह्मणः द्वितीयपरार्धे, पञ्चाशदब्दादौ प्रथमे वर्षे प्रथमे मासे प्रथमे पक्षे प्रथमे दिवसे,\nअह्नि द्वितीये यामे तृतीये मुहूर्ते, श्वेतवराहकल्पे,\nस्वायम्भुवादि मन्वन्तराणां मध्ये सप्तमे वैवस्वतमन्वन्तरे,\nअष्टाविंशतितमे कलियुगे प्रथमे पादे,\n'
+  :'ममोपात्त समस्त दुरितक्षयद्वारा श्रीपरमेश्वरप्रीत्यर्थं,\nशुभे शोभने मुहूर्ते, अद्य ब्रह्मणः द्वितीयपरार्धे श्वेतवराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे प्रथमे पादे,\n';
+ return [[head],[l.ph,'au'],[',\n'],
+  ...(kind==='maha'?[['शालिवाहनशकाब्दे '],[dn(P.ly-78),'au'],[', कलियुगाब्दे '],[dn(P.ly+3101),'au'],[',\nअस्मिन् वर्तमाने व्यावहारिक चान्द्रमानेन प्रभवादीनां षष्ट्याः संवत्सराणां मध्ये,\n']]:[['अस्मिन् वर्तमाने व्यावहारिके प्रभवादीनां षष्ट्याः संवत्सराणां मध्ये,\n']]),
+  [P.sam+' नाम संवत्सरे','au'],[',\n'],[P.utt?'उत्तरायणे':'दक्षिणायने','au'],[', '],[rituL[P.ri],'au'],[', '],[masa,'au'],[', '],[P.pk+'पक्षे','au'],[',\n'],
+  [P.tLoc+' शुभतिथौ','au'],[', '],[varas[P.wd][0]+'युक्तायाम्','au'],[',\n'],[naks[P.nk]+' नक्षत्रयुक्तायाम्','au'],[', '],[yogas[P.yg]+'योग','au'],[', '],[karN(P.kr)+'करण','au'],
+  [',\nएवङ्गुण विशेषण विशिष्टायाम् अस्यां '],[P.tLoc+' शुभतिथौ','au'],[',\n'],...karta,...phala,...end];
+}
+
+const stepHTML=(arr,start=1)=>arr.map((s,i)=>`<li class="step"><b>${i+start}</b><h4>${esc(s[0])}</h4><button class="mini" data-c>कॉपी</button><p class="sh">${esc(s[1])}</p>${s[2]?`<p class="m">${esc(s[2])}</p>`:''}</li>`).join('');
+const GN='सुमुखाय एकदन्ताय कपिलाय गजकर्णकाय लम्बोदराय विकटाय विघ्नराजाय विनायकाय धूमकेतवे गणाध्यक्षाय फालचन्द्राय गजाननाय वक्रतुण्डाय शूर्पकर्णाय हेरम्बाय स्कन्दपूर्वजाय'.split(' ');
+const PURVA=[
+ ['दीप प्रज्वलन','शुभं करोति कल्याणम् आरोग्यं धनसम्पदः।\nशत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तु ते॥'],
+ ['गुरु वन्दना','गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः।\nगुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः॥'],
+ ['भूतोच्चाटन','उत्तिष्ठन्तु भूतपिशाचाः य एते भूमिभारकाः।\nएतेषामविरोधेन ब्रह्मकर्म समारभे॥','अक्षत चारों ओर छोड़ें।'],
+ ['आसन शुद्धि','पृथ्वि त्वया धृता लोका देवि त्वं विष्णुना धृता।\nत्वं च धारय मां देवि पवित्रं कुरु चासनम्॥'],
+ ['पवित्रीकरण','अपवित्रः पवित्रो वा सर्वावस्थां गतोऽपि वा।\nयः स्मरेत् पुण्डरीकाक्षं स बाह्याभ्यन्तरः शुचिः॥\nपुण्डरीकाक्ष पुण्डरीकाक्ष पुण्डरीकाक्ष॥','अपने ऊपर और पूजा-सामग्री पर जल छिड़कें।'],
+ ['आचमन और अङ्गवन्दन','ॐ अच्युताय नमः। ॐ अनन्ताय नमः। ॐ गोविन्दाय नमः॥\nकेशव नारायण। माधव गोविन्द। विष्णो मधुसूदन।\nत्रिविक्रम वामन। श्रीधर हृषीकेश। पद्मनाभ दामोदर॥','तीन बार जल पीकर, अङ्गों को स्पर्श करें (स्मार्त क्रम)।'],
+ ['विघ्नेश्वर ध्यान','शुक्लाम्बरधरं विष्णुं शशिवर्णं चतुर्भुजम्।\nप्रसन्नवदनं ध्यायेत् सर्वविघ्नोपशान्तये॥\nअगजानन पद्मार्कं गजाननमहर्निशम्।\nअनेकदन्तं भक्तानाम् एकदन्तमुपास्महे॥'],
+ ['प्राणायाम','ॐ भूः ॐ भुवः ॐ सुवः ॐ महः ॐ जनः ॐ तपः ॐ सत्यम्।\nॐ तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि। धियो यो नः प्रचोदयात्॥\nओमापो ज्योती रसोऽमृतं ब्रह्म भूर्भुवस्सुवरोम्॥','तीन बार।'],
+ ['संकल्प / महासंकल्प','ऊपर अपने-आप बना संकल्प बोलें।','हाथ में जल-अक्षत-पुष्प लेकर।'],
+ ['विघ्नेश्वर पूजा (हरिद्रा गणपति)','ॐ गणानां त्वा गणपतिं हवामहे कविं कवीनामुपमश्रवस्तमम्।\nज्येष्ठराजं ब्रह्मणां ब्रह्मणस्पत आ नः शृण्वन्नूतिभिः सीद सादनम्॥\nअस्मिन् हरिद्राबिम्बे श्री महागणपतिं ध्यायामि, आवाहयामि।\nआसनं, पाद्यं, अर्घ्यं, आचमनीयं, स्नानं, वस्त्रं, उपवीतं, गन्धं, अक्षतान्, पुष्पाणि समर्पयामि।\n'+GN.map(n=>'ॐ '+n+' नमः').join('। ')+'।\nश्री महागणपतये नमः। धूपम् आघ्रापयामि। दीपं दर्शयामि।\nगुडखण्ड कदलीफल नैवेद्यं निवेदयामि। ताम्बूलं समर्पयामि।\nकर्पूर नीराजनं दर्शयामि। मन्त्रपुष्पं, प्रदक्षिण नमस्कारान् समर्पयामि॥\nवक्रतुण्ड महाकाय सूर्यकोटिसमप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥','हल्दी से बने गणपति पर संक्षिप्त षोडशोपचार और १६ नाम।'],
+ ['कलश पूजा','कलशस्य मुखे विष्णुः कण्ठे रुद्रः समाश्रितः।\nमूले तत्र स्थितो ब्रह्मा मध्ये मातृगणाः स्मृताः॥\nकुक्षौ तु सागराः सर्वे सप्तद्वीपा वसुन्धरा।\nऋग्वेदोऽथ यजुर्वेदः सामवेदो ह्यथर्वणः॥\nअङ्गैश्च सहिताः सर्वे कलशाम्बु समाश्रिताः।\nगङ्गे च यमुने चैव गोदावरि सरस्वति।\nनर्मदे सिन्धु कावेरि जलेऽस्मिन् सन्निधिं कुरु॥\nकलशोदकेन पूजाद्रव्याणि सम्प्रोक्ष्य, देवम् आत्मानं च सम्प्रोक्ष्य॥','कलश पर गन्ध-पुष्प-अक्षत चढ़ाकर, कलश-जल से सब पर प्रोक्षण।'],
+ ['शङ्ख पूजा','शङ्खं चन्द्रार्कदैवत्यं मध्ये वरुणदैवतम्।\nपृष्ठे प्रजापतिं विद्यादग्रे गङ्गासरस्वती॥\nत्वं पुरा सागरोत्पन्नो विष्णुना विधृतः करे।\nनमितः सर्वदेवैश्च पाञ्चजन्य नमोऽस्तु ते॥'],
+ ['घण्टा पूजा','आगमार्थं तु देवानां गमनार्थं तु रक्षसाम्।\nकुर्वे घण्टारवं तत्र देवताह्वानलाञ्छनम्॥'],
+ ['पीठ पूजा','ॐ आधारशक्त्यै नमः। ॐ मूलप्रकृत्यै नमः। ॐ कूर्माय नमः। ॐ अनन्ताय नमः।\nॐ पृथिव्यै नमः। ॐ क्षीरसमुद्राय नमः। ॐ रत्नद्वीपाय नमः। ॐ कल्पवृक्षाय नमः।\nॐ मणिमण्डपाय नमः। ॐ रत्नसिंहासनाय नमः॥','आसन (पीठ) के देवताओं को अक्षत से नमस्कार।']
+];
+const AV=[['त्रैलोक्यमोहनचक्राय','भूपुर'],['सर्वाशापरिपूरकचक्राय','षोडशदल'],['सर्वसङ्क्षोभणचक्राय','अष्टदल'],['सर्वसौभाग्यदायकचक्राय','चतुर्दशार'],['सर्वार्थसाधकचक्राय','बहिर्दशार'],['सर्वरक्षाकरचक्राय','अन्तर्दशार'],['सर्वरोगहरचक्राय','अष्टकोण'],['सर्वसिद्धिप्रदचक्राय','त्रिकोण'],['सर्वानन्दमयचक्राय','बिन्दु']];
+
+function renderPuja(){
+ const d=D[deity],N=d.nama.startsWith('ॐ')?d.nama:'ॐ '+d.nama,pe=d.pe;
+ const ab=ALL.map(k=>{const r=DR[k];let p=r[3];if(deity==='lalita')p=fem(p);
+  const lab=(deity==='ayyappa'&&k==='ghrita')?'घृत स्नान — नेय्याभिषेकम् (मुख्य)':r[0];
+  let note=r[4];if(deity==='venkatesha'&&k==='bhasma')note+=' • वैष्णव परम्परा में वेङ्कटेश्वर को भस्म-स्नान प्रायः नहीं होता; सम्प्रदाय अनुसार छोड़ें।';
+  return [lab,[r[2],p,N+'। '+r[1]+' स्नानं समर्पयामि।'+(k==='shuddha2'?'\nस्नानानन्तरम् आचमनीयं समर्पयामि।':'')].filter(Boolean).join('\n\n'),note]});
+ const sh=[['आसनम्','रत्नसिंहासनं समर्पयामि।'],['पाद्यम्','पादयोः पाद्यं समर्पयामि।'],['अर्घ्यम्','हस्तयोः अर्घ्यं समर्पयामि।'],['आचमनीयम्','मुखे आचमनीयं समर्पयामि।'],['स्नानम्','अभिषेक के बाद: शुद्धोदक स्नानं समर्पयामि।'],['वस्त्रम्',deity==='lalita'?'कौशेय वस्त्रं (साड़ी/चुनरी) समर्पयामि।':'वस्त्रयुग्मं समर्पयामि।'],[deity==='lalita'?'आभरणम्, मङ्गलसूत्रम्':'उपवीतम्',deity==='lalita'?'कण्ठसूत्रं (मङ्गलसूत्रं) आभरणानि च समर्पयामि।':'यज्ञोपवीतं समर्पयामि।'],
+  ['गन्ध, हरिद्रा, कुङ्कुम','दिव्यपरिमळगन्धान् धारयामि।\nगन्धस्योपरि अलङ्करणार्थम् अक्षतान् समर्पयामि।\nहरिद्राचूर्णं समर्पयामि। कुङ्कुमं समर्पयामि।'+(deity==='lalita'?'\nसिन्दूरं समर्पयामि। कज्जलं समर्पयामि। सौभाग्यद्रव्याणि समर्पयामि।':'')],
+  ['अलङ्कारम्','नानाविध पुष्पमाला आभरणानि च समर्पयामि। अलङ्करोमि।'],
+  ['पुष्पम्',(deity==='venkatesha'?'तुलसीदलैः ':deity==='lalita'?'कुङ्कुमेन ':'')+'पुष्पैः पूजयामि।'],['धूपः','धूपम् आघ्रापयामि।'],['दीपः','दीपं दर्शयामि। धूपदीपानन्तरम् आचमनीयं समर्पयामि।'],
+  ['नैवेद्यम्','ॐ भूर्भुवः सुवः। तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि। धियो यो नः प्रचोदयात्।\nसत्यं त्वर्तेन परिषिञ्चामि (सायंकाल: ऋतं त्वा सत्येन परिषिञ्चामि)।\nअमृतमस्तु। अमृतोपस्तरणमसि।\nॐ प्राणाय स्वाहा। ॐ अपानाय स्वाहा। ॐ व्यानाय स्वाहा।\nॐ उदानाय स्वाहा। ॐ समानाय स्वाहा। ॐ ब्रह्मणे स्वाहा।\nनैवेद्यं निवेदयामि। मध्ये मध्ये पानीयं समर्पयामि।\nअमृतापिधानमसि। उत्तरापोशनं समर्पयामि।\nहस्तप्रक्षालनं समर्पयामि। शुद्धाचमनीयं समर्पयामि।'],
+  ['ताम्बूलम्','पूगीफल समायुक्तं ताम्बूलं समर्पयामि।'],['कर्पूर नीराजनम्','कर्पूर नीराजनं दर्शयामि। नीराजनानन्तरम् आचमनीयं समर्पयामि।'],
+].map(s=>[s[0],N+'। '+s[1]]);
+ const fe=pe==='परमेश्वरि',sh1=sh.slice(0,sh.findIndex(x=>x[0]==='धूपः')),sh2=sh.slice(sh1.length);
+ const names=ASH[deity].trim().split(/\s+/);
+ const mp=[['वैदिक मन्त्रपुष्पम्',MPC],[d.tab+' पुष्पाञ्जलि',d.mp+'\nनानासुगन्धपुष्पाणि यथाकालोद्भवानि च।\nपुष्पाञ्जलिर्मया दत्तो गृहाण '+pe+'॥\n'+N+'। मन्त्रपुष्पाञ्जलिं समर्पयामि॥']];
+ const pp=['प्राणप्रतिष्ठा','अस्य श्री प्राणप्रतिष्ठा महामन्त्रस्य ब्रह्मविष्णुमहेश्वरा ऋषयः। ऋग्यजुःसामाथर्वाणि छन्दांसि।\nसकलजगत्सृष्टिस्थितिसंहारकारिणी प्राणशक्तिः परा देवता। आं बीजम्। ह्रीं शक्तिः। क्रों कीलकम्।\nअस्मिन् बिम्बे प्राणप्रतिष्ठापने विनियोगः॥\nॐ असुनीते पुनरस्मासु चक्षुः पुनः प्राणमिह नो धेहि भोगम्।\nज्योक्पश्येम सूर्यमुच्चरन्तमनुमते मृडया नः स्वस्ति॥\nस्वामिन् सर्वजगन्नाथ यावत्पूजावसानकम्।\nतावत्त्वं प्रीतिभावेन बिम्बेऽस्मिन् सन्निधिं कुरु॥','घर की मूर्ति, कलश या श्रीचक्र में करें। मन्दिर की प्रतिष्ठित मूर्ति में प्राणप्रतिष्ठा नहीं होती, केवल आवाहन।'];
+ const av=fe?'आवाहिता भव। स्थापिता भव। सन्निहिता भव। सन्निरुद्धा भव। अवकुण्ठिता भव।\nसुप्रीता भव। सुप्रसन्ना भव। वरदा भव। प्रसीद प्रसीद॥':'आवाहितो भव। स्थापितो भव। सन्निहितो भव। सन्निरुद्धो भव। अवकुण्ठितो भव।\nसुप्रीतो भव। सुप्रसन्नो भव। वरदो भव। प्रसीद प्रसीद॥';
+ const dhy=d.dh.map((x,i)=>['ध्यान श्लोक'+(d.dh.length>1?' '+(i+1):''),x]).concat([['आवाहन',N+'। ध्यायामि, ध्यानं समर्पयामि। आवाहयामि।\n'+av,'आवाहन मुद्रा से।']]);
+ const ut=[['प्रदक्षिणा','यानि कानि च पापानि जन्मान्तरकृतानि च।\nतानि सर्वाणि नश्यन्तु प्रदक्षिणपदे पदे॥\n'+N+'। आत्मप्रदक्षिणं समर्पयामि॥','तीन बार अपने स्थान पर घूमकर।'],
+  ['साष्टाङ्ग नमस्कार','नमोऽस्त्वनन्ताय सहस्रमूर्तये सहस्रपादाक्षिशिरोरुबाहवे।\nसहस्रनाम्ने पुरुषाय शाश्वते सहस्रकोटीयुगधारिणे नमः॥\n'+N+'। साष्टाङ्ग नमस्कारान् समर्पयामि॥'],
+  ['राजोपचार','छत्रम् आच्छादयामि। चामरैः वीजयामि। दर्पणं दर्शयामि।\nगीतं श्रावयामि। नृत्यं दर्शयामि। वाद्यं घोषयामि।\nआन्दोलिकाम् आरोहयामि। अश्वान् आरोहयामि। गजान् आरोहयामि।\nसमस्त राजोपचार देवोपचार शक्त्युपचार भक्त्युपचार पूजाः समर्पयामि॥'],
+  ['प्रार्थना','अन्यथा शरणं नास्ति त्वमेव शरणं मम।\nतस्मात्कारुण्यभावेन रक्ष रक्ष '+pe+'॥'],
+  ['क्षमा प्रार्थना','मन्त्रहीनं क्रियाहीनं भक्तिहीनं '+(fe?'महेश्वरि':'सुरेश्वर')+'।\nयत्पूजितं मया देव'+(fe?'ि':'')+' परिपूर्णं तदस्तु मे॥\nआवाहनं न जानामि न जानामि विसर्जनम्।\nपूजां चैव न जानामि क्षमस्व '+pe+'॥\nअपराधसहस्राणि क्रियन्तेऽहर्निशं मया।\nदासोऽयमिति मां मत्वा क्षमस्व '+pe+'॥'],
+  ['समर्पण','कायेन वाचा मनसेन्द्रियैर्वा बुद्ध्यात्मना वा प्रकृतेः स्वभावात्।\nकरोमि यद्यत् सकलं परस्मै नारायणायेति समर्पयामि॥\nअनेन मया कृतेन पूजनेन '+d.f+'॥\nॐ तत्सत् ब्रह्मार्पणमस्तु॥','हाथ में जल लेकर पात्र में छोड़ें।']];
+ const fin=[['तीर्थ प्राशन','अकालमृत्युहरणं सर्वव्याधिनिवारणम्।\nसमस्तपापक्षयकरं श्रीपादोदकं शुभम्॥','अभिषेक-तीर्थ भक्तों को दें।'],
+  ['आशीर्वाद (मन्त्राक्षता)','श्रीर्वर्चस्वमायुष्यमारोग्यमाविधात् पवमानं महीयते।\nधनं धान्यं पशुं बहुपुत्रलाभं शतसंवत्सरं दीर्घमायुः॥','यजमान और भक्तों के सिर पर अक्षत।'],
+  ['उद्वासन','श्री महागणपतिं यथास्थानं प्रतिष्ठापयामि।\nकलशस्थ देवताः यथास्थानं प्रतिष्ठापयामि।\nशोभनार्थे क्षेमाय पुनरागमनाय च॥','हरिद्रा गणपति और कलश को थोड़ा उत्तर की ओर खिसकाएँ।'],
+  ['समापन घोष',d.end]];
+ const C=(n,id,title,body)=>`<section class="ch" id="${id}"><h3 class="grp"><span>${n}</span>${title}</h3>${body}</section>`;
+ const chs=[['ch1','पूर्वाङ्ग'],['ch2','प्राणप्रतिष्ठा, ध्यान, आवाहन'],['ch3',deity==='lalita'?'श्रीचक्राभिषेक':'अभिषेक'],['ch4','उपचार'],['ch5','अष्टोत्तर अर्चना'],['ch6','धूप, दीप, नैवेद्य, नीराजन'],['ch7','मन्त्रपुष्प, प्रदक्षिणा, क्षमा'],['ch8','तीर्थ, आशीर्वाद, उद्वासन']];
+ let h=`<nav class="chx" aria-label="पूजा के अध्याय">${chs.map((c,i)=>`<a href="#${c[0]}">${dn(i+1)}. ${esc(c[1])}</a>`).join('')}</nav>`;
+ h+=C('१','ch1','पूर्वाङ्ग',`<ol class="steps">${stepHTML(PURVA)}</ol>`);
+ h+=C('२','ch2','प्राणप्रतिष्ठा, ध्यान, आवाहन',`<ol class="steps">${stepHTML([pp,...dhy])}</ol>`);
+ h+=C('३','ch3',deity==='lalita'?'श्रीचक्राभिषेक':'अभिषेक',`<p class="note">${esc(d.abn)}</p><ol class="steps">${stepHTML(ab)}</ol>`);
+ h+=C('४','ch4','उपचार (आसन से पुष्प तक)',`<ol class="steps">${stepHTML(sh1)}</ol>`);
+ h+=C('५','ch5','अष्टोत्तर शतनामार्चना',`<details class="ash" open><summary>${esc(d.n)} — १०८ नाम <button class="mini" data-cn>पूरी नामावली कॉपी करें</button></summary><ol class="names">${names.map(x=>`<li>ॐ ${esc(x)} नमः</li>`).join('')}</ol>
+<p class="note">${deity==='lalita'?'हर नाम पर श्रीचक्र पर कुङ्कुम चढ़ाएँ।':deity==='venkatesha'?'हर नाम पर तुलसीदल चढ़ाएँ।':'हर नाम पर पुष्प या अक्षत चढ़ाएँ।'} अन्त में: ${esc(N)}। अष्टोत्तरशतनामार्चनं समर्पयामि।</p></details>`+(deity==='lalita'?`<h3 class="grp" style="font-size:20px">नवावरण नमस्कार</h3><ol class="steps">${stepHTML(AV.map(a=>[a[1],'ॐ '+a[0]+' नमः।']))}</ol>`:''));
+ h+=C('६','ch6','धूप, दीप, नैवेद्य, ताम्बूल, नीराजन',`<ol class="steps">${stepHTML(sh2)}</ol>`);
+ h+=C('७','ch7','मन्त्रपुष्प, प्रदक्षिणा, नमस्कार, क्षमा',`<ol class="steps">${stepHTML([...mp,...ut])}</ol>`);
+ h+=C('८','ch8','तीर्थ, आशीर्वाद, उद्वासन',`<ol class="steps">${stepHTML(fin)}</ol>`);
+ $('puja').innerHTML=h;
+ $('tabs').innerHTML=Object.entries(D).map(([k,x])=>`<button role="tab" data-d="${k}" aria-selected="${k===deity}">${esc(x.tab)}</button>`).join('');
+}
+
+function render(){
+ const P=panch();renderPanch(P);
+ const out=$('sktext');out.textContent='';
+ sankalpaSegs(P).forEach(([t,c])=>{if(!t)return;if(c){const s=document.createElement('span');s.className=c;s.textContent=t;out.append(s)}else out.append(document.createTextNode(t))});
+ $('outt').textContent=kind==='maha'?'महासंकल्प':kind==='laghu'?'लघु संकल्प':'संकल्प';
+ document.querySelectorAll('#kseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+ document.querySelectorAll('#yseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===yj));
+ document.querySelectorAll('#mseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mm));
+ try{const s={kind,yj,kam,mm,deity,sz:document.body.style.getPropertyValue('--sz')};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem('pujaForm4',JSON.stringify(s))}catch(e){}
+}
+
+function copyText(t,btn){const old=btn.textContent;Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>{btn.textContent='कॉपी हो गया'},()=>{btn.textContent='कॉपी नहीं हो सका'}).finally(()=>setTimeout(()=>btn.textContent=old,1600))}
+$('skcopy').addEventListener('click',e=>copyText($('sktext').textContent,e.currentTarget));
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-c]');if(b){const p=b.parentElement.querySelector('.sh');if(p)copyText(p.textContent,b);return}
+ const n=e.target.closest('[data-cn]');if(n){e.preventDefault();copyText([...document.querySelectorAll('.names li')].map((li,i)=>(i+1)+'. '+li.textContent).join('\n'),n);return}
+ const tb=e.target.closest('[data-d]');if(tb){setDeity(tb.dataset.d)}
+});
+function setDeity(k){deity=k;$('deity').value=k;fillPt();renderPuja();render()}
+$('deity').addEventListener('change',()=>setDeity($('deity').value));
+document.querySelectorAll('#kseg button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;render()}));
+document.querySelectorAll('#yseg button').forEach(b=>b.addEventListener('click',()=>{yj=b.dataset.y;render()}));
+document.querySelectorAll('#mseg button').forEach(b=>b.addEventListener('click',()=>{mm=b.dataset.m;render()}));
+['loc'].forEach(i=>$(i).addEventListener('change',()=>{setNow();render()}));
+['dt','ptype'].forEach(i=>$(i).addEventListener('change',render));
+$('nowb').addEventListener('click',()=>{setNow();render()});
+const fs=dz=>{const cur=parseFloat(getComputedStyle(document.body).getPropertyValue('--sz'))||21;document.body.style.setProperty('--sz',Math.min(32,Math.max(16,cur+dz))+'px');render()};
+$('fsm').addEventListener('click',()=>fs(-2));$('fsp').addEventListener('click',()=>fs(2));
+
+const C={
+ayyappa:[
+ ['प्रार्थना श्लोक','भूतनाथ सदानन्द सर्वभूतदयापर।\nरक्ष रक्ष महाबाहो शास्त्रे तुभ्यं नमो नमः॥','हे भूतनाथ, सब प्राणियों पर दया करने वाले महाबाहु शास्ता, रक्षा करें।'],
+ ['शास्ता पञ्चरत्नम्','लोकवीरं महापूज्यं सर्वरक्षाकरं विभुम्।\nपार्वतीहृदयानन्दं शास्तारं प्रणमाम्यहम्॥\nविप्रपूज्यं विश्ववन्द्यं विष्णुशम्भोः प्रियं सुतम्।\nक्षिप्रप्रसादनिरतं शास्तारं प्रणमाम्यहम्॥\nमत्तमातङ्गगमनं कारुण्यामृतपूरितम्।\nसर्वविघ्नहरं देवं शास्तारं प्रणमाम्यहम्॥\nअस्मत्कुलेश्वरं देवम् अस्मच्छत्रुविनाशनम्।\nअस्मदिष्टप्रदातारं शास्तारं प्रणमाम्यहम्॥\nपाण्ड्येशवंशतिलकं केरले केलिविग्रहम्।\nआर्तत्राणपरं देवं शास्तारं प्रणमाम्यहम्॥\nपञ्चरत्नाख्यमेतद्यो नित्यं शुद्धः पठेन्नरः।\nतस्य प्रसन्नो भगवान् शास्ता वसति मानसे॥','पाँचों श्लोक और फलश्रुति।'],
+ ['शास्ता गायत्री','ॐ भूतनाथाय विद्महे भवपुत्राय धीमहि।\nतन्नः शास्ता प्रचोदयात्॥',''],
+ ['माला धारण मन्त्र (प्रचलित पाठ)','ज्ञानमुद्रां शास्तृमुद्रां गुरुमुद्रां नमाम्यहम्।\nवनमुद्रां शुद्धमुद्रां रुद्रमुद्रां नमाम्यहम्॥\nशान्तमुद्रां सत्यमुद्रां व्रतमुद्रां नमाम्यहम्।\nशबर्याश्रमसत्येन मुद्रां पातु सदापि मे॥','मण्डल व्रत के आरम्भ में। पाठ गुरु-परम्परा के अनुसार बदलता है।']
+],
+murugan:[
+ ['प्रार्थना श्लोक','षडाननं कुङ्कुमरक्तवर्णं महामतिं दिव्यमयूरवाहनम्।\nरुद्रस्य सूनुं सुरसैन्यनाथं गुहं सदाहं शरणं प्रपद्ये॥','छह मुख, कुमकुम जैसा लाल वर्ण, देवसेनापति गुह की शरण।'],
+ ['सुब्रह्मण्य भुजङ्गम् (आदि शंकराचार्य)','मयूराधिरूढं महावाक्यगूढं मनोहारिदेहं महच्चित्तगेहम्।\nमहीदेवदेवं महावेदभावं महादेवबालं भजे लोकपालम्॥',''],
+ ['सुब्रह्मण्य गायत्री','ॐ तत्पुरुषाय विद्महे महासेनाय धीमहि।\nतन्नः षण्मुखः प्रचोदयात्॥',''],
+ ['षडक्षर मन्त्र','ॐ शरवणभवाय नमः','विशेष पाठ: स्कन्द षष्ठी कवचम्, तिरुप्पुगऴ्, कन्द गुरु कवचम्।']
+],
+venkatesha:[
+ ['सुप्रभातम्','कौसल्या सुप्रजा राम पूर्वा सन्ध्या प्रवर्तते।\nउत्तिष्ठ नरशार्दूल कर्तव्यं दैवमाह्निकम्॥\nउत्तिष्ठोत्तिष्ठ गोविन्द उत्तिष्ठ गरुडध्वज।\nउत्तिष्ठ कमलाकान्त त्रैलोक्यं मङ्गलं कुरु॥','प्रातःकाल का स्तोत्र।'],
+ ['महिमा श्लोक','वेङ्कटाद्रिसमं स्थानं ब्रह्माण्डे नास्ति किञ्चन।\nवेङ्कटेशसमो देवो न भूतो न भविष्यति॥',''],
+ ['मङ्गलाशासनम्','श्रियः कान्ताय कल्याणनिधये निधयेऽर्थिनाम्।\nश्रीवेङ्कटनिवासाय श्रीनिवासाय मङ्गलम्॥','आरती के अन्त में।'],
+ ['गायत्री और मन्त्र','ॐ निरञ्जनाय विद्महे निराभासाय धीमहि।\nतन्नः श्रीनिवासः प्रचोदयात्॥\nॐ नमो वेङ्कटेशाय॥','']
+],
+lalita:[
+ ['ध्यान श्लोक','सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्\nतारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम्।\nपाणिभ्यामलिपूर्णरत्नचषकं रक्तोत्पलं बिभ्रतीं\nसौम्यां रत्नघटस्थरक्तचरणां ध्यायेत्परामम्बिकाम्॥','ललिता सहस्रनाम का ध्यान श्लोक।'],
+ ['सहस्रनाम आरम्भ','श्रीमाता श्रीमहाराज्ञी श्रीमत्सिंहासनेश्वरी।\nचिदग्निकुण्डसम्भूता देवकार्यसमुद्यता॥',''],
+ ['देवी प्रार्थना','सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके।\nशरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते॥','देवी माहात्म्य से।'],
+ ['नाम मन्त्र','ॐ ऐं ह्रीं श्रीं श्री ललितामहात्रिपुरसुन्दर्यै नमः॥','पञ्चदशी आदि मूल मन्त्र गुरु-दीक्षा से ही लिए जाते हैं।']
+]};
+const G={
+ayyappa:['स्वामियेऽऽ|शरणम् अय्यप्पा','हरिहरसुतने|शरणम् अय्यप्पा','पम्पावासने|शरणम् अय्यप्पा','शबरिगिरीशने|शरणम् अय्यप्पा','मणिकण्ठने|शरणम् अय्यप्पा','पन्दळराजने|शरणम् अय्यप्पा','कलियुगवरदने|शरणम् अय्यप्पा','पतिनेट्टाम् पडिये|शरणम् अय्यप्पा','स्वामि तिन्तकतोम्|अय्यप्पा तिन्तकतोम्'],
+murugan:['वेट्रिवेल् मुरुगनुक्कु|अरोहरा','कन्दनुक्कु|अरोहरा','वेलवनुक्कु|अरोहरा','वेल् वेल्|मुरुगा','ॐ शरवणभव|ॐ शरवणभव','हर हरो|हरा'],
+venkatesha:['श्रीनिवासा गोविन्दा|श्रीवेङ्कटेशा गोविन्दा','भक्तवत्सल गोविन्दा|भागवतप्रिय गोविन्दा','नित्यनिर्मल गोविन्दा|नीलमेघश्याम गोविन्दा','गोविन्दा हरि गोविन्दा|गोकुलनन्दन गोविन्दा','येडुकोण्डलवाडा|वेङ्कटरमणा गोविन्दा'],
+lalita:['ॐ शक्ति|पराशक्ति','श्री ललिता परमेश्वरी की|जय','अम्मा शरणम्|देवी शरणम्','ललिता ललिता|श्री ललिता']
+};
+Object.keys(C).forEach(k=>{
+ $('c-'+k).innerHTML=C[k].map(c=>`<article class="card"><h3>${esc(c[0])}</h3><p class="sh">${esc(c[1])}</p>${c[2]?`<p class="m">${esc(c[2])}</p>`:''}<button class="mini" data-c>कॉपी</button></article>`).join('');
+ $('g-'+k).innerHTML=G[k].map(g=>{const [a,b]=g.split('|');return `<div>${esc(a)} → <span>${esc(b)}</span></div>`}).join('');
+});
+$('avarana').innerHTML=AV.map((a,i)=>`<li><b>${i+1}</b><div>ॐ ${esc(a[0])} नमः</div><span>${esc(a[1])}</span></li>`).join('');
+
+/* mango-leaf toranam */
+{const T=$('toran');const dr=()=>{const W=T.clientWidth||1200;let s=`<path d="M0 6 Q${W/2} 16 ${W} 6" stroke="#c98a1b" stroke-width="3" fill="none"/>`;const n=Math.max(8,Math.round(W/34));for(let i=0;i<=n;i++){const x=i*W/n,y=6+10*Math.sin(Math.PI*i/n)*.9;if(i%2){s+=`<circle cx="${x}" cy="${y+8}" r="7" fill="#ff9f1a"/><circle cx="${x}" cy="${y+8}" r="3.5" fill="#ffd34d"/>`}else{s+=`<path d="M${x} ${y} C${x+11} ${y+14} ${x+7} ${y+32} ${x} ${y+44} C${x-7} ${y+32} ${x-11} ${y+14} ${x} ${y}Z" fill="#2f8a3c" stroke="#185c24" stroke-width="1.2"/><path d="M${x} ${y+4} L${x} ${y+40}" stroke="#9fd38a" stroke-width="1"/>`}}T.innerHTML=s};const tro=new ResizeObserver(dr);tro.observe(T)}
+/* sri chakra (symbolic) */
+{let s='<rect width="200" height="200" rx="16" fill="#7a0c3e"/>';const g='#f2b705';
+ const gate=(o)=>{const a=o,b=200-o;return `M${a} ${a}H${85}V${a-6}H${115}V${a}H${b}V${85}H${b+6}V${115}H${b}V${b}H${115}V${b+6}H${85}V${b}H${a}V${115}H${a-6}V${85}H${a}Z`};
+ [14,19,24].forEach(o=>s+=`<path d="${gate(o)}" fill="none" stroke="${g}" stroke-width="1.3"/>`);
+ s+=`<circle cx="100" cy="100" r="70" fill="#a3124f" stroke="${g}" stroke-width="1.2"/><circle cx="100" cy="100" r="66" fill="none" stroke="${g}"/>`;
+ for(let i=0;i<16;i++){const a=i*22.5;s+=`<path d="M100 39 Q107 46 100 53 Q93 46 100 39Z" transform="rotate(${a} 100 100) translate(0 -2) scale(1 1)" fill="#c2185b" stroke="${g}" stroke-width=".9"/>`}
+ s+=`<circle cx="100" cy="100" r="50" fill="#a3124f" stroke="${g}"/>`;
+ for(let i=0;i<8;i++){s+=`<path d="M100 52 Q110 60 100 70 Q90 60 100 52Z" transform="rotate(${i*45+22.5} 100 100)" fill="#d81b60" stroke="${g}" stroke-width=".9"/>`}
+ s+=`<circle cx="100" cy="100" r="34" fill="#fff3d0" stroke="${g}"/>`;
+ const tri=(cx,cy,r,up)=>{const k=up?-1:1;return `M${cx} ${cy+k*r} L${cx-r*.92} ${cy-k*r*.55} L${cx+r*.92} ${cy-k*r*.55}Z`};
+ [[100,96,31,1],[100,103,24,1],[100,98,16,1],[100,104,10,1]].forEach(t=>s+=`<path d="${tri(...t)}" fill="none" stroke="#b3122e" stroke-width="1.2"/>`);
+ [[100,104,31,0],[100,96,25,0],[100,102,19,0],[100,97,13,0],[100,101,7,0]].forEach(t=>s+=`<path d="${tri(...t)}" fill="none" stroke="#7a0c3e" stroke-width="1.2"/>`);
+ s+='<circle cx="100" cy="100" r="2.6" fill="#b3122e"/>';$('sri').innerHTML=s}
+
+renderPuja();render();
+}
+</script>
+</body>
+</html>
