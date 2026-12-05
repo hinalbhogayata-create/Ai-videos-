@@ -1279,3 +1279,14 @@ body.sheet-open { overflow: hidden; }
 .h2-art.orbit .h2-stamp{z-index:4;width:92px;height:92px;left:calc(50% + var(--R)*.71 - 46px);top:calc(50% + var(--R)*.71 - 46px);right:auto;bottom:auto}
 .h2-art.orbit .h2-stamp b{font-size:1.35rem}.h2-art.orbit .h2-stamp span{font-size:.72rem}
 @media(max-width:640px){.h2-art.orbit{min-height:440px;--R:min(160px,40vw);--P:54px}.h2-art.orbit .h2-stamp{width:70px;height:70px;left:calc(50% + var(--R)*.71 - 35px);top:calc(50% + var(--R)*.71 - 35px)}.h2-art.orbit .h2-stamp b{font-size:1.1rem}.h2-art.orbit .h2-stamp span{font-size:.6rem}}
+
+/* ===== v26: smaller 2-part Niyati card ===== */
+.meaning-word.niyati-card { max-width: 460px; width: 100%; justify-self: start; border-radius: 18px; }
+.nc-text { padding: 1.6rem 1.3rem; }
+.nc-text .big-hi { font-size: clamp(2.4rem, 4vw, 3rem); }
+.nc-text .pron { font-size: .72rem; margin: .5rem 0 .7rem; }
+.nc-text .def { font-size: 1.08rem; }
+.nc-om { font-size: 3.2rem; }
+.nc-photo { min-height: 230px; }
+@media (max-width: 980px) { .meaning-word.niyati-card { max-width: 440px; margin: 0 auto; } }
+@media (max-width: 520px) { .meaning-word.niyati-card { max-width: 340px; } .nc-photo { aspect-ratio: 16/10; } .nc-text { padding: 1.3rem 1.2rem; } }
