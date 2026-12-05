@@ -1461,3 +1461,18 @@ img[src*="images/photos/"], img[src*="images/round/"], video, .lightbox img:not(
 @media (max-width: 560px) { .fs-text { font-size: 1.08rem; } .fs-en { font-size: .95rem; } .foot-shloka { padding: 1.4rem .6rem 1rem; } }
 .fs-src { font-family: var(--f-hi); letter-spacing: 0; font-size: .95rem; color: #e8cf9a; }
 .fs-src span { display: block; margin-top: .15rem; font-family: var(--f-caps, serif); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: #cbb08a; }
+/* v35: two-line shloka in elegant Sanskrit type */
+.fs-text { font-family: 'Tiro Devanagari Sanskrit', 'Tiro Devanagari Hindi', serif; font-size: clamp(1.02rem, 4.4vw, 1.6rem); line-height: 1.6; letter-spacing: .02em;
+  background: linear-gradient(180deg, #fbe7a6, #e2b24f); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.fs-text span { display: block; white-space: nowrap; }
+.fs-text span + span { margin-top: .15rem; }
+@media (max-width: 560px) { .fs-text { font-size: clamp(.98rem, 4.6vw, 1.25rem); } }
+@media (min-width: 900px) { .fs-text { font-size: 1.85rem; line-height: 1.55; } .foot-shloka { max-width: 760px; } }
+.fs-src { font-size: .88rem; }
+footer .foot-shloka p.fs-text { font-size: clamp(1.02rem, 4.4vw, 1.6rem); }
+@media (min-width: 900px) { footer .foot-shloka p.fs-text { font-size: 1.85rem; } }
+@media (max-width: 560px) { footer .foot-shloka p.fs-text { font-size: clamp(.98rem, 4.6vw, 1.25rem); } }
+footer .foot-shloka p.fs-src { font-size: .95rem; }
+footer .foot-shloka p.fs-en { font-size: 1.02rem; }
+@media (max-width: 560px) { footer .foot-shloka p.fs-en { font-size: .95rem; } }
+footer .foot-shloka p.fs-src { font-size: .86rem; }
