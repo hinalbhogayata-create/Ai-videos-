@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">
+  <g fill="none" stroke-width="1.4" opacity=".55">
+    <g stroke="#e8731a">
+      <path id="p" d="M0-14C9-30 9-52 0-70C-9-52-9-30 0-14Z" fill="#ffd9b8" fill-opacity=".55"/>
+      <use href="#p" transform="rotate(45)"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(135)"/>
+      <use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(225)"/><use href="#p" transform="rotate(270)"/><use href="#p" transform="rotate(315)"/>
+    </g>
+    <g stroke="#d0688c" transform="rotate(22.5)">
+      <path id="q" d="M0-30C7-42 7-54 0-62C-7-54-7-42 0-30Z" fill="#f8cfdc" fill-opacity=".6"/>
+      <use href="#q" transform="rotate(45)"/><use href="#q" transform="rotate(90)"/><use href="#q" transform="rotate(135)"/>
+      <use href="#q" transform="rotate(180)"/><use href="#q" transform="rotate(225)"/><use href="#q" transform="rotate(270)"/><use href="#q" transform="rotate(315)"/>
+    </g>
+    <circle r="12" stroke="#d4a437" fill="#fff1c2" fill-opacity=".7"/>
+    <circle r="5" fill="#e8731a" stroke="none" opacity=".7"/>
+    <circle r="78" stroke="#5aa58a" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <circle r="86" stroke="#9b7fc4" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="2.4"/>
+    <g fill="#5aa58a" fill-opacity=".45" stroke="none">
+      <circle cx="0" cy="-94" r="3.2"/><circle cx="94" cy="0" r="3.2"/><circle cx="0" cy="94" r="3.2"/><circle cx="-94" cy="0" r="3.2"/>
+      <circle cx="66.5" cy="-66.5" r="3.2"/><circle cx="66.5" cy="66.5" r="3.2"/><circle cx="-66.5" cy="66.5" r="3.2"/><circle cx="-66.5" cy="-66.5" r="3.2"/>
+    </g>
+  </g>
+</svg>

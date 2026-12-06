@@ -319,3 +319,71 @@ if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').mat
   tryPlay();
   ['touchstart', 'scroll', 'click'].forEach(ev => addEventListener(ev, tryPlay, { once: true, passive: true }));
 })();
+
+// ---------- Weddings page: sticky section tabs ----------
+(() => {
+  const nav = document.getElementById('stabs'); if (!nav) return;
+  const hdr = document.querySelector('.header');
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const place = () => {
+    const h = hdr ? hdr.offsetHeight : 0;
+    if (nav.style.top !== h + 'px') nav.style.top = h + 'px';
+    const pad = (Math.max(h, 66) + nav.offsetHeight + 8) + 'px';
+    if (document.documentElement.style.scrollPaddingTop !== pad) document.documentElement.style.scrollPaddingTop = pad;
+  };
+  place(); addEventListener('resize', place);
+  if (hdr) new MutationObserver(place).observe(hdr, { attributes: true, attributeFilter: ['class'] });
+  const mark = () => {
+    const y = (hdr ? hdr.offsetHeight : 0) + nav.offsetHeight + 40;
+    let cur = secs[0];
+    secs.forEach(s => { if (s.getBoundingClientRect().top <= y) cur = s; });
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + cur.id;
+      if (on && !a.classList.contains('on')) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+      a.classList.toggle('on', on);
+    });
+  };
+  mark(); addEventListener('scroll', mark, { passive: true });
+})();
+
+// ---------- Home: today's panchang + upcoming muhurats (calculated in the browser, loaded on demand) ----------
+(() => {
+  const box = document.getElementById('panchang'); if (!box) return;
+  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const run = async () => {
+    try { await load('namkaran/lib/astro.js'); await load('namkaran/lib/muhurta.js'); } catch (e) { box.hidden = true; return; }
+    const A = window.Astro, M = window.Muhurta, NK = 360 / 27, loc = { lat: 51.5074, lon: -0.1278, zone: 'Europe/London' };
+    const NAK = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+    const TI = ['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Purnima'];
+    const MASA = ['Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada','Ashwin','Kartik','Margashirsha','Pausha','Magha','Phalguna'];
+    const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const tm = jd => new Date((jd - 2440587.5) * 864e5).toLocaleTimeString('en-GB', { timeZone: loc.zone, hour: '2-digit', minute: '2-digit' });
+    const now = new Date(), [y, m, d] = now.toLocaleDateString('en-CA', { timeZone: loc.zone }).split('-').map(Number);
+    const di = M.dayInfo(y, m, d, loc, 30);
+    const s = A.siderealPositionsAt(now.getTime() / 864e5 + 2440587.5);
+    const e = ((s.Moon - s.Sun) % 360 + 360) % 360, t = Math.floor(e / 12);
+    const lm = M.lunarMonth(di.rise), purn = t >= 15 ? (lm.idx + 1) % 12 : lm.idx;
+    document.getElementById('psDate').textContent = now.toLocaleDateString('en-GB', { timeZone: loc.zone, weekday: 'long', day: 'numeric', month: 'long' }) + ' · London';
+    document.getElementById('psCells').innerHTML = [
+      ['Tithi', t === 29 ? 'Amavasya' : (t < 15 ? 'Shukla ' : 'Krishna ') + TI[t % 15]],
+      ['Nakshatra', NAK[Math.floor(s.Moon / NK)]],
+      ['Hindu month', MASA[purn] + (lm.adhika ? ' (Adhik)' : '')],
+      ['Sunrise · Sunset', tm(di.rise) + ' · ' + tm(di.set)],
+      ['Rahu Kaal', tm(di.rahu[0]) + ' – ' + tm(di.rahu[1])],
+    ].map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('');
+    const types = [['grihapravesh', '🏠', 'Griha Pravesh'], ['vivah', '💍', 'Vivah · Wedding'], ['vyapar', '🏪', 'New business']];
+    const found = Object.fromEntries(types.map(([id]) => [id, []]));
+    for (let k = 0; k < 240; k++) {
+      const dt = new Date(Date.UTC(y, m - 1, d + k)), Y = dt.getUTCFullYear(), Mo = dt.getUTCMonth() + 1, D = dt.getUTCDate();
+      const info = M.dayInfo(Y, Mo, D, loc, 10);
+      for (const [id] of types) if (found[id].length < 3) { const r = M.evalDay(M.byId[id], info); if (r) found[id].push({ Y, Mo, D, wd: info.wd, w: r.wins[0] }); }
+      if (types.every(([id]) => found[id].length >= 3)) break;
+      if (k % 4 === 3) await new Promise(r => setTimeout(r, 0));
+    }
+    document.getElementById('muGrid').innerHTML = types.map(([id, ic, name]) => `<div class="mu-c"><h4><span>${ic}</span>${name}</h4><ul>${found[id].map(x =>
+      `<li><span class="dt"><b>${x.D}</b><small>${MON[x.Mo - 1]}</small></span><span>${WD[x.wd]}, ${x.D} ${MON[x.Mo - 1]} ${x.Y}<small>${tm(x.w.start)} – ${tm(x.w.end)}${tm(x.w.end) < tm(x.w.start) ? ' (night)' : ''} · ${NAK[x.w.nk]}</small></span></li>`).join('') || '<li>Please ask an Acharya</li>'}</ul></div>`).join('');
+  };
+  const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); run(); } }, { rootMargin: '600px' });
+  io.observe(box);
+})();
