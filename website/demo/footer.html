@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Footer temple &amp; toran demos · Niyati</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Tiro+Devanagari+Hindi&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,sans-serif;background:#f6efe2;color:#3a2418}
+.intro{max-width:900px;margin:0 auto;padding:2.2rem 1.2rem 1rem;text-align:center}
+.intro h1{font-family:"Cormorant Garamond",serif;color:#7a1f1f;font-size:2.2rem;margin:.2rem 0}
+.intro p{color:#6b5a4a;line-height:1.6}
+.demo{margin:2.2rem 0 0}
+.lbl{max-width:1100px;margin:0 auto .7rem;padding:0 1.2rem;display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap}
+.lbl b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#7a1f1f;color:#fff;font-size:1.15rem}
+.lbl h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:#7a1f1f}
+.lbl span{color:#6b5a4a;font-size:.9rem}
+.lbl .old{background:#888}
+
+/* common scene */
+.sc{position:relative;overflow:hidden;padding:5.2rem 1rem 0;text-align:center}
+.toran{position:absolute;left:0;right:0;top:0;pointer-events:none;background-repeat:repeat-x;z-index:3}
+.sh{position:relative;z-index:2;font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(1.2rem,2.6vw,1.7rem);line-height:1.6;margin:0}
+.src{position:relative;z-index:2;font-family:"Cormorant Garamond",serif;font-style:italic;margin:.4rem 0 0;opacity:.85}
+.stage{position:relative;height:clamp(120px,21vw,270px);margin-top:1.6rem}
+.tmw{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;aspect-ratio:20/3}
+.tm{position:absolute;inset:0;-webkit-mask:url(ft/temple.svg) center bottom/100% 100% no-repeat;mask:url(ft/temple.svg) center bottom/100% 100% no-repeat}
+.ground{position:absolute;left:0;right:0;bottom:0;height:21%}
+.foot-strip{position:relative;z-index:2;margin:0 -1rem;padding:1.1rem 1rem 1.3rem;font-size:.85rem}
+.stage{margin-left:-1rem;margin-right:-1rem}
+@media(max-width:600px){.stage{height:150px}.sB .moon{width:34px;height:34px;top:54px;right:4%;box-shadow:inset -8px 4px 0 0 #f6dc8c}.sA .sun,.sC .sun{width:80px}}
+
+/* OLD (current) */
+.s0{background:linear-gradient(180deg,#4a0f1c 0%,#3a0a1a 38%,#26132a 58%,#123538 80%,#0b2a2c 100%);color:#f1cf73}
+.s0 .toran{height:70px;background-image:url(../images/toran.svg);background-size:auto 70px}
+.s0 .photo{height:clamp(170px,20vw,280px);margin-top:1.5rem;background:url(../images/dwarka-footer.webp) center bottom/auto 100% no-repeat;opacity:.9;-webkit-mask-image:radial-gradient(ellipse 60% 75% at 50% 60%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 60% 75% at 50% 60%,#000 55%,transparent 100%)}
+.s0 .foot-strip{color:#e9d6c0}
+
+/* A — Sandhya aarti: bells, sunset glow, plum temple */
+.sA{background:linear-gradient(180deg,#4a0f1c 0%,#3d0d1e 50%,#2a0d1f 100%);color:#f6dc8c}
+.sA .toran{height:58px;background-image:url(ft/toran-bells.svg);background-size:auto 58px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.sA .stage{background:radial-gradient(ellipse 34% 95% at 50% 100%,rgba(255,196,92,.95) 0%,rgba(240,140,40,.55) 35%,rgba(190,70,40,.18) 62%,transparent 78%)}
+.sA .sun{position:absolute;left:50%;bottom:16%;width:clamp(90px,11vw,150px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff2c4 0%,#ffcf6a 45%,rgba(255,170,60,0) 72%)}
+.sA .tm{background:#24091a}
+.sA .ground{background:#24091a}
+.sA .foot-strip{background:#24091a;color:#e9d6c0}
+
+/* B — Peacock night: pennants, gold temple, stars, moon */
+.sB{background:radial-gradient(ellipse 80% 60% at 50% 100%,#1b5157 0%,transparent 70%),linear-gradient(180deg,#0f2e33 0%,#0b2327 100%);color:#f1cf73}
+.sB::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 28% 40%,#fff7 50%,transparent 51%),radial-gradient(1.4px 1.4px at 44% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 63% 34%,#fff6 50%,transparent 51%),radial-gradient(1.3px 1.3px at 78% 20%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 90% 44%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 6% 52%,#fff5 50%,transparent 51%),radial-gradient(1.2px 1.2px at 55% 55%,#fff5 50%,transparent 51%);animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.45}}
+.sB .toran{height:50px;background-image:url(ft/toran-pennant.svg);background-size:auto 50px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.sB .moon{position:absolute;right:16%;top:12%;width:54px;height:54px;border-radius:50%;box-shadow:inset -12px 6px 0 0 #f6dc8c;filter:drop-shadow(0 0 10px rgba(246,220,140,.6))}
+.sB .glow{position:absolute;inset:0;filter:drop-shadow(0 0 14px rgba(241,207,115,.45))}
+.sB .tm{background:linear-gradient(180deg,#fbe7a6 0%,#e2b44c 40%,#b07d22 75%,#7d5614 100%)}
+.sB .ground{background:#7d5614}
+.sB .foot-strip{background:#0a1f22;color:#cfe3df;border-top:1px solid rgba(212,164,55,.5)}
+
+/* C — Prabhat (light): refined marigold, maroon temple on dawn sky */
+.sC{background:linear-gradient(180deg,#fff8ec 0%,#fdebd3 55%,#f9d6b0 100%);color:#7a1f1f}
+.sC .toran{height:66px;background-image:url(ft/toran-marigold.svg);background-size:auto 66px;filter:drop-shadow(0 3px 3px rgba(120,60,20,.25))}
+.sC .stage{background:radial-gradient(ellipse 40% 100% at 50% 100%,rgba(255,190,110,.9) 0%,rgba(250,170,120,.45) 40%,transparent 75%)}
+.sC .sun{position:absolute;left:50%;bottom:14%;width:clamp(90px,11vw,150px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff6d8 0%,#ffd27a 50%,rgba(255,190,100,0) 72%)}
+.sC .tm{background:linear-gradient(180deg,#9b2335,#5e0f1d)}
+.sC .ground{background:#5e0f1d}
+.sC .foot-strip{background:#5e0f1d;color:#f3dfc6}
+
+/* D — Svarna rekha: keep current maroon→teal, slim leaf toran, translucent gold temple */
+.sD{background:linear-gradient(180deg,#4a0f1c 0%,#3a0a1a 30%,#26132a 55%,#123538 80%,#0b2a2c 100%);color:#f1cf73}
+.sD .toran{height:44px;background-image:url(ft/toran-leaf.svg);background-size:auto 44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.sD .glow{position:absolute;inset:0;filter:drop-shadow(0 -1px 0 rgba(246,220,140,.9)) drop-shadow(0 0 10px rgba(241,207,115,.35))}
+.sD .tm{background:linear-gradient(180deg,rgba(241,207,115,.55),rgba(212,164,55,.18) 70%,rgba(11,42,44,0))}
+.sD .ground{display:none}
+.sD .foot-strip{color:#cfe3df}
+
+.note{max-width:900px;margin:2.5rem auto 3rem;padding:1.1rem 1.3rem;background:#fff;border:1px solid #e6d3b0;border-radius:12px;line-height:1.7;color:#5a4636}
+@media (prefers-reduced-motion:reduce){.sB::before{animation:none}}
+</style>
+</head>
+<body>
+<div class="intro">
+  <p style="letter-spacing:.2em;font-size:.8rem;color:#b0361a">NIYATI · FOOTER DEMO</p>
+  <h1>नीचे वाला मंदिर व तोरण — डेमो</h1>
+  <p>मंदिर अब फ़ोटो नहीं, साफ़ चित्र (SVG) है, जिसका रंग बदला जा सकता है। मोबाइल पर भी धुँधला नहीं होगा।<br>हर डेमो में तोरण और मंदिर का रंग अलग है। किसी एक का तोरण दूसरे के मंदिर के साथ भी लगाया जा सकता है।</p>
+</div>
+
+<section class="demo">
+  <div class="lbl"><b class="old">०</b><h2>अभी जैसा है</h2><span>Current: photo + green-marigold toran</span></div>
+  <div class="sc s0"><div class="toran"></div>
+    <p class="sh">कृष्णाय वासुदेवाय हरये परमात्मने ।<br>प्रणतक्लेशनाशाय गोविन्दाय नमो नमः ॥</p>
+    <div class="photo"></div>
+    <div class="foot-strip">© Niyati Hindu Religious Work Services</div>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="lbl"><b>A</b><h2>सन्ध्या आरती</h2><span>Gold bell toran · sunset glow behind the shikhara · maroon footer</span></div>
+  <div class="sc sA"><div class="toran"></div>
+    <p class="sh">कृष्णाय वासुदेवाय हरये परमात्मने ।<br>प्रणतक्लेशनाशाय गोविन्दाय नमो नमः ॥</p>
+    <p class="src">— Srimad Bhagavatam 10.73.16</p>
+    <div class="stage"><div class="sun"></div><div class="tmw"><div class="tm"></div></div><div class="ground"></div></div>
+    <div class="foot-strip">© Niyati Hindu Religious Work Services</div>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="lbl"><b>B</b><h2>मोर-नील रात्रि</h2><span>Maroon · gold · teal pennant toran · golden temple · stars and moon</span></div>
+  <div class="sc sB"><div class="toran"></div><div class="moon"></div>
+    <p class="sh">कृष्णाय वासुदेवाय हरये परमात्मने ।<br>प्रणतक्लेशनाशाय गोविन्दाय नमो नमः ॥</p>
+    <p class="src">— Srimad Bhagavatam 10.73.16</p>
+    <div class="stage"><div class="tmw"><div class="glow"><div class="tm"></div></div></div><div class="ground"></div></div>
+    <div class="foot-strip">© Niyati Hindu Religious Work Services</div>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="lbl"><b>C</b><h2>प्रभात (हल्का रंग)</h2><span>Refined marigold swag toran · cream dawn sky · maroon temple</span></div>
+  <div class="sc sC"><div class="toran"></div>
+    <p class="sh">कृष्णाय वासुदेवाय हरये परमात्मने ।<br>प्रणतक्लेशनाशाय गोविन्दाय नमो नमः ॥</p>
+    <p class="src">— Srimad Bhagavatam 10.73.16</p>
+    <div class="stage"><div class="sun"></div><div class="tmw"><div class="tm"></div></div><div class="ground"></div></div>
+    <div class="foot-strip">© Niyati Hindu Religious Work Services</div>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="lbl"><b>D</b><h2>स्वर्ण रेखा</h2><span>Slim mango-leaf toran · present maroon→teal colours · see-through gold temple outline</span></div>
+  <div class="sc sD"><div class="toran"></div>
+    <p class="sh">कृष्णाय वासुदेवाय हरये परमात्मने ।<br>प्रणतक्लेशनाशाय गोविन्दाय नमो नमः ॥</p>
+    <p class="src">— Srimad Bhagavatam 10.73.16</p>
+    <div class="stage"><div class="tmw"><div class="glow"><div class="tm"></div></div></div></div>
+    <div class="foot-strip">© Niyati Hindu Religious Work Services</div>
+  </div>
+</section>
+
+<div class="note"><b>तोरण के 4 प्रकार:</b> A = सुनहरी घंटियाँ, B = मरून-सुनहरा-मोरपंखी झंडियाँ, C = गेंदे की झालर (हल्के रंग), D = पतले आम के पत्ते।<br>
+<b>मंदिर के 4 रंग:</b> A = सूर्यास्त की आभा में गहरा मंदिर, B = सुनहरा मंदिर रात्रि में, C = प्रभात में मरून मंदिर, D = पारदर्शी सुनहरी रेखा।<br>
+जैसे "मंदिर B + तोरण A" लिखकर बताएँ, वही सभी पेजों पर लगा दूँगा।</div>
+</body>
+</html>
