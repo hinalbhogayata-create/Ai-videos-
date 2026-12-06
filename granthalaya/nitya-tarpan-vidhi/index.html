@@ -53,6 +53,16 @@ h2 .n{background:var(--saf);color:#fff;border-radius:50%;min-width:1.7em;height:
 @media(max-width:520px){.m{margin-left:0}}
 .out{white-space:pre-wrap;font-weight:600;background:var(--mantra);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 8px 2.2em;font-size:.92em}
 @media(max-width:520px){.out{margin-left:0}}
+.trl{margin:8px 0 8px 2.2em;display:grid;gap:6px}
+.tr{display:flex;gap:10px;align-items:flex-start;background:var(--mantra);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.tr-n{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#7a1f1f;color:#fff;font-size:.8em;font-weight:700;margin-top:2px}
+.tr-b{flex:1;min-width:0}
+.tr-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:3px}
+.tr-h b{color:#7a1f1f}
+.tr-en{font-family:system-ui,sans-serif;font-size:.78em;color:#1f6f78;font-weight:600;letter-spacing:.02em}
+.tr-a{margin-left:auto;font-size:.72em;color:#8a6a3a;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1px 8px;white-space:nowrap}
+.tr-m{font-weight:600;font-size:.92em;line-height:1.6}
+@media(max-width:520px){.trl{margin-left:0}.tr{padding:8px 9px;gap:8px}.tr-a{margin-left:0}}
 </style>
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;font-size:.8em;margin:8px 0}
@@ -356,24 +366,31 @@ window.PK={compute:compute,londonToUTC:londonToUTC,sakaWords:sakaWords,vikWords:
 <script>
 (function(){
 var REL=[
-["अस्मत्पिता (बाप)","M","वसु",3,1],["अस्मत्पितामहः (दादा)","M","रुद्र",3,1],["अस्मत्प्रपितामहः (परदादा)","M","आदित्य",3,1],
-["अस्मन्माता","F","वसु",3,1],["अस्मत्पितामही (दादी)","F","रुद्र",3,1],["अस्मत्प्रपितामही (परदादी)","F","आदित्य",3,1],["अस्मत्सापत्नमाता (सौतेली माँ)","F","वसुरूपी",2,1],
-["अस्मन्मातामहः (नाना)","M","वसु",3,2],["अस्मत्प्रमातामहः (परनाना)","M","रुद्र",3,2],["अस्मद्वृद्धप्रमातामहः (बूढ़े परनाना)","M","आदित्य",3,2],
-["अस्मन्मातामही (नानी)","F","वसु",3,2],["अस्मत्प्रमातामही (परनानी)","F","रुद्र",3,2],["अस्मद्वृद्धप्रमातामही (बूढ़ी परनानी)","F","आदित्य",3,2],
-["अस्मत्पत्नी (भार्या)","F","वसु",1,3],["अस्मत्सुतः (बेटा)","M","वसु",3,3],["अस्मत्कन्या (बेटी)","F","वसु",1,3],
-["अस्मत्पितृव्यः (पिता का भाई)","M","वसु",3,3],["अस्मन्मातुलः (मामा)","M","वसु",3,3],["अस्मद्भ्राता (अपना भाई)","M","वसु",3,3],["अस्मद्सापत्न भ्राता (सौतेला भाई)","M","वसु",3,3],
-["अस्मत्पितृभगिनी (बूआ)","F","वसु",3,3],["अस्मन्मातृभगिनी (मौसी)","F","वसु",1,3],["अस्मदात्मभगिनी (अपनी बहन)","F","वसु",1,3],["अस्मत्सापत्नभगिनी (सौतेली बहन)","F","वसु",1,3],
-["अस्मच्छ्वशुरः (श्वसुर)","M","वसु",3,3],["अस्मद्गुरुः","M","वसु",3,3],["अस्मदाचार्यपत्नी","F","वसु",2,3],["अस्मच्छिष्यः","M","वसु",3,3],["अस्मत्सखा","M","वसु",3,3],["अस्मदाप्तपुरुषः","M","वसु",3,3]
+// [संस्कृत पद, लिङ्ग, रूप, अंजलि, वर्ग, हिन्दी, English]
+["अस्मत्पिता","M","वसु",3,1,"पिता","Father"],["अस्मत्पितामहः","M","रुद्र",3,1,"दादा","Paternal grandfather"],["अस्मत्प्रपितामहः","M","आदित्य",3,1,"परदादा","Paternal great-grandfather"],
+["अस्मन्माता","F","वसु",3,1,"माता","Mother"],["अस्मत्पितामही","F","रुद्र",3,1,"दादी","Paternal grandmother"],["अस्मत्प्रपितामही","F","आदित्य",3,1,"परदादी","Paternal great-grandmother"],["अस्मत्सापत्नमाता","F","वसुरूपी",2,1,"सौतेली माँ","Stepmother"],
+["अस्मन्मातामहः","M","वसु",3,2,"नाना","Maternal grandfather"],["अस्मत्प्रमातामहः","M","रुद्र",3,2,"परनाना","Maternal great-grandfather"],["अस्मद्वृद्धप्रमातामहः","M","आदित्य",3,2,"वृद्ध परनाना","Maternal great-great-grandfather"],
+["अस्मन्मातामही","F","वसु",3,2,"नानी","Maternal grandmother"],["अस्मत्प्रमातामही","F","रुद्र",3,2,"परनानी","Maternal great-grandmother"],["अस्मद्वृद्धप्रमातामही","F","आदित्य",3,2,"वृद्ध परनानी","Maternal great-great-grandmother"],
+["अस्मत्पत्नी","F","वसु",1,3,"पत्नी (भार्या)","Wife"],["अस्मत्सुतः","M","वसु",3,3,"पुत्र (बेटा)","Son"],["अस्मत्कन्या","F","वसु",1,3,"कन्या (बेटी)","Daughter"],
+["अस्मत्पितृव्यः","M","वसु",3,3,"चाचा / ताऊ","Paternal uncle (father's brother)"],["अस्मन्मातुलः","M","वसु",3,3,"मामा","Maternal uncle (mother's brother)"],["अस्मद्भ्राता","M","वसु",3,3,"भाई","Brother"],["अस्मत्सापत्नभ्राता","M","वसु",3,3,"सौतेला भाई","Stepbrother"],
+["अस्मत्पितृभगिनी","F","वसु",3,3,"बूआ","Paternal aunt (father's sister)"],["अस्मन्मातृभगिनी","F","वसु",1,3,"मौसी","Maternal aunt (mother's sister)"],["अस्मदात्मभगिनी","F","वसु",1,3,"बहन","Sister"],["अस्मत्सापत्नभगिनी","F","वसु",1,3,"सौतेली बहन","Stepsister"],
+["अस्मच्छ्वशुरः","M","वसु",3,3,"ससुर","Father-in-law"],["अस्मद्गुरुः","M","वसु",3,3,"गुरु","Guru (teacher)"],["अस्मदाचार्यपत्नी","F","वसु",2,3,"आचार्य-पत्नी (गुरुमाता)","Guru's wife"],["अस्मच्छिष्यः","M","वसु",3,3,"शिष्य","Disciple"],["अस्मत्सखा","M","वसु",3,3,"मित्र","Friend"],["अस्मदाप्तपुरुषः","M","वसु",3,3,"आप्तजन (हितैषी)","Close well-wisher"]
 ];
 var AN=['','॥१॥','॥२॥','॥३॥'];
+var DN=function(n){return String(n).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'[d]})};
 var res={1:[],2:[],3:[]};
 REL.forEach(function(r){
 var t;
 if(r[1]==='M')t='अमुकगोत्रः '+r[0]+' अमुकशर्मा '+r[2]+'रूपस्तृप्यताम् इदं सतिलं जलं (गङ्गाजलं वा) तस्मै स्वधा नमः '+AN[r[3]];
 else t='अमुकगोत्रा '+r[0]+' अमुकी देवी '+(r[2]==='वसुरूपी'?r[2]:r[2]+'रूपा')+' तृप्यताम् इदं सतिलं जलं (गङ्गाजलं वा) तस्यै स्वधा नमः '+AN[r[3]];
-res[r[4]].push(t);
+res[r[4]].push({t:t,hi:r[5],en:r[6],a:r[3]});
 });
-[1,2,3].forEach(function(k){document.getElementById('out'+k).textContent=res[k].join('\n')});
+[1,2,3].forEach(function(k){
+ var box=document.getElementById('out'+k);box.className='trl';
+ box.innerHTML=res[k].map(function(o,i){
+  return '<div class="tr"><span class="tr-n">'+DN(i+1)+'</span><div class="tr-b"><div class="tr-h"><b>'+o.hi+'</b><span class="tr-en">'+o.en+'</span><span class="tr-a">'+DN(o.a)+' अंजलि · '+o.a+'×</span></div><div class="tr-m">'+o.t+'</div></div></div>';
+ }).join('');
+});
 
 // ---- पञ्चाङ्ग ----
 var P=window.PK;
@@ -475,7 +492,7 @@ function sankalp(){
   varshik:'<b>आज: वार्षिक (बरसी) / तिथि श्राद्ध।</b> तिल सहित तर्पण करें। पुरुष के वार्षिक श्राद्ध के दिन <b>वस्त्र-निष्पीडन न करें</b> (सुगम याग विधान)।'}[m];
  $('knote').innerHTML=N+($('kmode').value==='auto'?' <small>(पञ्चाङ्ग से स्वतः चुना गया)</small>':'');
  $('vnote').style.outline=(m==='varshik')?'2px solid #b0361a':'';
- document.querySelectorAll('.out').forEach(function(e){if(!e.dataset.orig)e.dataset.orig=e.textContent;e.textContent=til?e.dataset.orig:e.dataset.orig.replace(/सतिलं जलं/g,'जलं')});
+ document.querySelectorAll('.out,.tr-m').forEach(function(e){if(!e.dataset.orig)e.dataset.orig=e.textContent;e.textContent=til?e.dataset.orig:e.dataset.orig.replace(/सतिलं जलं/g,'जलं')});
 }
 KEYS.forEach(function(k){$(k).addEventListener('input',sankalp);$(k).addEventListener('change',sankalp)});
 $('skcopy').addEventListener('click',function(){var mm=$('skmsg');try{navigator.clipboard.writeText(SK.full).then(function(){mm.textContent='कॉपी हो गया'},function(){mm.textContent='पाठ चुनकर कॉपी करें'})}catch(e){mm.textContent='पाठ चुनकर कॉपी करें'}});
