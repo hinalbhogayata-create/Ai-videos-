@@ -1594,3 +1594,42 @@ footer .foot-shloka p.fs-src { font-size: .86rem; }
 .portal-grid .pt:nth-child(4n+2) .pt-ph { box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(208,104,140,.25), var(--media-shadow, 0 10px 24px rgba(0,0,0,.2)); }
 .portal-grid .pt:nth-child(4n+3) .pt-ph { box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(90,165,138,.25), var(--media-shadow, 0 10px 24px rgba(0,0,0,.2)); }
 .portal-grid .pt:nth-child(4n+4) .pt-ph { box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(155,127,196,.25), var(--media-shadow, 0 10px 24px rgba(0,0,0,.2)); }
+
+/* ===== v40: animated small rangoli flowers · animated "Powered by" ribbon · peacock-teal footer base ===== */
+/* rangoli as real spinning elements (added by main.js); remove the static background copies */
+#services, #destination, #how, #request, #sanskaras, #acharyas, #community, .theme-contact #reviews, #faq, .panchang-sec {
+  position: relative; overflow: hidden;
+  background-image: radial-gradient(ellipse at 0% 0%, var(--w1, rgba(255,214,182,.42)), transparent 48%), radial-gradient(ellipse at 100% 100%, var(--w2, rgba(248,207,220,.42)), transparent 50%) !important;
+  background-size: 100% 100% !important; background-position: 0 0 !important; }
+.rg { position: absolute; width: 150px; height: 150px; pointer-events: none; z-index: 0; opacity: .9; animation: rgSpin 38s linear infinite; }
+.rg-a { top: 22px; right: 22px; }
+.rg-b { bottom: 26px; left: 22px; width: 110px; height: 110px; animation-duration: 30s; animation-direction: reverse; }
+.rg-c { top: 46%; left: -34px; width: 80px; height: 80px; opacity: .6; animation-duration: 26s; }
+@keyframes rgSpin { from { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.06); } to { transform: rotate(360deg) scale(1); } }
+:is(#services, #destination, #how, #request, #sanskaras, #acharyas, #community, .theme-contact #reviews, #faq, .panchang-sec) > .container { position: relative; z-index: 1; }
+@media (max-width: 760px) { .rg-a { width: 86px; height: 86px; top: 12px; right: 10px; } .rg-b { width: 66px; height: 66px; bottom: 14px; left: 10px; } .rg-c { display: none; } }
+
+/* footer base below the temple: peacock teal instead of red */
+footer.footer { background: linear-gradient(180deg, var(--maroon-d) 0%, #3a0a1a 38%, #26132a 58%, #123538 80%, #0b2a2c 100%); }
+.foot-temple { -webkit-mask-image: radial-gradient(ellipse 60% 75% at 50% 60%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 60% 75% at 50% 60%, #000 55%, transparent 100%); }
+.footer > .container.foot:last-child { padding-top: 1.2rem; }
+
+/* Powered-by ribbon: peacock band, rotating dashed ring, glowing seal, shimmer sweep, shining name */
+.powered.pw-ribbon { position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(90deg, rgba(15,58,60,0), rgba(19,92,92,.75) 18%, rgba(24,110,108,.9) 50%, rgba(19,92,92,.75) 82%, rgba(15,58,60,0)); }
+.powered.pw-ribbon:hover { background: linear-gradient(90deg, rgba(15,58,60,0), rgba(22,104,104,.85) 18%, rgba(28,124,120,.95) 50%, rgba(22,104,104,.85) 82%, rgba(15,58,60,0)); }
+.powered.pw-ribbon::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(241,207,115,.22), transparent); animation: prSheen 6s ease-in-out infinite; }
+@keyframes prSheen { 0%, 40% { left: -40%; } 100% { left: 120%; } }
+.pr-seal { position: relative; background: radial-gradient(circle, #14605e, #0b3436); animation: prGlow 3.2s ease-in-out infinite; }
+.pr-seal::before { content: ""; position: absolute; inset: -11px; border-radius: 50%; border: 1.5px dashed rgba(241,207,115,.8); animation: rgSpin 18s linear infinite; }
+@keyframes prGlow { 0%, 100% { box-shadow: 0 0 0 2px var(--gold), 0 0 0 6px rgba(212,164,55,.18), 0 10px 30px rgba(0,0,0,.45); }
+  50% { box-shadow: 0 0 0 2px var(--gold-l), 0 0 0 7px rgba(241,207,115,.3), 0 0 34px rgba(241,207,115,.45); } }
+.pr-row i::after { animation: prTwinkle 2.4s ease-in-out infinite; }
+.pr-row i:last-child::after { animation-delay: 1.2s; }
+@keyframes prTwinkle { 0%, 100% { opacity: .6; transform: rotate(45deg) scale(1); } 50% { opacity: 1; transform: rotate(45deg) scale(1.45); box-shadow: 0 0 10px var(--gold-l); } }
+.pr-name { background: linear-gradient(90deg, #d4a437 0%, #fff3c4 45%, #f1cf73 55%, #d4a437 100%); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: prShine 5s linear infinite; }
+@keyframes prShine { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.pr-pw, .pr-tl { color: #e6f1ee; }
+@media (prefers-reduced-motion: reduce) { .rg, .pr-seal, .pr-seal::before, .pr-row i::after, .pr-name, .powered.pw-ribbon::after { animation: none !important; } }
