@@ -80,6 +80,17 @@ a{color:inherit;text-decoration:none}
 .lnk .i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:rgba(0,0,0,.22);flex-shrink:0}
 .lnk b{display:block;font-size:.95rem;font-weight:500}
 .lnk small{font-size:.72rem;color:#e9d6c0;word-break:break-word}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem}
+.folder{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border-radius:18px;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:transform .2s,background .2s}
+.folder:hover,.folder.on{background:rgba(241,207,115,.14);transform:translateY(-3px)}
+.folder .fi{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,rgba(241,207,115,.28),rgba(232,115,26,.28));flex-shrink:0}
+.folder b{display:block;font-size:.98rem;font-weight:500}
+.folder small{font-size:.72rem;color:#e9d6c0}
+.folder .chev{margin-left:auto;font-size:1.4rem;color:var(--gl);transition:transform .25s}
+.folder.on .chev{transform:rotate(90deg)}
+.fpanel{animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+.fclose{margin-left:auto;font-size:.75rem;padding:.3rem .8rem;order:3}
+.fpanel .sec::after{order:2}
 .hide{display:none!important}
 .empty{color:#e9d6c0;text-align:center;padding:1rem}
 .foot{text-align:center;margin-top:2.5rem;color:#e9d6c0;font-size:.75rem}
@@ -145,13 +156,22 @@ function show(groups) {
   const main = groups.filter(g => g.main).flatMap(g => g.links);
   const lib = groups.filter(g => g.lib).flatMap(g => g.links);
   if (lib.length) main.push({ ...lib[0], icon: '📚', title: 'ग्रंथालय', desc: 'Granthalaya · पूजा पद्धति' });
-  const books = lib.slice(1), other = groups.filter(g => !g.main && !g.lib);
+  const other = groups.filter(g => !g.main && !g.lib);
+  const FIC = ['🌐', '📱', '🎨', '🗂️', '📂'];
   const tile = l => `<a class="glass tile item" href="${esc(isLocal(l.url) ? local(l.url) : l.url)}" data-s="${esc((l.title + ' ' + l.desc).toLowerCase())}"><span class="ic">${esc(l.icon)}</span><span><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></span></a>`;
   const card = l => `<a class="glass lnk item" href="${esc(isLocal(l.url) ? local(l.url) : l.url)}"${isLocal(l.url) ? '' : ' target="_blank" rel="noopener"'} data-s="${esc((l.title + ' ' + l.desc).toLowerCase())}"><span class="i">${esc(l.icon)}</span><span><b>${esc(l.title)}</b><small>${esc(l.desc)}</small></span></a>`;
+  const fname = g => esc(g.group);
   document.getElementById('list').innerHTML =
     `<div class="main">${main.map(tile).join('')}</div>` +
-    (books.length ? `<div class="blk"><p class="sec">📜 ग्रंथालय की पद्धतियाँ</p><div class="grid">${books.map(card).join('')}</div></div>` : '') +
-    other.map(g => `<div class="blk"><p class="sec">${esc(g.group)}</p><div class="grid">${g.links.map(card).join('')}</div></div>`).join('');
+    (other.length ? `<p class="sec">🗂️ फ़ोल्डर · Folders</p><div class="folders">${other.map((g, i) => `<button type="button" class="glass folder" data-f="${i}"><span class="fi">${g.ic || FIC[i] || '📁'}</span><span><b>${fname(g)}</b><small>${g.links.length} links</small></span><span class="chev">›</span></button>`).join('')}</div>` : '') +
+    other.map((g, i) => `<div class="blk fpanel hide" data-f="${i}"><p class="sec">${g.ic || FIC[i] || '📁'} ${fname(g)} <button type="button" class="btn fclose">✕ बंद करें</button></p><div class="grid">${g.links.map(card).join('')}</div></div>`).join('');
+  const open = i => {
+    document.querySelectorAll('.fpanel').forEach(p => p.classList.toggle('hide', p.dataset.f !== String(i)));
+    document.querySelectorAll('.folder').forEach(f => f.classList.toggle('on', f.dataset.f === String(i)));
+    const p = document.querySelector(`.fpanel[data-f="${i}"]`); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  document.querySelectorAll('.folder').forEach(f => f.addEventListener('click', () => open(f.classList.contains('on') ? -1 : f.dataset.f)));
+  document.querySelectorAll('.fclose').forEach(b => b.addEventListener('click', () => open(-1)));
   document.getElementById('lock').style.display = 'none';
   document.getElementById('portal').style.display = 'block';
   startDash();
@@ -160,7 +180,10 @@ function show(groups) {
 document.getElementById('q').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase(); let n = 0;
   document.querySelectorAll('.item').forEach(it => { const ok = !q || it.dataset.s.includes(q); it.classList.toggle('hide', !ok); if (ok) n++; });
-  document.querySelectorAll('.blk').forEach(b => b.classList.toggle('hide', !b.querySelector('.item:not(.hide)')));
+  document.querySelectorAll('.blk').forEach(b => b.classList.toggle('hide', !q ? true : !b.querySelector('.item:not(.hide)')));
+  document.querySelectorAll('.folder').forEach(f => f.classList.remove('on'));
+  document.querySelector('.folders') && document.querySelector('.folders').classList.toggle('hide', !!q);
+  document.querySelectorAll('#list > .sec').forEach(x => x.classList.toggle('hide', !!q));
   document.getElementById('empty').classList.toggle('hide', n > 0);
 });
 // clock + greeting + panchang
