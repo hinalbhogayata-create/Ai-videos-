@@ -78,7 +78,7 @@ table.pt td:first-child{color:var(--mute);width:34%}
 <p>सुगम याग विधान, "नित्य तर्पण" (पृ. 305–313) के अनुसार। साथ में UK समय के अनुसार नित्य सङ्कल्प पञ्चाङ्ग।</p>
 </header>
 <div class="bar">
-<a href="#pk">पञ्चाङ्ग</a><a href="#s0">नियम</a><a href="#s1">तीर्थ-स्नान</a><a href="#s2">संकल्प</a><a href="#s3">आवाहन</a><a href="#s4">देव</a><a href="#s5">ऋषि</a><a href="#s6">दिव्य मनुष्य</a><a href="#s7">दिव्य पितृ</a><a href="#s8">यम</a><a href="#s9">मनुष्य पितृ</a><a href="#s10">मातामह</a><a href="#s11">पत्नी आदि</a><a href="#s12">जलदान</a><a href="#s13">वस्त्र-निष्पीडन</a><a href="#s14">भीष्म</a><a href="#s15">अर्घ्य</a>
+<a href="#pk">पञ्चाङ्ग</a><a href="#s0">नियम</a><a href="#s1">तीर्थ-स्नान</a><a href="#s2">संकल्प</a><a href="#s3">आवाहन</a><a href="#s4">देव</a><a href="#s5">ऋषि</a><a href="#s6">दिव्य मनुष्य</a><a href="#s7">दिव्य पितृ</a><a href="#s8">यम</a><a href="#s9">मनुष्य पितृ</a><a href="#s10">मातामह</a><a href="#s11">पत्नी आदि</a><a href="#s12">जलदान</a><a href="#s12b">पितृवंशे</a><a href="#s13">वस्त्र-निष्पीडन</a><a href="#s14">भीष्म</a><a href="#s15">अर्घ्य</a>
 <button id="fminus" aria-label="अक्षर छोटे">अ−</button><button id="fplus" aria-label="अक्षर बड़े">अ+</button><button id="reset">चरण रीसेट</button>
 </div>
 <main>
@@ -91,6 +91,19 @@ table.pt td:first-child{color:var(--mute);width:34%}
 <label>गणना का समय<select id="pmode"><option value="rise">सूर्योदय के समय</option><option value="now">अभी (UK समय)</option><option value="custom">अपना समय चुनें</option></select></label>
 <label id="ptwrap" hidden>समय (UK)<input type="time" id="ptime"></label>
 </div>
+<div class="ctl">
+<label>कर्म का प्रकार<select id="kmode"><option value="auto">स्वतः (पञ्चाङ्ग से)</option><option value="nitya">नित्य तर्पण</option><option value="darsh">अमावस्या (दर्श) तर्पण</option><option value="mahalaya">पितृपक्ष (महालय) तर्पण</option><option value="varshik">वार्षिक (बरसी) / तिथि श्राद्ध</option></select></label>
+<label>संकल्प में मास<select id="kmasa"><option value="a">अमान्त (गुजरात / महाराष्ट्र)</option><option value="p">पूर्णिमान्त (उत्तर भारत)</option></select></label>
+<label>यजमान गोत्र<input id="ygotra" placeholder="अमुक" size="10"></label>
+<label>यजमान नाम<input id="yname" placeholder="अमुक" size="12"></label>
+<label>देश-वाक्य<input id="ydesh" size="26"></label>
+</div>
+<div class="ctl" id="vwrap" hidden>
+<label>किसका श्राद्ध<select id="vrel"><option value="pita">पिता</option><option value="mata">माता</option><option value="pitamaha">पितामह (दादा)</option><option value="pitamahi">पितामही (दादी)</option><option value="bhrata">भाई</option><option value="patni">पत्नी</option></select></label>
+<label>उनका गोत्र<input id="vgotra" placeholder="अमुक" size="10"></label>
+<label>उनका नाम<input id="vname" placeholder="अमुक" size="12"></label>
+</div>
+<div class="note" id="knote"></div>
 <div class="pcard" id="pcard"></div>
 <table class="pt" id="ptab"></table>
 <button class="cp" id="pcopy">सङ्कल्प कॉपी करें (अमान्त)</button> <button class="cp" id="pcopy2">सङ्कल्प कॉपी करें (पूर्णिमान्त)</button><span id="pmsg" style="font-size:.8em;color:var(--mute);margin-left:8px"></span>
@@ -120,21 +133,21 @@ table.pt td:first-child{color:var(--mute);width:34%}
 <div class="m">इयं मही महापुण्या महापातकनाशिनी ।<br>दर्शनात्स्पर्शनात् देवि ब्रह्महत्यां व्यपोहतु ॥<small>मही देवते एष ते अर्घ्यः ॥१०॥</small></div>
 <div class="m">तपत्यां रविवारे च स्नानं कुर्वन्ति ये नराः ।<br>न तेषां पुनरावृत्तिः कल्पकोटिशतैरपि ॥<small>तापी देवते एष ते अर्घ्यः ॥११॥</small></div>
 <div class="step"><input type="checkbox" id="cq3"><label for="cq3"><b>संकल्प:</b></label></div>
-<div class="m">देवाज्ञा प्रतिपालनार्थं श्री महाविष्णु प्रीत्यर्थं तीर्थे स्नानविधिना मन्त्रस्नानं करिष्ये ॥</div>
+<div class="m"><span class="skshort"></span>देवाज्ञा प्रतिपालनार्थं श्री महाविष्णु प्रीत्यर्थं तीर्थे स्नानविधिना मन्त्रस्नानं करिष्ये ॥<small>देश-काल वाला भाग ऊपर के पञ्चाङ्ग से स्वतः बदलता है।</small></div>
 <div class="step"><input type="checkbox" id="cq4"><label for="cq4">इसके बाद नीचे का मंत्र बोलकर <b>तीन बार</b> माथे पर पानी डालें:</label></div>
 <div class="m">हरिर्भागीरथी विप्रा विप्रा भागीरथी हरिः ।<br>भागीरथी हरिर्विप्रा सारमेकं जगत्त्रये ॥</div>
 <div class="step"><input type="checkbox" id="cq5"><label for="cq5">फिर हाथ में दर्भ रखें और नमस्कार करें:</label></div>
 <div class="m">ऋग्वेदाय नमः ॥ यजुर्वेदाय नमः ॥ सामवेदाय नमः ॥ अथर्ववेदाय नमः ॥</div>
 <div class="m">नारायणं नमस्कृत्य नरं चैव नरोत्तमम् ।<br>देवीं सरस्वतीं व्यासं ततो जयमुदीरयेत् ॥</div>
 <div class="step"><input type="checkbox" id="cq6"><label for="cq6"><b>संकल्प:</b></label></div>
-<div class="m">ब्रह्मयज्ञेन परमेश्वरः प्रीयताम् ॥<br>ब्रह्मयज्ञाङ्गभूतं देवऋषिमनुष्यपितृतर्पणं करिष्ये ॥</div>
+<div class="m"><span class="skshort"></span>ब्रह्मयज्ञेन परमेश्वरः प्रीयताम् ॥<br>ब्रह्मयज्ञाङ्गभूतं देवऋषिमनुष्यपितृतर्पणं करिष्ये ॥</div>
 <div class="step"><input type="checkbox" id="cq7"><label for="cq7">इसके बाद हाथ में दर्भ को खड़ा पकड़कर आगे बताए गए मंत्रों से तर्पण करें।</label></div>
 </section>
 
 <section id="s2">
 <h2><span class="n">२</span>संकल्प</h2>
 <div class="step"><input type="checkbox" id="c1a"><label for="c1a">तीन कुशाओं को बाँधकर ग्रंथि लगाएँ, कुशाओं का अग्रभाग पूर्व में रखते हुए दाहिने हाथ में जल आदि लेकर संकल्प पढ़ें:</label></div>
-<div class="m">ॐ विष्णुः ... श्रुति-स्मृति-पुराणोक्त-फलप्राप्त्यर्थं पितृतर्पणं करिष्ये ॥</div>
+<div class="m" id="skmain"></div><button class="cp" id="skcopy">यह संकल्प कॉपी करें</button><span id="skmsg" style="font-size:.8em;color:var(--mute);margin-left:8px"></span>
 </section>
 
 <section id="s3">
@@ -217,11 +230,19 @@ table.pt td:first-child{color:var(--mute);width:34%}
 <div class="m">देवासुरास्तथा यक्षा नागा गन्धर्वराक्षसाः ।<br>पिशाचा गुह्यकाः सिद्धाः कूष्माण्डास्तरवः खगाः ॥<br>जलेचरा भूनिलया वाय्वाधाराश्च जन्तवः ।<br>प्रीतिमेते प्रयान्त्वाशु मद्दत्तेनाम्बुनाखिलाः ॥<br>नरकेषु समस्तेषु यातनासु च ये स्थिताः ।<br>तेषामाप्यायनायैतद् दीयते सलिलं मया ॥<br>येऽबान्धवा बान्धवा वा येऽन्यजन्मनि बान्धवाः ।<br>ते सर्वे तृप्तिमायान्तु ये चास्मत्तोयकाङ्क्षिणः ॥<br>ॐ आब्रह्मस्तम्बपर्यन्तं देवर्षिपितृमानवाः ।<br>तृप्यन्तु पितरः सर्वे मातृमातामहादयः ॥<br>अतीतकुलकोटीनां सप्तद्वीपनिवासिनाम् ।<br>आब्रह्मभुवनाल्लोकादिदमस्तु तिलोदकम् ॥<br>येऽबान्धवा बान्धवा वा येऽन्यजन्मनि बान्धवाः ।<br>ते सर्वे तृप्तिमायान्तु मया दत्तेन वारिणा ॥</div>
 </section>
 
+<section id="s12b">
+<h2><span class="n">१२अ</span>पितृवंशे मृता ये च… (समापन तर्पण)</h2>
+<div class="tags"><span class="tag">श्री श्राद्ध कौमुदी, पृ. 39–40</span><span class="tag">अपसव्य</span><span class="tag">पितृतीर्थ, तिलोदक</span></div>
+<div class="step"><input type="checkbox" id="c11b"><label for="c11b">इसके बाद नीचे के मंत्र बोले जाएँ तब तक (पितृतीर्थ से) तर्पण करते रहें:</label></div>
+<div class="m">पितृवंशे मृता ये च मातृवंशे च ये मृताः ।<br>गुरुश्वशुरबन्धूनां ये चान्ये बान्धवाः स्मृताः ॥<br>ये मे कुले लुप्तपिण्डाः पुत्रदारविवर्जिताः ।<br>क्रियालोपगता ये च जात्यन्धाः पङ्गवस्तथा ॥<br>विरूपा आमगर्भाश्च ज्ञाताज्ञाताः कुले मम ।<br>तेषां जलं मया दत्तमक्षय्यमुपतिष्ठतु ॥<br>आब्रह्मस्तम्बपर्यन्तं देवर्षिपितृमानवाः ।<br>तृप्यन्तु पितरः सर्वे मातृमातामहादयः ॥<br>अतीतकुलकोटीनां सप्तद्वीपनिवासिनाम् ।<br>आब्रह्मभुवनाल्लोकादिदमस्तु तिलोदकम् ॥<small>पितृवंश व मातृवंश में मृत, गुरु-श्वशुर-बन्धु, जिनका पिण्ड लुप्त हो गया, जो पुत्र-पत्नी रहित रहे, जिनकी क्रिया छूट गई, जन्मान्ध, पंगु, विरूप, गर्भ में ही गए — मेरे कुल के ज्ञात-अज्ञात सभी को मेरा दिया जल अक्षय होकर प्राप्त हो।</small></div>
+<div class="step"><input type="checkbox" id="c11c"><label for="c11c">फिर दर्भ नीचे रख दें। उसके बाद रूमाल (वस्त्र) के चारों छोर इकट्ठे करके पानी में डुबाएँ और आगे बताए अनुसार वस्त्र-निष्पीडन करें।</label></div>
+</section>
+
 <section id="s13">
 <h2><span class="n">१३</span>वस्त्र-निष्पीडन</h2>
 <div class="tags"><span class="tag">अपसव्य</span></div>
 <div class="step"><input type="checkbox" id="c12a"><label for="c12a">वस्त्र को चार आवृत्ति लपेटकर जल में डुबाएँ और बाहर ले आकर निम्न मंत्र पढ़ते हुए अपसव्यभाव से अपने बाएँ भाग में भूमि पर उस वस्त्र को निचोड़ें। पवित्रक को तर्पण किए हुए जल में छोड़ दें।</label></div>
-<div class="note">यदि घर में किसी मृत पुरुष का वार्षिक श्राद्ध आदि कर्म हो तो वस्त्र-निष्पीडन नहीं करना चाहिए।</div>
+<div class="note" id="vnote">यदि घर में किसी मृत पुरुष का वार्षिक श्राद्ध आदि कर्म हो तो वस्त्र-निष्पीडन नहीं करना चाहिए।</div>
 <div class="m">ये चास्माकं कुले जाता अपुत्रा गोत्रिणो मृताः ।<br>ते गृह्णन्तु मया दत्तं वस्त्रनिष्पीडनोदकम् ॥</div>
 </section>
 
@@ -319,7 +340,7 @@ var wd=(new Date(Date.UTC(civil.y,civil.m-1,civil.d))).getUTCDay();
 var st=sunTimes(civil.y,civil.m,civil.d,lat,lon);
 if(ms<st.rise)wd=(wd+6)%7;
 return {sS:sS,mS:mS,jS:jS,tithiIdx:ti,paksha:paksha,tn:tn,
- tithi:TITHI[tn],tithiLoc:TLOC[tn],naks:NAKS[nfn(ms)],yoga:YOGA[yfn(ms)],kar1:karName(k1),kar2:karName(k1+1),
+ tithi:TITHI[ti===29?15:tn],tithiLoc:TLOC[ti===29?15:tn],naks:NAKS[nfn(ms)],yoga:YOGA[yfn(ms)],kar1:karName(k1),kar2:karName(k1+1),
  masa:MASA[mi],adhik:adhik,pmasa:MASA[pmi],saka:saka,vikG:vikG,vik:saka+135,
  sakaName:samv(saka+12),vikName:samv(vikG+9),
  ayana:(sS>=270||sS<90)?'उत्तरायणे':'दक्षिणायने',
@@ -390,7 +411,7 @@ var A='<span class="p">'+vikW+' विक्रमाब्धे '+c.vikName+'�
 var htmlA=sakaW+' श्री शालिवाहन-शके अस्मिन्वर्तमाने <span class="p">'+c.sakaName+'नाम</span> संवत्सरे, '+A+tail(masaA);
 var htmlP=sakaW+' श्री शालिवाहन-शके अस्मिन्वर्तमाने <span class="p">'+c.sakaName+'नाम संवत्सरे</span>,'+tail(masaP);
 var txt=function(h){return h.replace(/<[^>]+>/g,'')};
-SK.a=txt(htmlA);SK.p=txt(htmlP);
+SK.a=txt(htmlA);SK.p=txt(htmlP);SK.c=c;SK.city=city;
 var dstr=('0'+dd).slice(-2)+'-'+('0'+m).slice(-2)+'-'+y;
 var ev=[];
 var tn=c.tn,pkx=c.paksha;
@@ -420,7 +441,44 @@ var rows=[
 ['गणना का क्षण (UK)',fmt(ms)+' · '+city[0]]
 ];
 $('ptab').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
+sankalp();
 }
+// ---- संकल्प: पञ्चाङ्ग व कर्म-प्रकार से स्वतः ----
+var KEYS=['kmode','kmasa','ygotra','yname','ydesh','vrel','vgotra','vname'];
+try{var sv=JSON.parse(localStorage.getItem('tarpan_sk')||'{}');KEYS.forEach(function(k){if(sv[k]!=null)$(k).value=sv[k]})}catch(e){}
+if(!$('ydesh').value)$('ydesh').value='क्रौञ्चद्वीपे यूरोपखण्डे आङ्ग्लदेशे';
+var REL2={pita:['अस्मत्पितुः','शर्मणः'],mata:['अस्मन्मातुः','देव्याः'],pitamaha:['अस्मत्पितामहस्य','शर्मणः'],pitamahi:['अस्मत्पितामह्याः','देव्याः'],bhrata:['अस्मद्भ्रातुः','शर्मणः'],patni:['अस्मत्पत्न्याः','देव्याः']};
+function kmode(){var m=$('kmode').value,c=SK.c;if(m!=='auto')return m;if(!c)return 'nitya';if(c.paksha===1&&c.masa.indexOf('भाद्रपद')>=0)return 'mahalaya';if(c.paksha===1&&c.tn===14)return 'darsh';return 'nitya'}
+function sankalp(){
+ if(!SK.c)return;
+ var o={};KEYS.forEach(function(k){o[k]=$(k).value});try{localStorage.setItem('tarpan_sk',JSON.stringify(o))}catch(e){}
+ var m=kmode(),c=SK.c,city=SK.city[0].replace(/^.*\((.*)\).*$/,'$1');
+ $('vwrap').hidden=m!=='varshik';
+ var yg=($('ygotra').value.trim()||'अमुक'),yn=($('yname').value.trim()||'अमुक');
+ var body=($('kmasa').value==='p'?SK.p:SK.a);
+ var desh=($('ydesh').value.trim()||'क्रौञ्चद्वीपे यूरोपखण्डे आङ्ग्लदेशे')+' '+city+'नगरे';
+ var pre='ॐ विष्णुर्विष्णुर्विष्णुः । श्रीमद्भगवतो महापुरुषस्य विष्णोराज्ञया प्रवर्तमानस्य अद्य श्रीब्रह्मणो द्वितीयपरार्धे श्रीश्वेतवाराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे कलिप्रथमचरणे '+desh+' ';
+ var who=' एवं गुणविशेषणविशिष्टायां शुभपुण्यतिथौ '+yg+'गोत्रः '+yn+'शर्माऽहं ';
+ var r=REL2[$('vrel').value]||REL2.pita,vg=($('vgotra').value.trim()||'अमुक'),vn=($('vname').value.trim()||'अमुक');
+ var why={nitya:'श्रुति-स्मृति-पुराणोक्त-फलप्राप्त्यर्थं ब्रह्मयज्ञाङ्गभूतं देवर्षिमनुष्यपितृतर्पणं करिष्ये ॥',
+  darsh:'अमावास्यानिमित्तं पितॄणामक्षय्यतृप्त्यर्थं दर्शश्राद्धाङ्गभूतं सतिलं देवर्षिमनुष्यपितृतर्पणं करिष्ये ॥',
+  mahalaya:'पितृपक्षे महालयश्राद्धनिमित्तं सर्वेषां पितॄणामक्षय्यतृप्त्यर्थं सतिलं देवर्षिमनुष्यपितृतर्पणं करिष्ये ॥',
+  varshik:vg+'गोत्रस्य '+r[0]+' '+vn+r[1]+' सांवत्सरिकश्राद्धनिमित्तं तस्य अक्षय्यतृप्त्यर्थं सतिलं पितृतर्पणं करिष्ये ॥'}[m];
+ SK.full=pre+body+','+who+why;
+ $('skmain').innerHTML='<span class="b">'+SK.full+'</span><small>संकल्प पञ्चाङ्ग (दिनांक, स्थान, समय) व कर्म-प्रकार बदलते ही स्वतः बदलता है।</small>';
+ var short='ॐ अद्य '+body+','+who;
+ document.querySelectorAll('.skshort').forEach(function(e){e.innerHTML='<span class="b">'+short+'</span><br>'});
+ var til=(m!=='nitya');
+ var N={nitya:'<b>आज: नित्य तर्पण।</b> घर में तिल का प्रयोग न करें — केवल जल (जौ / अक्षत सहित) से तर्पण करें। (आचारादर्श आदि)',
+  darsh:'<b>आज: अमावस्या (दर्श)।</b> तिल सहित तर्पण करें। (आचारादर्श आदि)',
+  mahalaya:'<b>आज: पितृपक्ष (महालय)।</b> तिल सहित तर्पण करें; सभी पितरों का पूर्ण तर्पण। (आचारादर्श आदि)',
+  varshik:'<b>आज: वार्षिक (बरसी) / तिथि श्राद्ध।</b> तिल सहित तर्पण करें। पुरुष के वार्षिक श्राद्ध के दिन <b>वस्त्र-निष्पीडन न करें</b> (सुगम याग विधान)।'}[m];
+ $('knote').innerHTML=N+($('kmode').value==='auto'?' <small>(पञ्चाङ्ग से स्वतः चुना गया)</small>':'');
+ $('vnote').style.outline=(m==='varshik')?'2px solid #b0361a':'';
+ document.querySelectorAll('.out').forEach(function(e){if(!e.dataset.orig)e.dataset.orig=e.textContent;e.textContent=til?e.dataset.orig:e.dataset.orig.replace(/सतिलं जलं/g,'जलं')});
+}
+KEYS.forEach(function(k){$(k).addEventListener('input',sankalp);$(k).addEventListener('change',sankalp)});
+$('skcopy').addEventListener('click',function(){var mm=$('skmsg');try{navigator.clipboard.writeText(SK.full).then(function(){mm.textContent='कॉपी हो गया'},function(){mm.textContent='पाठ चुनकर कॉपी करें'})}catch(e){mm.textContent='पाठ चुनकर कॉपी करें'}});
 ['pdate','pcity','pmode','ptime'].forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render)});
 function cp(t){var m=$('pmsg');try{navigator.clipboard.writeText(t).then(function(){m.textContent='कॉपी हो गया'},function(){m.textContent='कॉपी नहीं हो सका, पाठ चुनकर कॉपी करें'})}catch(e){m.textContent='कॉपी नहीं हो सका, पाठ चुनकर कॉपी करें'}}
 $('pcopy').addEventListener('click',function(){cp(SK.a)});
