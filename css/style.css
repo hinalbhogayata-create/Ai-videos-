@@ -1211,7 +1211,7 @@ body.sheet-open { overflow: hidden; }
 
 
 /* v23 — photo-free puja explorer + request form */
-.ph-bg.ph-plain { background: url(../images/mandala.svg) right center / 520px no-repeat, linear-gradient(135deg, var(--th-d), var(--th)); }
+.ph-bg.ph-plain { background: linear-gradient(135deg, var(--th-d), var(--th)); }
 .pex-tile { height: 170px; background: linear-gradient(150deg, #fff, #fdf0db); color: var(--maroon); border: 1px solid #f0dcbc; }
 .pex-tile::after { display: none; }
 .pex-tile::before { content: ""; position: absolute; right: -40px; bottom: -40px; width: 150px; height: 150px; background: url(../images/mandala.svg) center/contain no-repeat; opacity: .12; transition: transform .8s; }
@@ -1489,3 +1489,6 @@ footer .foot-shloka p.fs-src { font-size: .86rem; }
   .seva-row figure { height: 250px; border-radius: 12px; }
   .seva-row figcaption { font-size: .7rem; padding: 1.2rem .45rem .4rem; }
 }
+
+/* v37: one Om only — banner keeps its single rotating mandala; puja section keeps only the big .pex-om */
+#rituals::before, #rituals::after, #request::after { display: none; }
