@@ -1492,3 +1492,23 @@ footer .foot-shloka p.fs-src { font-size: .86rem; }
 
 /* v37: one Om only — banner keeps its single rotating mandala; puja section keeps only the big .pex-om */
 #rituals::before, #rituals::after, #request::after { display: none; }
+
+/* v38: "Powered by" — full-width gold ribbon (H) with emblem-seal lettering (B) */
+.powered.pw-ribbon { display: flex; flex-direction: column; align-items: center; gap: 0; border: 0; border-radius: 0; padding: 1.5rem 1rem 1.3rem;
+  width: 100vw; justify-self: start; margin: 1.6rem 0 .6rem calc(50% - 50vw); color: #e9d6c0; transform: none;
+  background: linear-gradient(90deg, transparent, rgba(212,164,55,.14) 18%, rgba(212,164,55,.22) 50%, rgba(212,164,55,.14) 82%, transparent);
+  border-top: 1px solid rgba(212,164,55,.5); border-bottom: 1px solid rgba(212,164,55,.5); }
+.powered.pw-ribbon:hover { transform: none; background: linear-gradient(90deg, transparent, rgba(212,164,55,.18) 18%, rgba(212,164,55,.28) 50%, rgba(212,164,55,.18) 82%, transparent); }
+.pr-row { display: flex; align-items: center; gap: 1.1rem; }
+.pr-row i { width: min(170px, 22vw); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); position: relative; }
+.pr-row i:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+.pr-row i::after { content: ""; position: absolute; top: -3px; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+.pr-row i:first-child::after { right: 0; } .pr-row i:last-child::after { left: 0; }
+.pr-seal { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #5a0d1c, var(--maroon-d));
+  box-shadow: 0 0 0 2px var(--gold), 0 0 0 6px rgba(212,164,55,.18), 0 10px 30px rgba(0,0,0,.45); transition: transform .5s; }
+.pw-ribbon:hover .pr-seal { transform: scale(1.05); }
+.pr-seal img { width: 60px; height: auto; }
+.pr-pw { margin-top: .9rem; font-size: .64rem; letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; color: #cdb497; }
+.pr-name { font-family: 'Cinzel', serif; font-size: 1.35rem; letter-spacing: .16em; padding-left: .16em; color: var(--gold-l); margin-top: .15rem; }
+.pr-tl { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: #e9d6c0; margin-top: .1rem; }
+@media (max-width: 560px) { .pr-seal { width: 68px; height: 68px; } .pr-seal img { width: 50px; } .pr-tl { font-size: .95rem; } }
