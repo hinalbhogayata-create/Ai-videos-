@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>श्रीमद् भागवत</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: भक्तिपूर्ण, शांत, गरिमामय — कथा-पंडाल की पोथी जैसा
+   IDEA: लाल कपड़े में बँधी पोथी — हर दिन एक बस्ता/फ़ोल्डर जो खुलता है
+   PICTURE: वट-वृक्ष के नीचे बैठे व्यास जी, हाथ में पोथी, पीछे उगता सूर्य-प्रभामंडल
+   COLOUR and TYPE: केसरिया धरातल, गहरा मैरून, सुनहरा उभार; Tiro Devanagari शीर्षक + Noto Serif Devanagari
+   LAYOUT: ऊपर व्यास जी व शीर्षक, नीचे 7 दिन के फ़ोल्डर; दिन खोलने पर प्रसंग-फ़ोल्डर; प्रसंग खोलने पर श्लोक व उदाहरण */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbefd9,#1d0d0a);--paper:light-dark(#fffaf0,#2a1510);--ink:light-dark(#3a1208,#f6e6cc);
+--muted:light-dark(#7a4a32,#cfae8c);--maroon:light-dark(#7d1a12,#e0866a);--saffron:#e8790f;--gold:light-dark(#b8860b,#e9bf55);
+--line:light-dark(#ecd3a8,#4a2a1e);--band:light-dark(#7d1a12,#3a110b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Serif Devanagari",serif;overflow-x:clip}
+h1,h2,h3{font-family:"Tiro Devanagari Sanskrit","Noto Serif Devanagari",serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 50% 110%,#f7a93a 0%,#d9580f 38%,#7d1a12 75%,#4a0c07 100%);color:#fff3dc;text-align:center;padding-bottom:0;overflow:hidden}
+.hero .om{font-size:22px;letter-spacing:.1em;color:#ffd27a}
+.hero h1{font-size:clamp(40px,8vw,76px);color:#fff1cf;text-shadow:0 3px 0 #4a0c07,0 0 30px rgba(255,200,90,.45);margin:4px 0 6px}
+.hero p{margin:0 auto;max-width:620px;color:#ffe2b4}
+.vyas{display:block;width:min(440px,92%);height:auto;margin:18px auto 0}
+.halo{transform-origin:220px 170px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* notice */
+.note{max-width:1240px;margin:22px auto 0;padding:12px 16px;border:1px dashed var(--gold);border-radius:10px;background:var(--paper);color:var(--muted);font-size:15px}
+/* breadcrumbs */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:18px;font-size:15px}
+.crumbs button{background:none;border:0;padding:8px 4px;color:var(--maroon);text-decoration:underline;min-height:44px}
+.crumbs span{color:var(--muted)}
+.sec-title{font-size:clamp(30px,4.4vw,46px);color:var(--maroon);margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 24px}
+/* folders */
+.grid{display:grid;gap:26px 20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.folder{display:block;width:100%;position:relative;border:0;background:none;padding:22px 0 0;text-align:left;perspective:900px;opacity:0;transform:translateY(18px);animation:rise .5s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.folder .tab{display:block;position:absolute;top:0;left:14px;height:30px;padding:3px 16px;border-radius:10px 10px 0 0;background:var(--fc,#7d1a12);color:#fff3dc;font-size:14px}
+.folder .back{position:absolute;inset:22px 0 0;border-radius:4px 14px 14px 14px;background:var(--fc,#7d1a12);filter:brightness(.8)}
+.folder .sheet{position:absolute;left:10px;right:10px;top:30px;height:60%;background:#fffaf0;border-radius:6px;transition:transform .45s ease;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.folder .sheet:nth-of-type(2){transform:rotate(-3deg)}
+.folder .front{display:block;z-index:2;position:relative;min-height:150px;margin-top:22px;padding:18px 18px 16px;border-radius:4px 14px 14px 14px;background:linear-gradient(160deg,var(--fc,#7d1a12),color-mix(in srgb,var(--fc,#7d1a12) 70%,#000));color:#fff3dc;transform-origin:bottom;transition:transform .45s ease,box-shadow .3s;box-shadow:0 10px 22px rgba(60,10,0,.28);border-top:2px solid rgba(255,220,150,.55)}
+.folder:hover .front,.folder:focus-visible .front{transform:rotateX(-22deg)}
+.folder:hover .sheet,.folder:focus-visible .sheet{transform:translateY(-26px)}
+.folder:hover .sheet:nth-of-type(2){transform:translateY(-18px) rotate(-4deg)}
+.front h3{font-size:26px;color:#fff1cf}
+.front h3{display:block}.front small{display:block;color:#ffd9a0;font-size:14px;margin-top:6px}
+.front .count{position:absolute;right:16px;bottom:12px;font-size:13px;color:#ffe2b4}
+.pr .front{min-height:120px}.pr .front h3{font-size:22px}
+/* detail */
+.detail{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,36px);box-shadow:0 12px 30px rgba(80,20,0,.08);animation:open .45s ease}
+@keyframes open{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:none}}
+.ref{display:inline-block;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 12px;margin:8px 0 18px}
+.detail h4{font-family:"Tiro Devanagari Sanskrit",serif;font-weight:400;font-size:22px;color:var(--maroon);margin:26px 0 10px}
+.detail p{max-width:68ch;margin:0 0 12px}
+.shlok{position:relative;margin:0 0 16px;padding:22px 22px 16px 26px;border-radius:12px;background:light-dark(#fff1d6,#3a1d12);border-left:5px solid var(--saffron);font-family:"Tiro Devanagari Sanskrit",serif;font-size:20px;line-height:1.85;color:var(--maroon);white-space:pre-line}
+.shlok cite{display:block;font:14px "Noto Serif Devanagari",serif;color:var(--muted);margin-top:8px;font-style:normal}
+.shlok .bhav{display:block;font:16px/1.65 "Noto Serif Devanagari",serif;color:var(--ink);margin-top:8px;white-space:normal}
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:4px 10px;font-size:13px;min-height:32px}
+ul.ex{padding-left:1.2em;margin:0;max-width:68ch}ul.ex li{margin-bottom:8px}
+.nav2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px}
+.nav2 button{border:1px solid var(--maroon);background:none;color:var(--maroon);border-radius:24px;padding:8px 18px;min-height:44px}
+.search{display:flex;gap:10px;margin:0 0 26px}
+.search input{flex:1;font:16px inherit;padding:12px 16px;border-radius:24px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:44px}
+footer{background:var(--band);color:#ffe2b4;text-align:center;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.folder{opacity:1;transform:none}}
+@media(max-width:600px){.front h3{font-size:22px}.shlok{font-size:18px;padding-right:14px}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="om">॥ श्री गणेशाय नमः ॥</div>
+  <h1>श्रीमद् भागवत</h1>
+  <p>सप्ताह कथा — सात दिन, प्रसंगवार श्लोक और उदाहरण</p>
+  <svg class="vyas" viewBox="0 0 440 330" role="img" aria-label="वट वृक्ष के नीचे पोथी लिए बैठे वेदव्यास जी">
+    <defs>
+      <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff1b0"/><stop offset=".6" stop-color="#ffc24a" stop-opacity=".7"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a1c"/><stop offset="1" stop-color="#c2500c"/></linearGradient>
+      <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6a4a"/><stop offset="1" stop-color="#6e4630"/></linearGradient>
+    </defs>
+    <circle cx="220" cy="170" r="160" fill="url(#sun)"/>
+    <g class="halo" stroke="#ffd98a" stroke-opacity=".55" stroke-width="2">
+      <g id="ray"><line x1="220" y1="40" x2="220" y2="72"/></g>
+      <use href="#ray" transform="rotate(20 220 170)"/><use href="#ray" transform="rotate(40 220 170)"/><use href="#ray" transform="rotate(60 220 170)"/><use href="#ray" transform="rotate(80 220 170)"/><use href="#ray" transform="rotate(100 220 170)"/><use href="#ray" transform="rotate(120 220 170)"/><use href="#ray" transform="rotate(140 220 170)"/><use href="#ray" transform="rotate(160 220 170)"/><use href="#ray" transform="rotate(180 220 170)"/><use href="#ray" transform="rotate(200 220 170)"/><use href="#ray" transform="rotate(220 220 170)"/><use href="#ray" transform="rotate(240 220 170)"/><use href="#ray" transform="rotate(260 220 170)"/><use href="#ray" transform="rotate(280 220 170)"/><use href="#ray" transform="rotate(300 220 170)"/><use href="#ray" transform="rotate(320 220 170)"/><use href="#ray" transform="rotate(340 220 170)"/>
+    </g>
+    <!-- banyan -->
+    <path d="M0 120 Q60 40 150 60 Q200 10 260 40 Q330 10 380 60 Q440 70 440 130 L440 0 L0 0Z" fill="#3b1a08" opacity=".55"/>
+    <path d="M40 0 L52 330 M396 0 L384 330" stroke="#3b1a08" stroke-width="18" opacity=".55"/>
+    <!-- halo ring -->
+    <circle cx="220" cy="118" r="54" fill="none" stroke="#ffe08a" stroke-width="3"/>
+    <!-- seat -->
+    <ellipse cx="220" cy="318" rx="170" ry="16" fill="#4a0c07" opacity=".5"/>
+    <path d="M70 318 Q220 280 370 318 Q220 300 70 318Z" fill="#ffd27a"/>
+    <!-- body -->
+    <path d="M140 312 Q130 250 170 210 Q220 186 270 210 Q310 250 300 312Z" fill="url(#robe)"/>
+    <path d="M200 205 Q220 260 210 312 L180 312 Q190 250 175 214Z" fill="#fff0d0" opacity=".25"/>
+    <!-- head + beard -->
+    <circle cx="220" cy="118" r="34" fill="url(#skin)"/>
+    <path d="M186 118 Q190 200 220 214 Q250 200 254 118 Q248 150 220 152 Q192 150 186 118Z" fill="#f4f1ea"/>
+    <path d="M190 104 Q220 60 250 104 Q244 80 220 78 Q196 80 190 104Z" fill="#2a1408"/>
+    <path d="M206 70 Q220 44 234 70 Q220 64 206 70Z" fill="#2a1408"/>
+    <path d="M208 130 Q220 136 232 130" stroke="#3a1a0a" stroke-width="2" fill="none"/>
+    <path d="M204 112 h8 M228 112 h8" stroke="#2a1408" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M214 92 h12" stroke="#c51e14" stroke-width="3"/><path d="M220 86 v10" stroke="#fff" stroke-width="2"/>
+    <!-- pothi -->
+    <rect x="166" y="238" width="108" height="34" rx="4" fill="#9b1d14"/>
+    <rect x="170" y="230" width="100" height="14" rx="3" fill="#f6e3b4"/>
+    <path d="M176 237 h88" stroke="#b07c3a" stroke-width="1.5"/>
+    <path d="M150 260 Q170 236 190 246 M290 260 Q270 236 250 246" stroke="url(#skin)" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <text x="220" y="262" text-anchor="middle" fill="#ffd27a" font-size="13" font-family="Tiro Devanagari Sanskrit, serif">श्रीमद्भागवत</text>
+  </svg>
+</header>
+
+<main class="band">
+  <div class="wrap" id="app" aria-live="polite"></div>
+  <div class="note">यह पृष्ठ का ढाँचा है। सात दिनों का प्रसंग-क्रम पारंपरिक सप्ताह कथा के अनुसार नमूने के रूप में रखा गया है। आपकी पुस्तक के श्लोक, उदाहरण और क्रम मिलने पर हर प्रसंग में वही भरे जाएँगे।</div>
+</main>
+
+<footer class="band">॥ नामसङ्कीर्तनं यस्य सर्वपापप्रणाशनम्। प्रणामो दुःखशमनस्तं नमामि हरिं परम्॥ ॥</footer>
+
+<script>
+{
+const C=["#7d1a12","#a8320c","#8a5a07","#2f5d3a","#1f4e79","#5b2a86","#8b1c4f"];
+const S=(t,c,b)=>({t,c,b});
+const P=(id,t,ref,sar,sh,ex)=>({id,t,ref,sar,sh:sh||[],ex:ex||[]});
+const DAYS=[
+ {n:"प्रथम दिवस",d:"माहात्म्य एवं प्रथम स्कन्ध",ps:[
+  P("mangal","मंगलाचरण","माहात्म्य १.१","कथा का आरम्भ भगवान श्रीकृष्ण की वंदना से होता है, जो सत्, चित् और आनन्द स्वरूप हैं और तीनों तापों का नाश करते हैं।",
+   [S("सच्चिदानन्दरूपाय विश्वोत्पत्त्यादिहेतवे।\nतापत्रयविनाशाय श्रीकृष्णाय वयं नुमः॥","माहात्म्य १.१","जो सच्चिदानन्द स्वरूप हैं, जगत की उत्पत्ति आदि के कारण हैं और तीनों तापों का नाश करने वाले हैं, उन श्रीकृष्ण को हम नमन करते हैं।")],
+   ["कथा से पहले गुरु, गणेश और भगवान का स्मरण — हर शुभ कार्य का क्रम।"]),
+  P("gokarna","गोकर्ण–धुंधकारी कथा","माहात्म्य अध्याय ४–५","आत्मदेव ब्राह्मण के पुत्र धुंधकारी का पापमय जीवन, प्रेत योनि, और भाई गोकर्ण द्वारा सुनाई गई भागवत सप्ताह से उसकी मुक्ति।",[],
+   ["सात गाँठों वाले बाँस में बैठकर धुंधकारी ने कथा सुनी — हर दिन एक गाँठ फूटी।","श्रवण मन लगाकर हो तो फल मिलता है; केवल उपस्थित रहना पर्याप्त नहीं।"]),
+  P("vyas-narad","व्यास–नारद संवाद","स्कन्ध १, अध्याय ४–६","वेदों का विभाग और महाभारत रचकर भी व्यास जी असंतुष्ट थे। नारद जी ने बताया कि भगवान की लीला का गान ही हृदय को शांति देगा — यहीं से भागवत की रचना हुई।",
+   [S("निगमकल्पतरोर्गलितं फलं\nशुकमुखादमृतद्रवसंयुतम्।\nपिबत भागवतं रसमालयं\nमुहुरहो रसिका भुवि भावुकाः॥","स्कन्ध १.१.३","वेद रूपी कल्पवृक्ष का यह पका फल शुकदेव जी के मुख से अमृत रस से भरकर गिरा है; हे रसिक भक्तो, इसे बार-बार पियो।")],
+   ["नारद जी का पूर्वजन्म — दासी-पुत्र होकर संतों की सेवा से भक्ति पाई।"]),
+  P("kunti","कुन्ती स्तुति","स्कन्ध १, अध्याय ८","द्वारका लौटते श्रीकृष्ण से कुन्ती माता ने विपत्ति माँगी, क्योंकि विपत्ति में ही भगवान का दर्शन होता है।",
+   [S("विपदः सन्तु ताः शश्वत्तत्र तत्र जगद्गुरो।\nभवतो दर्शनं यत्स्यादपुनर्भवदर्शनम्॥","स्कन्ध १.८.२५","हे जगद्गुरु, हमें बार-बार विपत्तियाँ मिलें, क्योंकि उनमें आपका दर्शन होता है, जिससे फिर जन्म नहीं होता।")],
+   ["सुख में भगवान भूल जाते हैं, दुःख में याद आते हैं — कुन्ती ने इसीलिए दुःख माँगा।"]),
+  P("parikshit","परीक्षित शाप एवं शुकदेव आगमन","स्कन्ध १, अध्याय १६–१९","शमीक ऋषि के गले में मृत सर्प डालने पर शृंगी ऋषि ने सात दिन में तक्षक से मृत्यु का शाप दिया। गंगा तट पर बैठे परीक्षित के पास शुकदेव जी पधारे।",[],
+   ["सात दिन ही क्यों? — हर मनुष्य के पास भी सप्ताह के सात ही दिन हैं; उन्हीं में से कोई दिन अंतिम होगा।"])]},
+ {n:"द्वितीय दिवस",d:"द्वितीय एवं तृतीय स्कन्ध",ps:[
+  P("srishti","सृष्टि वर्णन","स्कन्ध २–३","शुकदेव जी ने परीक्षित को भगवान के विराट रूप और ब्रह्मा जी द्वारा सृष्टि का क्रम बताया।",
+   [S("एते चांशकलाः पुंसः कृष्णस्तु भगवान् स्वयम्।","स्कन्ध १.३.२८","ये सब अवतार भगवान के अंश और कला हैं, पर श्रीकृष्ण तो स्वयं भगवान हैं।")],[]),
+  P("vidur","विदुर–उद्धव एवं विदुर–मैत्रेय संवाद","स्कन्ध ३, अध्याय १–७","तीर्थयात्रा में विदुर जी को उद्धव जी से श्रीकृष्ण के धामगमन का समाचार मिला, फिर मैत्रेय ऋषि से तत्त्वज्ञान।",[],["विदुर जी के घर भगवान ने केले के छिलके भी प्रेम से खाए — भाव का भूखा है भगवान।"]),
+  P("varah","वराह अवतार","स्कन्ध ३, अध्याय १३–१९","हिरण्याक्ष द्वारा पृथ्वी को रसातल ले जाने पर भगवान वराह रूप में प्रकट हुए और पृथ्वी का उद्धार किया।",[],[]),
+  P("kapil","कपिल–देवहूति संवाद","स्कन्ध ३, अध्याय २५–३३","भगवान कपिल ने माता देवहूति को सांख्य और भक्तियोग का उपदेश दिया।",[],["आसक्ति ही बंधन है; वही आसक्ति संतों में हो जाए तो मोक्ष का द्वार बन जाती है।"])]},
+ {n:"तृतीय दिवस",d:"चतुर्थ एवं पंचम स्कन्ध",ps:[
+  P("sati","सती चरित्र — दक्ष यज्ञ","स्कन्ध ४, अध्याय २–७","पिता दक्ष के यज्ञ में शिवजी का अपमान देखकर सती ने योगाग्नि में देह त्याग दी।",[],["अभिमान से बड़ा यज्ञ भी विध्वंस बन जाता है।"]),
+  P("dhruv","ध्रुव चरित्र","स्कन्ध ४, अध्याय ८–१२","विमाता सुरुचि के कटु वचन से आहत पाँच वर्ष के ध्रुव ने नारद जी के उपदेश से मधुवन में तप किया और भगवान का दर्शन पाया।",
+   [S("ॐ नमो भगवते वासुदेवाय","द्वादशाक्षर मंत्र — नारद जी द्वारा ध्रुव को दिया गया","")],["माता सुनीति की सीख — दुःख का उत्तर भगवान की शरण है, द्वेष नहीं।"]),
+  P("prithu","पृथु चरित्र","स्कन्ध ४, अध्याय १५–२३","राजा पृथु ने पृथ्वी का दोहन कर प्रजा के लिए अन्न उपजाया; पृथ्वी उन्हीं के नाम पर 'पृथ्वी' कहलाई।",[],[]),
+  P("jadbharat","जड़ भरत","स्कन्ध ५, अध्याय ७–१३","हिरण के बच्चे में आसक्ति से भरत जी को मृग जन्म मिला; अगले जन्म में वे जड़वत रहकर ज्ञान में स्थित रहे।",[],["अंत समय में जिसका चिंतन, वही अगली गति।"])]},
+ {n:"चतुर्थ दिवस",d:"षष्ठ, सप्तम, अष्टम एवं नवम स्कन्ध",ps:[
+  P("ajamil","अजामिल उपाख्यान","स्कन्ध ६, अध्याय १–३","पापी अजामिल ने मृत्यु के समय पुत्र 'नारायण' को पुकारा। नाम सुनते ही विष्णु पार्षद आए और यमदूतों से उसे छुड़ा लिया।",
+   [S("साङ्केत्यं पारिहास्यं वा स्तोभं हेलनमेव वा।\nवैकुण्ठनामग्रहणमशेषाघहरं विदुः॥","स्कन्ध ६.२.१४","संकेत में, हँसी में, गीत की पूर्ति में या अवहेलना से भी लिया गया भगवान का नाम सभी पापों को हर लेता है।")],
+   ["अजामिल ने पुत्र को पुकारा, पर नाम भगवान का था — नाम की शक्ति स्वतंत्र है।","यमराज ने अपने दूतों से कहा — जहाँ हरिनाम हो, वहाँ मत जाना।"]),
+  P("prahlad","प्रह्लाद चरित्र एवं नृसिंह अवतार","स्कन्ध ७, अध्याय ४–१०","हिरण्यकशिपु के अत्याचार सहकर भी प्रह्लाद अडिग रहे; खंभे से नृसिंह भगवान प्रकट हुए।",
+   [S("श्रवणं कीर्तनं विष्णोः स्मरणं पादसेवनम्।\nअर्चनं वन्दनं दास्यं सख्यमात्मनिवेदनम्॥","स्कन्ध ७.५.२३","नवधा भक्ति — श्रवण, कीर्तन, स्मरण, पादसेवन, अर्चन, वंदन, दास्य, सख्य और आत्मनिवेदन।")],
+   ["होलिका दहन — अग्नि भी भक्त को नहीं जला सकी।"]),
+  P("gajendra","गजेन्द्र मोक्ष","स्कन्ध ८, अध्याय २–४","ग्राह से ग्रस्त गजेन्द्र ने जब सबका सहारा छोड़कर भगवान को पुकारा, तब भगवान गरुड़ छोड़कर दौड़े आए।",
+   [S("ॐ नमो भगवते तस्मै यत एतच्चिदात्मकम्।\nपुरुषायादिबीजाय परेशायाभिधीमहि॥","स्कन्ध ८.३.२","")],["जब तक अपने बल का भरोसा, तब तक संघर्ष; पूर्ण शरणागति पर तुरंत रक्षा।"]),
+  P("manthan","समुद्र मंथन एवं वामन अवतार","स्कन्ध ८, अध्याय ६–२३","देव-दानवों ने समुद्र मंथन किया; बाद में भगवान वामन ने बलि से तीन पग भूमि माँगी।",[],["बलि का दान — सर्वस्व अर्पण करने वाले के द्वार पर भगवान स्वयं पहरा देते हैं।"]),
+  P("ram","श्रीराम कथा","स्कन्ध ९, अध्याय १०–११","नवम स्कन्ध में सूर्यवंश के अंतर्गत संक्षेप में श्रीराम का चरित्र।",[],[]),
+  P("janma","श्रीकृष्ण जन्मोत्सव","स्कन्ध १०, अध्याय ३","कारागार में देवकी-वसुदेव के यहाँ भगवान का प्राकट्य और गोकुल में नंद बाबा के घर उत्सव।",[],["नंद घर आनंद भयो — जय कन्हैया लाल की।"])]},
+ {n:"पंचम दिवस",d:"दशम स्कन्ध (पूर्वार्ध)",ps:[
+  P("putna","पूतना उद्धार","स्कन्ध १०, अध्याय ६","विष लगाकर स्तनपान कराने आई पूतना को भी भगवान ने माता की गति दी।",[],["शत्रु भाव से आई को भी माता की गति — भगवान की करुणा।"]),
+  P("makhan","माखन चोरी एवं दामोदर लीला","स्कन्ध १०, अध्याय ८–१०","यशोदा मैया ने ऊखल से बाँधा — रस्सी हर बार दो अंगुल छोटी पड़ी।",[],["दो अंगुल — एक भक्त का परिश्रम, एक भगवान की कृपा।"]),
+  P("kaliya","कालिय नाग दमन","स्कन्ध १०, अध्याय १६","यमुना को विषमुक्त करने के लिए कालिय के फणों पर नृत्य।",[],[]),
+  P("govardhan","गोवर्धन लीला","स्कन्ध १०, अध्याय २४–२७","इन्द्र पूजा के स्थान पर गोवर्धन पूजा; सात दिन तक कनिष्ठिका पर पर्वत धारण।",[],["छप्पन भोग की परंपरा।"])]},
+ {n:"षष्ठ दिवस",d:"दशम स्कन्ध (उत्तरार्ध)",ps:[
+  P("raas","रास पंचाध्यायी","स्कन्ध १०, अध्याय २९–३३","शरद पूर्णिमा की रात्रि में गोपियों के साथ महारास; अंतर्धान होने पर गोपी गीत।",
+   [S("जयति तेऽधिकं जन्मना व्रजः\nश्रयत इन्दिरा शश्वदत्र हि।","स्कन्ध १०.३१.१ — गोपी गीत","")],[]),
+  P("kans","कंस वध","स्कन्ध १०, अध्याय ३९–४४","अक्रूर जी के साथ मथुरा गमन, धनुष यज्ञ और कंस का उद्धार।",[],[]),
+  P("uddhav","उद्धव–गोपी संवाद","स्कन्ध १०, अध्याय ४६–४७","ज्ञानी उद्धव जी गोपियों को ज्ञान देने गए और स्वयं प्रेम-भक्ति सीखकर लौटे।",[],["ज्ञान पर प्रेम की विजय।"]),
+  P("rukmini","रुक्मिणी विवाह","स्कन्ध १०, अध्याय ५२–५४","रुक्मिणी जी का पत्र और भगवान द्वारा उनका हरण व विवाह।",[],[])]},
+ {n:"सप्तम दिवस",d:"दशम (शेष), एकादश एवं द्वादश स्कन्ध",ps:[
+  P("sudama","सुदामा चरित्र","स्कन्ध १०, अध्याय ८०–८१","दरिद्र मित्र सुदामा मुट्ठी भर चावल लेकर द्वारका पहुँचे; भगवान ने बिना माँगे सब दे दिया।",[],["भगवान ने अपने आँसुओं से मित्र के चरण धोए।"]),
+  P("dattatreya","दत्तात्रेय के चौबीस गुरु","स्कन्ध ११, अध्याय ७–९","अवधूत दत्तात्रेय ने पृथ्वी, वायु, आकाश, जल आदि चौबीस गुरुओं से शिक्षा ली।",[],["जहाँ से भी अच्छी सीख मिले, वही गुरु।"]),
+  P("kaliyug","कलियुग वर्णन","स्कन्ध १२, अध्याय ३","कलियुग दोषों का भंडार है, पर उसका एक महान गुण है।",
+   [S("कलेर्दोषनिधे राजन्नस्ति ह्येको महान् गुणः।\nकीर्तनादेव कृष्णस्य मुक्तसङ्गः परं व्रजेत्॥","स्कन्ध १२.३.५१","हे राजन, दोषों के भंडार कलियुग में एक महान गुण है — केवल श्रीकृष्ण के कीर्तन से मनुष्य मुक्त होकर परम पद पाता है।")],[]),
+  P("moksh","परीक्षित मोक्ष एवं समापन","स्कन्ध १२, अध्याय ५–६, १३","कथा सुनकर परीक्षित निर्भय हुए; तक्षक के आने से पहले ही उनका मन भगवान में लीन था।",
+   [S("नामसङ्कीर्तनं यस्य सर्वपापप्रणाशनम्।\nप्रणामो दुःखशमनस्तं नमामि हरिं परम्॥","स्कन्ध १२.१३.२३","जिनका नाम-संकीर्तन सब पापों का नाश करता है और जिन्हें प्रणाम करना दुःख को शांत करता है, उन परम हरि को मैं नमन करता हूँ।")],[])]}
+];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let q='';
+const folder=(cls,col,tab,title,small,count,i,attr)=>`<button class="folder ${cls}" style="--fc:${col};animation-delay:${i*70}ms" ${attr}>
+ <span class="tab">${tab}</span><span class="back"></span><span class="sheet"></span><span class="sheet"></span>
+ <span class="front"><h3>${title}</h3><small>${small}</small><span class="count">${count}</span></span></button>`;
+function home(){
+ const hits=q?DAYS.flatMap((d,i)=>d.ps.filter(p=>(p.t+p.sar).includes(q)).map(p=>({p,i}))):[];
+ app.innerHTML=`<h2 class="sec-title">सप्ताह कथा — सात दिन</h2><p class="sub">किसी भी दिन का फ़ोल्डर खोलें, उसके अंदर प्रसंगों के फ़ोल्डर मिलेंगे।</p>
+ <form class="search" role="search"><input id="q" type="search" placeholder="प्रसंग खोजें — जैसे अजामिल, ध्रुव, सुदामा" value="${esc(q)}" aria-label="प्रसंग खोजें"></form>
+ ${q?`<div class="grid">${hits.map((h,k)=>folder('pr',C[h.i],DAYS[h.i].n,esc(h.p.t),esc(h.p.ref),'',k,`data-go="day-${h.i+1}-${h.p.id}"`)).join('')||'<p>कोई प्रसंग नहीं मिला।</p>'}</div>`:
+ `<div class="grid">${DAYS.map((d,i)=>folder('',C[i],'दिन '+(i+1),d.n,d.d,d.ps.length+' प्रसंग',i,`data-go="day-${i+1}"`)).join('')}</div>`}`;
+ const inp=app.querySelector('#q');
+ inp.addEventListener('input',e=>{q=e.target.value.trim();home();const n=app.querySelector('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)});
+ app.querySelector('form').addEventListener('submit',e=>e.preventDefault());
+}
+const crumbs=(i,p)=>`<nav class="crumbs" aria-label="स्थान"><button data-go="">सप्ताह</button><span>›</span>${p?`<button data-go="day-${i+1}">${DAYS[i].n}</button><span>›</span><span>${esc(p.t)}</span>`:`<span>${DAYS[i].n}</span>`}</nav>`;
+function day(i){
+ const d=DAYS[i];
+ app.innerHTML=crumbs(i)+`<h2 class="sec-title">${d.n}</h2><p class="sub">${d.d}</p>
+ <div class="grid">${d.ps.map((p,k)=>folder('pr',C[i],'प्रसंग '+(k+1),esc(p.t),esc(p.ref),p.sh.length?p.sh.length+' श्लोक':'',k,`data-go="day-${i+1}-${p.id}"`)).join('')}</div>
+ <div class="nav2">${i>0?`<button data-go="day-${i}">← ${DAYS[i-1].n}</button>`:'<span></span>'}${i<6?`<button data-go="day-${i+2}">${DAYS[i+1].n} →</button>`:''}</div>`;
+}
+function prasang(i,p){
+ const ps=DAYS[i].ps,k=ps.indexOf(p);
+ app.innerHTML=crumbs(i,p)+`<article class="detail" style="--saffron:${C[i]}"><h2 class="sec-title">${esc(p.t)}</h2><span class="ref">${esc(p.ref)}</span>
+ <h4>कथा सार</h4><p>${esc(p.sar)}</p>
+ ${p.sh.length?`<h4>श्लोक</h4>${p.sh.map(s=>`<blockquote class="shlok"><button class="copy" data-copy="${esc(s.t)}">कॉपी</button>${esc(s.t)}<cite>— ${esc(s.c)}</cite>${s.b?`<span class="bhav">भावार्थ: ${esc(s.b)}</span>`:''}</blockquote>`).join('')}`:''}
+ ${p.ex.length?`<h4>उदाहरण एवं शिक्षा</h4><ul class="ex">${p.ex.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}
+ <div class="nav2">${k>0?`<button data-go="day-${i+1}-${ps[k-1].id}">← ${esc(ps[k-1].t)}</button>`:`<button data-go="day-${i+1}">← ${DAYS[i].n}</button>`}${k<ps.length-1?`<button data-go="day-${i+1}-${ps[k+1].id}">${esc(ps[k+1].t)} →</button>`:(i<6?`<button data-go="day-${i+2}">${DAYS[i+1].n} →</button>`:'')}</div></article>`;
+}
+function route(){
+ const m=location.hash.slice(1).match(/^day-(\d)(?:-([a-z-]+))?$/);
+ const i=m?+m[1]-1:-1;
+ if(i<0||i>6){home();return}
+ const p=m[2]&&DAYS[i].ps.find(x=>x.id===m[2]);
+ p?prasang(i,p):day(i);
+}
+app.addEventListener('click',async e=>{
+ const c=e.target.closest('[data-copy]');
+ if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='कॉपी हुआ'}catch(_){c.textContent='कॉपी नहीं हुआ'}return}
+ const g=e.target.closest('[data-go]');
+ if(g){const h=g.dataset.go;location.hash=h;app.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
