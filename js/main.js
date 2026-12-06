@@ -387,3 +387,14 @@ if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').mat
   const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); run(); } }, { rootMargin: '600px' });
   io.observe(box);
 })();
+
+// ---------- Small spinning rangoli flowers in the light sections ----------
+(() => {
+  const sel = '#services, #destination, #how, #request, #sanskaras, #acharyas, #community, .theme-contact #reviews, #faq, .panchang-sec';
+  document.querySelectorAll(sel).forEach((s, i) => {
+    ['rg-a', 'rg-b', i % 2 ? '' : 'rg-c'].filter(Boolean).forEach(c => {
+      const im = document.createElement('img'); im.src = 'images/rangoli-soft.svg'; im.alt = ''; im.className = 'rg ' + c;
+      im.setAttribute('aria-hidden', 'true'); im.loading = 'lazy'; s.prepend(im);
+    });
+  });
+})();
