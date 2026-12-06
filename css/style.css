@@ -1648,10 +1648,11 @@ footer.footer { background: linear-gradient(180deg, var(--maroon-d) 0%, #3a0a1a 
 
 /* ===== v42: footer — full-width Dwarkadhish sunset silhouette, warm colours, ivory Powered-by ribbon ===== */
 footer.footer { background: linear-gradient(180deg, var(--maroon-d) 0%, #3d0c18 45%, #2c0f12 70%, #1f0b0a 100%); }
-.foot-temple { width: 100%; height: auto; aspect-ratio: 1440 / 464; min-height: 250px; margin-top: 1.5rem; opacity: 1;
-  background: url(../images/dwarka-wide.jpg) 52% 100% / cover no-repeat;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 82%, transparent 100%); }
+.foot-temple { width: 100%; height: auto; aspect-ratio: 2880 / 464; min-height: 150px; max-height: 250px; margin: 1.6rem 0 .4rem; opacity: 1;
+  background: url(../images/dwarka-pano.jpg) 50% 100% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 22%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 22%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
 .footer .copy { color: #cdb497; }
 .powered.pw-ribbon, .powered.pw-ribbon:hover { background: linear-gradient(180deg, #fbf1dc, #fff8e8 50%, #f6e6c4); border-top: 3px double #d4a437; border-bottom: 3px double #d4a437; }
 .powered.pw-ribbon::after { background: linear-gradient(100deg, transparent, rgba(212,164,55,.25), transparent); }
@@ -1661,3 +1662,7 @@ footer.footer { background: linear-gradient(180deg, var(--maroon-d) 0%, #3d0c18 
 .pr-name { background: linear-gradient(90deg, #7a1f1f 0%, #b0361a 45%, #d4a437 55%, #7a1f1f 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pr-row i { background: linear-gradient(90deg, transparent, #b8862a); }
 .pr-row i:last-child { background: linear-gradient(90deg, #b8862a, transparent); }
+/* v42b: acharyas hero — photo shows in natural colour on the right */
+.page-hero.ph-photo::before { background: linear-gradient(100deg, color-mix(in srgb, var(--th-d) 96%, transparent) 0%, color-mix(in srgb, var(--th-d) 82%, transparent) 38%, color-mix(in srgb, var(--th-d) 20%, transparent) 62%, transparent 80%); }
+.page-hero.ph-photo .ph-mandala { opacity: .05; }
+@media (max-width: 760px) { .page-hero.ph-photo::before { background: linear-gradient(180deg, rgba(40,6,14,.55), rgba(40,6,14,.8)); } }
