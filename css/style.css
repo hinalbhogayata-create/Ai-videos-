@@ -1514,23 +1514,6 @@ footer .foot-shloka p.fs-src { font-size: .86rem; }
 @media (max-width: 560px) { .pr-seal { width: 68px; height: 68px; } .pr-seal img { width: 50px; } .pr-tl { font-size: .95rem; } }
 
 /* ===== v39: speed-friendly extras — mobile action bar, wedding tabs, panchang section, soft colour designs ===== */
-/* Mobile action bar (Call · WhatsApp · Book) */
-.abar { display: none; }
-@media (max-width: 760px) {
-  .abar { display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; grid-template-columns: 1fr 1fr 1.35fr; gap: .45rem;
-    padding: .5rem .6rem calc(.5rem + env(safe-area-inset-bottom)); background: rgba(63,8,18,.97); border-top: 1px solid rgba(212,164,55,.55);
-    box-shadow: 0 -10px 28px rgba(0,0,0,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-  .abar a { display: flex; align-items: center; justify-content: center; gap: .35rem; padding: .62rem .3rem; border-radius: 12px; font-size: .84rem; font-weight: 500;
-    color: #fff; border: 1px solid rgba(241,207,115,.35); white-space: nowrap; }
-  .abar svg { width: 17px; height: 17px; flex-shrink: 0; }
-  .abar .ab-wa { background: #1fa855; border-color: transparent; }
-  .abar .ab-book { background: linear-gradient(135deg, #f59e0b, #e8731a); border-color: transparent; }
-  .wa-float { display: none; }
-  .to-top { bottom: calc(76px + env(safe-area-inset-bottom)); }
-  .footer .copy { padding-bottom: 5.2rem; }
-  body.menu-open .abar { opacity: 0; pointer-events: none; }
-}
-
 /* Weddings page: sticky section tabs */
 .stabs { position: sticky; z-index: 40; display: flex; gap: .45rem; justify-content: center; overflow-x: auto; padding: .55rem .8rem;
   background: rgba(255,248,236,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(212,164,55,.6); scrollbar-width: none; }
@@ -1633,3 +1616,32 @@ footer.footer { background: linear-gradient(180deg, var(--maroon-d) 0%, #3a0a1a 
 @keyframes prShine { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 .pr-pw, .pr-tl { color: #e6f1ee; }
 @media (prefers-reduced-motion: reduce) { .rg, .pr-seal, .pr-seal::before, .pr-row i::after, .pr-name, .powered.pw-ribbon::after { animation: none !important; } }
+
+/* ===== v41: contact page — quick contact cards (replaces the mobile bottom bar) ===== */
+.qc-sec { padding-bottom: 1rem; }
+.qc-sec .section-head { margin-bottom: 2.2rem; }
+.qc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.qc { position: relative; background: #fff; border: 1px solid rgba(212,164,55,.35); border-radius: 18px; padding: 1.6rem 1.2rem 1.3rem;
+  text-align: center; box-shadow: 0 10px 28px rgba(90,20,30,.07); transition: transform .3s, box-shadow .3s; overflow: hidden; }
+.qc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--qc, #8b1a2b); }
+.qc:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(90,20,30,.13); }
+.qc-ic { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto .9rem; border-radius: 50%;
+  color: #fff; background: var(--qc, #8b1a2b); box-shadow: 0 0 0 6px color-mix(in srgb, var(--qc, #8b1a2b) 14%, transparent); }
+.qc-ic svg { width: 28px; height: 28px; }
+.qc h3 { margin: 0 0 .2rem; font-size: 1.35rem; color: var(--maroon); }
+.qc-sub { margin: 0 0 1rem; font-size: .88rem; color: var(--muted); }
+.qc-links { display: grid; gap: .45rem; }
+.qc-links a { display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .55rem .6rem; border-radius: 10px;
+  font-size: .9rem; font-weight: 500; color: var(--qc, #8b1a2b); background: color-mix(in srgb, var(--qc, #8b1a2b) 8%, #fff);
+  border: 1px solid color-mix(in srgb, var(--qc, #8b1a2b) 22%, transparent); transition: background .25s, color .25s; }
+.qc-links a:hover { background: var(--qc, #8b1a2b); color: #fff; }
+.qc-links small { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.qc-links .qc-email { font-size: .78rem; word-break: break-all; }
+.qc-call { --qc: #8b1a2b; }
+.qc-wa { --qc: #1c9a4f; }
+.qc-mail { --qc: #1f6f78; }
+.qc-book { --qc: #d9731a; }
+.qc-links .qc-cta { background: var(--qc); color: #fff; padding: .75rem .6rem; }
+.qc-links .qc-cta:hover { filter: brightness(1.08); }
+@media (max-width: 1000px) { .qc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .qc-grid { grid-template-columns: 1fr; } .qc { padding: 1.3rem 1rem 1.1rem; } }
