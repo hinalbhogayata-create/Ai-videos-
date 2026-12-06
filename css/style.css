@@ -1512,3 +1512,85 @@ footer .foot-shloka p.fs-src { font-size: .86rem; }
 .pr-name { font-family: 'Cinzel', serif; font-size: 1.35rem; letter-spacing: .16em; padding-left: .16em; color: var(--gold-l); margin-top: .15rem; }
 .pr-tl { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: #e9d6c0; margin-top: .1rem; }
 @media (max-width: 560px) { .pr-seal { width: 68px; height: 68px; } .pr-seal img { width: 50px; } .pr-tl { font-size: .95rem; } }
+
+/* ===== v39: speed-friendly extras — mobile action bar, wedding tabs, panchang section, soft colour designs ===== */
+/* Mobile action bar (Call · WhatsApp · Book) */
+.abar { display: none; }
+@media (max-width: 760px) {
+  .abar { display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; grid-template-columns: 1fr 1fr 1.35fr; gap: .45rem;
+    padding: .5rem .6rem calc(.5rem + env(safe-area-inset-bottom)); background: rgba(63,8,18,.97); border-top: 1px solid rgba(212,164,55,.55);
+    box-shadow: 0 -10px 28px rgba(0,0,0,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .abar a { display: flex; align-items: center; justify-content: center; gap: .35rem; padding: .62rem .3rem; border-radius: 12px; font-size: .84rem; font-weight: 500;
+    color: #fff; border: 1px solid rgba(241,207,115,.35); white-space: nowrap; }
+  .abar svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .abar .ab-wa { background: #1fa855; border-color: transparent; }
+  .abar .ab-book { background: linear-gradient(135deg, #f59e0b, #e8731a); border-color: transparent; }
+  .wa-float { display: none; }
+  .to-top { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .footer .copy { padding-bottom: 5.2rem; }
+  body.menu-open .abar { opacity: 0; pointer-events: none; }
+}
+
+/* Weddings page: sticky section tabs */
+.stabs { position: sticky; z-index: 40; display: flex; gap: .45rem; justify-content: center; overflow-x: auto; padding: .55rem .8rem;
+  background: rgba(255,248,236,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(212,164,55,.6); scrollbar-width: none; }
+.stabs::-webkit-scrollbar { display: none; }
+.stabs a { white-space: nowrap; font-size: .84rem; padding: .42rem 1rem; border-radius: 30px; border: 1px solid #ecd3bd; color: var(--maroon); background: #fff; transition: background .25s, color .25s; }
+.stabs a.on { background: var(--maroon); color: var(--gold-l); border-color: var(--maroon); }
+.stabs a.st-book { background: linear-gradient(135deg, #f59e0b, #e8731a); color: #fff; border-color: transparent; }
+@media (max-width: 760px) { .stabs { justify-content: flex-start; } }
+
+/* Home: Panchang & upcoming muhurats */
+.panchang-sec { background: linear-gradient(180deg, #fff8ec, #fdf0f4); }
+.pstrip { display: flex; max-width: 980px; margin: 0 auto; border-radius: 18px; overflow: hidden; border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, var(--maroon-d), var(--maroon)); color: #f3e3d0; box-shadow: var(--media-shadow, 0 14px 30px rgba(63,8,18,.25)); }
+.ps-lbl { display: grid; place-items: center; text-align: center; padding: .9rem 1.1rem; background: rgba(0,0,0,.2); min-width: 150px; }
+.ps-lbl b { display: block; font-family: 'Tiro Devanagari Hindi', serif; font-weight: 400; color: var(--gold-l); font-size: 1.2rem; }
+.ps-lbl small { font-size: .7rem; color: #e9d6c0; }
+.ps-cells { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); }
+.ps-cells div { padding: .8rem .9rem; border-left: 1px solid rgba(241,207,115,.18); }
+.ps-cells small { display: block; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: #cdb497; }
+.ps-cells b { font-weight: 500; font-size: .92rem; color: #fff; }
+.mu-h { text-align: center; font-family: var(--f-serif, 'Cormorant Garamond', serif); color: var(--maroon); font-size: clamp(1.5rem, 3vw, 2rem); margin-top: 2.6rem; }
+.mu-sub, .mu-note { text-align: center; color: #7a6455; font-size: .84rem; }
+.mu-note { margin-top: 1rem; font-size: .78rem; }
+.mu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; max-width: 980px; margin: 1.2rem auto 0; }
+.mu-load { grid-column: 1 / -1; text-align: center; color: #e8731a; }
+.mu-c { background: rgba(255,255,255,.9); border-radius: 18px; padding: 1.1rem 1.1rem 1rem; border: 1px solid #f0dcc6; box-shadow: 0 10px 24px rgba(63,8,18,.08); border-top: 4px solid var(--tint, #e8731a); }
+.mu-c:nth-child(2) { --tint: #d0688c; } .mu-c:nth-child(3) { --tint: #5aa58a; }
+.mu-c h4 { font-family: var(--f-serif, 'Cormorant Garamond', serif); color: var(--maroon); font-size: 1.3rem; display: flex; gap: .5rem; align-items: center; }
+.mu-c ul { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.mu-c li { display: flex; gap: .7rem; align-items: center; font-size: .86rem; color: #3a2418; }
+.mu-c .dt { width: 46px; flex-shrink: 0; text-align: center; border-radius: 10px; background: linear-gradient(160deg, var(--maroon), var(--maroon-d)); color: var(--gold-l); line-height: 1.05; padding: .32rem 0; }
+.mu-c .dt b { display: block; font-size: 1.15rem; } .mu-c .dt small { font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; }
+.mu-c li > span:last-child small { display: block; color: #7a6455; font-size: .72rem; }
+.mu-cta { text-align: center; margin-top: 1.3rem; }
+@media (max-width: 860px) {
+  .pstrip { flex-direction: column; } .ps-cells { grid-template-columns: 1fr 1fr; }
+  .ps-cells div { border-top: 1px solid rgba(241,207,115,.18); } .ps-cells div:last-child { grid-column: 1 / -1; }
+  .mu-grid { grid-template-columns: 1fr; }
+}
+
+/* Soft colour designs: pastel washes + a faint coloured rangoli in the corners of plain sections */
+#services, #destination, #how, #request, #sanskaras, #acharyas, #community, .theme-contact #reviews, #faq, .panchang-sec {
+  background-image:
+    url(../images/rangoli-soft.svg), url(../images/rangoli-soft.svg),
+    radial-gradient(ellipse at 0% 0%, var(--w1, rgba(255,214,182,.42)), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, var(--w2, rgba(248,207,220,.42)), transparent 50%);
+  background-repeat: no-repeat;
+  background-size: 300px, 220px, 100% 100%, 100% 100%;
+  background-position: right -110px top -110px, left -80px bottom -80px, 0 0, 0 0;
+}
+#destination, #community, #faq { --w1: rgba(214,238,226,.55); --w2: rgba(255,226,190,.45); }
+#how, #acharyas { --w1: rgba(232,222,246,.55); --w2: rgba(255,233,200,.5); }
+#sanskaras, .panchang-sec { --w1: rgba(255,240,196,.55); --w2: rgba(214,238,226,.5); }
+@media (max-width: 760px) {
+  #services, #destination, #how, #request, #sanskaras, #acharyas, #community, .theme-contact #reviews, #faq, .panchang-sec {
+    background-size: 190px, 150px, 100% 100%, 100% 100%; background-position: right -80px top -70px, left -60px bottom -60px, 0 0, 0 0; }
+}
+/* coloured eyebrow pills and tinted portal tiles */
+:is(#services, #destination, #how, #request, #sanskaras, #acharyas, #community, .theme-contact #reviews, #faq, .panchang-sec) .section-head .eyebrow { display: inline-block; padding: .25rem .9rem; border-radius: 30px; background: linear-gradient(90deg, rgba(255,214,182,.55), rgba(248,207,220,.55)); }
+.portal-grid .pt:nth-child(4n+1) .pt-ph { box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(232,115,26,.25), var(--media-shadow, 0 10px 24px rgba(0,0,0,.2)); }
+.portal-grid .pt:nth-child(4n+2) .pt-ph { box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(208,104,140,.25), var(--media-shadow, 0 10px 24px rgba(0,0,0,.2)); }
+.portal-grid .pt:nth-child(4n+3) .pt-ph { box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(90,165,138,.25), var(--media-shadow, 0 10px 24px rgba(0,0,0,.2)); }
+.portal-grid .pt:nth-child(4n+4) .pt-ph { box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(155,127,196,.25), var(--media-shadow, 0 10px 24px rgba(0,0,0,.2)); }
