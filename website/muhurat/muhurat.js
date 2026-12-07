@@ -287,6 +287,7 @@
       default: return null;
     }
   }
+  const ord = (n) => ["", "पहला", "दूसरा", "तीसरा", "चौथा", "पाँचवाँ", "छठा"][n] || n + "वाँ";
   const jdOf = (y, m, d) => Date.UTC(y, m - 1, d) / 86400000;
   const ymd = (n) => { const t = new Date(n * 86400000); return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()]; };
   const iso = (a) => a.map((v, i) => String(v).padStart(i ? 2 : 4, "0")).join("-");
@@ -308,8 +309,14 @@
       const b = jdOf(...baseVal.split("-").map(Number));
       const rs = per.r.map(([s, e]) => ({ from: Math.max(b + s, today), to: b + e })).filter((r) => r.to >= r.from);
       const pref = per.pref ? per.pref.map((k) => b + k) : [];
-      if (!rs.length) return { ranges: [{ from: today, to: today + 365 }], txt: `शास्त्रीय काल (${per.txt}) बीत चुका है — परम्परा अनुसार आगे के एक वर्ष के शुभ दिन दिखाए जाएँगे।`, warn: true, pref };
-      return { ranges: rs, pref, txt: `<b>शास्त्रीय काल:</b> ${per.txt}<br>${rs.map((r) => `📅 ${fmtD(ymd(r.from))} — ${fmtD(ymd(r.to))}`).join("<br>")}` };
+      const age = today - b, yrs = Math.floor(age / 365.25), mos = Math.floor((age - yrs * 365.25) / 30.44);
+      const ageTxt = per.base === "birth" && age >= 0 ? `<br><small>${who === "child" ? "बालक/बालिका" : ""} की आयु: <b>${yrs ? yrs + " वर्ष " : ""}${mos} मास</b> — अभी जन्म से <b>${ord(yrs + 1)} वर्ष</b> (${ord(Math.floor(age / 30.44) + 1)} मास) चल रहा है।</small>` : "";
+      if (!rs.length) return { ranges: [{ from: today, to: today + 365 }], txt: `शास्त्रीय काल (${per.txt}) बीत चुका है — परम्परा अनुसार आगे के एक वर्ष के शुभ दिन दिखाए जाएँगे।${ageTxt}`, warn: true, pref };
+      const late = rs[0].from > today + 30;
+      const near = late && $("nearOpt") && $("nearOpt").checked;
+      const ranges = near ? [{ from: today, to: Math.min(today + 180, rs[0].from - 1), outside: true }, ...rs] : rs;
+      return { ranges, pref, late, txt: `<b>शास्त्रीय काल:</b> ${per.txt}${ageTxt}<br>${rs.map((r) => `📅 ${fmtD(ymd(r.from))} — ${fmtD(ymd(r.to))}`).join("<br>")}` +
+        (late ? `<br><span class="warn-t">ℹ️ अभी शास्त्रीय काल नहीं चल रहा — अगला काल ${fmtD(ymd(rs[0].from))} से आरम्भ होगा, इसलिए मुहूर्त उसी से आगे के हैं।${near ? " साथ में कुल-परम्परा हेतु अभी के निकट के दिन भी (अलग चिह्न से) दिखाए जाएँगे।" : ""}</span>` : "") };
     }
     const span = who === "couple" ? 365 : 180;
     return { ranges: [{ from: today, to: today + span }], txt: `<b>अवधि:</b> आज से ${span === 365 ? "एक वर्ष" : "छह मास"} (${fmtD(ymd(today))} — ${fmtD(ymd(today + span))}). ${T.when ? `<br><small>${esc(T.when[0])}</small>` : ""}` };
@@ -397,6 +404,7 @@
     persons.b = $("bOut") && (!$("twoP") || $("twoP").checked) ? janma("b") : null;
     const plan = searchPlan(CUR);
     $("rangeInfo").innerHTML = plan.txt;
+    $("nearBox").hidden = !plan.late;
     $("rangeInfo").classList.toggle("warn", !!plan.warn);
     const filled = persons.a && (WHO[CUR.id] !== "couple" || persons.b);
     setFlow(filled ? 3 : 2);
@@ -430,8 +438,9 @@
     const pp = [persons.a && { p: persons.a, who: nm(persons.a, vivah ? "वर" : who === "child" ? "बालक" : who === "preg" ? "माता" : "कर्ता"), role: vivah ? "var" : null },
       persons.b && { p: persons.b, who: nm(persons.b, vivah ? "कन्या" : "सह-कर्ता"), role: vivah ? "kanya" : null }].filter(Boolean);
     const plan = searchPlan(T);
-    const days = [];
-    plan.ranges.forEach((r) => { for (let n = r.from; n <= r.to; n++) days.push(n); });
+    const days = [], outside = new Set();
+    plan.ranges.forEach((r) => { for (let n = r.from; n <= r.to; n++) { if (!days.includes(n)) days.push(n); if (r.outside) outside.add(n); } });
+    days.sort((a, b) => a - b);
     busy = true; setFlow(4);
     out.innerHTML = `<div class="card loading">🪔 ${days.length} दिनों का पंचांग जाँचा जा रहा है… <b id="prog">0%</b><div class="bar"><i id="progBar"></i></div></div>`;
     out.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -442,7 +451,7 @@
       const r = di && M.evalDay(T, di);
       if (r) {
         const bal = pp.map((x) => ({ who: x.who, b: M.personBala(r, x.p, x.role) }));
-        res.push({ y, m, d, n: days[k], r, bal, ok: bal.every((x) => balaOk(x.b)), pref: (plan.pref || []).includes(days[k]) });
+        res.push({ y, m, d, n: days[k], r, bal, ok: bal.every((x) => balaOk(x.b)), pref: (plan.pref || []).includes(days[k]), out: outside.has(days[k]) });
       }
       if (k % 3 === 0) { const pc = Math.round((k / days.length) * 100); const el = $("prog"); if (el) { el.textContent = pc + "%"; $("progBar").style.width = pc + "%"; } await new Promise((rr) => setTimeout(rr, 0)); }
     }
@@ -484,10 +493,11 @@
     if (!res.length) { out.innerHTML = `<div class="card">${head}<p class="warn">इस अवधि में शास्त्र अनुसार कोई शुद्ध मुहूर्त नहीं मिला। "अपनी अवधि स्वयं चुनें" से अवधि बढ़ाकर देखें, या आचार्य से परामर्श करें।</p></div>`; return; }
     const good = res.filter((x) => x.ok), weak = res.filter((x) => !x.ok);
     const pool = good.length ? good : res;
-    const rank = (x) => (x.r.grade === "uttam" ? 2 : 1) + (x.r.goodLagna ? 0.5 : 0) + (x.pref ? 3 : 0);
-    const best = [...pool].sort((a, b) => rank(b) - rank(a) || a.n - b.n).slice(0, 5).sort((a, b) => a.n - b.n);
+    const rank = (x) => (x.r.grade === "uttam" ? 2 : 1) + (x.r.goodLagna ? 0.5 : 0) + (x.pref ? 3 : 0) - (x.out ? 4 : 0);
+    const nearN = pool.filter((x) => x.out).sort((a, b) => rank(b) - rank(a) || a.n - b.n).slice(0, 3);
+    const best = [...nearN, ...pool.filter((x) => !x.out).sort((a, b) => rank(b) - rank(a) || a.n - b.n).slice(0, 5)].sort((a, b) => a.n - b.n);
     const bestSet = new Set(best);
-    const card = (x, i) => `<div class="best-c ${x.r.grade}"><span class="badge">${x.pref ? "शास्त्रोक्त दिन" : x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</span>
+    const card = (x, i) => `<div class="best-c ${x.r.grade}"><span class="badge">${x.out ? "कुल-परम्परा (शास्त्रीय काल से पूर्व)" : x.pref ? "शास्त्रोक्त दिन" : x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</span>
       <p class="bd">${i + 1}. <b>${dLabel(x.y, x.m, x.d, x.r.di.wd)}</b></p>
       ${x.r.wins.slice(0, 2).map((w) => winHtml(T, w, z, x.r.di.rise)).join("")}
       ${reasons(T, x)}
@@ -535,6 +545,7 @@
     const shift = (n) => () => { const [y, m, d] = $("pDate").value.split("-").map(Number); $("pDate").value = iso(addDays(y, m, d, n)); panchang(); };
     $("pPrev").addEventListener("click", shift(-1)); $("pNext").addEventListener("click", shift(1));
     $("ownRange").addEventListener("change", () => { $("ownBox").hidden = !$("ownRange").checked; refresh(); });
+    $("nearOpt").addEventListener("change", refresh);
     ["mFrom", "mTo"].forEach((id) => $(id).addEventListener("change", refresh));
     const q = new URLSearchParams(location.search).get("t");
     if (q && M.byId[q]) choose(q);

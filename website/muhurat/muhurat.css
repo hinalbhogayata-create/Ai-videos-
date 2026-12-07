@@ -74,7 +74,7 @@
 .why { list-style: none; margin: .5rem 0 .2rem; padding: 0; font-size: .78rem; color: #3a2418; line-height: 1.6; }
 .why li b { color: var(--m); }
 .why small { color: var(--mu); }
-#tabPanchang[hidden], #tabMuhurat[hidden], #s2[hidden], #s3[hidden], #ownBox[hidden], #tradBox[hidden] { display: none; }
+#tabPanchang[hidden], #tabMuhurat[hidden], #s2[hidden], #s3[hidden], #ownBox[hidden], #tradBox[hidden], #nearBox[hidden] { display: none; }
 @media (max-width: 720px) { .flow { grid-template-columns: repeat(2, 1fr); } .tiles { grid-template-columns: 1fr 1fr; } }
 @media print { .mtabs, .flow, #s1, #s2, #s3 { display: none !important; } }
 /* worldwide place search */
@@ -89,3 +89,4 @@
 .pmsg { font-size: .8rem; color: var(--mu); padding: .45rem .7rem; }
 .co { font-size: .78rem; color: var(--ok); margin: .3rem 0 0; min-height: 1em; }
 .co-edit { font: inherit; font-size: .74rem; border: 1px solid #ecd3bd; background: #fff; color: var(--m); border-radius: 20px; padding: .1rem .55rem; margin-left: .3rem; cursor: pointer; }
+.best-c .badge:not(:empty) { white-space: nowrap; }
