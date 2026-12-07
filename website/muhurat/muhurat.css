@@ -77,3 +77,15 @@
 #tabPanchang[hidden], #tabMuhurat[hidden], #s2[hidden], #s3[hidden], #ownBox[hidden], #tradBox[hidden] { display: none; }
 @media (max-width: 720px) { .flow { grid-template-columns: repeat(2, 1fr); } .tiles { grid-template-columns: 1fr 1fr; } }
 @media print { .mtabs, .flow, #s1, #s2, #s3 { display: none !important; } }
+/* worldwide place search */
+.pbox { position: relative; }
+.pbox input { width: 100%; }
+.plist { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; background: #fff; border: 1px solid #ecd3bd; border-radius: 14px; box-shadow: 0 16px 34px rgba(122,31,43,.16); max-height: 320px; overflow-y: auto; padding: .3rem; }
+.plist[hidden] { display: none; }
+.pi { display: block; width: 100%; text-align: left; font: inherit; font-size: .9rem; padding: .55rem .7rem; border: 0; background: none; border-radius: 10px; cursor: pointer; color: #3a2418; }
+.pi b { color: var(--m); font-weight: 600; }
+.pi small { color: var(--mu); font-size: .76rem; }
+.pi:hover, .pi.on { background: #fff3e6; }
+.pmsg { font-size: .8rem; color: var(--mu); padding: .45rem .7rem; }
+.co { font-size: .78rem; color: var(--ok); margin: .3rem 0 0; min-height: 1em; }
+.co-edit { font: inherit; font-size: .74rem; border: 1px solid #ecd3bd; background: #fff; color: var(--m); border-radius: 20px; padding: .1rem .55rem; margin-left: .3rem; cursor: pointer; }

@@ -61,12 +61,91 @@
       CITIES.find((c) => nz(c.name).includes(w)) || null;
   }
   // a place field: text input (with datalist) + optional custom lat/lon/zone
+  // coordinates already filled (picked from the search list, or typed manually) win over the name
   function placeOf(prefix) {
-    const c = findCity($(prefix + "Place").value);
-    if (c) return { name: c.name, lat: c.lat, lon: c.lon, zone: c.tz };
     const lat = parseFloat($(prefix + "Lat").value), lon = parseFloat($(prefix + "Lon").value);
     if (isFinite(lat) && isFinite(lon)) return { name: $(prefix + "Place").value || `${lat}, ${lon}`, lat, lon, zone: $(prefix + "Zone").value.trim() || "Europe/London" };
+    const c = findCity($(prefix + "Place").value);
+    if (c) return { name: c.name, lat: c.lat, lon: c.lon, zone: c.tz };
     return null;
+  }
+
+  // ---------- worldwide city search (built-in list + Open-Meteo / GeoNames, every town of the world) ----------
+  const geoCache = {};
+  async function geoSearch(q) {
+    const key = q.toLowerCase();
+    if (geoCache[key]) return geoCache[key];
+    const hi = /[\u0900-\u097F]/.test(q);
+    const get = async (lang) => {
+      const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=${lang}&format=json`);
+      if (!r.ok) return [];
+      const j = await r.json();
+      return (j.results || []).filter((x) => x.timezone).map((x) => ({ name: x.name, region: [x.admin1, x.country].filter(Boolean).join(", "), lat: x.latitude, lon: x.longitude, tz: x.timezone }));
+    };
+    let out = [];
+    try { out = await get(hi ? "hi" : "en"); if (!out.length && hi) out = await get("en"); } catch (e) { out = null; }
+    if (out) geoCache[key] = out;
+    return out;
+  }
+  const fmtCo = (lat, lon) => `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}`;
+  function setPlace(prefix, c, fire) {
+    const inp = $(prefix + "Place");
+    inp.value = c.region ? `${c.name}, ${c.region}` : c.name;
+    inp.dataset.picked = inp.value;
+    $(prefix + "Lat").value = (+c.lat).toFixed(4); $(prefix + "Lon").value = (+c.lon).toFixed(4); $(prefix + "Zone").value = c.tz;
+    showCo(prefix);
+    if (fire) inp.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  function showCo(prefix) {
+    const el = $(prefix + "Co"); if (!el) return;
+    const p = placeOf(prefix);
+    el.innerHTML = p ? `📍 ${fmtCo(p.lat, p.lon)} · ${esc(p.zone)} <button type="button" class="co-edit" data-p="${prefix}">बदलें</button>` : ($(prefix + "Place").value.trim() ? `<span class="warn-t">सूची से शहर चुनें</span> <button type="button" class="co-edit" data-p="${prefix}">निर्देशांक स्वयं भरें</button>` : "");
+    const b = el.querySelector(".co-edit"); if (b) b.onclick = () => { $(prefix + "Custom").hidden = !$(prefix + "Custom").hidden; };
+  }
+  // turn a plain input into a search box with a suggestion list
+  function placeBox(prefix, onPick) {
+    const inp = $(prefix + "Place"); if (!inp || inp.dataset.pb) return;
+    inp.dataset.pb = 1; inp.removeAttribute("list"); inp.setAttribute("autocomplete", "off");
+    const wrap = document.createElement("div"); wrap.className = "pbox"; inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+    const list = document.createElement("div"); list.className = "plist"; list.hidden = true; wrap.appendChild(list);
+    const co = document.createElement("p"); co.className = "co"; co.id = prefix + "Co"; wrap.parentNode.insertBefore(co, wrap.nextSibling);
+    let timer = 0, seq = 0, items = [], act = -1;
+    const draw = (msg) => {
+      list.innerHTML = items.map((c, i) => `<button type="button" class="pi${i === act ? " on" : ""}" data-i="${i}"><b>${esc(c.name)}</b> <small>${esc(c.region || "")}</small></button>`).join("") + (msg ? `<p class="pmsg">${msg}</p>` : "");
+      list.hidden = !items.length && !msg;
+      list.querySelectorAll(".pi").forEach((b) => b.addEventListener("mousedown", (e) => { e.preventDefault(); pick(+b.dataset.i); }));
+    };
+    const pick = (i) => { const c = items[i]; if (!c) return; setPlace(prefix, c, false); list.hidden = true; if (onPick) onPick(); };
+    inp.addEventListener("input", () => {
+      if (inp.value !== inp.dataset.picked) { $(prefix + "Lat").value = ""; $(prefix + "Lon").value = ""; $(prefix + "Zone").value = ""; }
+      showCo(prefix);
+      const q = inp.value.trim(); clearTimeout(timer); act = -1;
+      if (q.length < 2) { items = []; draw(); return; }
+      const nz = (s) => s.toLowerCase().replace(/न्|[ंँ़्]/g, "");
+      const loc = CITIES.filter((c) => c.name.toLowerCase().includes(q.toLowerCase()) || nz(c.name).includes(nz(q))).slice(0, 6);
+      items = loc; draw("🔎 विश्व भर में खोज रहे हैं…");
+      const my = ++seq;
+      timer = setTimeout(async () => {
+        const web = await geoSearch(q);
+        if (my !== seq) return;
+        const seen = new Set(loc.map((c) => c.lat.toFixed(1) + "," + c.lon.toFixed(1)));
+        items = [...loc, ...(web || []).filter((c) => !seen.has(c.lat.toFixed(1) + "," + c.lon.toFixed(1)))].slice(0, 12);
+        draw(web === null ? "⚠️ ऑनलाइन खोज नहीं चली — इंटरनेट जाँचें, या निर्देशांक स्वयं भरें" : items.length ? "" : "कोई शहर नहीं मिला — दूसरी वर्तनी (English) में लिखें");
+      }, 350);
+    });
+    inp.addEventListener("keydown", (e) => {
+      if (list.hidden || !items.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; draw(); }
+      else if (e.key === "Enter") { e.preventDefault(); pick(act < 0 ? 0 : act); }
+      else if (e.key === "Escape") list.hidden = true;
+    });
+    inp.addEventListener("blur", () => setTimeout(() => {
+      list.hidden = true;
+      if (!$(prefix + "Lat").value && inp.value.trim() && items.length) pick(0); // typed but not picked: take the first match
+      showCo(prefix);
+    }, 150));
+    ["Lat", "Lon", "Zone"].forEach((k) => $(prefix + k).addEventListener("change", () => showCo(prefix)));
+    showCo(prefix);
   }
 
   // ---------- helpers ----------
@@ -304,7 +383,7 @@
     $("personsBox").innerHTML = h;
     ["a", "b"].forEach((p) => {
       ["Name", "Date", "Time", "Place", "Lat", "Lon", "Zone"].forEach((k) => { const el = $(p + k); if (el) { el.addEventListener("input", refresh); el.addEventListener("change", refresh); } });
-      const pl = $(p + "Place"); if (pl) pl.addEventListener("change", () => { $(p + "Custom").hidden = !!findCity(pl.value) || !pl.value.trim(); });
+      if ($(p + "Place")) placeBox(p, refresh);
     });
     ["gender", "varna", "gDate", "rel"].forEach((id) => { const el = $(id); if (el) el.addEventListener("change", refresh); });
     if ($("twoP")) $("twoP").addEventListener("change", () => { $("bBox").hidden = !$("twoP").checked; refresh(); });
@@ -341,7 +420,6 @@
     const T = CUR, out = $("mOut"), who = WHO[T.id];
     const loc = placeOf("c");
     if (!loc) { out.innerHTML = `<div class="card warn">कार्य-स्थल (शहर) चुनें।</div>`; $("cPlace").focus(); return; }
-    try { localStorage.setItem("mh-place", $("cPlace").value); } catch (x) { /* */ }
     refresh();
     if ((who === "child" || who === "preg") && !$(who === "child" ? "aDate" : "gDate").value && !$("ownRange").checked) {
       out.innerHTML = `<div class="card warn">${who === "child" ? "बालक / बालिका की जन्म तिथि" : "गर्भधारण की अनुमानित तिथि"} भरें — उसी से शास्त्रीय काल निकलेगा।</div>`; return;
@@ -445,12 +523,13 @@
   function start() {
     const today = iso(todayArr());
     $("pDate").value = today; $("mFrom").value = today; $("mTo").value = iso(ymd(jdOf(...todayArr()) + 180));
-    let saved = null; try { saved = localStorage.getItem("mh-place"); } catch (e) { /* */ }
-    const def = saved && findCity(saved) ? saved : label(CITIES.find((c) => /London/.test(c.name)) || CITIES[0]);
+    let saved = null; try { saved = JSON.parse(localStorage.getItem("mh-place2") || "null"); } catch (e) { /* */ }
+    const lon0 = CITIES.find((c) => /London/.test(c.name)) || CITIES[0];
+    const def = label(lon0);
+    const saveP = (p) => { const x = placeOf(p); if (x) try { localStorage.setItem("mh-place2", JSON.stringify({ name: $(p + "Place").value, lat: x.lat, lon: x.lon, tz: x.zone })); } catch (e) { /* */ } };
     $("pPlace").value = def; $("cPlace").value = def;
-    const onPlace = (p, after) => () => { const c = findCity($(p + "Place").value); $(p + "Custom").hidden = !!c || !$(p + "Place").value.trim(); if (after) after(); };
-    $("pPlace").addEventListener("change", onPlace("p", panchang));
-    $("cPlace").addEventListener("change", onPlace("c"));
+    placeBox("p", () => { saveP("p"); panchang(); }); placeBox("c", () => saveP("c"));
+    ["p", "c"].forEach((p) => setPlace(p, saved && isFinite(saved.lat) ? { name: saved.name, lat: saved.lat, lon: saved.lon, tz: saved.tz } : { name: def, lat: lon0.lat, lon: lon0.lon, tz: lon0.tz }, false));
     ["pDate", "pLat", "pLon", "pZone"].forEach((id) => $(id).addEventListener("change", panchang));
     $("pToday").addEventListener("click", () => { $("pDate").value = iso(todayArr()); panchang(); });
     const shift = (n) => () => { const [y, m, d] = $("pDate").value.split("-").map(Number); $("pDate").value = iso(addDays(y, m, d, n)); panchang(); };
