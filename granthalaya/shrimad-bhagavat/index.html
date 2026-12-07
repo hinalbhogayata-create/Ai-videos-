@@ -35,12 +35,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--saffron);outline-of
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 /* hero */
-.hero{background:radial-gradient(120% 90% at 50% 110%,#f7a93a 0%,#d9580f 38%,#7d1a12 75%,#4a0c07 100%);color:#fff3dc;text-align:center;padding-bottom:0;overflow:hidden}
+.hero{padding-bottom:clamp(28px,4vw,56px)!important;background:radial-gradient(120% 90% at 50% 110%,#f7a93a 0%,#d9580f 38%,#7d1a12 75%,#4a0c07 100%);color:#fff3dc;text-align:center;padding-bottom:0;overflow:hidden}
 .hero .om{font-size:22px;letter-spacing:.1em;color:#ffd27a}
 .hero h1{font-size:clamp(40px,8vw,76px);color:#fff1cf;text-shadow:0 3px 0 #4a0c07,0 0 30px rgba(255,200,90,.45);margin:4px 0 6px}
 .hero p{margin:0 auto;max-width:620px;color:#ffe2b4}
-.vyas{display:block;width:min(440px,92%);height:auto;margin:18px auto 0}
-.halo{transform-origin:220px 170px;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* guru banner */
 .guru{position:relative;overflow:hidden;text-align:center;padding:30px 16px 26px;background:radial-gradient(110% 90% at 50% 35%,#fff1c9 0%,#f4bf5a 38%,#c8641a 70%,#6e1208 100%);color:#4a0808}
@@ -176,43 +174,6 @@ footer{background:var(--band);color:#e8d6b6}
   <div class="om">॥ श्री गणेशाय नमः ॥</div>
   <h1>श्रीमद् भागवत सप्ताह अध्ययन</h1>
   <p>सप्ताह कथा — सात दिन, प्रसंगवार श्लोक और उदाहरण</p>
-  <svg class="vyas" viewBox="0 0 440 330" role="img" aria-label="वट वृक्ष के नीचे पोथी लिए बैठे वेदव्यास जी">
-    <defs>
-      <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff1b0"/><stop offset=".6" stop-color="#ffc24a" stop-opacity=".7"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>
-      <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a1c"/><stop offset="1" stop-color="#c2500c"/></linearGradient>
-      <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6a4a"/><stop offset="1" stop-color="#6e4630"/></linearGradient>
-    </defs>
-    <circle cx="220" cy="170" r="160" fill="url(#sun)"/>
-    <g class="halo" stroke="#ffd98a" stroke-opacity=".55" stroke-width="2">
-      <g id="ray"><line x1="220" y1="40" x2="220" y2="72"/></g>
-      <use href="#ray" transform="rotate(20 220 170)"/><use href="#ray" transform="rotate(40 220 170)"/><use href="#ray" transform="rotate(60 220 170)"/><use href="#ray" transform="rotate(80 220 170)"/><use href="#ray" transform="rotate(100 220 170)"/><use href="#ray" transform="rotate(120 220 170)"/><use href="#ray" transform="rotate(140 220 170)"/><use href="#ray" transform="rotate(160 220 170)"/><use href="#ray" transform="rotate(180 220 170)"/><use href="#ray" transform="rotate(200 220 170)"/><use href="#ray" transform="rotate(220 220 170)"/><use href="#ray" transform="rotate(240 220 170)"/><use href="#ray" transform="rotate(260 220 170)"/><use href="#ray" transform="rotate(280 220 170)"/><use href="#ray" transform="rotate(300 220 170)"/><use href="#ray" transform="rotate(320 220 170)"/><use href="#ray" transform="rotate(340 220 170)"/>
-    </g>
-    <!-- banyan -->
-    <path d="M0 120 Q60 40 150 60 Q200 10 260 40 Q330 10 380 60 Q440 70 440 130 L440 0 L0 0Z" fill="#3b1a08" opacity=".55"/>
-    <path d="M40 0 L52 330 M396 0 L384 330" stroke="#3b1a08" stroke-width="18" opacity=".55"/>
-    <!-- halo ring -->
-    <circle cx="220" cy="118" r="54" fill="none" stroke="#ffe08a" stroke-width="3"/>
-    <!-- seat -->
-    <ellipse cx="220" cy="318" rx="170" ry="16" fill="#4a0c07" opacity=".5"/>
-    <path d="M70 318 Q220 280 370 318 Q220 300 70 318Z" fill="#ffd27a"/>
-    <!-- body -->
-    <path d="M140 312 Q130 250 170 210 Q220 186 270 210 Q310 250 300 312Z" fill="url(#robe)"/>
-    <path d="M200 205 Q220 260 210 312 L180 312 Q190 250 175 214Z" fill="#fff0d0" opacity=".25"/>
-    <!-- head + beard -->
-    <circle cx="220" cy="118" r="34" fill="url(#skin)"/>
-    <path d="M186 118 Q190 200 220 214 Q250 200 254 118 Q248 150 220 152 Q192 150 186 118Z" fill="#f4f1ea"/>
-    <path d="M190 104 Q220 60 250 104 Q244 80 220 78 Q196 80 190 104Z" fill="#2a1408"/>
-    <path d="M206 70 Q220 44 234 70 Q220 64 206 70Z" fill="#2a1408"/>
-    <path d="M208 130 Q220 136 232 130" stroke="#3a1a0a" stroke-width="2" fill="none"/>
-    <path d="M204 112 h8 M228 112 h8" stroke="#2a1408" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M214 92 h12" stroke="#c51e14" stroke-width="3"/><path d="M220 86 v10" stroke="#fff" stroke-width="2"/>
-    <!-- pothi -->
-    <rect x="166" y="238" width="108" height="34" rx="4" fill="#9b1d14"/>
-    <rect x="170" y="230" width="100" height="14" rx="3" fill="#f6e3b4"/>
-    <path d="M176 237 h88" stroke="#b07c3a" stroke-width="1.5"/>
-    <path d="M150 260 Q170 236 190 246 M290 260 Q270 236 250 246" stroke="url(#skin)" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <text x="220" y="262" text-anchor="middle" fill="#ffd27a" font-size="13" font-family="Tiro Devanagari Sanskrit, serif">श्रीमद्भागवत</text>
-  </svg>
 </header>
 
 <main class="band">
