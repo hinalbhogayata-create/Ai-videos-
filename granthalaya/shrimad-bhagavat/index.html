@@ -155,6 +155,8 @@ body{background:var(--bg);-webkit-font-smoothing:antialiased}
 .folder .sheet{background:var(--paper)}
 .nav2 button{border-radius:8px}
 footer{background:var(--band);color:#e8d6b6}
+.poster{margin:0;background:#2a0e0b;line-height:0;border-bottom:3px solid #c9a24a}
+.poster img{display:block;width:100%;max-width:1400px;height:auto;margin:0 auto}
 </style>
 </head>
 <body>
@@ -163,6 +165,7 @@ footer{background:var(--band);color:#e8d6b6}
 <div class="nbar"><a href="../../portal.html">← Pandit Portal</a><a href="../">📚 ग्रंथालय</a></div>
 <script>document.getElementById("nLockF").addEventListener("submit",async e=>{e.preventDefault();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("niyati-jyotish-karyalaya:"+document.getElementById("nLockP").value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h==="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97"){localStorage.setItem("niyati-acharya",h);document.documentElement.classList.remove("nlock")}else document.getElementById("nLockE").textContent="पासवर्ड ग़लत है · Wrong password"}catch(x){document.getElementById("nLockE").textContent="https से खोलें"}});</script>
 
+<figure class="poster"><img src="poster.jpg" width="1672" height="941" alt="श्रीमद्भागवत — श्रीकृष्ण जन्मोत्सव, माखन चोरी, पूतना उद्धार, कालिया नाग मर्दन, गोवर्धन धारण, रासलीला, कंस वध, सुदामा चरित्र एवं गीता उपदेश" fetchpriority="high"></figure>
 <section class="guru" aria-label="गुरु वंदना">
   <div aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
   <p class="title">श्रीमद् भागवत महापुराण</p>
