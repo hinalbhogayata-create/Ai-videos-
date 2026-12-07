@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>श्रीमद् भागवत सप्ताह अध्ययन</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Yatra+One&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Sahitya:wght@400;700&family=Yatra+One&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: भक्तिपूर्ण, शांत, गरिमामय — कथा-पंडाल की पोथी जैसा
    IDEA: लाल कपड़े में बँधी पोथी — हर दिन एक बस्ता/फ़ोल्डर जो खुलता है
@@ -153,6 +153,14 @@ footer{background:var(--band);color:#e8d6b6}
 .shlok.ad{border-style:dashed!important;border-left-style:solid!important}
 .shlok.ad .bhav{text-align:left}
 .shlok.ad .use{display:block;margin-top:8px;padding-top:8px;border-top:1px dotted var(--gold);font-size:16px}
+/* shloka type: larger, Sanskrit-friendly face */
+.shlok.sh,.shlok.ad{font-family:"Sahitya","Tiro Devanagari Sanskrit","Noto Serif Devanagari",serif;font-size:clamp(21px,5.6vw,28px);line-height:2;font-weight:400;letter-spacing:.005em}
+.shlok.sh .vl,.shlok.ad .vl{margin:2px 0}
+.shlok.bj,.shlok.cp,.shlok.st{font-size:clamp(18px,4.7vw,22px);line-height:1.95}
+.shlok.ad .bhav{font-family:"Noto Serif Devanagari",serif}
+.guru .sk{margin:26px 0 0;font:600 clamp(17px,3.6vw,22px)/1.5 "Noto Serif Devanagari",serif;color:#5c0a0a;letter-spacing:.02em}
+.guru .sk b{display:block;font:clamp(26px,5.6vw,40px)/1.3 "Yatra One","Tiro Devanagari Sanskrit",serif;color:#6e0d0d;text-shadow:0 1px 0 #ffeab5;font-weight:400}
+.guru .sk+.gk{margin-top:10px}
 </style>
 </head>
 <body>
@@ -160,7 +168,8 @@ footer{background:var(--band);color:#e8d6b6}
 <section class="guru" aria-label="गुरु वंदना">
   <div aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
   <p class="title">श्रीमद् भागवत महापुराण</p>
-  <div class="frame"><img src="guruji.jpg" alt="पूज्य गुरुदेव आचार्य महेश्वर कृष्ण साँवरिया जी" width="425" height="622"></div>
+  <div class="frame"><img src="guruji.jpg" alt="सद्गुरु डॉ. नरेंद्र कुमार पंड्या जी" width="425" height="622"></div>
+  <p class="sk">॥ सद्गुरु कृपा से ॥<b>डॉ. नरेंद्र कुमार पंड्या जी</b></p>
   <p class="gk">॥ गुरु कृपा ही केवलम् ॥</p>
 </section>
 <header class="band hero">
