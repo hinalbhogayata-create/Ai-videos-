@@ -179,6 +179,18 @@
     return out;
   }
 
+  // "अभी" — the choghadiya and named muhurta running now (only when the panchang date is today)
+  function nowPanel(di, z) {
+    const now = Date.now() / 86400000 + 2440587.5;
+    if (now < di.rise || now >= di.rise2) return "";
+    const c = chogSegs(di).find((x) => now >= x.s && now < x.e), mu = muhurtaAt(di, now);
+    const rk = now >= di.rahu[0] && now < di.rahu[1];
+    return `<div class="nowp"><span class="nl">🕰️ अभी ${tm(now, z)}</span>
+      <span>चौघड़िया: <b class="${CH_GOOD.includes(c.k) ? "cg" : c.k === "chal" ? "cm" : "cb"}">${CH_HI[c.k]}</b> <small>${tm(c.s, z)}–${tm(c.e, z)}</small></span>
+      <span>मुहूर्त: <b>${mu.n}</b> <small>${tm(mu.s, z)}–${tm(mu.e, z)}</small></span>
+      ${rk ? `<span class="cb">⚠️ राहुकाल चल रहा है</span>` : ""}</div>`;
+  }
+
   // ---------- 1. Panchang of a day ----------
   function panchang() {
     const loc = placeOf("p"), box = $("pOut");
@@ -222,6 +234,9 @@
         ${cell("यमगण्ड · गुलिक", `<small>यम</small> ${seg(yama)}<br><small>गुलिक</small> ${seg(gulika)}`)}
       </div>
       ${warn.length ? `<p class="alert">⚠️ ${warn.join(" · ")}</p>` : ""}
+      ${nowPanel(di, z)}
+      <h3 class="sec">चौघड़िया <small>Choghadiya · दिन व रात</small></h3>
+      <div class="chog">${chogSegs(di).map((c, i) => `${i === 0 ? '<div class="chc"><h4>☀️ दिन</h4>' : i === 8 ? '</div><div class="chc"><h4>🌙 रात्रि</h4>' : ""}<p class="${CH_GOOD.includes(c.k) ? "cg" : c.k === "chal" ? "cm" : "cb"}"><b>${CH_HI[c.k]}</b> <span>${tm(c.s, z)} – ${tmD(c.e, z, di.rise)}</span></p>${i === 15 ? "</div>" : ""}`).join("")}</div>
       <h3 class="sec">आज के शुभ कार्य <small>Ceremonies with a shubh window this day</small></h3>
       ${good.length ? `<div class="chips">${good.map((x) => `<button type="button" class="chip ${x.r.grade}" data-t="${x.T.id}">${x.T.ic} ${esc(x.T.hi)} <small>${x.r.wins.map((w) => tm(w.start, z) + "–" + tm(w.end, z)).slice(0, 2).join(", ")}</small></button>`).join("")}</div>
         <p class="note">किसी कार्य पर टैप करें — उसका मुहूर्त निकालने का फ़ॉर्म खुल जाएगा।</p>` : `<p class="note">इस दिन मुहूर्त चिन्तामणि अनुसार किसी प्रमुख संस्कार का शुभ समय नहीं मिला।</p>`}`;
@@ -459,20 +474,68 @@
     render(T, loc, res, pp, plan);
   });
 
-  function winHtml(T, w, z, base) {
+  // ---------- Choghadiya and the 30 named muhurtas ----------
+  const CH_D = ["udveg", "chal", "labh", "amrit", "kaal", "shubh", "rog"], CH_N = ["shubh", "amrit", "chal", "rog", "kaal", "labh", "udveg"];
+  const CH_HI = { udveg: "उद्वेग", chal: "चल", labh: "लाभ", amrit: "अमृत", kaal: "काल", shubh: "शुभ", rog: "रोग" };
+  const CH_GOOD = ["amrit", "shubh", "labh"];
+  function chogSegs(di) {
+    const out = [], dl = (di.set - di.rise) / 8, nl = (di.rise2 - di.set) / 8;
+    const d0 = [0, 3, 6, 2, 5, 1, 4][di.wd], n0 = [0, 2, 4, 6, 1, 3, 5][di.wd];
+    for (let i = 0; i < 8; i++) out.push({ k: CH_D[(d0 + i) % 7], s: di.rise + i * dl, e: di.rise + (i + 1) * dl, night: false });
+    for (let i = 0; i < 8; i++) out.push({ k: CH_N[(n0 + i) % 7], s: di.set + i * nl, e: di.set + (i + 1) * nl, night: true });
+    return out;
+  }
+  const MU_D = ["रुद्र", "आहि", "मित्र", "पितृ", "वसु", "वाराह", "विश्वेदेवा", "विधि (अभिजित)", "सतमुखी", "पुरुहूत", "वाहिनी", "नक्तनकरा", "वरुण", "अर्यमा", "भग"];
+  const MU_N = ["गिरीश", "अजपाद", "अहिर्बुध्न्य", "पुष्य", "अश्विनी", "यम", "अग्नि", "विधातृ", "कण्ड", "अदिति", "जीव (अमृत)", "विष्णु", "द्युमद्गद्युति", "ब्रह्म", "समुद्र"];
+  function muhurtaAt(di, jd) {
+    if (jd < di.set) { const L = (di.set - di.rise) / 15, i = Math.min(14, Math.floor((jd - di.rise) / L)); return { n: MU_D[i], s: di.rise + i * L, e: di.rise + (i + 1) * L }; }
+    const L = (di.rise2 - di.set) / 15, i = Math.min(14, Math.floor((jd - di.set) / L)); return { n: MU_N[i], s: di.set + i * L, e: di.set + (i + 1) * L };
+  }
+  const LGT = ["चर", "स्थिर", "द्विस्वभाव"];
+  const lagnaType = (s) => LGT[s % 3];
+
+  // the single best slot inside the shubh windows: uttam lagna ∩ good choghadiya (fallbacks: uttam lagna, good choghadiya, first window)
+  function bestSlot(T, x) {
+    const ch = chogSegs(x.r.di), goodCh = T.id === "vahan" ? [...CH_GOOD, "chal"] : CH_GOOD;
+    const cand = [];
+    for (const w of x.r.wins) for (const l of w.lag) for (const c of ch) {
+      const s = Math.max(l.start, c.s, w.start), e = Math.min(l.end, c.e, w.end);
+      if (e - s < 20 / 1440) continue;
+      const lu = T.lg ? T.lg.includes(l.sign) : true, lm = T.lm && T.lm.includes(l.sign), cg = goodCh.includes(c.k);
+      cand.push({ s, e, sign: l.sign, ch: c.k, score: (lu ? 4 : lm ? 2 : 0) + (cg ? 3 : 0) + (c.k === "amrit" ? 0.5 : 0) + Math.min(1, (e - s) * 24) });
+    }
+    if (!cand.length) { const w = x.r.wins[0]; return { s: w.start, e: w.end, sign: w.lag[0] && w.lag[0].sign, ch: null }; }
+    cand.sort((a, b) => b.score - a.score || (b.e - b.s) - (a.e - a.s));
+    return cand[0];
+  }
+  const hinduDate = (x) => { const w = x.r.wins[0], f = x.r.di.flags; return `${MASA[f.month]}${f.adhika ? " (अधिक)" : ""} ${tithiName(w.t)} · ${NAK[w.nk]} नक्षत्र`; };
+
+  function winHtml(T, w, z, base, di) {
     const lg = w.lag.filter((l) => (l.end - l.start) * 1440 >= 20).map((l) => {
       const cls = T.lg && T.lg.includes(l.sign) ? "lg-u" : T.lm && T.lm.includes(l.sign) ? "lg-m" : "";
-      return `<span class="${cls}">${RASHI[l.sign]} ${tm(l.start, z)}–${tm(l.end, z)}</span>`;
+      return `<span class="${cls}">${RASHI[l.sign]} <small>(${lagnaType(l.sign)})</small> ${tm(l.start, z)}–${tm(l.end, z)}</span>`;
     }).join(" ");
-    return `<div class="win">⏰ <b>${tm(w.start, z)} – ${tmD(w.end, z, base)}</b>${lg ? `<div class="lg">लग्न: ${lg}</div>` : ""}</div>`;
+    const ch = di ? chogSegs(di).filter((c) => c.e > w.start && c.s < w.end).map((c) => `<span class="${CH_GOOD.includes(c.k) ? "lg-u" : c.k === "chal" ? "lg-m" : "ch-bad"}">${CH_HI[c.k]} ${tm(Math.max(c.s, w.start), z)}–${tm(Math.min(c.e, w.end), z)}</span>`).join(" ") : "";
+    return `<div class="win">⏰ <b>${tm(w.start, z)} – ${tmD(w.end, z, base)}</b> <small>${NAK[w.nk]} · ${tithiName(w.t)}</small>${lg ? `<div class="lg">लग्न: ${lg}</div>` : ""}${ch ? `<div class="lg">चौघड़िया: ${ch}</div>` : ""}</div>`;
+  }
+  // a simple day timeline: sunrise → end of the search day, shubh windows in green, the best slot in gold
+  function timeline(T, x, b, z) {
+    const di = x.r.di, a = di.rise, end = T.night ? di.rise2 : di.set, span = end - a;
+    const pc = (j) => Math.max(0, Math.min(100, ((j - a) / span) * 100)).toFixed(2);
+    const segs = x.r.wins.map((w) => `<i class="tw" style="left:${pc(w.start)}%;width:${(pc(w.end) - pc(w.start)).toFixed(2)}%"></i>`).join("");
+    const rk = `<i class="tr" style="left:${pc(di.rahu[0])}%;width:${(pc(di.rahu[1]) - pc(di.rahu[0])).toFixed(2)}%" title="राहुकाल"></i>`;
+    return `<div class="tl"><div class="tl-bar">${rk}${segs}<i class="tb" style="left:${pc(b.s)}%;width:${Math.max(1, pc(b.e) - pc(b.s)).toFixed(2)}%"></i></div>
+      <div class="tl-lab"><span>🌅 ${tm(a, z)}</span>${T.night ? `<span>🌇 ${tm(di.set, z)}</span>` : ""}<span>${T.night ? "🌅 " + tmD(end, z, a) : "🌇 " + tm(end, z)}</span></div></div>`;
   }
   // why this date is shuddha — the checks that passed
   function reasons(T, x) {
     const w = x.r.wins[0], wd = x.r.di.wd, out = [];
-    out.push(`तिथि <b>${tithiName(w.t)}</b>`);
-    out.push(`नक्षत्र <b>${NAK[w.nk]}</b>`);
+    out.push(`तिथि <b>${tithiName(w.t)}</b> — ग्राह्य`);
+    out.push(`नक्षत्र <b>${NAK[w.nk]}</b> — ग्राह्य`);
     out.push(`वार <b>${VAAR[wd]}</b> <small>(${T.vg.includes(wd) ? "उत्तम" : "मध्यम"})</small>`);
-    out.push(`योग <b>${YOGA[w.yoga]}</b>`);
+    out.push(`योग <b>${YOGA[w.yoga]}</b> — शुभ`);
+    if (T.sun) out.push(`सूर्य <b>${RASHI[x.r.di.flags.sunSign]}</b> राशि में — ग्राह्य`);
+    if (T.mu) out.push(`मास <b>${MASA[x.r.di.flags.month]}</b> — ${T.mu.includes(x.r.di.flags.month) ? "उत्तम" : "मध्यम"}`);
     const clean = [];
     if (!T.noYK) clean.push("भद्रा", "वर्ज्य योग", "गण्डान्त");
     if (!T.noRahu) clean.push("राहुकाल");
@@ -481,41 +544,54 @@
     if (T.ch) clean.push("चातुर्मास");
     if (T.adh) clean.push("अधिक मास");
     if (T.ho) clean.push("होलाष्टक");
+    if (T.pp) clean.push("पितृपक्ष");
     return `<ul class="why">${out.map((s) => `<li>✔ ${s}</li>`).join("")}<li>✔ ${clean.join(", ")} — रहित</li></ul>`;
   }
 
   function render(T, loc, res, pp, plan) {
     const out = $("mOut"), z = loc.zone, nP = pp.length;
     const names = pp.map((x) => x.who).join(" व ");
-    const head = `<div class="res-head"><h2>${T.ic} ${esc(tileName(T))} — शुभ मुहूर्त <small>${names ? esc(names) + " · " : ""}📍 ${esc(loc.name)}</small></h2>
+    const head = `<div class="res-head"><h2>${T.ic} ${esc(tileName(T))} — शुभ मुहूर्त <small>${names ? esc(names) + " · " : ""}📍 ${esc(loc.name)} · समय ${esc(z)} अनुसार</small></h2>
       <div class="res-act"><button class="btn sm ghost" type="button" onclick="window.print()">🖨️ Print</button><button class="btn sm wa" type="button" id="waBtn">WhatsApp</button></div></div>
       <p class="range small">${plan.txt}</p>`;
     if (!res.length) { out.innerHTML = `<div class="card">${head}<p class="warn">इस अवधि में शास्त्र अनुसार कोई शुद्ध मुहूर्त नहीं मिला। "अपनी अवधि स्वयं चुनें" से अवधि बढ़ाकर देखें, या आचार्य से परामर्श करें।</p></div>`; return; }
+    res.forEach((x) => { x.b = bestSlot(T, x); });
     const good = res.filter((x) => x.ok), weak = res.filter((x) => !x.ok);
     const pool = good.length ? good : res;
-    const rank = (x) => (x.r.grade === "uttam" ? 2 : 1) + (x.r.goodLagna ? 0.5 : 0) + (x.pref ? 3 : 0) - (x.out ? 4 : 0);
+    const rank = (x) => (x.r.grade === "uttam" ? 2 : 1) + (x.r.goodLagna ? 0.5 : 0) + (x.b.ch && CH_GOOD.includes(x.b.ch) ? 0.5 : 0) + (x.pref ? 3 : 0) - (x.out ? 4 : 0);
     const nearN = pool.filter((x) => x.out).sort((a, b) => rank(b) - rank(a) || a.n - b.n).slice(0, 3);
     const best = [...nearN, ...pool.filter((x) => !x.out).sort((a, b) => rank(b) - rank(a) || a.n - b.n).slice(0, 5)].sort((a, b) => a.n - b.n);
     const bestSet = new Set(best);
-    const card = (x, i) => `<div class="best-c ${x.r.grade}"><span class="badge">${x.out ? "कुल-परम्परा (शास्त्रीय काल से पूर्व)" : x.pref ? "शास्त्रोक्त दिन" : x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</span>
-      <p class="bd">${i + 1}. <b>${dLabel(x.y, x.m, x.d, x.r.di.wd)}</b></p>
-      ${x.r.wins.slice(0, 2).map((w) => winHtml(T, w, z, x.r.di.rise)).join("")}
-      ${reasons(T, x)}
-      ${x.bal.map((b) => balaText(b.b, nP > 1 ? b.who : "")).join("")}</div>`;
-    const row = (x) => `<tr class="${x.r.grade}"><td><b>${dLabel(x.y, x.m, x.d, x.r.di.wd)}</b></td><td>${x.r.wins.map((w) => winHtml(T, w, z, x.r.di.rise)).join("")}<small>${NAK[x.r.wins[0].nk]} · ${tithiName(x.r.wins[0].t)}</small></td><td>${x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</td>${nP ? `<td>${x.bal.map((b) => balaText(b.b, nP > 1 ? b.who : "")).join("")}</td>` : ""}</tr>`;
-    const table = (list) => `<table><thead><tr><th>दिनांक</th><th>शुभ समय</th><th>श्रेणी</th>${nP ? "<th>व्यक्तिगत बल</th>" : ""}</tr></thead><tbody>${list.map(row).join("")}</tbody></table>`;
+    const bestLine = (x) => `<b>${tm(x.b.s, z)} – ${tmD(x.b.e, z, x.r.di.rise)}</b> <small>${x.b.sign != null ? RASHI[x.b.sign] + " लग्न (" + lagnaType(x.b.sign) + ")" : ""}${x.b.ch ? " · " + CH_HI[x.b.ch] + " चौघड़िया" : ""}</small>`;
+    const card = (x, i) => `<article class="mc ${x.r.grade}${x.out ? " out" : ""}">
+      <div class="mc-date"><small>${i + 1}</small><b>${x.d}</b><span>${MONTH[x.m - 1]} ${x.y}</span><em>${VAAR[x.r.di.wd]}</em></div>
+      <div class="mc-body">
+        <div class="mc-top"><span class="tag ${x.out ? "t-out" : x.pref ? "t-pref" : x.r.grade}">${x.out ? "कुल-परम्परा (शास्त्रीय काल से पूर्व)" : x.pref ? "शास्त्रोक्त दिन" : x.r.grade === "uttam" ? "उत्तम मुहूर्त" : "मध्यम मुहूर्त"}</span><span class="hd">${hinduDate(x)}</span></div>
+        <p class="mc-best">⭐ सर्वोत्तम समय: ${bestLine(x)}</p>
+        <p class="mc-all">सम्पूर्ण शुभ अवधि: ${x.r.wins.map((w) => `<b>${tm(w.start, z)}–${tmD(w.end, z, x.r.di.rise)}</b>`).join(", ")}</p>
+        ${timeline(T, x, x.b, z)}
+        ${x.bal.length ? `<div class="mc-bala">${x.bal.map((b) => balaText(b.b, b.who)).join("")}</div>` : ""}
+        <details class="mc-det"><summary>लग्न, चौघड़िया व शास्त्रीय जाँच देखें</summary>
+          ${x.r.wins.map((w) => winHtml(T, w, z, x.r.di.rise, x.r.di)).join("")}
+          ${reasons(T, x)}
+        </details>
+      </div></article>`;
+    const row = (x) => `<tr class="${x.r.grade}"><td><b>${x.d} ${MONTH[x.m - 1]} ${x.y}</b><br><small>${VAAR[x.r.di.wd]}</small></td><td><small>${hinduDate(x)}</small></td><td>⭐ ${bestLine(x)}<br><small>पूर्ण: ${x.r.wins.map((w) => tm(w.start, z) + "–" + tm(w.end, z)).join(", ")}</small></td><td>${x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</td>${nP ? `<td>${x.bal.map((b) => balaText(b.b, nP > 1 ? b.who : "")).join("")}</td>` : ""}</tr>`;
+    const table = (list) => `<table><thead><tr><th>दिनांक</th><th>तिथि · नक्षत्र</th><th>सर्वोत्तम समय</th><th>श्रेणी</th>${nP ? "<th>व्यक्तिगत बल</th>" : ""}</tr></thead><tbody>${list.map(row).join("")}</tbody></table>`;
     const others = pool.filter((x) => !bestSet.has(x));
     out.innerHTML = `<div class="card">${head}
-      <p class="sumline">✅ पंचांग-शुद्ध दिन: <b>${res.length}</b>${nP ? ` · इनमें ${esc(names)} के लिए चन्द्र-बल व तारा-बल भी अनुकूल: <b>${good.length}</b>` : ` · <span class="warn-t">जन्म विवरण नहीं भरा, इसलिए व्यक्तिगत बल नहीं जाँचा गया</span>`}</p>
+      <div class="sumbox"><div><b>${res.length}</b><small>पंचांग-शुद्ध दिन</small></div>${nP ? `<div><b>${good.length}</b><small>${esc(names)} के लिए भी अनुकूल</small></div>` : ""}<div><b>${best.length}</b><small>सर्वश्रेष्ठ चुने गए</small></div></div>
+      ${nP ? "" : `<p class="alert">ℹ️ जन्म विवरण नहीं भरा, इसलिए व्यक्तिगत चन्द्र-बल / तारा-बल नहीं जाँचा गया।</p>`}
       ${nP && !good.length ? `<p class="alert">⚠️ इस अवधि में किसी दिन व्यक्तिगत बल पूर्ण अनुकूल नहीं — नीचे पंचांग-शुद्ध दिन दिखाए हैं; ग्रह-शान्ति / पूजा के साथ आचार्य से निर्णय लें।</p>` : ""}
-      <h3 class="sec">⭐ सर्वश्रेष्ठ मुहूर्त <small>Recommended dates</small></h3>
-      <div class="best">${best.map(card).join("")}</div>
+      <h3 class="sec">⭐ सर्वश्रेष्ठ मुहूर्त <small>Recommended dates, in date order</small></h3>
+      <div class="mcs">${best.map(card).join("")}</div>
+      <p class="legend"><i class="lw"></i> शुभ अवधि &nbsp; <i class="lb"></i> सर्वोत्तम समय &nbsp; <i class="lr"></i> राहुकाल &nbsp;·&nbsp; सर्वोत्तम समय = ग्रंथोक्त उत्तम लग्न + शुभ / अमृत / लाभ चौघड़िया</p>
       ${others.length ? `<details class="all" open><summary>अन्य शुभ दिन (${others.length})</summary>${table(others)}</details>` : ""}
       ${good.length && weak.length ? `<details class="all"><summary>पंचांग-शुद्ध, पर व्यक्तिगत बल प्रतिकूल (${weak.length}) — सामान्यतः न लें</summary>${table(weak)}</details>` : ""}
-      <p class="note"><b>आधार:</b> ${esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि")}. गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। हर 10 मिनट पर तिथि, नक्षत्र, वार, योग, करण (भद्रा), राहुकाल, गण्डान्त व लग्न जाँचे गए; दिन-स्तर पर मास, खरमास, चातुर्मास, अधिक मास, होलाष्टक व गुरु-शुक्र अस्त। <span class="lg-u">हरा लग्न</span> = उत्तम, <span class="lg-m">पीला</span> = मध्यम। अन्तिम निर्णय आचार्य स्वयं करें।</p>
+      <p class="note"><b>आधार:</b> ${esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि")}. गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। हर 10 मिनट पर तिथि, नक्षत्र, वार, योग, करण (भद्रा), राहुकाल, गण्डान्त व लग्न जाँचे गए; दिन-स्तर पर मास, खरमास, चातुर्मास, अधिक मास, होलाष्टक व गुरु-शुक्र अस्त। <span class="lg-u">हरा</span> = उत्तम, <span class="lg-m">पीला</span> = मध्यम। अन्तिम निर्णय आचार्य स्वयं करें।</p>
     </div>`;
     $("waBtn").addEventListener("click", () => {
-      const txt = `🕉️ ${tileName(T)} — शुभ मुहूर्त${names ? " (" + names + ")" : ""}\n📍 ${loc.name}\n\n` + best.map((x) => `📅 ${dLabel(x.y, x.m, x.d, x.r.di.wd)}\n⏰ ${x.r.wins.slice(0, 2).map((w) => tm(w.start, z) + " – " + tm(w.end, z)).join(", ")}\n${NAK[x.r.wins[0].nk]} नक्षत्र · ${tithiName(x.r.wins[0].t)}`).join("\n\n") +
+      const txt = `🕉️ ${tileName(T)} — शुभ मुहूर्त${names ? " (" + names + ")" : ""}\n📍 ${loc.name}\n\n` + best.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]}\n🪔 ${hinduDate(x)}\n⭐ ${tm(x.b.s, z)} – ${tm(x.b.e, z)}${x.b.sign != null ? " · " + RASHI[x.b.sign] + " लग्न" : ""}${x.b.ch ? " · " + CH_HI[x.b.ch] + " चौघड़िया" : ""}`).join("\n\n") +
         `\n\n— Niyati Hindu Religious Work Services\nAcharya Shree Hinalbhai Bhogayata · +44 7741 922710`;
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
     });
