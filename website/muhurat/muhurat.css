@@ -151,3 +151,17 @@ b.cg, b.cm, b.cb { padding: .05rem .45rem; border-radius: 8px; }
   .chog { grid-template-columns: 1fr; }
 }
 @media print { .mc { break-inside: avoid; } .mc-det[open] summary { display: none; } }
+/* ===== शास्त्रीय पद्धति ===== */
+.padd { margin: .8rem 0 1rem; background: #fffaf2; border: 1px solid #ecd3b4; border-left: 4px solid var(--g); border-radius: 14px; padding: .7rem 1rem; }
+.padd summary { cursor: pointer; font-weight: 600; color: var(--m); font-size: 1rem; }
+.padd summary small { font-weight: 400; color: var(--mu); font-size: .76rem; margin-left: .3rem; }
+.padd-steps { margin: .7rem 0 .6rem 1.3rem; font-size: .88rem; line-height: 1.6; }
+.padd-t { width: 100%; border-collapse: collapse; font-size: .86rem; background: #fff; border-radius: 10px; overflow: hidden; }
+.padd-t th, .padd-t td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid #f3e4d2; }
+.padd-t th { width: 26%; white-space: nowrap; color: var(--m); font-weight: 600; background: #fdf3e6; }
+.padd-t td small { color: var(--mu); }
+.padd-n { margin: .7rem 0 .3rem 1.2rem; font-size: .86rem; line-height: 1.6; }
+.padd-n li::marker { content: "🔸 "; }
+.padd-src { font-size: .78rem; color: var(--mu); margin-top: .4rem; }
+@media (max-width: 620px) { .padd-t th, .padd-t td { display: block; width: auto; white-space: normal; } .padd-t th { border-bottom: 0; padding-bottom: .1rem; } }
+@media print { .padd { break-inside: avoid; } }
