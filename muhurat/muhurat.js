@@ -55,7 +55,10 @@
   function findCity(v) {
     v = String(v || "").trim().toLowerCase();
     if (!v) return null;
-    return CITIES.find((c) => label(c).toLowerCase() === v) || CITIES.find((c) => c.name.toLowerCase().includes(v) || label(c).toLowerCase().startsWith(v)) || null;
+    const nz = (s) => s.toLowerCase().replace(/न्|[ंँ़्]/g, "");
+    const w = nz(v);
+    return CITIES.find((c) => label(c).toLowerCase() === v) || CITIES.find((c) => c.name.toLowerCase().includes(v) || label(c).toLowerCase().startsWith(v)) ||
+      CITIES.find((c) => nz(c.name).includes(w)) || null;
   }
   // a place field: text input (with datalist) + optional custom lat/lon/zone
   function placeOf(prefix) {
@@ -142,92 +145,231 @@
       ${warn.length ? `<p class="alert">⚠️ ${warn.join(" · ")}</p>` : ""}
       <h3 class="sec">आज के शुभ कार्य <small>Ceremonies with a shubh window this day</small></h3>
       ${good.length ? `<div class="chips">${good.map((x) => `<button type="button" class="chip ${x.r.grade}" data-t="${x.T.id}">${x.T.ic} ${esc(x.T.hi)} <small>${x.r.wins.map((w) => tm(w.start, z) + "–" + tm(w.end, z)).slice(0, 2).join(", ")}</small></button>`).join("")}</div>
-        <p class="note">किसी कार्य पर टैप करें — उसके आगे के शुभ मुहूर्त नीचे खोजे जाएँगे।</p>` : `<p class="note">इस दिन मुहूर्त चिन्तामणि अनुसार किसी प्रमुख संस्कार का शुभ समय नहीं मिला।</p>`}`;
-    box.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { $("mType").value = b.dataset.t; showWhen(); $("mFrom").value = $("pDate").value; $("muhurtForm").requestSubmit(); }));
+        <p class="note">किसी कार्य पर टैप करें — उसका मुहूर्त निकालने का फ़ॉर्म खुल जाएगा।</p>` : `<p class="note">इस दिन मुहूर्त चिन्तामणि अनुसार किसी प्रमुख संस्कार का शुभ समय नहीं मिला।</p>`}`;
+    box.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { showTab("tabMuhurat"); choose(b.dataset.t); }));
   }
 
-  // ---------- 2. Janma details (auto) ----------
+  // ---------- Janma details of a person (prefix a / b) ----------
   function janma(prefix) {
-    const box = $(prefix + "Out"), dv = $(prefix + "Date").value;
-    if (!dv) { box.innerHTML = `<p class="note">जन्म तिथि, समय व स्थान भरते ही नक्षत्र-राशि यहाँ अपने-आप दिखेंगे।</p>`; return null; }
-    const loc = placeOf(prefix) || { name: "London", lat: 51.5074, lon: -0.1278, zone: "Europe/London" };
+    const box = $(prefix + "Out");
+    if (!box) return null;
+    const dv = $(prefix + "Date").value;
+    if (!dv) { box.innerHTML = `<p class="note">जन्म तिथि, समय व स्थान भरते ही जन्म नक्षत्र व राशि यहाँ अपने-आप दिखेंगे।</p>`; return null; }
+    const pl = placeOf(prefix), loc = pl || { name: "London", lat: 51.5074, lon: -0.1278, zone: "Europe/London" };
     const [y, m, d] = dv.split("-").map(Number);
     const tv = $(prefix + "Time").value, [h, mi] = tv ? tv.split(":").map(Number) : [12, 0];
     const jd = localJd(y, m, d, h, mi, loc.zone);
     const s = A.siderealPositionsAt(jd), nk = Math.floor(s.Moon / NK), pada = Math.floor((s.Moon % NK) / (NK / 4)), rashi = Math.floor(s.Moon / 30);
     const asc = Math.floor(A.norm(A.ascendantTropical(jd, loc.lat, loc.lon).asc - A.ayanamsaLahiri(jd)) / 30);
-    // a nakshatra/rashi change within ±12 h makes the time essential
     const nkLo = Math.floor(A.siderealPositionsAt(jd - 0.5).Moon / NK), nkHi = Math.floor(A.siderealPositionsAt(jd + 0.5).Moon / NK);
-    const name = $(prefix + "Name").value.trim();
-    const p = { nk, rashi, pada, name };
     const cell = (hh, v) => `<div><h4>${hh}</h4><p>${v}</p></div>`;
+    const miss = [];
+    if (!tv) miss.push("जन्म समय"); if (!pl) miss.push("जन्म स्थान");
     box.innerHTML = `
       <div class="pg-grid sm">
         ${cell("जन्म नक्षत्र", `<b>${NAK[nk]}</b> <small>पाद ${pada + 1}</small>`)}
         ${cell("जन्म राशि", `<b>${RASHI[rashi]}</b> <small>स्वामी ${GRAHA[RASHI_LORD[rashi]]}</small>`)}
         ${cell("नामाक्षर", `<b class="gu">${PADA[nk][pada]}</b> <small>(${PADA[nk].join(", ")})</small>`)}
-        ${cell("लग्न", tv ? `<b>${RASHI[asc]}</b>` : `<small>समय दें</small>`)}
+        ${cell("लग्न", tv && pl ? `<b>${RASHI[asc]}</b>` : `<small>समय व स्थान दें</small>`)}
         ${cell("नक्षत्र स्वामी", `<b>${GRAHA[NAK_LORD[nk % 9]]}</b>`)}
         ${cell("गण · नाडी", `<b>${GANA[nk]}</b> · ${NADI[NADI_OF[nk]]} नाडी`)}
       </div>
-      ${!tv && (nkLo !== nk || nkHi !== nk) ? `<p class="alert">⚠️ इस दिन नक्षत्र बदलता है — सही नक्षत्र हेतु जन्म समय अवश्य भरें।</p>` : ""}`;
-    return p;
+      ${miss.length ? `<p class="alert">⚠️ ${miss.join(" व ")} भी भरें${!tv && (nkLo !== nk || nkHi !== nk) ? " — इस दिन नक्षत्र बदलता है, सही नक्षत्र हेतु समय आवश्यक है" : ""}।</p>` : `<p class="okline">✅ जन्म विवरण पूर्ण — हर तिथि पर चन्द्र-बल व तारा-बल इसी से जाँचा जाएगा।</p>`}`;
+    return { nk, rashi, pada, dob: [y, m, d], name: $(prefix + "Name").value.trim() };
   }
+
+  // ---------- Ceremony set-up (who it is for, and the shastriya period) ----------
+  // who: child = बालक/बालिका के संस्कार · preg = गर्भवती माता · couple = वर-कन्या · owner = गृहस्वामी / कर्ता
+  const WHO = { pumsavan: "preg", simant: "preg", namkaran: "child", nishkraman: "child", annaprashan: "child", mundan: "child", karnavedh: "child",
+    vidyarambh: "child", upanayan: "child", vivah: "couple", grihapravesh: "owner", bhoomipujan: "owner", vyapar: "owner", vahan: "owner" };
+  const SRC = {
+    child: "मुहूर्त चिन्तामणि — संस्कार प्रकरण; काल हेतु पारस्कर गृह्यसूत्र",
+    preg: "मुहूर्त चिन्तामणि — संस्कार प्रकरण; पारस्कर गृह्यसूत्र",
+    vivah: "मुहूर्त चिन्तामणि — विवाह प्रकरण (वर का सूर्य-बल, कन्या का गुरु-बल, दोनों का चन्द्र-बल व तारा-बल)",
+    grihapravesh: "मुहूर्त चिन्तामणि — वास्तु / गृहप्रवेश प्रकरण", bhoomipujan: "मुहूर्त चिन्तामणि — वास्तु प्रकरण (गृहारम्भ)",
+    vyapar: "मुहूर्त चिन्तामणि — नक्षत्र प्रकरण (क्रय-विक्रय, आपण-आरम्भ)", vahan: "मुहूर्त चिन्तामणि — नक्षत्र प्रकरण (वाहन)",
+  };
+  const OWNER_FOR = { grihapravesh: "गृहस्वामी (जिनके नाम से गृहप्रवेश)", bhoomipujan: "भूमि-स्वामी / कर्ता", vyapar: "व्यापार के स्वामी / कर्ता", vahan: "वाहन के स्वामी" };
+  const RELS = ["स्वयं", "पति / पत्नी", "पुत्र", "पुत्री", "माता / पिता", "परिवार", "अन्य"];
+
+  // shastriya period in days from birth (child) or from conception (preg)
+  function periods(T, ctx) {
+    const boy = ctx.gender !== "f";
+    switch (T.id) {
+      case "namkaran": return { base: "birth", r: [[10, 40]], pref: [10, 11], txt: "जन्म से 11वाँ या 12वाँ दिन (सूतक-निवृत्ति के बाद); न हो सके तो आगे के शुभ दिन" };
+      case "nishkraman": return { base: "birth", r: [[90, 121]], txt: "जन्म से चौथा मास (सूर्य-दर्शन)" };
+      case "annaprashan": return boy ? { base: "birth", r: [[150, 181], [210, 241]], txt: "बालक: छठा या आठवाँ मास" } : { base: "birth", r: [[120, 151], [180, 211]], txt: "बालिका: पाँचवाँ या सातवाँ मास" };
+      case "mundan": return { base: "birth", r: [[0, 365], [730, 1095], [1460, 1825]], txt: "पहला, तीसरा या पाँचवाँ वर्ष (विषम वर्ष; कुल-परम्परा अनुसार)" };
+      case "karnavedh": return { base: "birth", r: [[150, 240], [730, 1095], [1460, 1825]], txt: "छठा से आठवाँ मास, अथवा तीसरा या पाँचवाँ वर्ष" };
+      case "vidyarambh": return { base: "birth", r: [[1460, 1825]], txt: "पाँचवाँ वर्ष (उत्तरायण में श्रेष्ठ)" };
+      case "upanayan": { const n = { b: 8, k: 11, v: 12 }[ctx.varna || "b"]; return { base: "birth", r: [[(n - 1) * 365 - 270, n * 365 - 270]], txt: `गर्भ से ${n}वाँ वर्ष (${{ b: "ब्राह्मण", k: "क्षत्रिय", v: "वैश्य" }[ctx.varna || "b"]}); माघ से आषाढ़ — उत्तरायण` }; }
+      case "pumsavan": return { base: "garbh", r: [[60, 91]], txt: "गर्भ का तीसरा मास" };
+      case "simant": return { base: "garbh", r: [[150, 181], [210, 241]], txt: "गर्भ का छठा या आठवाँ मास" };
+      default: return null;
+    }
+  }
+  const jdOf = (y, m, d) => Date.UTC(y, m - 1, d) / 86400000;
+  const ymd = (n) => { const t = new Date(n * 86400000); return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()]; };
+  const iso = (a) => a.map((v, i) => String(v).padStart(i ? 2 : 4, "0")).join("-");
+  const fmtD = (a) => `${a[2]} ${MONTH[a[1] - 1]} ${a[0]}`;
+  const todayArr = () => { const t = new Date(); return [t.getFullYear(), t.getMonth() + 1, t.getDate()]; };
+
+  // the list of day-ranges to search: [{from:n, to:n}] (n = days since 1970), plus a text
+  function searchPlan(T) {
+    const today = jdOf(...todayArr());
+    if ($("ownRange").checked && $("mFrom").value && $("mTo").value) {
+      const f = jdOf(...$("mFrom").value.split("-").map(Number)), to = jdOf(...$("mTo").value.split("-").map(Number));
+      if (to >= f) return { ranges: [{ from: f, to: Math.min(to, f + 400) }], txt: `आपकी चुनी अवधि: ${fmtD(ymd(f))} से ${fmtD(ymd(Math.min(to, f + 400)))}`, own: true };
+    }
+    const who = WHO[T.id], ctx = getCtx();
+    const per = periods(T, ctx);
+    if (per) {
+      const baseVal = per.base === "birth" ? $("aDate") && $("aDate").value : $("gDate") && $("gDate").value;
+      if (!baseVal) return { ranges: [{ from: today, to: today + 180 }], txt: `⚠️ ${per.base === "birth" ? "जन्म तिथि" : "गर्भधारण तिथि"} भरें, तब शास्त्रीय काल (${per.txt}) अपने-आप निकलेगा। अभी आज से 6 मास देखे जाएँगे।`, warn: true };
+      const b = jdOf(...baseVal.split("-").map(Number));
+      const rs = per.r.map(([s, e]) => ({ from: Math.max(b + s, today), to: b + e })).filter((r) => r.to >= r.from);
+      const pref = per.pref ? per.pref.map((k) => b + k) : [];
+      if (!rs.length) return { ranges: [{ from: today, to: today + 365 }], txt: `शास्त्रीय काल (${per.txt}) बीत चुका है — परम्परा अनुसार आगे के एक वर्ष के शुभ दिन दिखाए जाएँगे।`, warn: true, pref };
+      return { ranges: rs, pref, txt: `<b>शास्त्रीय काल:</b> ${per.txt}<br>${rs.map((r) => `📅 ${fmtD(ymd(r.from))} — ${fmtD(ymd(r.to))}`).join("<br>")}` };
+    }
+    const span = who === "couple" ? 365 : 180;
+    return { ranges: [{ from: today, to: today + span }], txt: `<b>अवधि:</b> आज से ${span === 365 ? "एक वर्ष" : "छह मास"} (${fmtD(ymd(today))} — ${fmtD(ymd(today + span))}). ${T.when ? `<br><small>${esc(T.when[0])}</small>` : ""}` };
+  }
+
+  // ---------- Step 1: ceremony tiles ----------
+  let CUR = null;
+  const GROUPS = [["षोडश संस्कार", M.TYPES.filter((t) => t.grp === "s")], ["गृह, व्यापार व वाहन", M.TYPES.filter((t) => t.grp === "o")]];
+  const tileName = (t) => (t.id === "vahan" ? "वाहन क्रय · वाहन (कार) पूजा" : t.hi);
+  $("typeGrid").innerHTML = GROUPS.map(([g, list]) => `<h3 class="sec">${g}</h3><div class="tiles">${list.map((t) =>
+    `<button type="button" class="tile${t.calc ? "" : " info"}" data-t="${t.id}"><span class="ti">${t.ic}</span><b>${esc(tileName(t))}</b><small>${esc(t.en)}${t.calc ? "" : " · जानकारी"}</small></button>`).join("")}</div>`).join("");
+  $("typeGrid").querySelectorAll(".tile").forEach((b) => b.addEventListener("click", () => choose(b.dataset.t)));
+
+  function setFlow(n) { document.querySelectorAll("#flow li").forEach((li) => { const s = +li.dataset.s; li.classList.toggle("on", s <= n); }); }
+
+  function choose(id) {
+    const T = M.byId[id]; if (!T) return;
+    CUR = T;
+    document.querySelectorAll(".tile").forEach((b) => b.classList.toggle("sel", b.dataset.t === id));
+    $("mOut").innerHTML = "";
+    if (!T.calc) {
+      $("s2").hidden = false; $("s3").hidden = true;
+      $("s2title").textContent = T.hi;
+      $("chosen").innerHTML = `${T.ic} <b>${esc(T.hi)}</b>`;
+      $("personsBox").innerHTML = `<p class="when">ℹ️ यह संस्कार किसी विशेष घटना (गर्भ / जन्म / गुरुकुल / मृत्यु) से जुड़ा है, इसलिए इसका अलग मुहूर्त नहीं निकाला जाता — घटना के समय ही विधि की जाती है। आचार्य से परामर्श करें।</p>`;
+      setFlow(1); $("s2").scrollIntoView({ behavior: "smooth", block: "start" }); return;
+    }
+    buildPersons(T);
+    $("s2").hidden = false; $("s3").hidden = false;
+    $("tradBox").hidden = T.id !== "vivah";
+    setFlow(2); refresh();
+    $("s2").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---------- Step 2: person forms ----------
+  const pf = (k, title, extra = "") => `
+    <fieldset class="person"><legend>${title}</legend>
+      <div class="grid">
+        ${extra}
+        <label>नाम <small>Name</small><input id="${k}Name" placeholder="जैसे: राजेश पटेल" /></label>
+        <label>जन्म तिथि <small>Date of birth</small><input type="date" id="${k}Date" /></label>
+        <label>जन्म समय <small>Time of birth</small><input type="time" id="${k}Time" /></label>
+        <label>जन्म स्थान <small>Place of birth</small><input id="${k}Place" list="cityList" placeholder="शहर लिखें · Type a city" autocomplete="off" /></label>
+      </div>
+      <div class="custom-place" id="${k}Custom" hidden>
+        <label>अक्षांश Lat<input id="${k}Lat" type="number" step="0.0001" /></label>
+        <label>देशान्तर Lon<input id="${k}Lon" type="number" step="0.0001" /></label>
+        <label>समय-क्षेत्र Time zone<input id="${k}Zone" placeholder="Europe/London" /></label>
+      </div>
+      <div id="${k}Out" class="j-out"></div>
+    </fieldset>`;
+  function buildPersons(T) {
+    const who = WHO[T.id];
+    $("chosen").innerHTML = `${T.ic} <b>${esc(tileName(T))}</b>${T.when ? ` <small>· ${esc(T.when[0])}</small>` : ""}`;
+    let h = "";
+    if (who === "child") {
+      $("s2title").textContent = "किस बालक / बालिका का संस्कार?";
+      h = pf("a", "👶 बालक / बालिका का विवरण", `<label>बालक या बालिका <small>Boy or girl</small><select id="gender"><option value="m">बालक (पुत्र)</option><option value="f">बालिका (पुत्री)</option></select></label>` +
+        (T.id === "upanayan" ? `<label>वर्ण / कुल-परम्परा <small>Varna</small><select id="varna"><option value="b">ब्राह्मण — 8वाँ वर्ष</option><option value="k">क्षत्रिय — 11वाँ वर्ष</option><option value="v">वैश्य — 12वाँ वर्ष</option></select></label>` : ""));
+    } else if (who === "preg") {
+      $("s2title").textContent = "गर्भवती माता का विवरण";
+      h = `<div class="grid"><label>गर्भधारण की अनुमानित तिथि <small>Approx. date of conception (LMP + 14 days)</small><input type="date" id="gDate" /></label></div>` + pf("a", "🤰 माता का जन्म विवरण");
+    } else if (who === "couple") {
+      $("s2title").textContent = "वर व कन्या का विवरण";
+      h = pf("a", "🤵 वर (दूल्हा)") + pf("b", "👰 कन्या (दुल्हन)");
+    } else {
+      $("s2title").textContent = "किसके लिए मुहूर्त?";
+      h = pf("a", "🙏 " + OWNER_FOR[T.id], `<label>किसके लिए <small>For whom</small><select id="rel">${RELS.map((r) => `<option>${r}</option>`).join("")}</select></label>`) +
+        `<label class="check"><input type="checkbox" id="twoP" /> पति-पत्नी / सह-कर्ता का विवरण भी जोड़ें <small>Add spouse / co-owner</small></label><div id="bBox" hidden>${pf("b", "🙏 पति / पत्नी / सह-कर्ता")}</div>`;
+    }
+    $("personsBox").innerHTML = h;
+    ["a", "b"].forEach((p) => {
+      ["Name", "Date", "Time", "Place", "Lat", "Lon", "Zone"].forEach((k) => { const el = $(p + k); if (el) { el.addEventListener("input", refresh); el.addEventListener("change", refresh); } });
+      const pl = $(p + "Place"); if (pl) pl.addEventListener("change", () => { $(p + "Custom").hidden = !!findCity(pl.value) || !pl.value.trim(); });
+    });
+    ["gender", "varna", "gDate", "rel"].forEach((id) => { const el = $(id); if (el) el.addEventListener("change", refresh); });
+    if ($("twoP")) $("twoP").addEventListener("change", () => { $("bBox").hidden = !$("twoP").checked; refresh(); });
+  }
+  function getCtx() { return { gender: $("gender") ? $("gender").value : "m", varna: $("varna") ? $("varna").value : "b" }; }
+
   const persons = { a: null, b: null };
-  function refreshJanma() { persons.a = janma("a"); persons.b = $("twoP").checked ? janma("b") : null; }
-  function wireJanma(prefix) { ["Name", "Date", "Time", "Place", "Lat", "Lon", "Zone"].forEach((k) => { const el = $(prefix + k); if (el) { el.addEventListener("input", refreshJanma); el.addEventListener("change", refreshJanma); } }); }
-
-  // ---------- 3. Muhurat search ----------
-  const grpName = { s: "षोडश संस्कार", o: "अन्य शुभ कार्य" };
-  $("mType").innerHTML = ["o", "s"].map((g) => `<optgroup label="${grpName[g]}">${M.TYPES.filter((t) => t.grp === g).map((t) => `<option value="${t.id}">${t.ic} ${esc(t.hi)} · ${esc(t.en)}${t.calc ? "" : " (केवल जानकारी)"}</option>`).join("")}</optgroup>`).join("");
-  $("mType").value = "grihapravesh";
-  function showWhen() {
-    const T = M.byId[$("mType").value];
-    $("mWhen").innerHTML = T && T.when ? `🕉️ <b>शास्त्रीय काल:</b> ${esc(T.when[0])} <small>· ${esc(T.when[1])}</small>` : (T && !T.calc ? `ℹ️ यह संस्कार किसी विशेष घटना (जन्म / गर्भ / मृत्यु) से जुड़ा है — इसका मुहूर्त अलग से नहीं निकाला जाता; आचार्य से परामर्श करें।` : "");
-    $("roleNote").hidden = $("mType").value !== "vivah";
+  function refresh() {
+    if (!CUR || !CUR.calc) return;
+    persons.a = janma("a");
+    persons.b = $("bOut") && (!$("twoP") || $("twoP").checked) ? janma("b") : null;
+    const plan = searchPlan(CUR);
+    $("rangeInfo").innerHTML = plan.txt;
+    $("rangeInfo").classList.toggle("warn", !!plan.warn);
+    const filled = persons.a && (WHO[CUR.id] !== "couple" || persons.b);
+    setFlow(filled ? 3 : 2);
   }
-  $("mType").addEventListener("change", showWhen);
 
+  // ---------- Step 3 → results ----------
   const balaText = (b, who) => {
     if (!b) return "";
-    const bits = [`चन्द्र ${b.chandra === "ok" ? "✅" : "❌"} <small>(भाव ${b.chH})</small>`];
-    if (b.taraN) bits.push(`तारा ${b.tara === "ok" ? "✅" : "❌"} <small>(${TARA[b.taraN]})</small>`);
-    if (b.guru) bits.push(`गुरु ${b.guru === "ok" ? "✅" : b.guru === "bad" ? "❌" : "🙏 पूजा"}`);
-    if (b.surya) bits.push(`सूर्य ${b.surya === "ok" ? "✅" : b.surya === "bad" ? "❌" : "🙏 पूजा"}`);
+    const bits = [`चन्द्र-बल ${b.chandra === "ok" ? "✅" : "❌"} <small>(${b.chH}वाँ भाव)</small>`];
+    if (b.taraN) bits.push(`तारा-बल ${b.tara === "ok" ? "✅" : "❌"} <small>(${TARA[b.taraN]})</small>`);
+    if (b.guru) bits.push(`गुरु-बल ${b.guru === "ok" ? "✅" : b.guru === "bad" ? "❌" : "🙏 पूजा से"}`);
+    if (b.surya) bits.push(`सूर्य-बल ${b.surya === "ok" ? "✅" : b.surya === "bad" ? "❌" : "🙏 पूजा से"}`);
     return `<span class="bala">${who ? `<b>${esc(who)}:</b> ` : ""}${bits.join(" · ")}</span>`;
   };
   const balaOk = (b) => !b || (b.chandra === "ok" && b.tara !== "bad" && b.guru !== "bad" && b.surya !== "bad");
 
   let busy = false;
-  $("muhurtForm").addEventListener("submit", async (e) => {
+  $("s3").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (busy) return;
-    const T = M.byId[$("mType").value], out = $("mOut");
-    if (!T.calc) { out.innerHTML = `<div class="card">${$("mWhen").innerHTML}</div>`; return; }
-    const loc = placeOf("p");
-    if (!loc) { out.innerHTML = `<div class="card warn">ऊपर पंचांग में कार्य-स्थल (स्थान) चुनें।</div>`; return; }
-    refreshJanma();
+    if (busy || !CUR) return;
+    const T = CUR, out = $("mOut"), who = WHO[T.id];
+    const loc = placeOf("c");
+    if (!loc) { out.innerHTML = `<div class="card warn">कार्य-स्थल (शहर) चुनें।</div>`; $("cPlace").focus(); return; }
+    try { localStorage.setItem("mh-place", $("cPlace").value); } catch (x) { /* */ }
+    refresh();
+    if ((who === "child" || who === "preg") && !$(who === "child" ? "aDate" : "gDate").value && !$("ownRange").checked) {
+      out.innerHTML = `<div class="card warn">${who === "child" ? "बालक / बालिका की जन्म तिथि" : "गर्भधारण की अनुमानित तिथि"} भरें — उसी से शास्त्रीय काल निकलेगा।</div>`; return;
+    }
     M.setTradition($("mTrad").value);
     const vivah = T.id === "vivah";
-    const pp = [persons.a && { p: persons.a, who: persons.a.name || (vivah ? "वर" : "जातक"), role: vivah ? "var" : null },
-      persons.b && { p: persons.b, who: persons.b.name || (vivah ? "कन्या" : "दूसरा व्यक्ति"), role: vivah ? "kanya" : null }].filter(Boolean);
-    const [y0, m0, d0] = ($("mFrom").value || new Date().toISOString().slice(0, 10)).split("-").map(Number);
-    const span = +$("mSpan").value;
-    busy = true;
-    out.innerHTML = `<div class="card loading">🪔 पंचांग गणना हो रही है… <b id="prog">0%</b><div class="bar"><i id="progBar"></i></div></div>`;
+    const nm = (p, d) => (p && p.name) || d;
+    const pp = [persons.a && { p: persons.a, who: nm(persons.a, vivah ? "वर" : who === "child" ? "बालक" : who === "preg" ? "माता" : "कर्ता"), role: vivah ? "var" : null },
+      persons.b && { p: persons.b, who: nm(persons.b, vivah ? "कन्या" : "सह-कर्ता"), role: vivah ? "kanya" : null }].filter(Boolean);
+    const plan = searchPlan(T);
+    const days = [];
+    plan.ranges.forEach((r) => { for (let n = r.from; n <= r.to; n++) days.push(n); });
+    busy = true; setFlow(4);
+    out.innerHTML = `<div class="card loading">🪔 ${days.length} दिनों का पंचांग जाँचा जा रहा है… <b id="prog">0%</b><div class="bar"><i id="progBar"></i></div></div>`;
+    out.scrollIntoView({ behavior: "smooth", block: "start" });
     const res = [];
-    for (let k = 0; k < span; k++) {
-      const [y, m, d] = addDays(y0, m0, d0, k);
+    for (let k = 0; k < days.length; k++) {
+      const [y, m, d] = ymd(days[k]);
       const di = M.dayInfo(y, m, d, loc, 10);
       const r = di && M.evalDay(T, di);
       if (r) {
         const bal = pp.map((x) => ({ who: x.who, b: M.personBala(r, x.p, x.role) }));
-        res.push({ y, m, d, r, bal, ok: bal.every((x) => balaOk(x.b)) });
+        res.push({ y, m, d, n: days[k], r, bal, ok: bal.every((x) => balaOk(x.b)), pref: (plan.pref || []).includes(days[k]) });
       }
-      if (k % 3 === 0) { const pc = Math.round((k / span) * 100); const el = $("prog"); if (el) { el.textContent = pc + "%"; $("progBar").style.width = pc + "%"; } await new Promise((rr) => setTimeout(rr, 0)); }
+      if (k % 3 === 0) { const pc = Math.round((k / days.length) * 100); const el = $("prog"); if (el) { el.textContent = pc + "%"; $("progBar").style.width = pc + "%"; } await new Promise((rr) => setTimeout(rr, 0)); }
     }
     busy = false;
-    render(T, loc, res, pp.length, span, [y0, m0, d0]);
+    render(T, loc, res, pp, plan);
   });
 
   function winHtml(T, w, z, base) {
@@ -235,61 +377,88 @@
       const cls = T.lg && T.lg.includes(l.sign) ? "lg-u" : T.lm && T.lm.includes(l.sign) ? "lg-m" : "";
       return `<span class="${cls}">${RASHI[l.sign]} ${tm(l.start, z)}–${tm(l.end, z)}</span>`;
     }).join(" ");
-    return `<div class="win">⏰ <b>${tm(w.start, z)} – ${tmD(w.end, z, base)}</b> <small>${NAK[w.nk]} · ${tithiName(w.t)}</small>${lg ? `<div class="lg">लग्न: ${lg}</div>` : ""}</div>`;
+    return `<div class="win">⏰ <b>${tm(w.start, z)} – ${tmD(w.end, z, base)}</b>${lg ? `<div class="lg">लग्न: ${lg}</div>` : ""}</div>`;
+  }
+  // why this date is shuddha — the checks that passed
+  function reasons(T, x) {
+    const w = x.r.wins[0], wd = x.r.di.wd, out = [];
+    out.push(`तिथि <b>${tithiName(w.t)}</b>`);
+    out.push(`नक्षत्र <b>${NAK[w.nk]}</b>`);
+    out.push(`वार <b>${VAAR[wd]}</b> <small>(${T.vg.includes(wd) ? "उत्तम" : "मध्यम"})</small>`);
+    out.push(`योग <b>${YOGA[w.yoga]}</b>`);
+    const clean = [];
+    if (!T.noYK) clean.push("भद्रा", "वर्ज्य योग", "गण्डान्त");
+    if (!T.noRahu) clean.push("राहुकाल");
+    if (T.ast) clean.push("गुरु-शुक्र अस्त");
+    if (T.kh) clean.push("खरमास");
+    if (T.ch) clean.push("चातुर्मास");
+    if (T.adh) clean.push("अधिक मास");
+    if (T.ho) clean.push("होलाष्टक");
+    return `<ul class="why">${out.map((s) => `<li>✔ ${s}</li>`).join("")}<li>✔ ${clean.join(", ")} — रहित</li></ul>`;
   }
 
-  function render(T, loc, res, nP, span, from) {
-    const out = $("mOut"), z = loc.zone;
-    if (!res.length) { out.innerHTML = `<div class="card"><h2>${T.ic} ${esc(T.hi)}</h2><p class="warn">इस अवधि (${span} दिन) में कोई शुद्ध मुहूर्त नहीं मिला। अवधि बढ़ाकर देखें।</p><p class="note">${$("mWhen").innerHTML}</p></div>`; return; }
-    const rank = (x) => (x.r.grade === "uttam" ? 2 : 1) + (x.ok ? 2 : 0) + (x.r.goodLagna ? 0.5 : 0);
-    const best = [...res].sort((a, b) => rank(b) - rank(a) || (a.y - b.y) || (a.m - b.m) || (a.d - b.d)).slice(0, 6)
-      .sort((a, b) => (a.y - b.y) || (a.m - b.m) || (a.d - b.d));
-    const card = (x) => `<div class="best-c ${x.r.grade}"><span class="badge">${x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</span>
-      <b>${dLabel(x.y, x.m, x.d, x.r.di.wd)}</b>
+  function render(T, loc, res, pp, plan) {
+    const out = $("mOut"), z = loc.zone, nP = pp.length;
+    const names = pp.map((x) => x.who).join(" व ");
+    const head = `<div class="res-head"><h2>${T.ic} ${esc(tileName(T))} — शुभ मुहूर्त <small>${names ? esc(names) + " · " : ""}📍 ${esc(loc.name)}</small></h2>
+      <div class="res-act"><button class="btn sm ghost" type="button" onclick="window.print()">🖨️ Print</button><button class="btn sm wa" type="button" id="waBtn">WhatsApp</button></div></div>
+      <p class="range small">${plan.txt}</p>`;
+    if (!res.length) { out.innerHTML = `<div class="card">${head}<p class="warn">इस अवधि में शास्त्र अनुसार कोई शुद्ध मुहूर्त नहीं मिला। "अपनी अवधि स्वयं चुनें" से अवधि बढ़ाकर देखें, या आचार्य से परामर्श करें।</p></div>`; return; }
+    const good = res.filter((x) => x.ok), weak = res.filter((x) => !x.ok);
+    const pool = good.length ? good : res;
+    const rank = (x) => (x.r.grade === "uttam" ? 2 : 1) + (x.r.goodLagna ? 0.5 : 0) + (x.pref ? 3 : 0);
+    const best = [...pool].sort((a, b) => rank(b) - rank(a) || a.n - b.n).slice(0, 5).sort((a, b) => a.n - b.n);
+    const bestSet = new Set(best);
+    const card = (x, i) => `<div class="best-c ${x.r.grade}"><span class="badge">${x.pref ? "शास्त्रोक्त दिन" : x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</span>
+      <p class="bd">${i + 1}. <b>${dLabel(x.y, x.m, x.d, x.r.di.wd)}</b></p>
       ${x.r.wins.slice(0, 2).map((w) => winHtml(T, w, z, x.r.di.rise)).join("")}
+      ${reasons(T, x)}
       ${x.bal.map((b) => balaText(b.b, nP > 1 ? b.who : "")).join("")}</div>`;
-    out.innerHTML = `<div class="card">
-      <div class="res-head"><h2>${T.ic} ${esc(T.hi)} — शुभ मुहूर्त <small>${esc(loc.name)} · ${from[2]} ${MONTH[from[1] - 1]} ${from[0]} से ${span} दिन</small></h2>
-        <div class="res-act"><button class="btn sm ghost" type="button" onclick="window.print()">🖨️ Print</button><button class="btn sm wa" type="button" id="waBtn">WhatsApp</button></div></div>
-      <p class="meta">कुल ${res.length} शुद्ध दिन मिले${nP ? ` · ${res.filter((x) => x.ok).length} में जातक का चन्द्र-बल व तारा-बल भी अनुकूल` : " · जातक का जन्म विवरण भरें तो चन्द्र-बल / तारा-बल भी जुड़ेगा"}</p>
-      <h3 class="sec">⭐ सुझाए गए सर्वश्रेष्ठ दिन <small>Suggested best dates</small></h3>
+    const row = (x) => `<tr class="${x.r.grade}"><td><b>${dLabel(x.y, x.m, x.d, x.r.di.wd)}</b></td><td>${x.r.wins.map((w) => winHtml(T, w, z, x.r.di.rise)).join("")}<small>${NAK[x.r.wins[0].nk]} · ${tithiName(x.r.wins[0].t)}</small></td><td>${x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</td>${nP ? `<td>${x.bal.map((b) => balaText(b.b, nP > 1 ? b.who : "")).join("")}</td>` : ""}</tr>`;
+    const table = (list) => `<table><thead><tr><th>दिनांक</th><th>शुभ समय</th><th>श्रेणी</th>${nP ? "<th>व्यक्तिगत बल</th>" : ""}</tr></thead><tbody>${list.map(row).join("")}</tbody></table>`;
+    const others = pool.filter((x) => !bestSet.has(x));
+    out.innerHTML = `<div class="card">${head}
+      <p class="sumline">✅ पंचांग-शुद्ध दिन: <b>${res.length}</b>${nP ? ` · इनमें ${esc(names)} के लिए चन्द्र-बल व तारा-बल भी अनुकूल: <b>${good.length}</b>` : ` · <span class="warn-t">जन्म विवरण नहीं भरा, इसलिए व्यक्तिगत बल नहीं जाँचा गया</span>`}</p>
+      ${nP && !good.length ? `<p class="alert">⚠️ इस अवधि में किसी दिन व्यक्तिगत बल पूर्ण अनुकूल नहीं — नीचे पंचांग-शुद्ध दिन दिखाए हैं; ग्रह-शान्ति / पूजा के साथ आचार्य से निर्णय लें।</p>` : ""}
+      <h3 class="sec">⭐ सर्वश्रेष्ठ मुहूर्त <small>Recommended dates</small></h3>
       <div class="best">${best.map(card).join("")}</div>
-      <details class="all"><summary>सभी ${res.length} शुभ दिन देखें · All dates</summary>
-      <table><thead><tr><th>दिनांक</th><th>शुभ समय, नक्षत्र, तिथि, लग्न</th><th>श्रेणी</th>${nP ? "<th>व्यक्तिगत बल</th>" : ""}</tr></thead><tbody>
-      ${res.map((x) => `<tr class="${x.r.grade}"><td><b>${dLabel(x.y, x.m, x.d, x.r.di.wd)}</b></td><td>${x.r.wins.map((w) => winHtml(T, w, z, x.r.di.rise)).join("")}</td><td>${x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</td>${nP ? `<td>${x.bal.map((b) => balaText(b.b, nP > 1 ? b.who : "")).join("<br>")}</td>` : ""}</tr>`).join("")}
-      </tbody></table></details>
-      <p class="note">उत्तम = उत्तम वार + अनुकूल मास + उत्तम लग्न। <span class="lg-u">हरा लग्न</span> = उत्तम, <span class="lg-m">पीला</span> = मध्यम। तिथि, नक्षत्र, योग, भद्रा, राहुकाल, गण्डान्त, गुरु-शुक्र अस्त, खरमास, चातुर्मास, अधिक मास व होलाष्टक की जाँच मुहूर्त चिन्तामणि अनुसार हुई है। अन्तिम निर्णय आचार्य स्वयं करें।</p>
+      ${others.length ? `<details class="all" open><summary>अन्य शुभ दिन (${others.length})</summary>${table(others)}</details>` : ""}
+      ${good.length && weak.length ? `<details class="all"><summary>पंचांग-शुद्ध, पर व्यक्तिगत बल प्रतिकूल (${weak.length}) — सामान्यतः न लें</summary>${table(weak)}</details>` : ""}
+      <p class="note"><b>आधार:</b> ${esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि")}. गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। हर 10 मिनट पर तिथि, नक्षत्र, वार, योग, करण (भद्रा), राहुकाल, गण्डान्त व लग्न जाँचे गए; दिन-स्तर पर मास, खरमास, चातुर्मास, अधिक मास, होलाष्टक व गुरु-शुक्र अस्त। <span class="lg-u">हरा लग्न</span> = उत्तम, <span class="lg-m">पीला</span> = मध्यम। अन्तिम निर्णय आचार्य स्वयं करें।</p>
     </div>`;
     $("waBtn").addEventListener("click", () => {
-      const txt = `🕉️ ${T.hi} — शुभ मुहूर्त (${loc.name})\n\n` + best.map((x) => `📅 ${dLabel(x.y, x.m, x.d, x.r.di.wd)}\n⏰ ${x.r.wins.slice(0, 2).map((w) => tm(w.start, z) + " – " + tm(w.end, z)).join(", ")}`).join("\n\n") +
+      const txt = `🕉️ ${tileName(T)} — शुभ मुहूर्त${names ? " (" + names + ")" : ""}\n📍 ${loc.name}\n\n` + best.map((x) => `📅 ${dLabel(x.y, x.m, x.d, x.r.di.wd)}\n⏰ ${x.r.wins.slice(0, 2).map((w) => tm(w.start, z) + " – " + tm(w.end, z)).join(", ")}\n${NAK[x.r.wins[0].nk]} नक्षत्र · ${tithiName(x.r.wins[0].t)}`).join("\n\n") +
         `\n\n— Niyati Hindu Religious Work Services\nAcharya Shree Hinalbhai Bhogayata · +44 7741 922710`;
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
     });
-    out.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  // ---------- tabs ----------
+  function showTab(id) {
+    document.querySelectorAll(".mtabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === id));
+    $("tabMuhurat").hidden = id !== "tabMuhurat"; $("tabPanchang").hidden = id !== "tabPanchang";
+    if (id === "tabPanchang") panchang();
+  }
+  document.querySelectorAll(".mtabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
   // ---------- start ----------
   function start() {
-    const today = new Date().toISOString().slice(0, 10);
-    $("pDate").value = today; $("mFrom").value = today;
+    const today = iso(todayArr());
+    $("pDate").value = today; $("mFrom").value = today; $("mTo").value = iso(ymd(jdOf(...todayArr()) + 180));
     let saved = null; try { saved = localStorage.getItem("mh-place"); } catch (e) { /* */ }
-    $("pPlace").value = saved && findCity(saved) ? saved : label(CITIES.find((c) => /London/.test(c.name)) || CITIES[0]);
-    const q = new URLSearchParams(location.search).get("t");
-    if (q && M.byId[q]) $("mType").value = q;
-    showWhen();
-    const onPlace = () => { const c = findCity($("pPlace").value); $("pCustom").hidden = !!c || !$("pPlace").value.trim(); if (c) { try { localStorage.setItem("mh-place", label(c)); } catch (e) { /* */ } } panchang(); };
+    const def = saved && findCity(saved) ? saved : label(CITIES.find((c) => /London/.test(c.name)) || CITIES[0]);
+    $("pPlace").value = def; $("cPlace").value = def;
+    const onPlace = (p, after) => () => { const c = findCity($(p + "Place").value); $(p + "Custom").hidden = !!c || !$(p + "Place").value.trim(); if (after) after(); };
+    $("pPlace").addEventListener("change", onPlace("p", panchang));
+    $("cPlace").addEventListener("change", onPlace("c"));
     ["pDate", "pLat", "pLon", "pZone"].forEach((id) => $(id).addEventListener("change", panchang));
-    $("pPlace").addEventListener("change", onPlace);
-    $("pToday").addEventListener("click", () => { $("pDate").value = new Date().toISOString().slice(0, 10); panchang(); });
-    $("pPrev").addEventListener("click", () => { const [y, m, d] = $("pDate").value.split("-").map(Number); const t = addDays(y, m, d, -1); $("pDate").value = t.map((v, i) => String(v).padStart(i ? 2 : 4, "0")).join("-"); panchang(); });
-    $("pNext").addEventListener("click", () => { const [y, m, d] = $("pDate").value.split("-").map(Number); const t = addDays(y, m, d, 1); $("pDate").value = t.map((v, i) => String(v).padStart(i ? 2 : 4, "0")).join("-"); panchang(); });
-    ["a", "b"].forEach((p) => {
-      wireJanma(p);
-      $(p + "Place").addEventListener("change", () => { $(p + "Custom").hidden = !!findCity($(p + "Place").value) || !$(p + "Place").value.trim(); });
-    });
-    $("twoP").addEventListener("change", () => { $("bBox").hidden = !$("twoP").checked; refreshJanma(); });
-    refreshJanma();
-    panchang();
+    $("pToday").addEventListener("click", () => { $("pDate").value = iso(todayArr()); panchang(); });
+    const shift = (n) => () => { const [y, m, d] = $("pDate").value.split("-").map(Number); $("pDate").value = iso(addDays(y, m, d, n)); panchang(); };
+    $("pPrev").addEventListener("click", shift(-1)); $("pNext").addEventListener("click", shift(1));
+    $("ownRange").addEventListener("change", () => { $("ownBox").hidden = !$("ownRange").checked; refresh(); });
+    ["mFrom", "mTo"].forEach((id) => $(id).addEventListener("change", refresh));
+    const q = new URLSearchParams(location.search).get("t");
+    if (q && M.byId[q]) choose(q);
   }
   try { if (localStorage.getItem(KEY) === HASH) unlock(); } catch (e) { /* */ }
 })();
