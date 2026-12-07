@@ -8,7 +8,7 @@
 <link rel="icon" href="../images/favicon.png" type="image/png" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../namkaran/namkaran.css?v=20261205" />
-<link rel="stylesheet" href="muhurat.css?v=20261207b" />
+<link rel="stylesheet" href="muhurat.css?v=20261207c" />
 </head>
 <body>
 
@@ -82,6 +82,7 @@
       <select id="mTrad"><option value="north">उत्तर भारत व गुजरात (हिन्दी / गुजराती पंचांग)</option><option value="south">महाराष्ट्र व दक्षिण भारत</option></select>
     </label>
     <div class="range" id="rangeInfo"></div>
+    <label class="check" id="nearBox" hidden><input type="checkbox" id="nearOpt" /> कुल-परम्परा अनुसार अभी के निकट (6 मास तक) के शुभ दिन भी दिखाएँ <small>Also show nearer dates, by family custom</small></label>
     <label class="check"><input type="checkbox" id="ownRange" /> अपनी अवधि स्वयं चुनें <small>Choose my own dates</small></label>
     <div class="grid" id="ownBox" hidden>
       <label>कब से <small>From</small><input type="date" id="mFrom" /></label>
@@ -123,6 +124,6 @@
 <script src="../namkaran/lib/astro.js"></script>
 <script src="../namkaran/lib/muhurta.js"></script>
 <script src="cities.js"></script>
-<script src="muhurat.js?v=20261207b"></script>
+<script src="muhurat.js?v=20261207c"></script>
 </body>
 </html>
