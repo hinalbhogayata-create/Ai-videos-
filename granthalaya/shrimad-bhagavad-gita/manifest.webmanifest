@@ -1,0 +1,23 @@
+{
+ "name": "श्रीमद्भगवद्गीता प्रवचन पोथी",
+ "short_name": "गीता पोथी",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbfaf7",
+ "theme_color": "#5c0f12",
+ "lang": "hi",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
