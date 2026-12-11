@@ -42,9 +42,9 @@
       nak: [0, 4, 6, 7, 12, 16, 21, 22, 26], ts: [2, 3, 5, 7, 10, 11, 13, 15], tk: [1, 2, 3, 5, 7, 10, 11], vg: [0, 1, 3, 4, 5], vm: [], lg: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], lm: [],
       when: ["जन्म से चौथा मास (सूर्य-दर्शन)", "4th month after birth (first sight of the Sun)"] },
     { id: "annaprashan", grp: "s", n: 7, calc: true, hi: "अन्नप्राशन", en: "Annaprashana", ic: "🍚",
-      nak: [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], ts: [2, 3, 5, 7, 10, 13, 15], tk: [2, 3, 5, 7, 10, 13], vg: [1, 3, 4, 5], vm: [],
+      nak: [0, 3, 4, 6, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], ts: [1, 2, 3, 5, 6, 7, 10, 11, 13, 15], tk: [1, 2, 3, 5, 6, 7, 10, 11, 13], vg: [1, 3, 4, 5], vm: [], ky: 1,
       lg: [1, 2, 3, 4, 5, 6, 8, 9, 10], lm: [],
-      when: ["बालक: छठा या आठवाँ मास (सम); बालिका: पाँचवाँ या सातवाँ मास (विषम)", "Boy: 6th or 8th month (even); girl: 5th or 7th month (odd)"] },
+      when: ["जन्म से छठा, सातवाँ या आठवाँ मास (श्रीनैमित्तिककर्मप्रकाश)", "6th, 7th or 8th month after birth"] },
     { id: "mundan", grp: "s", n: 8, calc: true, hi: "चूडाकर्म (मुण्डन)", en: "Chudakarma (Mundan)", ic: "✂️",
       nak: [0, 4, 6, 7, 12, 13, 14, 17, 21, 22, 23, 26], ts: [2, 3, 5, 7, 10, 11, 13], tk: [2, 3, 5, 7, 10, 11, 13], vg: [1, 3, 4, 5], vm: [],
       ast: 1, kh: 1, ch: 1, adh: 1, ut: 1, lg: [1, 2, 3, 5, 6, 8, 11], lm: [],
@@ -144,6 +144,9 @@
     const samples = [];
     const dt = step / 1440;
     for (let jd = rise; jd < rise2 - 1e-6; jd += dt) samples.push({ jd, ...stateAt(jd, loc.lat, loc.lon) });
+    // क्षय तिथि: जो तिथि न आज के सूर्योदय को है, न कल के सूर्योदय को
+    const tR2 = stateAt(rise2, loc.lat, loc.lon).t;
+    flags.kshaya = samples.length ? [...new Set(samples.map((s) => s.t))].filter((t) => t !== samples[0].t && t !== tR2) : [];
     const riseMin = ss.rise.h * 60 + ss.rise.m;
     return { y, m, d, wd, rise, set, rise2, rahu, flags, samples, tz, riseMin };
   }
@@ -180,7 +183,7 @@
     for (const s of di.samples) {
       if (s.jd >= end) break;
       const inRahu = !T.noRahu && s.jd >= di.rahu[0] && s.jd < di.rahu[1];
-      const ok = T.nak.includes(s.nk) && tithiOk(T, s.t) && (T.noYK || (!yogaBad(s.yoga, s.yogaFrac) && !s.vishti)) && !inRahu && (T.noYK || !s.gandanta) && sunOk(T, s.sunSign);
+      const ok = T.nak.includes(s.nk) && tithiOk(T, s.t) && !(T.ky && di.flags.kshaya.includes(s.t)) && (T.noYK || (!yogaBad(s.yoga, s.yogaFrac) && !s.vishti)) && !inRahu && (T.noYK || !s.gandanta) && sunOk(T, s.sunSign);
       if (ok) {
         if (!cur) cur = { start: s.jd, end: s.jd, nk: s.nk, t: s.t, yoga: s.yoga, lag: [] };
         cur.end = s.jd + (di.samples[1].jd - di.samples[0].jd);
