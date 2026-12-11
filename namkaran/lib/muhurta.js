@@ -149,7 +149,7 @@
     const tR2 = stateAt(rise2, loc.lat, loc.lon).t;
     flags.kshaya = samples.length ? [...new Set(samples.map((s) => s.t))].filter((t) => t !== samples[0].t && t !== tR2) : [];
     const riseMin = ss.rise.h * 60 + ss.rise.m;
-    return { y, m, d, wd, rise, set, rise2, rahu, flags, samples, tz, riseMin };
+    return { y, m, d, wd, rise, set, rise2, rahu, flags, samples, tz, riseMin, loc };
   }
 
   const tithiOk = (T, t) => { if (t === 30) return false; return t <= 15 ? T.ts.includes(t) : T.tk.includes(t - 15); };
@@ -178,22 +178,30 @@
   // एक प्रकार के लिए एक दिन के शुभ समय-खण्ड (न्यूनतम 48 मिनट = एक मुहूर्त)
   function evalDay(T, di) {
     if (!di || dayBlocks(T, di).length) return null;
+    const loc = di.loc;
     const end = T.night ? di.rise2 : T.until ? di.rise + (T.until * 60 - di.riseMin) / 1440 : di.set;
-    const wins = [];
-    let cur = null;
-    for (const s of di.samples) {
-      if (s.jd >= end) break;
+    const okS = (s) => {
       const inRahu = !T.noRahu && s.jd >= di.rahu[0] && s.jd < di.rahu[1];
-      const ok = T.nak.includes(s.nk) && tithiOk(T, s.t) && !(T.ky && di.flags.kshaya.includes(s.t)) && (T.noYK || (!yogaBad(s.yoga, s.yogaFrac) && !s.vishti)) && !inRahu && (T.noYK || !s.gandanta) && sunOk(T, s.sunSign);
+      return T.nak.includes(s.nk) && tithiOk(T, s.t) && !(T.ky && di.flags.kshaya.includes(s.t)) && (T.noYK || (!yogaBad(s.yoga, s.yogaFrac) && !s.vishti)) && !inRahu && (T.noYK || !s.gandanta) && sunOk(T, s.sunSign);
+    };
+    // सीमा का सटीक क्षण: दो नमूनों के बीच द्विभाजन (≈10 सेकण्ड तक)
+    const edge = (a, b, okA) => { for (let i = 0; i < 6; i++) { const m = (a + b) / 2; if (okS({ jd: m, ...stateAt(m, loc.lat, loc.lon) }) === okA) a = m; else b = m; } return okA ? a : b; };
+    const wins = [];
+    let cur = null, prev = null;
+    const smp = di.samples, stp = smp[1].jd - smp[0].jd;
+    for (const s of smp) {
+      if (s.jd >= end) break;
+      const ok = okS(s);
       if (ok) {
-        if (!cur) cur = { start: s.jd, end: s.jd, nk: s.nk, t: s.t, yoga: s.yoga, lag: [] };
-        cur.end = s.jd + (di.samples[1].jd - di.samples[0].jd);
+        if (!cur) cur = { start: prev ? edge(prev.jd, s.jd, false) : s.jd, end: s.jd, nk: s.nk, t: s.t, yoga: s.yoga, lag: [], s0: s };
+        cur.end = s.jd + stp; cur.last = s;
         const lg = cur.lag[cur.lag.length - 1];
         if (!lg || lg.sign !== s.lagna) cur.lag.push({ sign: s.lagna, start: s.jd, end: cur.end }); else lg.end = cur.end;
-      } else if (cur) { wins.push(cur); cur = null; }
+      } else if (cur) { cur.end = edge(cur.last.jd, s.jd, true); wins.push(cur); cur = null; }
+      prev = s;
     }
     if (cur) wins.push(cur);
-    for (const w of wins) w.end = Math.min(w.end, end);
+    for (const w of wins) { w.end = Math.min(w.end, end); const l = w.lag[w.lag.length - 1]; if (l) l.end = w.end; delete w.last; delete w.s0; }
     const good = wins.filter((w) => (w.end - w.start) * 1440 >= 47);
     if (!good.length) return null;
     // श्रेणी: उत्तम वार + (उत्तम मास/उत्तरायण) + उत्तम लग्न
@@ -255,5 +263,5 @@
     return out;
   }
 
-  root.Muhurta = { setTradition: (t) => { TRAD = t; }, get tradition() { return TRAD; }, TYPES, CALC, byId, BAD_YOGA, dayInfo, dayBlocks, evalDay, scanYear, personBala, rashiFromName, lunarMonth };
+  root.Muhurta = { stateAt, setTradition: (t) => { TRAD = t; }, get tradition() { return TRAD; }, TYPES, CALC, byId, BAD_YOGA, dayInfo, dayBlocks, evalDay, scanYear, personBala, rashiFromName, lunarMonth };
 })(typeof window !== "undefined" ? window : globalThis);

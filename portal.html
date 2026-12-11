@@ -198,7 +198,7 @@ function startDash() {
   }
   document.getElementById('date').textContent = new Intl.DateTimeFormat('hi-IN', { timeZone: 'Europe/London', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
   tick(); setInterval(tick, 1000);
-  const s = document.createElement('script'); s.src = 'namkaran/lib/astro.js'; s.onload = panchang; document.head.appendChild(s);
+  const s = document.createElement('script'); s.src = 'namkaran/lib/astro.js?v=20261212a'; s.onload = panchang; document.head.appendChild(s);
 }
 function panchang() {
   const A = window.Astro; if (!A) return;
