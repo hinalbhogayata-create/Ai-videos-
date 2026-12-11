@@ -68,6 +68,15 @@ h2.h{font:600 16px/1.3 "Noto Serif Devanagari",serif;color:var(--mar);margin:22p
 .how{margin-top:18px;padding:13px 15px;border-radius:16px;border:1px dashed var(--saf);background:var(--card);font-size:14.5px}
 .how b{color:var(--mar)}.how ol{margin:6px 0 0;padding-left:20px}
 .fn{margin-top:14px;font-size:12px;color:var(--mute)}
+.skc{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 15px;text-align:left}
+.skc .tt{text-align:center;color:var(--saf);font-weight:700;font-size:17px}
+.skc .dt{text-align:center;color:var(--saf);font-weight:600;font-size:16px}.skc .dt b{color:var(--ink)}
+.skc .sv{text-align:center;color:var(--mute);font-size:14px}
+.skc .sk{font-size:16.5px;line-height:1.95;margin-top:8px}
+.skc .p{color:#8a3aa0}.skc .b{color:#2a4bb5}.skc .o{color:var(--saf)}
+@media (prefers-color-scheme:dark){.skc .p{color:#d79be6}.skc .b{color:#8fa8ff}}
+.skc hr{border:0;border-top:1px dashed var(--line);margin:14px 0 10px}
+.skc .cpb{display:flex;gap:8px;margin-top:12px}.skc .cpb button{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;border-radius:12px;border:1px solid var(--line);font:600 13.5px/1.3 Mukta,sans-serif;color:var(--mar)}
 html.standalone .how{display:none}
 </style>
 '''
@@ -88,6 +97,8 @@ BODY = r'''
  <div class="tile"><svg viewBox="0 0 24 24"><path d="M12 9V6M4.9 7.9l2.1 2.1M19.1 7.9 17 10M3 17h18M7 17a5 5 0 0 1 10 0M9 4l3 2 3-2"/></svg><div class="l">सूर्यास्त</div><div class="v" id="pS"></div></div>
 </div>
 <div class="grid" id="pG"></div>
+<h2 class="h">सङ्कल्प पञ्चाङ्ग</h2>
+<div class="skc" id="pK"></div>
 <h2 class="h">आगामी ७ दिन</h2>
 <div class="wk" id="pW"></div>
 <div class="act">
@@ -134,6 +145,14 @@ function render(){
   ['चन्द्र राशि',c.moonR,'सूर्य: '+c.sunR],['मास',masa+' (अमान्त)',((c.adhik?'अधिक ':'')+c.pmasa)+' (पूर्णिमान्त)'],
   ['संवत्',' विक्रम '+c.vikG+' · शक '+c.saka,c.vikName+' / '+c.sakaName+' संवत्सर',1],['अयन · ऋतु · वार',c.ayana.replace(/े$/,'')+' · '+c.ritu+' · '+c.vaarN,'',1]];
  $('pG').innerHTML=T.map(function(r){return '<div class="tile'+(r[3]?' w':'')+'"><div class="l">'+r[0]+'</div><div class="v">'+r[1]+'</div>'+(r[2]?'<div class="s">'+r[2]+'</div>':'')+'</div>'}).join('');
+ var kar=c.kar1+' परं '+c.kar2,masaP=(c.adhik?'अधिक ':'')+c.pmasa,pkx=pk(c),bb=function(s){return '<span class="b">'+s+'</span>'};
+ var tail=function(m){return ' '+c.ayana+' '+c.ritu+'-'+bb('ऋतौ')+', '+m+'-'+bb('मासे')+', '+pkx+'-'+bb('पक्षे')+', '+c.tithiLoc+' - '+bb('तिथौ')+', '+c.vaar+' -'+bb('वासरे')+' '+c.naks+' - '+bb('नक्षत्रे')+', '+c.yoga+' -'+bb('योगे')+', '+kar+' – '+bb('करणे')+' – <span class="o">सुमुहूर्ते</span> '+c.moonR+' -'+bb('राशिस्थिते चन्द्रे')+', '+c.sunR+'–'+bb('राशिस्थिते सूर्ये')+', '+c.jupR+'–'+bb('राशिस्थिते देवगुरौ')};
+ var sw=P.sakaWords(c.saka),hA=sw+' श्री शालिवाहन-शके अस्मिन्वर्तमाने <span class="p">'+c.sakaName+'नाम</span> संवत्सरे, <span class="p">'+P.vikWords(c.vikG)+' विक्रमाब्धे '+c.vikName+'नाम संवत्सरे,</span>'+tail(masa);
+ var hP=sw+' श्री शालिवाहन-शके अस्मिन्वर्तमाने <span class="p">'+c.sakaName+'नाम संवत्सरे</span>,'+tail(masaP);
+ var dv=function(s){return String(s).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'[d]})};
+ S.kA=hA.replace(/<[^>]+>/g,'');S.kP=hP.replace(/<[^>]+>/g,'');
+ $('pK').innerHTML='<div class="tt">UK समय के अनुसार पञ्चाङ्ग (अमान्त)</div><div class="dt">'+('0'+td.d).slice(-2)+'-'+('0'+td.m).slice(-2)+'-'+td.y+' '+masa+', '+pkx+', '+c.tithi+', <b>'+c.vaarN+'</b></div><div class="sv">गुजराती संवत '+dv(c.vikG)+'</div><div class="sk">'+hA+'</div><hr><div class="tt" style="font-size:16px">पञ्चाङ्ग (पूर्णिमान्त)</div><div class="sk">'+hP+'</div><div class="cpb"><button type="button" data-k="kA">कॉपी (अमान्त)</button><button type="button" data-k="kP">कॉपी (पूर्णिमान्त)</button></div>';
+ $('pK').querySelectorAll('button').forEach(function(b){b.onclick=function(){var s=S[b.dataset.k];(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){b.textContent='✓ कॉपी हो गया'},function(){prompt('कॉपी करें',s)})}});
  document.querySelectorAll('#pC button').forEach(function(b,i){b.setAttribute('aria-pressed',i===ci)});
  setTimeout(week,30);
 }
