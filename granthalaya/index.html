@@ -26,11 +26,27 @@ h1{font-family:"Yatra One",serif;font-weight:400;color:#f1cf73;margin:0;font-siz
 .tg{display:inline-block;margin:.45rem .3rem 0 0;padding:.05rem .55rem;border-radius:20px;font-size:.78rem;font-weight:600;background:#fbe3c4;color:#8a3a06}
 .tg.app{background:#e4f1e4;color:#225c22}
 .foot{text-align:center;margin-top:2.4rem;color:#e9d6c0;font-size:.92rem}.foot b{display:block;font:400 1.2rem "Yatra One",serif;color:#f1cf73;margin-bottom:.3rem}
-@media(prefers-reduced-motion:reduce){.bk{transition:none}}</style></head>
+@media(prefers-reduced-motion:reduce){.bk{transition:none}}</style><!--nb--><style id="nbCss">
+.nbar{position:fixed!important;left:50%!important;right:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:translateX(-50%);z-index:50;display:flex;gap:2px;padding:5px;border-radius:22px;background:rgba(255,251,243,.82);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(190,150,70,.35);box-shadow:0 12px 32px rgba(60,12,4,.20),inset 0 1px 0 rgba(255,255,255,.8)}
+.nbar a{display:flex!important;flex-direction:column;align-items:center;gap:3px;min-width:72px;padding:7px 10px 6px!important;border-radius:17px!important;border:0!important;background:none!important;box-shadow:none!important;color:#6a2117!important;text-decoration:none;font:600 12.5px/1.15 "Noto Sans Devanagari",Mukta,system-ui,sans-serif!important;letter-spacing:.01em;transition:background .2s,color .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+.nbar a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nbar a:hover{background:rgba(190,150,70,.16)!important;transform:translateY(-1px)}
+.nbar a:active{transform:scale(.96)}
+.nbar a.pri{background:linear-gradient(140deg,#7d1b12,#c0531c)!important;color:#fff!important;box-shadow:0 4px 12px rgba(125,27,18,.35)!important}
+.nbar a:focus-visible{outline:2px solid #c0531c;outline-offset:2px}
+html.nlock .nbar{display:none!important}
+html:not(.nlock) body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+#nLock .nlk{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#nLock .nlk a{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1px solid rgba(107,16,32,.18);background:#fff;color:#6b1020;text-decoration:none;font:600 13px/1 Mukta,"Noto Sans Devanagari",sans-serif;box-shadow:0 2px 8px rgba(60,10,10,.08);transition:transform .2s,box-shadow .2s}
+#nLock .nlk a:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(60,10,10,.14)}
+#nLock .nlk a.pri{background:linear-gradient(140deg,#7d1b12,#c0531c);color:#fff;border-color:transparent}
+#nLock .nlk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style><!--/nb-->
+</head>
 <body>
 <div id="nLock"><form id="nLockF"><img src="../images/niyati-brand.webp" alt="Niyati"><h1>ग्रंथालय · Granthalaya</h1><p>केवल पुरोहितों के लिए · Priests only</p>
-<input type="password" id="nLockP" placeholder="Password" autocomplete="current-password" required><button type="submit">🔓 खोलें · Open</button><p class="e" id="nLockE"></p><a href="../index.html">🏠 मुख्य वेबसाइट</a> · <a href="../portal.html">← Pandit Portal</a></form></div>
-<div class="nbar"><a href="../index.html">🏠 मुख्य वेबसाइट</a><a href="../portal.html">🔐 Pandit Portal</a></div>
+<input type="password" id="nLockP" placeholder="Password" autocomplete="current-password" required><button type="submit">🔓 खोलें · Open</button><p class="e" id="nLockE"></p><div class="nlk"><a class="pri" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v12h13V9"/><path d="M10 21v-6h4v6"/></svg> मुख्य वेबसाइट</a><a href="../portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-3.8 4.4-6 8-6s6.6 2.2 8 6"/></svg> Pandit Portal</a></div></form></div>
+<div class="nbar"><a href="../index.html" class="pri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v12h13V9"/><path d="M10 21v-6h4v6"/></svg><span>वेबसाइट</span></a><a href="../portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-3.8 4.4-6 8-6s6.6 2.2 8 6"/></svg><span>पोर्टल</span></a></div>
 <script>document.getElementById("nLockF").addEventListener("submit",async e=>{e.preventDefault();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("niyati-jyotish-karyalaya:"+document.getElementById("nLockP").value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h==="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97"){localStorage.setItem("niyati-acharya",h);document.documentElement.classList.remove("nlock")}else document.getElementById("nLockE").textContent="पासवर्ड ग़लत है · Wrong password"}catch(x){document.getElementById("nLockE").textContent="https से खोलें"}});</script>
 
 <div class="w"><div class="top"><img src="../images/niyati-brand.webp" alt=""><div><h1>📚 ग्रंथालय</h1><small>Niyati Granthalaya · पूजा पद्धति एवं ग्रंथ · केवल आचार्यों हेतु</small></div></div>
