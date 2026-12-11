@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261212d";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
+<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261212e";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(localStorage.getItem("niyati-acharya")!=="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97")document.documentElement.classList.add("nlock")}catch(e){document.documentElement.classList.add("nlock")}</script>
 <style>html.nlock body>*:not(#nLock){display:none!important}#nLock{display:none}html.nlock #nLock{display:grid;min-height:100vh;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 70%);font-family:Mukta,sans-serif}
@@ -189,7 +189,8 @@ table.tb th{font:600 13.5px/1.5 Mukta,sans-serif;color:var(--mute)}
 .pf{flex:none;height:54px;margin:0 -12px 20px;padding:8px 18px 0;border-top:1px solid #c9a25a;display:flex;align-items:center;gap:12px;font:500 11.5px/1.5 Mukta,sans-serif;color:#6a4a32;background:#fff}
 .pf img{height:30px;width:auto}.pf div{flex:1}.pf b{color:#8a1c14}
 .pno{font:600 11.5px Georgia,serif;color:#8a6a4a}
-.pcmp .pb{padding-top:12px}.pcmp .pdet{padding:6px 14px 4px;margin-bottom:10px}.pcmp .dc{padding:3px 0}.pcmp .pline{font-size:13.5px;line-height:1.45}.pcmp .pline i{font-size:12.5px}.pcmp .ppan span{font-size:11px;line-height:1.55}.pcmp .pdate{font-size:20px}.pcmp .psec{margin:2px 0 7px}.pcmp .pkal{font-size:11.5px}.pcmp .ptime{font-size:26px}.pcmp .ph h1{font-size:27px}
+.pcmp .pb{padding-top:12px}.pcmp .pdet{padding:6px 14px 4px;margin-bottom:10px}.pcmp2 .pcard{padding:6px 12px;margin-bottom:6px}.pcmp2 .ptime{font-size:22px;padding:4px 10px}.pcmp2 .pdate{font-size:18px}.pcmp2 .pdate2{font-size:13px}.pcmp2 .pline{margin:3px 0;font-size:12.5px}.pcmp2 .pline i{font-size:11.5px}.pcmp2 .pdet{margin-bottom:8px}.pcmp2 .pach img{width:70px;height:70px}.pcmp2 .pan1{font-size:18px}.pcmp2 .pan2{font-size:14px}
+.pcmp .dc{padding:3px 0}.pcmp .pline{font-size:13.5px;line-height:1.45}.pcmp .pline i{font-size:12.5px}.pcmp .ppan span{font-size:11px;line-height:1.55}.pcmp .pdate{font-size:20px}.pcmp .psec{margin:2px 0 7px}.pcmp .pkal{font-size:11.5px}.pcmp .ptime{font-size:26px}.pcmp .ph h1{font-size:27px}
 .pcmp .pcard{padding:8px 12px;margin-bottom:8px}.pcmp .pline{margin:5px 0 4px}.pcmp .pnote{margin:2px 0 10px;padding:6px 10px}.pcmp .pach{padding:10px 14px}.pcmp .pach img{width:88px;height:88px}
 
 @media (max-width:420px){.mf{grid-template-columns:1fr}}
@@ -772,13 +773,13 @@ $('mR').addEventListener('click',function(e){var t=e.target;
 function ls(src){return new Promise(function(ok,no){if(document.querySelector('script[data-src="'+src+'"]'))return ok();var s=document.createElement('script');s.src=src;s.dataset.src=src;s.onload=ok;s.onerror=function(){no(new Error(src))};document.head.appendChild(s)})}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmtBirth(){var dv=$('mD').value;if(!dv)return null;var p=dv.split('-').map(Number),ms=Date.UTC(p[0],p[1]-1,p[2]);return {hi:hiD(ms),en:enD(ms)}}
-function pdfPages(items){var r=pdfBuild(items,0);if(r.pages.length>1){var c=pdfBuild(items,1);if(c.pages.length<r.pages.length){r.host.remove();r=c}else c.host.remove()}return r}
+function pdfPages(items){var r=pdfBuild(items,0);for(var lv=1;lv<=2&&r.pages.length>1;lv++){var c=pdfBuild(items,lv);if(c.pages.length<r.pages.length){r.host.remove();r=c}else c.host.remove()}return r}
 function pdfBuild(items,cmp){
  var C=CTX,k=C.k,N=NAMES[CTX.k]||{hi:'',en:''},L=C.L,pages=[],now=new Date();
  var todayMs=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
  function head(first){return '<div class="ph"><div class="pt"><div class="pk">शुभ मुहूर्त पत्रक · Auspicious Muhurat</div><h1>'+esc(N.hi)+' संस्कार मुहूर्त</h1><h2>'+esc(N.en)+' Sanskar Muhurat</h2>'+(first?'<div class="pprep">गणना तिथि · Prepared on: '+hiD(todayMs)+' · '+enD(todayMs)+'</div>':'<div class="pcont">(क्रमशः · continued)</div>')+'</div><img class="plogo" src="../../kundli/img/logo-round.webp" alt=""></div>'}
  function foot(i){return '<div class="pf"><img src="../../kundli/img/logo-wide.webp" alt=""><div><b>Niyati Hindu Religious Work Services</b> · हिंदू धार्मिक कार्य सेवाएँ<br>niyatiweddings.co.uk · +44 7741 922710</div><span class="pno">'+i+'</span></div>'}
- var host=document.createElement('div');host.className='pdfhost'+(cmp?' pcmp':'');document.body.appendChild(host);
+ var host=document.createElement('div');host.className='pdfhost'+(cmp?' pcmp':'')+(cmp>1?' pcmp2':'');document.body.appendChild(host);
  var page,body;
  function newPage(){page=document.createElement('div');page.className='ppg';page.innerHTML=head(!pages.length)+'<div class="pb"></div>'+foot(pages.length+1);host.appendChild(page);body=page.querySelector('.pb');pages.push(page)}
  function add(html){var el=document.createElement('div');el.innerHTML=html;el=el.firstChild;body.appendChild(el);if(body.scrollHeight>body.clientHeight+1&&body.children.length>1){body.removeChild(el);newPage();body.appendChild(el)}}
@@ -797,7 +798,7 @@ function pdfBuild(items,cmp){
  add('<h3 class="psec">शुभ मुहूर्त · Auspicious Muhurat'+(items.length>1?'s':'')+' <small>('+items.length+')</small></h3>');
  items.forEach(function(it,i){var h,line;
   if(it.w){var a=M.stateAt(it.w.start+0.5/1440,L.lat,L.lon),t1=tm(it.w.start,L.zone),t2=tm(it.w.end,L.zone),nx=it.w.end-it.w.start>0&&tm(it.w.end,L.zone)<t1;
-   var pan='<div class="ppan"><span>तिथि · Tithi: <b>'+tname(a.t)+'</b> · '+tnameEn(a.t)+'</span><span>नक्षत्र · Nakshatra: <b>'+NAK[a.nk]+'</b> · '+NAK_EN[a.nk]+'</span><span>योग · Yoga: <b>'+YOGA[a.yoga]+'</b> · '+YOGA_EN[a.yoga]+'</span><span>लग्न · Lagna: <b>'+RASHI[a.lagna]+'</b> · '+RASHI_EN[a.lagna]+'</span>'+'<span class="ok">✓ '+(C.P?'चन्द्र-तारा बल शुभ · ':'')+'भद्रा-राहुकाल रहित · '+(C.P?'Chandra & Tara bala good · ':'')+'free of Bhadra & Rahu Kaal</span></div>';
+   var pan='<div class="ppan"><span>तिथि · Tithi: <b>'+tname(a.t)+'</b> · '+tnameEn(a.t)+'</span><span>नक्षत्र · Nakshatra: <b>'+NAK[a.nk]+'</b> · '+NAK_EN[a.nk]+'</span><span>योग · Yoga: <b>'+YOGA[a.yoga]+'</b> · '+YOGA_EN[a.yoga]+'</span><span>लग्न · Lagna: <b>'+RASHI[a.lagna]+'</b> · '+RASHI_EN[a.lagna]+'</span>'+'</div>';
    var ex=it.dn?(it.dn<=60?' · Day '+it.dn:''):'';if(it.nt)ex=' · Night '+it.nt;
    h='<div class="ptime">'+t1+' – '+t2+'<small>'+(nx?'अगले दिन तक · until next day · ':'')+L.zone+'</small></div>';
    line='<p class="pline">'+hiD(it.ms)+' को '+t1+' से '+t2+' तक <b>'+esc(N.hi)+'</b> संस्कार का शुभ मुहूर्त है।<br><i>On '+enD(it.ms)+', from '+t1+' to '+t2+', is the auspicious muhurat for '+esc(N.en)+'.</i></p>'+pan;
@@ -805,7 +806,7 @@ function pdfBuild(items,cmp){
   }else{
    add('<div class="pcard"><div class="pnum">'+(i+1)+'</div><div class="pc1"><div class="pdate">'+hiD(it.ms)+(it.night?' की रात्रि':'')+'</div><div class="pdate2">'+enD(it.ms)+(it.night?' (night)':'')+'</div><div class="ptime sm">'+esc(it.hi)+'<small>'+esc(it.en)+'</small></div><p class="pline">इस दिन <b>'+esc(N.hi)+'</b> का शुभ दिन है। · <i>This is the auspicious day for '+esc(N.en)+'.</i></p></div></div>');
   }});
- add('<div class="pend"><div class="pach"><img src="../../kundli/img/acharya.webp" alt=""><div><div class="pan1">आचार्य श्री हिनलभाई भोगायता</div><div class="pan2">Acharya Shri Hinalbhai Bhogayata</div><div class="pdeg">M.A., B.Ed.</div><div class="porg">Niyati Hindu Religious Work Services · हिंदू धार्मिक कार्य सेवाएँ</div></div></div><div class="pnote">आधार: श्रीनैमित्तिककर्मप्रकाश, मुहूर्त चिन्तामणि · निरयण (लाहिरी) गणना, Swiss Ephemeris से प्रमाणित · समय संस्कार-स्थान के स्थानीय समय में।<br><i>Based on Naimittika Karma Prakasha & Muhurta Chintamani · sidereal (Lahiri), verified with Swiss Ephemeris · times local to the venue.</i></div></div>');
+ add('<div class="pend"><div class="pach"><img src="../../kundli/img/acharya.webp" alt=""><div><div class="pan1">आचार्य श्री हिनलभाई भोगायता</div><div class="pan2">Acharya Shri Hinalbhai Bhogayata</div><div class="pdeg">M.A., B.Ed.</div><div class="porg">Niyati Hindu Religious Work Services · हिंदू धार्मिक कार्य सेवाएँ</div></div></div></div>');
  return {host:host,pages:pages};
 }
 async function makePdf(btn){var items=sel();if(!items.length||!CTX)return;var msgs=document.querySelectorAll('#mR .pmsg'),box=btn.parentNode.querySelector('.pmsg');
