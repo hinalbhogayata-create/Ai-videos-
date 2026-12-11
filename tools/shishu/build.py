@@ -121,7 +121,7 @@ MU = r'''
 '''
 
 APP = r'''<script src="../../namkaran/lib/astro.js?v=20261211a"></script>
-<script src="../../namkaran/lib/muhurta.js?v=20261211a"></script>
+<script src="../../namkaran/lib/muhurta.js?v=20261211b"></script>
 <script>
 (function(){
 var M=window.Muhurta,A=window.Astro,$=function(i){return document.getElementById(i)};
