@@ -10,7 +10,7 @@ for f in [S+'/ghp/granthalaya/index.html']+glob.glob(S+'/ghp/granthalaya/*/index
     t=t[:i]+'<!--nf-->'+foot+'<!--/nf-->\n'+t[i:]
     open(f,'w').write(t)
 k=S+'/ghp/kundli/index.html';t=open(k).read()
-if '<!--nfk-->' in t: raise SystemExit('ok (kundli already done)')
+if '<!--nfk-->' in t: print('ok (kundli already done)'); raise SystemExit(0)
 t=clean(t)
 t=t.replace('</head>','<!--nfc-->'+css.replace('html:not(.nlock) body:has(> .nf){padding-bottom:0!important}','')+'<!--/nfc-->\n</head>',1)
 t,n=re.subn(r'<p class="foot-social">.*?</p>','<!--nfk-->'+kp+'<!--/nfk-->',t,count=1,flags=re.S)
