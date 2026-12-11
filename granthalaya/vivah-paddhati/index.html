@@ -494,5 +494,76 @@ $('inst').onclick=async()=>{if(dp){dp.prompt();dp=null;$('inst').style.display='
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<!--sa-->
+<style id="saCss">
+#saW{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:calc(5px + env(safe-area-inset-top)) 10px 5px;background:#2e0806;color:#f3c15a;font:600 12.5px/1 "Noto Serif Devanagari",serif}
+html.nlock #saW{display:none}
+#saT{display:flex;padding:3px;border-radius:999px;background:rgba(74,12,10,.92);box-shadow:0 3px 10px rgba(0,0,0,.25);font:600 13px/1 "Noto Serif Devanagari","Tiro Devanagari Sanskrit",serif}
+#saT button{all:unset;cursor:pointer;padding:7px 10px;border-radius:999px;color:#ffe2b4}
+#saT button[aria-pressed="true"]{background:#f3c15a;color:#4a0c07}
+#saT button:focus-visible{outline:2px solid #fff}
+html.nlock #saT{display:none}
+html.sa .sa-h{display:none!important}
+#saN{display:none}
+html.sa #saN{display:block;max-width:720px;margin:10px auto;padding:8px 14px;border:1px dashed #c9a24a;border-radius:10px;background:#fff8e6;color:#5c0a0a;font:15px/1.6 "Noto Serif Devanagari",serif;text-align:center}
+@media print{#saW{display:none}}
+</style>
+<div id="saW"><span aria-hidden="true">भाषा</span><div id="saT" role="group" aria-label="भाषा"><button type="button" data-l="hi" aria-pressed="true">हिन्दी</button><button type="button" data-l="sa" aria-pressed="false">संस्कृतम्</button></div></div>
+<script>
+(()=>{
+const K='niyati-lang',H=document.documentElement,T=document.getElementById('saT'),W=document.getElementById('saW');
+const lk=document.getElementById('nLock');lk?lk.after(W):document.body.prepend(W);
+// UI-label dictionary (Hindi → Sanskrit). Only short labels are translated.
+const D=[["अठारह अध्याय","अष्टादश अध्यायाः"],["कथाएँ एवं दृष्टान्त","कथाः दृष्टान्ताश्च"],["अध्याय का महत्व","अध्यायस्य माहात्म्यम्"],["अध्याय-परिचय एवं सार","अध्याय-परिचयः सारश्च"],["विशेष अध्ययन","विशेषाध्ययनम्"],["आज के लिए","अद्यतनजीवनाय"],["प्रस्तावना","प्रस्तावना"],["भावार्थ","भावार्थः"],["उदाहरण / दृष्टान्त","दृष्टान्तः"],["अतिरिक्त श्लोक","अतिरिक्तः श्लोकः"],["कॉपी हुआ","प्रतिलिपितम्"],["कॉपी","प्रतिलिपिः"],["खोलें","उद्घाटयतु"],["बंद करें","पिदधातु"],["आगे","अग्रे"],["पीछे","पृष्ठतः"],["ग्रंथालय","ग्रन्थालयः"],["सप्ताह कथा — सात दिन","सप्ताहकथा — सप्त दिवसाः"],["सप्ताह","सप्ताहः"],["प्रथम दिवस","प्रथमदिवसः"],["द्वितीय दिवस","द्वितीयदिवसः"],["तृतीय दिवस","तृतीयदिवसः"],["चतुर्थ दिवस","चतुर्थदिवसः"],["पंचम दिवस","पञ्चमदिवसः"],["षष्ठ दिवस","षष्ठदिवसः"],["सप्तम दिवस","सप्तमदिवसः"],["दिन","दिवसः"],["अध्याय","अध्यायः"],["प्रसंग","प्रसङ्गः"],["श्लोक","श्लोकः"],["स्तोत्र","स्तोत्रम्"],["मंत्र","मन्त्रः"],["विधि","विधिः"],["पूजा","पूजा"],["सामग्री","सामग्री"],["मुख्य पृष्ठ","मुख्यपृष्ठम्"],["अनुक्रमणिका","अनुक्रमणिका"],["सूची","सूची"],["भजन","भजनम्"],["चौपाई / दोहा","चौपाई / दोहा"],["गुरु वंदना","गुरुवन्दना"]];
+const HM=/(^|[\s(“"'‘])(है|हैं|था|थे|थी|का|की|के|में|से|और|को|यह|वह|नहीं|होता|होती|होते|लिए|किया|करें|करते|करना|जाता|जाती|गया|गई|भी|ही|पर|जो|तो|इस|उस|अपने|हम|आप|कि|वे|ये|एक|जब|तब|कर|सकते|चाहिए|बहुत|यदि|किसी|लेकर|उनके|उनकी|इसका|इसके|अर्थ:|अर्थात)(?=$|[\s,.;:!?।)”"'’—-])/g;
+const LAT=/[A-Za-z]/g,GUJ=/[઀-૿]/;
+const SKIP='script,style,#saW,#saT,#saN,#nLock,.nbar,noscript,svg,canvas,img,input,textarea,select';
+const KEEP='h1,h2,h3,h4,h5,h6,button,a,nav,.tab,.tag,label,summary,.crumbs,.ref,.count,cite,small';
+const VERSE=/[॥]|[।]\s*\S/;
+function kind(t){t=t.replace(/\s+/g,' ').trim();if(!t)return 0;
+ if(GUJ.test(t))return 2;
+ const lat=(t.match(LAT)||[]).length;if(lat>t.length*.4)return 2;
+ const hm=(t.match(HM)||[]).length,w=t.split(' ').length;
+ if(t.includes('॥')&&hm<3)return 1;
+ if(hm>=2||(hm>=1&&w>=4&&!VERSE.test(t)))return 2;
+ return 1}
+const BLK=new Set(['block','list-item','table-cell','table-row','flex','grid','table','table-caption']);
+const orig=new WeakMap();let busy=false;
+function tr(node){let s=node.nodeValue;if(!orig.has(node))orig.set(node,s);s=orig.get(node);if(s.trim().length>60)return;
+ let o=s;for(const [a,b] of D){if(o.includes(a))o=o.split(a).join(b)}
+ o=o.replace(/[0-9]/g,d=>'०१२३४५६७८९'[d]);if(o!==node.nodeValue)node.nodeValue=o}
+function apply(){busy=true;
+ const sa=H.classList.contains('sa');
+ document.querySelectorAll('.sa-h').forEach(e=>e.classList.remove('sa-h'));
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(orig.has(n)){if(!sa){n.nodeValue=orig.get(n);orig.delete(n)}}}
+ if(sa){
+  const els=[...document.body.querySelectorAll('*')].filter(e=>!e.closest(SKIP));
+  const blocks=[];
+  for(const e of els){const cs=getComputedStyle(e);if(cs.display==='none')continue;
+   if(BLK.has(cs.display)&&[...e.childNodes].some(c=>c.nodeType===3&&c.nodeValue.trim()))blocks.push(e)}
+  for(const e of blocks){if(e.matches(KEEP)||e.closest('h1,h2,h3,h4,h5,h6,button,nav'))continue;
+   if(kind(e.textContent)===2)e.classList.add('sa-h')}
+  // hide wrappers left with only a short label
+  for(const e of els.reverse()){if(e.classList.contains('sa-h')||e.matches('html,body,main,section,article,header,footer,#app,.wrap,.view,.page')||e.querySelector('h1,h2,h3,button,a,blockquote,input,img,.shlok,svg,canvas'))continue;
+   const all=e.textContent.trim().length;if(all<60)continue;
+   let vis=0;const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let t;
+   while(t=tw.nextNode()){if(!t.parentElement.closest('.sa-h'))vis+=t.nodeValue.trim().length}
+   if(vis<=30)e.classList.add('sa-h')}
+  const w2=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(n=w2.nextNode()){const p=n.parentElement;if(!p||p.closest(SKIP)||p.closest('.sa-h')||!n.nodeValue.trim())continue;if(p.closest(KEEP)||n.nodeValue.trim().length<=40)tr(n)}
+ }
+ setTimeout(()=>busy=false,0)}
+function set(l){H.classList.toggle('sa',l==='sa');H.lang=l==='sa'?'sa':'hi';try{localStorage.setItem(K,l)}catch(_){}
+ T.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));apply()}
+T.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.l)});
+let tm;new MutationObserver(()=>{if(busy||!H.classList.contains('sa'))return;clearTimeout(tm);tm=setTimeout(apply,60)}).observe(document.body,{childList:true,subtree:true});
+const note=document.createElement('p');note.id='saN';note.textContent='संस्कृतम् — मूलपाठः (श्लोकाः मन्त्राश्च)। हिन्दी-व्याख्या द्रष्टुं “हिन्दी” चिनोतु।';
+(document.querySelector('main,#app,.wrap')||document.body).prepend(note);
+let l='hi';try{l=localStorage.getItem(K)||'hi'}catch(_){}
+const go=()=>set(l);document.readyState==='loading'?addEventListener('DOMContentLoaded',go):setTimeout(go,0);
+})();
+</script>
+<!--/sa-->
 </body>
 </html>
