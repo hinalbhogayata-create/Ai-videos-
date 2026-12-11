@@ -1,0 +1,10 @@
+# usage: python3 au.py <version>  — sets granthalaya/version.json and embeds V in all granthalaya pages + kundli
+import re,glob,sys,json
+S='/tmp/claude-0/s/678153769850/scratchpad/ghp'
+V=sys.argv[1]
+json.dump({"v":V},open(S+'/granthalaya/version.json','w'))
+js='<!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="%s";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->'%V
+for f in glob.glob(S+'/granthalaya/*/index.html')+[S+'/granthalaya/index.html',S+'/kundli/index.html']:
+    t=open(f).read();t=re.sub(r'<!--au-->.*?<!--/au-->','',t,flags=re.S)
+    i=t.index('<head>')+6;t=t[:i]+js+t[i:];open(f,'w').write(t)
+print('ok',V)

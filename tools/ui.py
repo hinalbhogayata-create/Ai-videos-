@@ -13,6 +13,9 @@ CSS='''<!--nb--><style id="nbCss">
 .nbar .nb-t:focus-visible{outline:2px solid #f3c15a;outline-offset:3px}
 .nbar .nb-t svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .25s}
 .nbar.open .nb-t svg{transform:rotate(90deg)}
+.nbar.away:not(.open) .nb-t{transform:translateY(90px);opacity:0;pointer-events:none}
+#nLock input{background:#fff!important;color:#2a1a14!important;color-scheme:light;border:1px solid #e3cfa9!important}
+#nLock input::placeholder{color:#9b8a7a!important}
 .nbar .nb-m{display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:16px;background:rgba(255,251,243,.92);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(190,150,70,.35);box-shadow:0 12px 30px rgba(60,12,4,.22);transform-origin:bottom right;transform:scale(.6);opacity:0;visibility:hidden;transition:transform .2s,opacity .2s,visibility .2s}
 .nbar.open .nb-m{transform:none;opacity:1;visibility:visible}
 .nbar a{display:flex!important;align-items:center;gap:10px;padding:9px 14px 9px 10px!important;border-radius:11px!important;border:0!important;background:none!important;box-shadow:none!important;color:#5c1a12!important;text-decoration:none;font:600 14px/1 "Noto Sans Devanagari",Mukta,system-ui,sans-serif!important;white-space:nowrap}
@@ -26,7 +29,7 @@ html.nlock .nbar{display:none!important}
 #nLock .nlk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style><!--/nb-->
 '''
-JS='<script>(()=>{const n=document.querySelector(".nbar");if(!n||n.dataset.on)return;n.dataset.on=1;const t=n.querySelector(".nb-t");t.onclick=e=>{e.stopPropagation();const o=n.classList.toggle("open");t.setAttribute("aria-expanded",o)};document.addEventListener("click",e=>{if(!n.contains(e.target)){n.classList.remove("open");t.setAttribute("aria-expanded",false)}});document.addEventListener("keydown",e=>{if(e.key==="Escape")n.classList.remove("open")})})()</script>'
+JS='<script>(()=>{const n=document.querySelector(".nbar");if(!n||n.dataset.on)return;n.dataset.on=1;const t=n.querySelector(".nb-t");t.onclick=e=>{e.stopPropagation();const o=n.classList.toggle("open");t.setAttribute("aria-expanded",o)};document.addEventListener("click",e=>{if(!n.contains(e.target)){n.classList.remove("open");t.setAttribute("aria-expanded",false)}});document.addEventListener("keydown",e=>{if(e.key==="Escape")n.classList.remove("open")});let y=scrollY;addEventListener("scroll",()=>{const d=scrollY-y;if(Math.abs(d)<8)return;const end=innerHeight+scrollY>=document.documentElement.scrollHeight-40;n.classList.toggle("away",d>0&&scrollY>200&&!end);y=scrollY},{passive:true})})()</script>'
 def nbar(up,items):
     return '<div class="nbar"><button type="button" class="nb-t" aria-label="मेनू — वेबसाइट, ग्रंथालय, पोर्टल" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg></button><div class="nb-m">'+''.join('<a href="%s">%s<span>%s</span></a>'%(h,I[ic],t) for (h,ic,t) in items)+'</div>'+JS+'</div>'
 def lock(up):
