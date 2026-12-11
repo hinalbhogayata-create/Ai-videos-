@@ -11,18 +11,34 @@
 #nLock .e{color:#b3261e;min-height:1.2em;margin:.6rem 0 0}#nLock a{color:#6b1020;font-size:.85rem}
 .nbar{position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:6px}.nbar a{background:#3f0812;color:#f1cf73;border:1px solid #d4a437;border-radius:30px;padding:8px 14px;text-decoration:none;font:600 14px Mukta,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.3)}</style>
 
-<style>body{margin:0;min-height:100vh;font-family:Mukta,sans-serif;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 70%);color:#fff}
-.w{max-width:860px;margin:0 auto;padding:2rem 1.2rem 5rem}.top{display:flex;align-items:center;gap:.8rem;margin-bottom:1.6rem}.top img{width:58px}
+<style>body{margin:0;min-height:100vh;font-family:Mukta,sans-serif;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 900px) #3f0812;color:#fff}
+html{background:#3f0812}
+.w{max-width:960px;margin:0 auto;padding:2rem 1.2rem 6rem}.top{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem}.top img{width:58px}
 h1{font-family:"Yatra One",serif;font-weight:400;color:#f1cf73;margin:0;font-size:2rem}.top small{color:#e9d6c0}
-.bk{display:flex;gap:1rem;align-items:center;background:#fff8ec;color:#2b1a12;border-radius:16px;padding:1.1rem 1.2rem;text-decoration:none;border-left:5px solid #e8731a;margin-bottom:1rem;transition:transform .2s}
-.bk:hover{transform:translateY(-3px)}.bk .i{font-size:2rem;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fbeed8;flex:none}
-.bk b{display:block;color:#6b1020;font-size:1.25rem}.bk small{color:#6e5a4c}</style></head>
+.mang{text-align:center;color:#f1cf73;font:400 1.05rem "Yatra One",serif;letter-spacing:.04em;margin:1rem 0 .2rem;opacity:.95}
+.orn{display:flex;align-items:center;gap:.7rem;color:#f1cf73;margin:1.8rem 0 .8rem;font:400 1.15rem "Yatra One",serif}
+.orn:before,.orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#f1cf73aa,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:1rem}
+.bk{position:relative;display:flex;gap:1rem;align-items:center;background:#fff8ec;color:#2b1a12;border-radius:16px;padding:1.1rem 1.2rem;text-decoration:none;border-left:5px solid #e8731a;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
+.bk:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.35)}.bk:focus-visible{outline:3px solid #f1cf73;outline-offset:3px}
+.bk .i{font-size:2rem;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#fff3d9,#f6dfb4);box-shadow:inset 0 0 0 2px #e8b45a;flex:none}
+.bk b{display:block;color:#6b1020;font-size:1.25rem;line-height:1.3}.bk small{display:block;color:#6e5a4c;line-height:1.45;margin-top:.2rem}
+.tg{display:inline-block;margin:.45rem .3rem 0 0;padding:.05rem .55rem;border-radius:20px;font-size:.78rem;font-weight:600;background:#fbe3c4;color:#8a3a06}
+.tg.app{background:#e4f1e4;color:#225c22}
+.foot{text-align:center;margin-top:2.4rem;color:#e9d6c0;font-size:.92rem}.foot b{display:block;font:400 1.2rem "Yatra One",serif;color:#f1cf73;margin-bottom:.3rem}
+@media(prefers-reduced-motion:reduce){.bk{transition:none}}</style></head>
 <body>
 <div id="nLock"><form id="nLockF"><img src="../images/niyati-brand.webp" alt="Niyati"><h1>ग्रंथालय · Granthalaya</h1><p>केवल पुरोहितों के लिए · Priests only</p>
 <input type="password" id="nLockP" placeholder="Password" autocomplete="current-password" required><button type="submit">🔓 खोलें · Open</button><p class="e" id="nLockE"></p><a href="../index.html">🏠 Home</a> · <a href="../portal.html">← Pandit Portal</a></form></div>
 <div class="nbar"><a href="../index.html">🏠 Home</a><a href="../portal.html">🔐 Pandit Portal</a></div>
 <script>document.getElementById("nLockF").addEventListener("submit",async e=>{e.preventDefault();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("niyati-jyotish-karyalaya:"+document.getElementById("nLockP").value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h==="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97"){localStorage.setItem("niyati-acharya",h);document.documentElement.classList.remove("nlock")}else document.getElementById("nLockE").textContent="पासवर्ड ग़लत है · Wrong password"}catch(x){document.getElementById("nLockE").textContent="https से खोलें"}});</script>
 
-<div class="w"><div class="top"><img src="../images/niyati-brand.webp" alt=""><div><h1>📚 ग्रंथालय</h1><small>Niyati Granthalaya · पूजा पद्धति · Priests only</small></div></div>
-<a class="bk" href="dakshin-puja-paddhati/"><span class="i">📜</span><span><b>दक्षिण भारतीय वैदिक पूजा पद्धति</b><small>South Indian Vedic Puja Paddhati · पंचांग, महासंकल्प, पुरुषसूक्त, श्रीसूक्त, रुद्र (नमकम्–चमकम्), अय्यप्पा, सुब्रह्मण्य, वेङ्कटेश्वर, ललिता</small></span></a><a class="bk" href="nitya-tarpan-vidhi/"><span class="i">💧</span><span><b>नित्य तर्पण विधि</b><small>Nitya Tarpan Vidhi (सुगम याग विधान) · संकल्प पंचांग, देव-ऋषि-पितृ तर्पण, यम-भीष्म तर्पण, अर्घ्यदान</small></span></a><a class="bk" href="shrimad-bhagavat/"><span class="i">📖</span><span><b>श्रीमद् भागवत सप्ताह अध्ययन</b><small>श्रीमद् भागवत महापुराण · सप्ताह कथा · 7 दिवस · मंगलाचरण, स्तोत्र, श्लोक, भावार्थ, उदाहरण</small></span></a><a class="bk" href="shrichakra-nityarchan/"><span class="i">🔱</span><span><b>श्रीचक्र नित्यार्चन विधि</b><small>श्री विद्या नित्य कर्म · परम पूज्य डॉ. नरेन्द्र कुमार पंड्या जी · ॥ गुरुकृपा हि केवलम् ॥</small></span></a><a class="bk" href="vivah-paddhati/"><span class="i">💍</span><span><b>वैदिक विवाह पद्धति</b><small>Vedic Vivah Paddhati · वर पूजन से आशीर्वाद तक 18 विधियाँ · हर अंग्रेज़ी शब्द के नीचे गुजराती उच्चारण</small></span></a></div>
+<div class="w"><div class="top"><img src="../images/niyati-brand.webp" alt=""><div><h1>📚 ग्रंथालय</h1><small>Niyati Granthalaya · पूजा पद्धति एवं ग्रंथ · केवल आचार्यों हेतु</small></div></div>
+<p class="mang">॥ श्री गणेशाय नमः ॥ &nbsp; ॥ गुरु कृपा ही केवलम् ॥</p>
+<div class="orn">📖 पुराण एवं कथा</div><div class="grid"><a class="bk" href="shrimad-bhagavat/"><span class="i">📖</span><span><b>श्रीमद् भागवत सप्ताह अध्ययन</b><small>श्रीमद् भागवत महापुराण · 7 दिवस की सप्ताह कथा · मंगलाचरण, स्तोत्र, श्लोक, भावार्थ, कथा, उदाहरण</small><span class="tg">7 दिवस</span><span class="tg">मूल ग्रंथ से श्लोक-मिलान</span></span></a></div>
+<div class="orn">🪔 नित्य कर्म एवं उपासना</div><div class="grid"><a class="bk" href="shrichakra-nityarchan/"><span class="i">🔱</span><span><b>श्रीचक्र नित्यार्चन विधि</b><small>श्री विद्या नित्य कर्म · परम पूज्य डॉ. नरेन्द्र कुमार पंड्या जी · ॥ गुरु कृपा ही केवलम् ॥</small><span class="tg app">📲 ऐप</span><span class="tg">ऑफ़लाइन</span></span></a><a class="bk" href="nitya-tarpan-vidhi/"><span class="i">💧</span><span><b>नित्य तर्पण विधि</b><small>सुगम याग विधान · संकल्प-पंचांग, देव-ऋषि-पितृ तर्पण, यम-भीष्म तर्पण, अर्घ्यदान</small><span class="tg">नित्य</span></span></a></div>
+<div class="orn">🔥 पूजा पद्धति</div><div class="grid"><a class="bk" href="dakshin-puja-paddhati/"><span class="i">📜</span><span><b>दक्षिण भारतीय वैदिक पूजा पद्धति</b><small>South Indian Vedic Puja Paddhati · महासंकल्प, पुरुषसूक्त, श्रीसूक्त, रुद्र (नमकम्–चमकम्), अय्यप्पा, सुब्रह्मण्य, वेङ्कटेश्वर, ललिता</small><span class="tg">पंचांग सहित</span></span></a></div>
+<div class="orn">💍 संस्कार</div><div class="grid"><a class="bk" href="vivah-paddhati/"><span class="i">💍</span><span><b>वैदिक विवाह पद्धति</b><small>Vedic Vivah Paddhati · वर पूजन से आशीर्वाद तक 18 विधियाँ · हर अंग्रेज़ी शब्द के नीचे गुजराती उच्चारण</small><span class="tg app">📲 ऐप</span><span class="tg">ऑफ़लाइन</span><span class="tg">18 विधियाँ</span></span></a></div>
+<div class="foot"><b>॥ सर्वे भवन्तु सुखिनः ॥</b>Niyati — Hindu Religious Work Service · Acharya Hinalbhai Bhogayata</div>
+</div>
 </body></html>
