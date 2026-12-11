@@ -178,6 +178,11 @@ footer{background:var(--band);color:#e8d6b6}
 .kvb .tag{display:block;font:700 15px/1.4 "Noto Serif Devanagari",serif;color:var(--maroon);letter-spacing:.03em;margin-bottom:8px}
 .kvb p{margin:0 0 10px;font:17.5px/1.85 "Noto Serif Devanagari",serif;color:var(--ink)}
 .kvb cite{display:block;font-size:13.5px;font-style:normal;color:var(--muted);margin-top:4px}
+
+.frame{width:min(360px,82vw);aspect-ratio:auto}
+.frame::after{display:none}
+.frame::before{inset:-12% -8% 0}
+.frame img{position:relative;inset:auto;height:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 16px rgba(70,10,0,.3))}
 </style>
 </head>
 <body>
@@ -190,8 +195,8 @@ footer{background:var(--band);color:#e8d6b6}
 <section class="guru" aria-label="गुरु वंदना">
   <div aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
   <p class="title">श्रीमद् भागवत महापुराण</p>
-  <div class="frame"><img src="guruji.jpg" alt="सद्गुरु डॉ. नरेंद्र कुमार पंड्या जी" width="425" height="622"></div>
-  <p class="sk">॥ सद्गुरु कृपा से ॥<b>डॉ. नरेंद्र कुमार पंड्या जी</b></p>
+  <div class="frame"><img src="guruji-cutout.webp" alt="सद्गुरु डॉ. नरेंद्र कुमार पंड्या जी" width="760" height="683"></div>
+  <p class="sk">॥ सद्गुरु कृपा से ॥<b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b></p>
   <p class="gk">॥ गुरु कृपा ही केवलम् ॥</p>
 </section>
 <header class="band hero">
