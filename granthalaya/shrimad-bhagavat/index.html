@@ -183,6 +183,13 @@ footer{background:var(--band);color:#e8d6b6}
 .frame::after{display:none}
 .frame::before{inset:-12% -8% 0}
 .frame img{position:relative;inset:auto;height:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 16px rgba(70,10,0,.3))}
+
+.guru{padding:18px 14px 18px}
+.guru .title{font-size:clamp(30px,7vw,56px);margin-bottom:8px}
+.frame{width:min(200px,52vw)}
+.guru .sk{margin-top:10px;font-size:clamp(14px,3vw,17px)}
+.guru .sk b{font-size:clamp(20px,4.6vw,28px)}
+.guru .gk{font-size:clamp(18px,4.2vw,26px);margin-top:4px}
 </style>
 </head>
 <body>
@@ -192,6 +199,11 @@ footer{background:var(--band);color:#e8d6b6}
 <script>document.getElementById("nLockF").addEventListener("submit",async e=>{e.preventDefault();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("niyati-jyotish-karyalaya:"+document.getElementById("nLockP").value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h==="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97"){localStorage.setItem("niyati-acharya",h);document.documentElement.classList.remove("nlock")}else document.getElementById("nLockE").textContent="पासवर्ड ग़लत है · Wrong password"}catch(x){document.getElementById("nLockE").textContent="https से खोलें"}});</script>
 
 <figure class="poster"><img src="poster.jpg" width="1672" height="941" alt="श्रीमद्भागवत — श्रीकृष्ण जन्मोत्सव, माखन चोरी, पूतना उद्धार, कालिया नाग मर्दन, गोवर्धन धारण, रासलीला, कंस वध, सुदामा चरित्र एवं गीता उपदेश" fetchpriority="high"></figure>
+<header class="band hero">
+  <div class="om">॥ श्री गणेशाय नमः ॥</div>
+  <h1>श्रीमद् भागवत सप्ताह अध्ययन</h1>
+  <p>सप्ताह कथा — सात दिन, प्रसंगवार श्लोक और उदाहरण</p>
+</header>
 <section class="guru" aria-label="गुरु वंदना">
   <div aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
   <p class="title">श्रीमद् भागवत महापुराण</p>
@@ -199,11 +211,6 @@ footer{background:var(--band);color:#e8d6b6}
   <p class="sk">॥ सद्गुरु कृपा से ॥<b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b></p>
   <p class="gk">॥ गुरु कृपा ही केवलम् ॥</p>
 </section>
-<header class="band hero">
-  <div class="om">॥ श्री गणेशाय नमः ॥</div>
-  <h1>श्रीमद् भागवत सप्ताह अध्ययन</h1>
-  <p>सप्ताह कथा — सात दिन, प्रसंगवार श्लोक और उदाहरण</p>
-</header>
 
 <main class="band">
   <div class="wrap" id="app" aria-live="polite"></div>
