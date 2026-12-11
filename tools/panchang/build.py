@@ -29,7 +29,8 @@ import re
 head_top = re.sub(r'<title>(?!सङ्कल्प पञ्चाङ्ग)[^<]*</title>\n?', '', head_top)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import skp
+import skp, widget
+WCODE = widget.JS
 CSS = r"""<style>
 :root{--bg:#fbf4e6;--mute:#7a6650;--saf:#c2570c;--line:#e3cfa9;--mar:#6e0d0d}
 @media (prefers-color-scheme:dark){:root{--bg:#1a120c;--mute:#b9a589;--saf:#f0914a;--line:#5a4428;--mar:#ffb98a}}
@@ -40,18 +41,29 @@ body{margin:0;background:var(--bg);color:#2b1d12;font-family:'Noto Serif Devanag
 .how{margin-top:18px;padding:13px 15px;border-radius:14px;border:1px dashed var(--saf);font-size:14.5px;color:var(--mute)}
 .how b{color:var(--mar)}.how ol{margin:6px 0 0;padding-left:20px}
 .fn{margin-top:12px;font-size:12px;color:var(--mute);text-align:center}
-html.standalone .how{display:none}
+html.standalone .how:not(.wg){display:none}
+.wbtn{all:unset;cursor:pointer;display:inline-block;margin:4px 0;padding:6px 14px;border-radius:999px;background:var(--saf);color:#fff;font:600 14px/1.3 Mukta,sans-serif}
+.how small{display:block;margin-top:6px;font-size:12.5px}
 </style>
 """
 BODY = '\n<main class="pw">\n' + skp.block(auto_dark=True) + r"""
-<div class="how"><b>होम-स्क्रीन पर लगाएँ — रोज़ और समय के साथ अपने-आप बदलेगा</b>
-<ol><li>iPhone: Safari में यह पेज खोलें → नीचे <b>Share</b> (□↑) → <b>Add to Home Screen</b> → Add.</li>
+<div class="how wg"><b>📅 होम-स्क्रीन विजेट (Google Calendar जैसा) — iPhone</b>
+<ol><li>App Store से मुफ़्त ऐप <b>Scriptable</b> इंस्टॉल करें।</li>
+<li>यहाँ यह बटन दबाएँ: <button type="button" id="wcp" class="wbtn">विजेट-कोड कॉपी करें</button></li>
+<li>Scriptable खोलें → ऊपर दाएँ <b>+</b> → खाली जगह पर टच करके <b>Paste</b> → ऊपर नाम “सङ्कल्प” रखें → <b>Done</b>.</li>
+<li>होम-स्क्रीन पर खाली जगह को दबाकर रखें → ऊपर <b>Edit</b> / <b>+</b> → <b>Scriptable</b> खोजें → <b>बड़ा (Large)</b> विजेट चुनें → <b>Add Widget</b>.</li>
+<li>नए विजेट को दबाकर रखें → <b>Edit Widget</b> → Script: <b>सङ्कल्प</b> चुनें। India के लिए <b>Parameter</b> में <b>in</b> लिखें (खाली = UK)।</li></ol>
+<small>बड़े विजेट में पूरा अमान्त संकल्प, मध्यम में तिथि-नक्षत्र-राशि वाला छोटा संकल्प, छोटे में तिथि व नक्षत्र दिखते हैं। iPhone विजेट को लगभग हर 15–30 मिनट में अपने-आप ताज़ा करता है; विजेट दबाने पर यह पेज खुलता है।</small></div>
+<div class="how"><b>📱 केवल आइकन (ऐप की तरह)</b>
+<ol><li>iPhone: Safari में यह पेज → <b>Share</b> (□↑) → <b>Add to Home Screen</b> → Add.</li>
 <li>Android: Chrome में ⋮ मेनू → <b>Add to Home screen</b>.</li>
-<li>होम-स्क्रीन के “संकल्प” आइकन से खोलें — पहली बार पासवर्ड डालें। फिर हर बार खोलते ही उसी समय का संकल्प-पञ्चाङ्ग दिखेगा।</li></ol></div>
+<li>पहली बार खोलने पर पासवर्ड डालें; फिर हर बार उसी समय का संकल्प दिखेगा।</li></ol></div>
+<script type="text/plain" id="wcode">""" + WCODE + r"""</script>
 <p class="fn">गणना खगोलीय सूत्रों (लाहिरी अयनांश) से फ़ोन पर ही होती है — इंटरनेट न होने पर भी चलती है।</p>
 </main>
 """
-APP = r"""<script>if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.documentElement.classList.add('standalone');
+APP = r"""<script>document.getElementById('wcp').onclick=function(){var b=this,s=document.getElementById('wcode').textContent;var ok=function(){b.textContent='✓ कॉपी हो गया — अब Scriptable में Paste करें'};(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(ok,function(){var a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()})};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.documentElement.classList.add('standalone');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 """
 html = head_top + CSS + nb_to_head + '</head>\n' + body_lock + '\n' + BODY + APP + tail
