@@ -49,7 +49,7 @@ html.standalone .how:not(.wg){display:none}
 BODY = '\n<main class="pw">\n' + skp.block(auto_dark=True) + r"""
 <div class="how wg"><b>📅 होम-स्क्रीन विजेट (Google Calendar जैसा) — iPhone</b>
 <ol><li>App Store से मुफ़्त ऐप <b>Scriptable</b> इंस्टॉल करें।</li>
-<li>यहाँ यह बटन दबाएँ: <button type="button" id="wcp" class="wbtn">विजेट-कोड कॉपी करें</button></li>
+<li>यहाँ यह बटन दबाएँ: <button type="button" id="wcp" class="wbtn">विजेट-कोड कॉपी करें</button><br><small>कोड अंग्रेज़ी अक्षरों और \u0938 जैसे अंकों में दिखेगा — यह सही है; विजेट पर हिन्दी-संस्कृत ही दिखेगी। (दूसरा तरीका: <a href="sankalp-widget.js" download>कोड-फ़ाइल डाउनलोड करें</a> → Files में फ़ाइल खोलें → Share → <b>Scriptable</b>।)</small></li>
 <li>Scriptable खोलें → ऊपर दाएँ <b>+</b> → खाली जगह पर टच करके <b>Paste</b> → ऊपर नाम “सङ्कल्प” रखें → <b>Done</b>.</li>
 <li>होम-स्क्रीन पर खाली जगह को दबाकर रखें → ऊपर <b>Edit</b> / <b>+</b> → <b>Scriptable</b> खोजें → <b>बड़ा (Large)</b> विजेट चुनें → <b>Add Widget</b>.</li>
 <li>नए विजेट को दबाकर रखें → <b>Edit Widget</b> → Script: <b>सङ्कल्प</b> चुनें। India के लिए <b>Parameter</b> में <b>in</b> लिखें (खाली = UK)।</li></ol>
@@ -83,5 +83,6 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.al
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.pathname.includes('/aaj-ka-panchang/'))return;
  e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./'))))});
 """)
+open(f'{out}/sankalp-widget.js', 'w').write(WCODE + '\n')
 for s in (180, 192, 512): shutil.copy(f'{ICON}/icon-{s}.png', out)
 print('built', out, len(html))

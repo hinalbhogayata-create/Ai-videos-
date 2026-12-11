@@ -3,8 +3,8 @@
 Prints the JS. Widget parameter: 'in' = India (IST), anything else = UK."""
 import os
 PK = open(os.path.join(os.path.dirname(__file__), 'pk.js'), encoding='utf-8').read().strip()
-JS = r'''// नियति · सङ्कल्प पञ्चाङ्ग विजेट (Scriptable)
-// विजेट के “Parameter” में in लिखें = भारत (IST); खाली = UK
+JS = r'''// Niyati - Sankalp Panchang widget for Scriptable (iPhone)
+// Widget Parameter: in = India (IST), empty = UK
 const window = {};
 %s
 const P = window.PK;
@@ -44,4 +44,7 @@ w.addSpacer();
 if (typeof config !== 'undefined' && config.runsInWidget) Script.setWidget(w); else if (fam==='small') w.presentSmall(); else if (fam==='medium') w.presentMedium(); else w.presentLarge();
 Script.complete();
 ''' % PK
+import re as _re
+# keep the script pure ASCII so copy/paste can never garble Devanagari: every non-ASCII char -> \uXXXX
+JS = _re.sub(r'[^\x00-\x7f]', lambda m: '\\u%04x' % ord(m.group(0)), JS)
 if __name__ == '__main__': print(JS)
