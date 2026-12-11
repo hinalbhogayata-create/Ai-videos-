@@ -14,6 +14,32 @@
 <script>window.__titles = { hi: "नियति ज्योतिष कार्यालय | Niyati Jyotish Karyalaya — जन्म कुंडली एवं फलादेश", en: "Niyati Jyotish Karyalaya — Janma Kundli, Phaladesh, Gun Milan & Prashna" };</script>
 <script>try { const q = new URLSearchParams(location.search).get("logo"); document.documentElement.dataset.logo = (q === "wide" || q === "round") ? q : "both"; } catch (e) { document.documentElement.dataset.logo = "both"; }</script>
 <script>try { if (localStorage.getItem("niyati-acharya") === "726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97") document.documentElement.classList.add("is-acharya"); } catch (e) { /* */ }</script>
+<style id="kdSimple">
+/* सरल रूप — कम चित्र, सीधा फ़ॉर्म */
+.about[hidden],#panchangSlot[hidden]{display:none!important}
+.about-art,.hero-art,.req-card .contact-box{display:none!important}
+.hero{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}
+.hero-temple{width:100%!important;opacity:.22!important;-webkit-mask-image:linear-gradient(#000 30%,transparent 80%)!important;mask-image:linear-gradient(#000 30%,transparent 80%)!important}
+.hero-text{padding:24px 16px 48px!important}
+.hero-h{font-size:clamp(24px,3vw,38px)!important}
+.hero-orn{margin:8px auto!important}
+.hero-p{font-size:15.5px!important;margin:0 auto 14px!important}
+.hero-btns .btn-out{display:none!important}
+.sv-card{min-height:88px!important;padding:10px 6px!important;gap:6px!important}
+#requestView{margin-top:22px}
+.kd-more{max-width:1100px;margin:26px auto 10px;padding:0 16px;display:grid;gap:10px}
+.kd-more .home-sec{margin:0!important;padding:0!important}
+.kd-more .pch-wrap{margin:0!important}
+html.is-acharya .hero,html.is-acharya .sv-row{display:none!important}
+html.is-acharya .tabs.services{margin-top:18px}
+@media (max-width:700px){
+ .sh-logo-wide{max-height:58px!important;width:auto!important}
+ .tab.svc{min-height:54px!important;padding:8px 12px!important}
+ .tab.svc .svc-s{display:none!important}
+ .tab.svc .svc-ic{width:36px!important;height:36px!important}
+ .tab.svc .svc-t{font-size:16px!important}
+}
+</style>
 </head>
 <body>
 <header class="site-head">
@@ -78,44 +104,6 @@
     <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Vastu Consultation" data-topic-hi="वास्तु परामर्श"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22L24 7l18 15"/><path d="M11 18v23h26V18"/><path d="M20 41V29h8v12"/></g></svg><span data-en="Vastu Consultation">वास्तु परामर्श</span></button>
     <button type="button" class="sv-card" data-svc="kundli" data-topic-en="Gemstone Recommendation" data-topic-hi="रत्न परामर्श"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20l8 11-18 22L6 19z"/><path d="M6 19h36M18 8l-4 11 10 22 10-22-4-11"/></g></svg><span data-en="Gemstone Recommendation">रत्न परामर्श</span></button>
     <button type="button" class="sv-card" data-svc="muhurta" data-topic-en="Auspicious Muhurat" data-topic-hi="शुभ मुहूर्त"><svg viewBox="0 0 48 48" class="sv-ic" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="30" height="29" rx="3"/><path d="M6 17h30M14 5v7M28 5v7"/><circle cx="35" cy="35" r="8" fill="#fffaf2"/><path d="M35 31v4l3 2"/></g></svg><span data-en="Auspicious Muhurat">शुभ मुहूर्त</span></button>
-</section>
-
-<section class="stats no-print">
-  <div class="st"><b data-en="6">६</b><span data-en="classical granthas as the basis">शास्त्रीय ग्रंथों पर आधारित</span></div>
-  <div class="st"><b data-en="8,000+">८,०००+</b><span data-en="Indian villages &amp; towns built in">भारतीय गाँव-शहर उपलब्ध</span></div>
-  <div class="st"><b data-en="36">३६</b><span data-en="guna Ashtakoot matching">गुण अष्टकूट मिलान</span></div>
-  <div class="st"><b data-en="2">२</b><span data-en="languages — हिन्दी · English">भाषाएँ — हिन्दी · English</span></div>
-</section>
-
-<section class="home-sec no-print" id="panchang">
-  <div class="pch-wrap"><button type="button" id="pchToggle" class="pch-toggle" aria-expanded="false"><span class="pch-ic">॥</span> <span data-en="See today’s Panchang (tithi, nakshatra, muhurta)">आज का नित्य पंचांग देखें (तिथि, नक्षत्र, मुहूर्त)</span> <span class="pch-arr">▾</span></button></div>
-  <div id="panchangSlot" hidden></div></section>
-
-<div class="pch-wrap about-wrap no-print"><button type="button" id="aboutToggle" class="pch-toggle" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10c0-2.5-1-5-2.5-7C8.5 5 8 7.5 8 10v5l-3.5 3.5"/><path d="M12 21V10c0-2.5 1-5 2.5-7 1 2 1.5 4.5 1.5 7v5l3.5 3.5"/></svg> <span data-en="About us — Niyati Jyotish Karyalaya">परिचय — नियति ज्योतिष कार्यालय</span> <span class="pch-arr">▾</span></button></div>
-<section class="about no-print" id="about" hidden>
-  <div class="about-art"><img src="img/about-art.webp" alt="" width="586" height="195"></div>
-  <div class="about-text">
-    <h2 data-en="About Us">हमारे बारे में</h2>
-    <p data-en="Niyati Jyotish Karyalaya is dedicated to authentic Vedic astrology, Muhurat, Vastu and spiritual guidance — helping you take the right decisions and bring balance, peace and success into life. Every prediction follows the classical granthas: Brihat Parashara Hora Shastra, Brihat Jataka, Phaladeepika, Saravali, Jataka Parijata and Bhrigu Sutra.">नियति ज्योतिष कार्यालय प्रामाणिक वैदिक ज्योतिष, मुहूर्त, वास्तु और आध्यात्मिक मार्गदर्शन के लिए समर्पित है — ताकि आप जीवन में सही निर्णय लें और संतुलन, शान्ति व सफलता पाएँ। प्रत्येक फलादेश बृहत् पाराशर होरा शास्त्र, बृहज्जातक, फलदीपिका, सारावली, जातक पारिजात एवं भृगु सूत्र के सिद्धान्तों पर आधारित है।</p>
-  </div>
-  <div class="gurus">
-    <figure class="guru">
-      <div class="photo-ring"><img class="acharya" src="img/acharya.webp" alt="Acharya Shri Hinalbhai Bhogayata" width="150" height="150"></div>
-      <figcaption>
-        <div class="acharya-name" data-en="Acharya Shri Hinalbhai Bhogayata">आचार्य श्री हिनलभाई भोगायता</div>
-        <div class="acharya-en" data-en="आचार्य श्री हिनलभाई भोगायता">Acharya Shri Hinalbhai Bhogayata</div>
-        <div class="degree" data-en="M.A., B.Ed. — Sanskrit · Dharmashastra · Sanskrit Literature · History">M.A., B.Ed. — संस्कृत · धर्मशास्त्र · संस्कृत साहित्य · इतिहास</div>
-      </figcaption>
-    </figure>
-    <figure class="guru">
-      <div class="photo-ring"><img class="acharya" src="img/ravibhai.webp" alt="Shastri Ravibhai Rajguru" width="150" height="150"></div>
-      <figcaption>
-        <div class="acharya-name" data-en="Shastri Ravibhai Rajguru">शास्त्री रविभाई राजगुरु</div>
-        <div class="acharya-en" data-en="शास्त्री रविभाई राजगुरु">Shastri Ravibhai Rajguru</div>
-        <div class="degree" data-en="Jyotishacharya · Vastu Shastra Nishnat (expert)">ज्योतिषाचार्य · वास्तुशास्त्र निष्णात</div>
-      </figcaption>
-    </figure>
-  </div>
 </section>
 
 <div id="tools" class="anchor only-acharya"></div>
@@ -386,6 +374,39 @@
  </div>
 </main>
 
+<div class="kd-more">
+<section class="home-sec no-print" id="panchang">
+  <div class="pch-wrap"><button type="button" id="pchToggle" class="pch-toggle" aria-expanded="false"><span class="pch-ic">॥</span> <span data-en="See today’s Panchang (tithi, nakshatra, muhurta)">आज का नित्य पंचांग देखें (तिथि, नक्षत्र, मुहूर्त)</span> <span class="pch-arr">▾</span></button></div>
+  <div id="panchangSlot" hidden></div></section>
+
+<div class="pch-wrap about-wrap no-print"><button type="button" id="aboutToggle" class="pch-toggle" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10c0-2.5-1-5-2.5-7C8.5 5 8 7.5 8 10v5l-3.5 3.5"/><path d="M12 21V10c0-2.5 1-5 2.5-7 1 2 1.5 4.5 1.5 7v5l3.5 3.5"/></svg> <span data-en="About us — Niyati Jyotish Karyalaya">परिचय — नियति ज्योतिष कार्यालय</span> <span class="pch-arr">▾</span></button></div>
+<section class="about no-print" id="about" hidden>
+  <div class="about-art"><img src="img/about-art.webp" alt="" width="586" height="195"></div>
+  <div class="about-text">
+    <h2 data-en="About Us">हमारे बारे में</h2>
+    <p data-en="Niyati Jyotish Karyalaya is dedicated to authentic Vedic astrology, Muhurat, Vastu and spiritual guidance — helping you take the right decisions and bring balance, peace and success into life. Every prediction follows the classical granthas: Brihat Parashara Hora Shastra, Brihat Jataka, Phaladeepika, Saravali, Jataka Parijata and Bhrigu Sutra.">नियति ज्योतिष कार्यालय प्रामाणिक वैदिक ज्योतिष, मुहूर्त, वास्तु और आध्यात्मिक मार्गदर्शन के लिए समर्पित है — ताकि आप जीवन में सही निर्णय लें और संतुलन, शान्ति व सफलता पाएँ। प्रत्येक फलादेश बृहत् पाराशर होरा शास्त्र, बृहज्जातक, फलदीपिका, सारावली, जातक पारिजात एवं भृगु सूत्र के सिद्धान्तों पर आधारित है।</p>
+  </div>
+  <div class="gurus">
+    <figure class="guru">
+      <div class="photo-ring"><img class="acharya" src="img/acharya.webp" alt="Acharya Shri Hinalbhai Bhogayata" width="150" height="150"></div>
+      <figcaption>
+        <div class="acharya-name" data-en="Acharya Shri Hinalbhai Bhogayata">आचार्य श्री हिनलभाई भोगायता</div>
+        <div class="acharya-en" data-en="आचार्य श्री हिनलभाई भोगायता">Acharya Shri Hinalbhai Bhogayata</div>
+        <div class="degree" data-en="M.A., B.Ed. — Sanskrit · Dharmashastra · Sanskrit Literature · History">M.A., B.Ed. — संस्कृत · धर्मशास्त्र · संस्कृत साहित्य · इतिहास</div>
+      </figcaption>
+    </figure>
+    <figure class="guru">
+      <div class="photo-ring"><img class="acharya" src="img/ravibhai.webp" alt="Shastri Ravibhai Rajguru" width="150" height="150"></div>
+      <figcaption>
+        <div class="acharya-name" data-en="Shastri Ravibhai Rajguru">शास्त्री रविभाई राजगुरु</div>
+        <div class="acharya-en" data-en="शास्त्री रविभाई राजगुरु">Shastri Ravibhai Rajguru</div>
+        <div class="degree" data-en="Jyotishacharya · Vastu Shastra Nishnat (expert)">ज्योतिषाचार्य · वास्तुशास्त्र निष्णात</div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+</div>
 <footer class="foot" id="contact">
   <div class="orn" aria-hidden="true"></div>
   <p class="foot-logos"><img src="img/logo-round.webp" alt="नियति" class="fl-round"><img src="img/logo-wide-light.webp" alt="नियति — Hindu Religious Work Service" class="fl-wide"></p>
