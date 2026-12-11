@@ -33,8 +33,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Serif Deva
 @media(prefers-reduced-motion:reduce){.gvf:before{animation:none}}</style><style id="gvsm">.gvb{padding:14px 12px 14px!important}.gvf img{width:min(190px,50vw)!important}.gvs{font-size:clamp(13px,3vw,16px)!important;margin-top:6px!important}.gvs b{font-size:clamp(19px,4.4vw,26px)!important}.gvk{font-size:clamp(16px,3.8vw,22px)!important;margin-top:2px!important}</style></head>
 <body>
 <div id="nLock"><form id="nLockF"><img src="../../images/niyati-brand.webp" alt="Niyati"><h1>ग्रंथालय · Granthalaya</h1><p>केवल पुरोहितों के लिए · Priests only</p>
-<input type="password" id="nLockP" placeholder="Password" autocomplete="current-password" required><button type="submit">🔓 खोलें · Open</button><p class="e" id="nLockE"></p><a href="../../portal.html">← Pandit Portal</a></form></div>
-<div class="nbar"><a href="../../portal.html">← Pandit Portal</a><a href="../">📚 ग्रंथालय</a></div>
+<input type="password" id="nLockP" placeholder="Password" autocomplete="current-password" required><button type="submit">🔓 खोलें · Open</button><p class="e" id="nLockE"></p><a href="../../index.html">🏠 मुख्य वेबसाइट</a> · <a href="../../portal.html">← Pandit Portal</a></form></div>
+<div class="nbar"><a href="../../index.html">🏠 वेबसाइट</a><a href="../../portal.html">← Pandit Portal</a><a href="../">📚 ग्रंथालय</a></div>
 <script>document.getElementById("nLockF").addEventListener("submit",async e=>{e.preventDefault();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("niyati-jyotish-karyalaya:"+document.getElementById("nLockP").value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h==="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97"){localStorage.setItem("niyati-acharya",h);document.documentElement.classList.remove("nlock")}else document.getElementById("nLockE").textContent="पासवर्ड ग़लत है · Wrong password"}catch(x){document.getElementById("nLockE").textContent="https से खोलें"}});</script>
 
 <style>
@@ -525,8 +525,11 @@ $('fminus').addEventListener('click',function(){setfs(fs-2)});
 </script>
 <!--sa-->
 <style id="saCss">
-#saW{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:calc(5px + env(safe-area-inset-top)) 10px 5px;background:#2e0806;color:#f3c15a;font:600 12.5px/1 "Noto Serif Devanagari",serif}
+#saW{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(5px + env(safe-area-inset-top)) 10px 5px;background:#2e0806;color:#f3c15a;font:600 12.5px/1 "Noto Serif Devanagari",serif}
 html.nlock #saW{display:none}
+#saHome{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid #f3c15a;color:#ffe2b4;text-decoration:none;font:600 13px/1 "Noto Serif Devanagari",serif;white-space:nowrap}
+#saHome:hover,#saHome:focus-visible{background:#f3c15a;color:#4a0c07}
+#saW .saR{display:flex;align-items:center;gap:8px}
 #saT{display:flex;padding:3px;border-radius:999px;background:rgba(74,12,10,.92);box-shadow:0 3px 10px rgba(0,0,0,.25);font:600 13px/1 "Noto Serif Devanagari","Tiro Devanagari Sanskrit",serif}
 #saT button{all:unset;cursor:pointer;padding:7px 10px;border-radius:999px;color:#ffe2b4}
 #saT button[aria-pressed="true"]{background:#f3c15a;color:#4a0c07}
@@ -537,7 +540,7 @@ html.sa .sa-h{display:none!important}
 html.sa #saN{display:block;max-width:720px;margin:10px auto;padding:8px 14px;border:1px dashed #c9a24a;border-radius:10px;background:#fff8e6;color:#5c0a0a;font:15px/1.6 "Noto Serif Devanagari",serif;text-align:center}
 @media print{#saW{display:none}}
 </style>
-<div id="saW"><span aria-hidden="true">भाषा</span><div id="saT" role="group" aria-label="भाषा"><button type="button" data-l="hi" aria-pressed="true">हिन्दी</button><button type="button" data-l="sa" aria-pressed="false">संस्कृतम्</button></div></div>
+<div id="saW"><a id="saHome" href="../../index.html">🏠 मुख्य वेबसाइट</a><span class="saR"><span aria-hidden="true">भाषा</span><div id="saT" role="group" aria-label="भाषा"><button type="button" data-l="hi" aria-pressed="true">हिन्दी</button><button type="button" data-l="sa" aria-pressed="false">संस्कृतम्</button></div></span></div>
 <script>
 (()=>{
 const K='niyati-lang',H=document.documentElement,T=document.getElementById('saT'),W=document.getElementById('saW');
