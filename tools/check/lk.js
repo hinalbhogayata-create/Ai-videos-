@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
-const L=['','shrimad-bhagavad-gita/','shrimad-bhagavat/','vivah-paddhati/','nitya-tarpan-vidhi/','dakshin-puja-paddhati/','shrichakra-nityarchan/','aaj-ka-panchang/'];
+const L=['','shrimad-bhagavad-gita/','shrimad-bhagavat/','vivah-paddhati/','nitya-tarpan-vidhi/','dakshin-puja-paddhati/','shrichakra-nityarchan/','aaj-ka-panchang/','shishu-sanskar/'];
 for(const s of L){const c=await b.newContext({viewport:{width:390,height:800}});const p=await c.newPage();
  await p.goto('http://localhost:8765/granthalaya/'+s);await p.waitForTimeout(700);
  const locked=await p.evaluate(()=>{const l=document.getElementById('nLock');return !!l&&getComputedStyle(l).display!=='none'&&document.documentElement.classList.contains('nlock')});
