@@ -50,6 +50,7 @@ APPS = [  # (folder, home-screen name, full name)
     ('granthalaya/shrichakra-nityarchan', 'श्रीचक्र अर्चन', 'श्रीचक्र नित्यार्चन विधि'),
     ('granthalaya/dakshin-puja-paddhati', 'दक्षिण पूजा', 'दक्षिण भारतीय वैदिक पूजा पद्धति'),
     ('granthalaya/nitya-tarpan-vidhi', 'नित्य तर्पण', 'नित्य तर्पण विधि'),
+    ('granthalaya/markandeya-pujan', 'मार्कण्डेय पूजन', 'मार्कण्डेय पूजन विधान · वर्षवृद्धि'),
     ('granthalaya/aaj-ka-panchang', 'सङ्कल्प पञ्चाङ्ग', 'सङ्कल्प पञ्चाङ्ग · UK / India'),
     ('kundli', 'कुंडली', 'नियति कुंडली'),
     ('muhurat', 'मुहूर्त', 'नियति मुहूर्त'),
