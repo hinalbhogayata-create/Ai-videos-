@@ -5,7 +5,7 @@
  "start_url": "/granthalaya/markandeya-pujan/",
  "scope": "/granthalaya/markandeya-pujan/",
  "display": "standalone",
- "orientation": "portrait",
+ "orientation": "any",
  "background_color": "#fbf5ea",
  "theme_color": "#5c0f12",
  "lang": "hi",
