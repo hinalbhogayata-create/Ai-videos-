@@ -367,7 +367,7 @@
   $("typeGrid").innerHTML = GROUPS.map(([g, list]) => `<h3 class="sec">${g}</h3><div class="tiles">${list.map((t) =>
     `<button type="button" class="tile${t.calc ? "" : " info"}" data-t="${t.id}"><span class="ti">${t.ic}</span><b>${esc(tileName(t))}</b><small>${esc(t.en)}${t.calc ? "" : " · जानकारी"}</small></button>`).join("")}</div>`).join("");
   $("typeGrid").querySelectorAll(".tile").forEach((b) => b.addEventListener("click", () => choose(b.dataset.t)));
-  /*skt*/ $("typeGrid").querySelectorAll(".tile").forEach((b) => { if (["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan"].includes(b.dataset.t)) b.insertAdjacentHTML("beforeend", '<small class="skl">📜 संस्कार पद्धति में (नैमित्तिककर्मप्रकाश) →</small>'); });
+  /*skt*/ $("typeGrid").querySelectorAll(".tile").forEach((b) => { if (["garbhadhan", "pumsavan", "simant", "jatakarma", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant", "samavartan", "antyeshti"].includes(b.dataset.t)) b.remove(); }); { const tl = $("typeGrid").querySelector(".tiles"); if (tl) tl.insertAdjacentHTML("beforeend", '<a class="tile info" href="/granthalaya/sanskar-paddhati/"><span class="ti">📜</span><b>अन्य सभी संस्कार</b><small>मुहूर्त व पूजा-विधि — संस्कार पद्धति में (श्रीनैमित्तिककर्मप्रकाश)</small></a>'); }
 
   function setFlow(n) { document.querySelectorAll("#flow li").forEach((li) => { const s = +li.dataset.s; li.classList.toggle("on", s <= n); }); }
 
@@ -426,7 +426,7 @@
   }
 
   function choose(id) {
-    /*sk*/ if (["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant"].includes(id)) { location.href = "/granthalaya/sanskar-paddhati/#" + id + "/mu"; return; }
+    /*sk*/ if (["garbhadhan", "pumsavan", "simant", "jatakarma", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant", "samavartan", "antyeshti"].includes(id)) return;
     const T = M.byId[id]; if (!T) return;
     CUR = T;
     /*own*/ $("ownRange").checked = !["child", "preg"].includes(WHO[T.id]); $("ownBox").hidden = !$("ownRange").checked;

@@ -85,7 +85,7 @@
     const sel = $("m_type"), cur = sel.value || "all";
     const opt = (T) => `<option value="${T.id}">${T.ic} ${T.n ? T.n + ". " : ""}${tt(T.hi, T.en)}</option>`;
     sel.innerHTML = `<option value="all">📅 ${tt("सभी मुहूर्त — वर्ष सारणी", "All muhurtas — year table")}</option>
-      <optgroup label="${tt("षोडश संस्कार", "The 16 Samskaras")}">${M.TYPES.filter((t) => t.grp === "s").map(opt).join("")}</optgroup>
+      <optgroup label="${tt("षोडश संस्कार", "The 16 Samskaras")}">${M.TYPES.filter((t) => t.id === "vivah").map(opt).join("")}</optgroup>
       <optgroup label="${tt("अन्य शुभ कार्य", "Other auspicious works")}">${M.TYPES.filter((t) => t.grp === "o").map(opt).join("")}</optgroup>`;
     sel.value = cur;
     const ys = $("m_year"), yv = ys.value || String(nowM >= 10 ? nowY + 1 : nowY);
@@ -116,7 +116,6 @@
   }
   $("muForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    /*sk*/ if (["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant"].includes($("m_type").value)) { location.href = "/granthalaya/sanskar-paddhati/#" + $("m_type").value + "/mu"; return; }
     if (!place.ensure()) { alert(tt("कृपया स्थान चुनें।", "Please choose the place.")); return; }
     const loc = locNow();
     if (!loc.zone) { const off = Math.round(loc.tzH * 60); loc.zone = `Etc/GMT${off <= 0 ? "+" : "-"}${Math.abs(Math.round(off / 60))}`; }
