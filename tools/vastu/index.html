@@ -68,7 +68,7 @@ select,input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 
 .cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-top:8px}
 .cl label{display:grid;gap:2px;font-size:14px;color:var(--mute)}
 #pmsg{font-size:14px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* PDF pages */
 #pdfh{position:fixed;left:-10000px;top:0}
 .pg{width:794px;height:1123px;background:#fff;color:#2b1a12;padding:40px 46px 50px;position:relative;font:14px/1.5 Mukta,"Noto Sans Devanagari",sans-serif;overflow:hidden}
@@ -134,7 +134,7 @@ body{background-color:var(--par);background-image:url("data:image/svg+xml,%3Csvg
 .gran .gv{border:1px solid var(--gold);border-radius:12px;padding:10px 12px;background:light-dark(#fffaf0,#2a1d12)}
 .gran .gv b{color:light-dark(#5c0f12,#ffcf9a)}
 .gran .gv .sl{font:18px/1.75 "Tiro Devanagari Sanskrit",serif;color:light-dark(#6e0d0d,#ffcf9a);margin:4px 0}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,#5c0f12,#3a070c);border-top:2px solid var(--gold);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(180deg,#5c0f12,#3a070c);border-top:2px solid var(--gold);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 .tabs a,.tabs button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:1px;padding:6px 2px;min-height:44px;color:#f3dcb4;font-size:12.5px;font-weight:600;border-radius:12px;text-align:center}
 .tabs i{font-style:normal;font-size:21px;line-height:1}
 .tabs .on{background:rgba(241,207,115,.16);color:#ffe3a3}
@@ -142,6 +142,61 @@ body{background-color:var(--par);background-image:url("data:image/svg+xml,%3Csvg
 main{scroll-padding-top:80px}
 section[id]{scroll-margin-top:124px}
 .nbar{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+
+/* themes: traditional colours per section */
+.th-haldi{--ac:#c99700;--ac2:#fff6d6}.th-kesar{--ac:#e65100;--ac2:#fff0e3}.th-mor{--ac:#00796b;--ac2:#e3f4f1}.th-kumkum{--ac:#b71c1c;--ac2:#fde8e6}.th-neel{--ac:#283593;--ac2:#e8eaf6}
+@media(prefers-color-scheme:dark){.th-haldi{--ac2:#2d2408}.th-kesar{--ac2:#2e1a0c}.th-mor{--ac2:#0c2724}.th-kumkum{--ac2:#2e1010}.th-neel{--ac2:#151a33}}
+.card[class*=th-]{background:linear-gradient(180deg,var(--ac2),var(--card) 140px);border-color:color-mix(in srgb,var(--ac) 55%,#d9ad3c)}
+.card[class*=th-]>h2{color:var(--ac);border-bottom-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+@media(prefers-color-scheme:dark){.card[class*=th-]>h2{color:color-mix(in srgb,var(--ac) 45%,#fff)}}
+.card>h2:before{background:radial-gradient(circle,var(--ac,#5c0f12) 60%,color-mix(in srgb,var(--ac,#5c0f12) 70%,#000) 100%);border-radius:50%;box-shadow:0 0 0 2px #f1cf73;-webkit-mask:none}
+.card>h2:before{content:"✦";display:grid;place-items:center;color:#ffe3a3;font-size:16px}
+.th-kesar .btn.pri{background:linear-gradient(180deg,#ef6c00,#c43e00)}.th-mor .btn.pri{background:linear-gradient(180deg,#00897b,#00574b);color:#fff}
+.th-kesar .pal button.on{background:linear-gradient(180deg,#ef6c00,#c43e00);border-color:#c43e00}
+.top{background:linear-gradient(100deg,#6a0d1a 0%,#8e1b2b 40%,#a3311a 75%,#7a1520 100%)}
+.top:after{height:12px;bottom:-12px;background:radial-gradient(circle at 9px 2px,#ff8f00 6px,transparent 6.5px) 0 0/36px 12px repeat-x,radial-gradient(circle at 27px 2px,#ffd54f 6px,transparent 6.5px) 0 0/36px 12px repeat-x,linear-gradient(#2e7d32,#2e7d32) 0 0/100% 2px no-repeat}
+.hero{background:radial-gradient(110% 120% at 50% 0%,#a3311a 0%,#7a1520 45%,#3a0a2e 100%)}
+.steps{margin:10px 0 0;padding-left:1.4em;display:grid;gap:10px}
+.steps li::marker{color:var(--ac);font-weight:700}
+.steps b{display:block;color:var(--ac)}
+.steps span{font-size:15.5px}
+details summary{cursor:pointer;font-weight:700;color:var(--ac,var(--acc));min-height:36px;display:flex;align-items:center}
+.gopt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px;border-radius:12px;border:1px solid var(--line);border-left:6px solid var(--gc);margin:8px 0;background:var(--card)}
+.gopt input{width:22px;height:22px;accent-color:var(--gc);margin-top:3px}
+.gopt b{display:block;color:var(--gc);line-height:1.3}.gopt small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45}
+.gopt .sl{font:15.5px/1.7 "Tiro Devanagari Sanskrit",serif;color:light-dark(#6e0d0d,#ffcf9a);margin:4px 0}
+.gopt summary{font-size:13.5px;min-height:30px}
+.gopt.cRG{grid-template-columns:1fr}
+.cVK{--gc:#c43e00}.cRV{--gc:#00796b}.cBS{--gc:#6a1b9a}.cMM{--gc:#283593}.cMO{--gc:#78716c}.cRG{--gc:#b71c1c}
+@media(prefers-color-scheme:dark){.cVK{--gc:#ff9e5e}.cRV{--gc:#4fd1bf}.cBS{--gc:#ce93d8}.cMM{--gc:#9fa8ff}.cMO{--gc:#bcb3aa}.cRG{--gc:#ff8a80}}
+#gtally .ok,.basis .ok{color:var(--good);font-weight:700}#gtally .no{color:var(--bad);font-weight:700}
+.basis{margin:6px 0;font-size:14px;line-height:1.9}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;color:#fff;background:var(--gc);white-space:nowrap}
+@media(min-width:980px){main{grid-template-columns:minmax(0,1fr) 340px;max-width:1240px;align-items:start}main>*{grid-column:1}#granth{grid-column:2;grid-row:1/span 6;position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto}}
+/* animation */
+@media(prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.dk .pet{transform-origin:160px 160px;animation:spin 80s linear infinite}
+.dk .seg{animation:segin .7s ease both}
+.dk .brm{animation:glow 3s ease-in-out infinite}
+.dk .dia{animation:flick 1.6s ease-in-out infinite alternate;transform-box:fill-box}
+.top .logo rect:nth-of-type(2){animation:glow 3s ease-in-out infinite}
+.ach img{animation:halo 3.5s ease-in-out infinite}
+.gvf img{animation:float 6s ease-in-out infinite}
+.btn.pri,.btn.ai{background-size:200% 100%;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.tabs .on i{animation:pop .35s ease}
+.card>h2:before{animation:spin 24s linear infinite}
+#comp i{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes segin{from{opacity:0;transform:scale(.9);transform-origin:160px 160px}to{opacity:1;transform:none}}
+@keyframes glow{50%{fill:#ffe9a8;filter:drop-shadow(0 0 4px #ffd54f)}}
+@keyframes flick{from{transform:translate(160px,3px) scale(1,1)}to{transform:translate(160px,2px) scale(.92,1.12)}}
+@keyframes halo{50%{box-shadow:0 0 0 6px rgba(241,207,115,.25)}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes pop{50%{transform:scale(1.25)}}
 </style>
 </head>
 <body>
@@ -160,7 +215,24 @@ section[id]{scroll-margin-top:124px}
 <p class="hq">ॐ वास्तोष्पते प्रति जानीह्यस्मान्…</p>
 <div class="feat"><span data-t="📜 ग्रंथ-प्रमाण||📜 Text-based"></span><span data-t="🚪 ३२ द्वार-पद||🚪 32 door padas"></span><span data-t="🧭 दिक्पाल||🧭 Dikpalas"></span><span data-t="📄 PDF रिपोर्ट||📄 PDF report"></span></div>
 </div></div></section>
-<section class="card" id="plan">
+<section class="card th-haldi" id="guide">
+<h2 data-t="उपयोग विधि — कैसे प्रयोग करें||How to use"></h2>
+<details id="gdet"><summary data-t="▸ ७ सरल चरण (खोलने के लिए दबाएँ)||▸ 7 simple steps (tap to open)"></summary>
+<ol class="steps">
+<li><b data-t="नक्शा लें||Get the plan"></b><span data-t="सबसे अच्छा: बिल्डर/एजेंट का Floor plan (Rightmove/Zoopla में “Floorplan”) का स्क्रीनशॉट। कागज़ के नक्शे की फ़ोटो लें तो फ़ोन को ठीक ऊपर सीधा रखें, पूरा पन्ना, अच्छी रोशनी, छाया नहीं। हाथ से बनाएँ तो हर कमरे का नाम और मुख्य द्वार लिखें। हर मंज़िल अलग से।||Best: a screenshot of the builder/agent floor plan (“Floorplan” on Rightmove/Zoopla). For a paper plan, hold the phone straight above it — whole page, good light, no shadow. For a hand sketch, write each room name and mark the main door. One floor at a time."></span></li>
+<li><b data-t="नक्शा चुनें||Choose it"></b><span data-t="“📷 नक्शा / फ़ोटो चुनें” दबाएँ — Photos से चुनें या कैमरे से तुरन्त लें।||Tap “📷 Choose plan / photo” — pick from Photos or take one now."></span></li>
+<li><b data-t="उत्तर दिशा||Set north"></b><span data-t="नक्शे पर N-तीर हो तो लाल तीर उसी ओर करें। न हो तो मुख्य द्वार पर बाहर की ओर मुँह करके खड़े हों, iPhone का Compass ऐप खोलें (फ़ोन सपाट, लोहे से दूर) — जो दिशा दिखे वही नीचे “घर का मुख” में चुनें।||If the plan has an N arrow, turn the red arrow to match. If not, stand at the main door facing outwards, open the iPhone Compass app (phone flat, away from metal) and choose that direction under “House faces”."></span></li>
+<li><b data-t="सीमा व कमरे||Outline and rooms"></b><span data-t="बिन्दुदार रेखा के कोने खींचकर बाहरी दीवारों पर बैठाएँ। पहले “🚪 मुख्य द्वार” चुनकर द्वार पर टैप करें, फिर रसोई, पूजा, शयन, शौचालय आदि — प्रकार चुनें और कमरे के बीच टैप करें।||Drag the dotted corners onto the outer walls. First choose “🚪 Main door” and tap the door, then kitchen, puja, bedrooms, toilets — choose a type and tap the middle of the room."></span></li>
+<li><b data-t="पता (UK)||Address (UK)"></b><span data-t="चाहें तो मकान नंबर सहित पता या पोस्टकोड डालें — सैटेलाइट मैप पर भवन व सड़क देखकर घर का मुख अपने-आप (नेट चाहिए)।||Optionally enter the address with house number or postcode — the satellite map finds the building and road and sets the facing (needs internet)."></span></li>
+<li><b data-t="ग्रंथ चुनें व रिपोर्ट पढ़ें||Choose texts, read the report"></b><span data-t="📚 ग्रंथ-आधार में चुनें कि किन ग्रंथों के अनुसार निष्कर्ष चाहिए। रिपोर्ट में लाल = दोष, पीला = अल्प दोष, हरा = शुभ; 📜 ✓ = श्लोक के अनुसार सही, ✗ = श्लोक के विपरीत; हर दोष के साथ शास्त्रीय उपाय।||In 📚 Texts, pick which texts to judge by. In the report red = fault, yellow = minor, green = good; 📜 ✓ = correct by the verse, ✗ = against it; each fault has a shastric remedy."></span></li>
+<li><b data-t="PDF भेजें||Send the PDF"></b><span data-t="ग्राहक का नाम-पता भरें → 📄 PDF → खुलने पर Share ⬆️ → WhatsApp / Mail।||Fill the client's name and address → 📄 PDF → when it opens, Share ⬆️ → WhatsApp / Mail."></span></li>
+</ol></details></section>
+<aside class="card th-neel" id="granth">
+<h2 data-t="ग्रंथ-आधार||Texts consulted"></h2>
+<p class="note" data-t="जिन ग्रंथों को चुनेंगे, रिपोर्ट का निष्कर्ष उन्हीं के अनुसार बनेगा।||The report's conclusion follows only the texts you tick."></p>
+<div id="gside"></div><p id="gtally" class="note"></p>
+</aside>
+<section class="card th-kesar" id="plan">
 <h2 data-t="१. नक्शा||1. Plan"></h2>
 <div class="row">
 <label class="btn pri" for="file" data-t="📷 नक्शा / फ़ोटो चुनें||📷 Choose plan / photo"></label><input type="file" id="file" accept="image/*" hidden>
@@ -176,7 +248,7 @@ section[id]{scroll-margin-top:124px}
 <p class="hint" id="hint"></p>
 </section>
 
-<section class="card" id="facing">
+<section class="card th-mor" id="facing">
 <h2 data-t="२. घर का मुख · पता · ग्राहक||2. Facing · Address · Client"></h2>
 <div class="row"><label for="fc" data-t="मुख्य द्वार / घर का मुख किस दिशा में है?||Which way does the main door / house face?"></label>
 <select id="fc"></select></div>
@@ -190,9 +262,9 @@ section[id]{scroll-margin-top:124px}
 <p class="note" id="noaddr" hidden data-t="पता / पोस्टकोड से मैप वाली सुविधा वेबसाइट (ग्रंथालय) वाले वास्तु विचार में चलती है।||The address / postcode map works in the website (Granthalaya) version of Vastu Vichar."></p>
 </section>
 
-<section id="report" class="card"></section>
+<section id="report" class="card th-kumkum"></section>
 </main>
-<nav class="tabs" aria-label="menu"><a href="#plan" data-tab><i>🗺️</i><span data-t="नक्शा||Plan"></span></a><a href="#facing" data-tab><i>🧭</i><span data-t="दिशा||Facing"></span></a><a href="#report" data-tab><i>📜</i><span data-t="रिपोर्ट||Report"></span></a><button type="button" id="tpdf"><i>📄</i><span>PDF</span></button></nav>
+<nav class="tabs" aria-label="menu"><a href="#plan" data-tab><i>🗺️</i><span data-t="नक्शा||Plan"></span></a><a href="#facing" data-tab><i>🧭</i><span data-t="दिशा||Facing"></span></a><a href="#report" data-tab><i>📜</i><span data-t="रिपोर्ट||Report"></span></a><a href="#granth" data-tab><i>📚</i><span data-t="ग्रंथ||Texts"></span></a><button type="button" id="tpdf"><i>📄</i><span>PDF</span></button></nav>
 <div id="pdfh"></div>
 
 <script>
@@ -270,14 +342,14 @@ const LV={best:H('उत्तम','Excellent'),ok:H('शुभ','Good'),mild:H(
 const BS=H('बृहत्संहिता (वास्तुविद्या अध्याय ५३) के ३२ बाह्य पद — प्रचलित व्याख्या','Brihat Samhita (ch. 53, Vastu-vidya): the 32 outer padas — popular reading');
 
 // ---------------- state ----------------
-let st={img:null,W:0,H:0,th:0,plot:null,rooms:[],face:'',cuts:[],ext:[],ai:null,demo:false,addr:null,lang:'hi',cn:'',ca:''};
+let st={gr:null,img:null,W:0,H:0,th:0,plot:null,rooms:[],face:'',cuts:[],ext:[],ai:null,demo:false,addr:null,lang:'hi',cn:'',ca:''};
 let sel='';const K='vastu-v1';
 try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o)Object.assign(st,o)}catch(e){}
 LG=st.lang||'hi';
 function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){try{localStorage.setItem(K,JSON.stringify(Object.assign({},st,{img:null})))}catch(x){}}}
 
 // ---------------- language ----------------
-function applyLang(){$('#dk').innerHTML=dikSvg();document.documentElement.lang=LG==='en'?'en':'hi';$$('[data-t]').forEach(el=>{const [h,e]=el.dataset.t.split('||');el.textContent=t(h,e)});$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LG));
+function applyLang(){$('#dk').innerHTML=dikSvg();side();document.documentElement.lang=LG==='en'?'en':'hi';$$('[data-t]').forEach(el=>{const [h,e]=el.dataset.t.split('||');el.textContent=t(h,e)});$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LG));
  $('#pal').innerHTML=Object.keys(RT).map(k=>`<button type="button" data-k="${k}" class="${k===sel?'on':''}">${k==='entrance'?'🚪 ':''}${E(t(RT[k].h,RT[k].e))}</button>`).join('');
  const fv=$('#fc').value||st.face;$('#fc').innerHTML=`<option value="">${t('— पता नहीं —','— not known —')}</option>`+[['0','N'],['45','NE'],['90','E'],['135','SE'],['180','S'],['225','SW'],['270','W'],['315','NW']].map(([v,z])=>`<option value="${v}">${E(tt(ZN[z]))}</option>`).join('');$('#fc').value=fv||'';
  $('#aq').placeholder=t('पूरा पता या पोस्टकोड','Full address or postcode');$('#cn').value=st.cn||'';$('#ca').value=st.ca||'';
@@ -311,7 +383,7 @@ function overlay(f){const W=st.W,H2=st.H,p=st.plot,[x0,y0]=P(p.x0,p.y0),[x1,y1]=
  const L=(a,b)=>{const [ax,ay]=fromEn(...a),[bx,by]=fromEn(...b);return `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`};
  for(let i=1;i<3;i++){const e=x.e0+(x.e1-x.e0)*i/3,n=x.n0+(x.n1-x.n0)*i/3;g+=L([e,x.n0],[e,x.n1])+L([x.e0,n],[x.e1,n])}
  const zs=[['SW','S','SE'],['W','C','E'],['NW','N','NE']];for(let r=0;r<3;r++)for(let c=0;c<3;c++){const [zx,zy]=fromEn(x.e0+(x.e1-x.e0)*(c+.5)/3,x.n0+(x.n1-x.n0)*(r+.5)/3);zl+=`<text x="${zx}" y="${zy}" font-size="${f*.9}" text-anchor="middle" fill="#8a1a2c" fill-opacity=".35" font-weight="700" font-family="Mukta,sans-serif">${E(LG==='en'?ZS[zs[r][c]].e:ZS[zs[r][c]].h)}</text>`}
- st.rooms.forEach((r,i)=>{const [cx,cy]=P(r.x,r.y),T=RT[r.t]||H(r.t,r.t);const lab=LG==='en'?T.e:T.h,lv=r.t==='entrance'?null:roomLevel(r).lv;const col=r.t==='entrance'?'#5c0f12':lv==='bad'?'#b3261e':lv==='mild'?'#a36b00':'#1f7a45';
+ let RL0;st.rooms.forEach((r,i)=>{const [cx,cy]=P(r.x,r.y),T=RT[r.t]||H(r.t,r.t);const lab=LG==='en'?T.e:T.h,RL0=r.t==='entrance'?null:roomLevel(r),lv=RL0&&(RL0.skip?'skip':RL0.lv);const col=r.t==='entrance'?'#5c0f12':lv==='skip'?'#78716c':lv==='bad'?'#b3261e':lv==='mild'?'#a36b00':'#1f7a45';
   if(r.w&&r.h){const [rx,ry]=P(r.x-r.w/2,r.y-r.h/2);rs+=`<rect x="${rx}" y="${ry}" width="${r.w*W}" height="${r.h*H2}" fill="${col}" fill-opacity=".08" stroke="${col}" stroke-opacity=".5" stroke-width="${f*.08}"/>`}
   const tw=f*.4*Math.max(4,lab.length)+f;rs+=`<g class="rm" data-i="${i}" style="cursor:grab"><rect x="${cx-tw/2}" y="${cy-f*.7}" width="${tw}" height="${f*1.4}" rx="${f*.7}" fill="${col}"/><text x="${cx}" y="${cy+f*.32}" font-size="${f*.82}" text-anchor="middle" fill="#fff" font-weight="700" font-family="Mukta,sans-serif">${E(lab)}</text></g>`});
  return `<defs><clipPath id="cp"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath></defs><g clip-path="url(#cp)" stroke="#8a1a2c" stroke-opacity=".45" stroke-width="${f*.07}" stroke-dasharray="${f*.4} ${f*.3}">${g}</g><g clip-path="url(#cp)">${zl}</g>`+
@@ -389,39 +461,40 @@ $('#ai').addEventListener('click',runAI);
 
 // ---------------- analysis ----------------
 function baseLevel(t2,z){const r=RT[t2];if(!r||!r.b)return 'ok';return r.b.includes(z)?'best':r.o.includes(z)?'ok':r.x.includes(z)?'bad':'mild'}
-function roomLevel(r){const [px,py]=P(r.x,r.y),z=zone(px,py),b=bearing(px,py);let lv=baseLevel(r.t,z),v=null;const VV=VR[r.t];
- if(VV){const m=x=>typeof x[1]==='string'?z===x[1]:adiff(b,x[1])<=15;const hit=VV.find(m),x=hit||VV[0];v={ok:!!hit,n:x[0],m:x[2],src:SSRC[x[0]]};
-  if(hit)lv='best';else if(lv==='best')lv='ok'}
+function roomLevel(r){const [px,py]=P(r.x,r.y),z=zone(px,py),b=bearing(px,py);let lv=baseLevel(r.t,z),v=null;const G=GR(),VV=(VR[r.t]||[]).filter(x=>String(x[0])[0]==='R'?G.RV:G.VK);
+ if(!VV.length&&!G.MO)return {z,b,lv:'ok',v:null,skip:true};
+ if(VV.length){const m=x=>typeof x[1]==='string'?z===x[1]:adiff(b,x[1])<=15;const hit=VV.find(m),x=hit||VV[0];v={ok:!!hit,n:x[0],m:x[2],src:SSRC[x[0]]};
+  if(hit)lv='best';else if(!G.MO)lv=lv==='bad'?'bad':'mild';else if(lv==='best')lv='ok'}
  return {z,b,lv,v}}
 const CORN={'top-left':[-1,1],'top-right':[1,1],'bottom-left':[-1,-1],'bottom-right':[1,-1]};
 function cornerDir(c){const p=st.plot,[cx,cy]=center(),[sx,sy]=CORN[c];return dir8(bearing(cx+sx*(p.x1-p.x0)/2*st.W,cy-sy*(p.y1-p.y0)/2*st.H))}
 const J=(...a)=>({h:a.map(x=>x.h).join(''),e:a.map(x=>x.e).join('')});
-function analyze(){const out={items:[],score:100};if(!st.img||!st.W||!st.plot)return out;
+function analyze(){const out={items:[],score:100,skip:[]};if(!st.img||!st.W||!st.plot)return out;
  const pen=(lv,w)=>{out.score-=({best:0,ok:2,mild:6,bad:14}[lv]||0)*(w||1)};
  const d=mainDoor();
- if(d){const [px,py]=P(d.x,d.y),pd=pada(px,py),q=PADA[pd.s][pd.i],lv=q[2]==='g'?'best':q[2]==='m'?'mild':'bad',gd=PADA[pd.s].map((x,i)=>x[2]==='g'?[i+1,x[0],x[1]]:null).filter(Boolean);
+ if(d&&GR().BS){const [px,py]=P(d.x,d.y),pd=pada(px,py),q=PADA[pd.s][pd.i],lv=q[2]==='g'?'best':q[2]==='m'?'mild':'bad',gd=PADA[pd.s].map((x,i)=>x[2]==='g'?[i+1,x[0],x[1]]:null).filter(Boolean);
   out.items.push({k:'entrance',lv,title:H(`मुख्य द्वार — ${SIDE[pd.s].h} दिशा, ${pd.i+1}वाँ पद “${q[0]}”`,`Main door — ${SIDE[pd.s].e} side, pada ${pd.i+1} “${q[1]}”`),
    txt:H(`${SIDE[pd.s].h} भुजा को ${SFROM[pd.s].h} आठ भागों में बाँटने पर द्वार ${pd.i+1}वें पद (${q[0]}) में — फल: ${q[3]}। इस भुजा के शुभ पद: ${gd.map(g=>g[0]+' '+g[1]).join(', ')}।`,`Dividing the ${SIDE[pd.s].e} side into eight parts ${SFROM[pd.s].e}, the door falls in pada ${pd.i+1} (${q[1]}) — result: ${q[4]}. Good padas on this side: ${gd.map(g=>g[0]+' '+g[2]).join(', ')}.`),
    rem:lv==='best'?null:H(`सम्भव हो तो द्वार शुभ पद (${gd.map(g=>g[0]+' '+g[1]).join(', ')}) में खिसकाएँ। न हो सके तो द्वार पर मंगल-चिह्न (स्वस्तिक, ॐ, शुभ-लाभ), गणपति (भीतर-बाहर), द्वार-देवता पूजन; मन्त्र “${ZL[pd.s][2]}”।`,`If possible shift the door into a good pada (${gd.map(g=>g[0]+' '+g[2]).join(', ')}). Otherwise: auspicious symbols on the door (swastika, Om, shubh-labh), Ganapati inside and outside, worship of the door deities; mantra “${ZL[pd.s][2]}”.`),
    pr:{src:BS,ok:lv==='best',m:H(`${q[0]} पद का फल — ${q[3]}।`,`Result of the ${q[1]} pada — ${q[4]}.`)}});pen(lv,1.6)}
- else out.items.push({k:'nodoor',lv:'mild',title:H('मुख्य द्वार — नक्शे पर नहीं लगाया','Main door — not marked'),txt:H('“🚪 मुख्य द्वार” चुनकर नक्शे पर द्वार के स्थान पर टैप करें — तब ३२ पदों के अनुसार द्वार-फल दिखेगा।','Choose “🚪 Main door” and tap its place on the plan to see the result by the 32 padas.')});
+ else if(!d)out.items.push({k:'nodoor',lv:'mild',title:H('मुख्य द्वार — नक्शे पर नहीं लगाया','Main door — not marked'),txt:H('“🚪 मुख्य द्वार” चुनकर नक्शे पर द्वार के स्थान पर टैप करें — तब ३२ पदों के अनुसार द्वार-फल दिखेगा।','Choose “🚪 Main door” and tap its place on the plan to see the result by the 32 padas.')});
  const fb=st.face!==''?+st.face:(d?bearing(...P(d.x,d.y)):null);
  if(fb!=null){const fd=dir8(fb),lv=['E','N','NE'].includes(fd)?'best':fd==='W'?'ok':'mild';out.items.push({k:'face',lv,title:J(H('घर का मुख — ','House faces — '),ZN[fd]),txt:lv==='best'?H('पूर्व/उत्तर/ईशान-मुखी भवन श्रेष्ठ माने गए हैं।','East / north / north-east facing houses are considered best.'):lv==='ok'?H('पश्चिम-मुखी भवन सामान्यतः ठीक; द्वार शुभ पद में हो।','West facing is generally fine; the door should be in a good pada.'):H('दक्षिण/कोण-मुखी भवन स्वयं में दोष नहीं — फल मुख्य द्वार के पद पर निर्भर।','South / corner facing is not a fault in itself — the result depends on the door pada.'),s:CL});pen(lv,.6)}
- const off=Math.min(...[0,90,180,270,360].map(a=>Math.abs(nrm(st.th)-a)));if(off>15)out.items.push({k:'vid',lv:'mild',title:H('विदिशा भवन (दिशाएँ कोणों में)','Diagonal (vidisha) building'),txt:H(`दीवारें मुख्य दिशाओं से लगभग ${Math.round(off)}° घूमी हैं — कोण-दिशाएँ प्रबल; स्थल पर कम्पास से पुष्टि करें।`,`Walls are turned about ${Math.round(off)}° from the cardinal directions — corner directions dominate; confirm with a compass on site.`),s:MO});
+ const off=Math.min(...[0,90,180,270,360].map(a=>Math.abs(nrm(st.th)-a)));if(off>15&&GR().MO)out.items.push({k:'vid',lv:'mild',title:H('विदिशा भवन (दिशाएँ कोणों में)','Diagonal (vidisha) building'),txt:H(`दीवारें मुख्य दिशाओं से लगभग ${Math.round(off)}° घूमी हैं — कोण-दिशाएँ प्रबल; स्थल पर कम्पास से पुष्टि करें।`,`Walls are turned about ${Math.round(off)}° from the cardinal directions — corner directions dominate; confirm with a compass on site.`),s:MO});
  const pw=(st.plot.x1-st.plot.x0)*st.W,ph=(st.plot.y1-st.plot.y0)*st.H,ar=Math.max(pw,ph)/Math.min(pw,ph);
- {const lv=ar<=1.3?'best':ar<=2?'ok':'bad';out.items.push({k:'shape',lv,title:H(`भवन का आकार — ${ar<=1.1?'वर्गाकार':'आयताकार'} (1 : ${ar.toFixed(2)})`,`Shape — ${ar<=1.1?'square':'rectangular'} (1 : ${ar.toFixed(2)})`),txt:lv==='bad'?H('लम्बाई चौड़ाई के दोगुने से अधिक — अति-दीर्घ भवन शुभ नहीं।','Length is more than twice the width — a very long building is not auspicious.'):H('वर्गाकार या 1:2 तक का आयत शुभ।','A square or a rectangle up to 1:2 is auspicious.'),rem:lv==='bad'?H('भीतरी विभाजन से दो सम-आकार भाग बनाएँ; वास्तु शान्ति।','Divide inside into two balanced parts; Vastu shanti.'):null,s:CL});pen(lv,.8)}
- (st.cuts||[]).forEach(c=>{const dz=cornerDir(c),lv=dz==='NE'?'bad':'mild';out.items.push({k:'cut',lv,title:J(ZN[dz],H(' कोना कटा हुआ',' corner cut')),txt:dz==='NE'?H('ईशान कटा — गम्भीर दोष (सन्तान, धन, आध्यात्मिक उन्नति)।','North-east cut — a serious fault (children, wealth, spiritual growth).'):H(`${ZS[dz].h} कोना अपूर्ण — उस दिशा के फल कमज़ोर।`,`${ZS[dz].e} corner missing — that direction's results weaken.`),rem:H(`कटे भाग को प्रतीकात्मक रूप से पूर्ण करें (बाड़/दीवार से भूखण्ड को सम-चतुरस्र बनाएँ); मन्त्र “${ZL[dz][2]}”; वास्तु शान्ति।`,`Complete the cut symbolically (make the plot a regular rectangle with a fence/wall); mantra “${ZL[dz][2]}”; Vastu shanti.`),s:CL});pen(lv,1.2)});
- (st.ext||[]).forEach(c=>{const dz=cornerDir(c),lv=dz==='NE'?'best':['N','E'].includes(dz)?'ok':'bad';out.items.push({k:'ext',lv,title:J(ZN[dz],H(' की ओर बढ़ा भाग',' extension')),txt:dz==='NE'?H('ईशान का बढ़ाव शुभ।','A north-east extension is auspicious.'):H(`${ZS[dz].h} दिशा का बढ़ाव — असन्तुलन।`,`${ZS[dz].e} extension — imbalance.`),rem:lv==='bad'?H('बढ़े भाग को दीवार/बाड़ से पृथक् करें या भारी बनाकर सन्तुलित करें।','Separate the extension with a wall/fence or balance it with weight.'):null,s:CL});pen(lv,1)});
- st.rooms.forEach(r=>{if(r.t==='entrance')return;const T=RT[r.t];if(!T)return;const R=roomLevel(r),z=R.z,lv=R.lv;
+ if(GR().MM){const lv=ar<=1.3?'best':ar<=2?'ok':'bad';out.items.push({k:'shape',lv,title:H(`भवन का आकार — ${ar<=1.1?'वर्गाकार':'आयताकार'} (1 : ${ar.toFixed(2)})`,`Shape — ${ar<=1.1?'square':'rectangular'} (1 : ${ar.toFixed(2)})`),txt:lv==='bad'?H('लम्बाई चौड़ाई के दोगुने से अधिक — अति-दीर्घ भवन शुभ नहीं।','Length is more than twice the width — a very long building is not auspicious.'):H('वर्गाकार या 1:2 तक का आयत शुभ।','A square or a rectangle up to 1:2 is auspicious.'),rem:lv==='bad'?H('भीतरी विभाजन से दो सम-आकार भाग बनाएँ; वास्तु शान्ति।','Divide inside into two balanced parts; Vastu shanti.'):null,s:CL});pen(lv,.8)}
+ (GR().MM?st.cuts||[]:[]).forEach(c=>{const dz=cornerDir(c),lv=dz==='NE'?'bad':'mild';out.items.push({k:'cut',lv,title:J(ZN[dz],H(' कोना कटा हुआ',' corner cut')),txt:dz==='NE'?H('ईशान कटा — गम्भीर दोष (सन्तान, धन, आध्यात्मिक उन्नति)।','North-east cut — a serious fault (children, wealth, spiritual growth).'):H(`${ZS[dz].h} कोना अपूर्ण — उस दिशा के फल कमज़ोर।`,`${ZS[dz].e} corner missing — that direction's results weaken.`),rem:H(`कटे भाग को प्रतीकात्मक रूप से पूर्ण करें (बाड़/दीवार से भूखण्ड को सम-चतुरस्र बनाएँ); मन्त्र “${ZL[dz][2]}”; वास्तु शान्ति।`,`Complete the cut symbolically (make the plot a regular rectangle with a fence/wall); mantra “${ZL[dz][2]}”; Vastu shanti.`),s:CL});pen(lv,1.2)});
+ (GR().MM?st.ext||[]:[]).forEach(c=>{const dz=cornerDir(c),lv=dz==='NE'?'best':['N','E'].includes(dz)?'ok':'bad';out.items.push({k:'ext',lv,title:J(ZN[dz],H(' की ओर बढ़ा भाग',' extension')),txt:dz==='NE'?H('ईशान का बढ़ाव शुभ।','A north-east extension is auspicious.'):H(`${ZS[dz].h} दिशा का बढ़ाव — असन्तुलन।`,`${ZS[dz].e} extension — imbalance.`),rem:lv==='bad'?H('बढ़े भाग को दीवार/बाड़ से पृथक् करें या भारी बनाकर सन्तुलित करें।','Separate the extension with a wall/fence or balance it with weight.'):null,s:CL});pen(lv,1)});
+ st.rooms.forEach(r=>{if(r.t==='entrance')return;const T=RT[r.t];if(!T)return;const R=roomLevel(r),z=R.z,lv=R.lv;if(R.skip){out.skip.push(T);return}
   const best=H(T.b.map(k=>ZS[k].h).join(', '),T.b.map(k=>ZS[k].e).join(', '));
   const txt=lv==='best'?T.g:lv==='ok'?H(`${ZN[z].h} में ${T.h} स्वीकार्य। श्रेष्ठ: ${best.h}।`,`${T.e} in the ${ZN[z].e} is acceptable. Best: ${best.e}.`):J(SP[r.t+'-'+z]||H(`${ZN[z].h} में ${T.h} शास्त्र-सम्मत नहीं।`,`${T.e} in the ${ZN[z].e} is not as per shastra.`),H(` श्रेष्ठ: ${best.h}।`,` Best: ${best.e}.`));
   const rem=lv==='best'||lv==='ok'?null:J(T.r,H(` शास्त्रीय उपाय: ${ZN[z].h} के दिक्पाल ${ZL[z][0].h} का पूजन — “${ZL[z][2]}” 108 जप (ग्रह: ${ZL[z][1].h})।`,` Shastric remedy: worship ${ZL[z][0].e}, guardian (dikpala) of the ${ZN[z].e} — “${ZL[z][2]}” 108 times (planet: ${ZL[z][1].e}).`));
   const pr=R.v?{src:R.v.src,ok:R.v.ok,n:R.v.n,m:R.v.m}:null;
   out.items.push({k:'room',lv,title:H(`${T.h}${r.label?' ('+r.label+')':''} — ${ZN[z].h} · ${dir16(R.b).h}`,`${T.e}${r.label?' ('+r.label+')':''} — ${ZN[z].e} · ${dir16(R.b).e}`),txt,rem,pr,s:T.s});pen(lv,T.w)});
  const heavy=st.rooms.filter(r=>['toilet','kitchen','stairs','wug','woh','store'].includes(r.t)&&zone(...P(r.x,r.y))==='C').map(r=>RT[r.t]);
- out.items.push(heavy.length?{k:'brahma',lv:'bad',title:H('ब्रह्मस्थान (भवन का मध्य)','Brahmasthan (centre)'),txt:H(`मध्य में ${heavy.map(x=>x.h).join(', ')} — ब्रह्मस्थान खुला, हल्का व स्वच्छ रहना चाहिए।`,`${heavy.map(x=>x.e).join(', ')} in the centre — the Brahmasthan should be open, light and clean.`),rem:H('मध्य भाग खाली रखें — भारी फ़र्नीचर, खम्भा, जल नहीं; स्वस्तिक/रंगोली; वास्तु शान्ति में ब्रह्म-पद का विशेष पूजन।','Keep the centre empty — no heavy furniture, pillar or water; swastika / rangoli; special worship of the Brahma pada in Vastu shanti.'),pr:{src:H('मयमतम् / मानसार — वास्तुपुरुष मण्डल का ब्रह्म-पद (मर्म-स्थान)','Mayamata / Manasara — the Brahma pada of the Vastu-purusha mandala (vital centre)'),ok:false,m:H('मण्डल का मध्य ब्रह्मा का पद है — इसे भार व अशुद्धि से मुक्त रखना कहा गया है।','The centre of the mandala is Brahma\'s pada — it is to be kept free of weight and impurity.')}}
+ if(GR().MM)out.items.push(heavy.length?{k:'brahma',lv:'bad',title:H('ब्रह्मस्थान (भवन का मध्य)','Brahmasthan (centre)'),txt:H(`मध्य में ${heavy.map(x=>x.h).join(', ')} — ब्रह्मस्थान खुला, हल्का व स्वच्छ रहना चाहिए।`,`${heavy.map(x=>x.e).join(', ')} in the centre — the Brahmasthan should be open, light and clean.`),rem:H('मध्य भाग खाली रखें — भारी फ़र्नीचर, खम्भा, जल नहीं; स्वस्तिक/रंगोली; वास्तु शान्ति में ब्रह्म-पद का विशेष पूजन।','Keep the centre empty — no heavy furniture, pillar or water; swastika / rangoli; special worship of the Brahma pada in Vastu shanti.'),pr:{src:H('मयमतम् / मानसार — वास्तुपुरुष मण्डल का ब्रह्म-पद (मर्म-स्थान)','Mayamata / Manasara — the Brahma pada of the Vastu-purusha mandala (vital centre)'),ok:false,m:H('मण्डल का मध्य ब्रह्मा का पद है — इसे भार व अशुद्धि से मुक्त रखना कहा गया है।','The centre of the mandala is Brahma\'s pada — it is to be kept free of weight and impurity.')}}
   :{k:'brahma',lv:'best',title:H('ब्रह्मस्थान (भवन का मध्य)','Brahmasthan (centre)'),txt:H('मध्य में शौचालय, रसोई, सीढ़ी या जल नहीं — शुभ।','No toilet, kitchen, stairs or water in the centre — good.'),pr:{src:H('मयमतम् / मानसार — वास्तुपुरुष मण्डल का ब्रह्म-पद','Mayamata / Manasara — Brahma pada of the Vastu-purusha mandala'),ok:true,m:H('मण्डल का मध्य ब्रह्मा का पद — भार-रहित रखना प्रशस्त।','The centre is Brahma\'s pada — keeping it free is praised.')}});
- if(heavy.length)pen('bad',1.2);
+ if(heavy.length&&GR().MM)pen('bad',1.2);
  ['kitchen','pooja','master'].forEach(k=>{if(!st.rooms.some(r=>r.t===k))out.items.push({k:'miss',lv:'ok',title:H(`${RT[k].h} — नक्शे पर नहीं लगाया`,`${RT[k].e} — not marked`),txt:H(`यदि घर में ${RT[k].h} है तो नक्शे पर लगाएँ; श्रेष्ठ: ${RT[k].b.map(z=>ZS[z].h).join(', ')}।`,`If the house has a ${RT[k].e}, mark it; best: ${RT[k].b.map(z=>ZS[z].e).join(', ')}.`)})});
  out.score=Math.max(0,Math.min(100,Math.round(out.score)));return out}
 
@@ -438,10 +511,11 @@ function general(a){const dz=dzList(a);return `<p>${tb(H('दोष होने
 let busy=false;
 function report(){const R=$('#report');if(!R)return;const head=`<h2>${t('३. वास्तु रिपोर्ट','3. Vastu report')}</h2>`;
  if(!st.img||!st.W||!st.plot){R.innerHTML=head+`<p class="note">${t('नक्शा चुनकर कमरे लगाएँ — रिपोर्ट यहाँ अपने-आप बनेगी।','Choose a plan and mark rooms — the report appears here.')}</p>`;return}
- const a=analyze(),[vt,vc]=verdict(a.score),g=groups(a);const canPdf=!ART||DL;
- R.innerHTML=head+`<div class="sum"><div class="dial" style="background:conic-gradient(${vc} ${a.score*3.6}deg,var(--line) 0)"><div class="dial" style="width:88px;height:88px;background:var(--card)">${a.score}<small>/ 100</small></div></div>
+ const a=analyze(),[vt,vc]=verdict(a.score),g=groups(a);const canPdf=!ART||DL;const vok=a.items.filter(i=>i.pr&&i.pr.ok).length,vno=a.items.filter(i=>i.pr&&!i.pr.ok).length;const tl=$('#gtally');if(tl)tl.innerHTML=`<b>${t('इस नक्शे में','In this plan')}:</b> <span class="ok">✓ ${vok} ${t('ग्रंथ-सम्मत','agree')}</span> · <span class="no">✗ ${vno} ${t('ग्रंथ-विरुद्ध','against')}</span>`;
+ R.innerHTML=head+`<div class="sum"><div class="dial" data-s="${a.score}" data-c="${vc}" style="background:conic-gradient(${vc} ${a.score*3.6}deg,var(--line) 0)"><div class="dial" style="width:88px;height:88px;background:var(--card)"><span class="num">${a.score}</span><small>/ 100</small></div></div>
  <div><p class="verd" style="color:${vc}">${tb(vt)}</p><p class="note">${g.bad.length} ${t('दोष','faults')} · ${g.mild.length} ${t('अल्प दोष','minor')} · ${g.good.length} ${t('शुभ','good')}${st.demo?' · '+t('नमूना','sample'):''}</p>
- <div class="row">${canPdf?`<button class="btn pri" id="pdf" type="button">📄 ${t('PDF रिपोर्ट','PDF report')}</button>`:''}<button class="btn" id="cp" type="button">📋 ${t('रिपोर्ट कॉपी करें','Copy report')}</button></div><p id="pmsg"></p></div></div>
+ <p class="basis">📚 ${t('आधार','Based on')}: ${basisChips()}</p><div class="row">${canPdf?`<button class="btn pri" id="pdf" type="button">📄 ${t('PDF रिपोर्ट','PDF report')}</button>`:''}<button class="btn" id="cp" type="button">📋 ${t('रिपोर्ट कॉपी करें','Copy report')}</button></div><p id="pmsg"></p></div></div>
+ ${a.skip.length?`<p class="note">ℹ️ ${t('चुने गए ग्रंथों में इनका उल्लेख नहीं, इसलिए विचार नहीं किया','Not covered by the chosen texts, so not judged')}: ${a.skip.map(x=>E(t(x.h,x.e))).join(', ')}</p>`:''}
  ${g.bad.length?`<h2 style="margin-top:16px;color:var(--bad)">${t('दोष','Faults')}</h2><ul class="lst">${g.bad.map(card).join('')}</ul>`:''}
  ${g.mild.length?`<h2 style="margin-top:16px;color:var(--mid)">${t('अल्प दोष / ध्यान दें','Minor faults / note')}</h2><ul class="lst">${g.mild.map(card).join('')}</ul>`:''}
  ${g.good.length?`<h2 style="margin-top:16px;color:var(--good)">${t('अच्छाइयाँ (शुभ)','Good points')}</h2><ul class="lst">${g.good.map(card).join('')}</ul>`:''}
@@ -449,7 +523,7 @@ function report(){const R=$('#report');if(!R)return;const head=`<h2>${t('३. �
  <h2 style="margin-top:16px">📜 ${t('शास्त्र-आधार (ग्रंथ व श्लोक)','Scriptural basis (texts and verses)')}</h2>${granth()}
  <p class="note">${tb(H('दिशाएँ नक्शे के उत्तर-चिह्न / चुने गए मुख से ली गई हैं। यह नक्शे पर आधारित प्रारम्भिक विचार है — अन्तिम निर्णय आचार्य स्थल-निरीक्षण, कम्पास और कुल-परम्परा देखकर करें।','Directions are taken from the plan\'s north mark / the chosen facing. This is a preliminary reading from the plan — the final decision rests with the acharya after a site visit with a compass.'))}</p>`+addrHTML();
  $('#cp').onclick=e=>{navigator.clipboard.writeText(plain(a)).then(()=>{e.target.textContent='✓ '+t('कॉपी हो गई','Copied')},()=>{e.target.textContent=t('कॉपी नहीं हो सकी','Copy failed')})};
- const pb=$('#pdf');if(pb)pb.onclick=()=>makePdf(a)}
+ const pb=$('#pdf');if(pb)pb.onclick=()=>makePdf(a);R.querySelectorAll('.it').forEach(x=>x.classList.add('rv'));reveal('#report');if(R._s!==a.score){R._s=a.score;countUp()}}
 function plain(a){const g=groups(a),[vt]=verdict(a.score),x=o=>o?tt(o):'';return `${t('वास्तु विचार','Vastu Vichar')} — ${a.score}/100 (${x(vt)})${st.cn?'\n'+st.cn:''}${st.ca?'\n'+st.ca:''}\n\n`+[[H('दोष','Faults'),g.bad],[H('अल्प दोष','Minor faults'),g.mild],[H('अच्छाइयाँ','Good points'),g.good]].filter(z=>z[1].length).map(([h,l])=>`■ ${x(h)}\n`+l.map(i=>`• ${x(i.title)}\n  ${x(i.txt)}${i.pr?'\n  '+t('शास्त्र-प्रमाण','Reference')+': '+(i.pr.ok?'✓':'✗')+' '+x(i.pr.m)+' — '+x(i.pr.src):''}${i.rem?'\n  '+t('उपाय','Remedy')+': '+x(i.rem):''}`).join('\n')).join('\n\n')+`\n\n${RV} (${t('ऋग्वेद','Rig Veda')} 7.54.1)`}
 
 // ---------------- PDF ----------------
@@ -469,7 +543,7 @@ async function makePdf(a){if(busy)return;busy=true;const m=$('#pmsg'),host=$('#p
   const ft=n=>`<div class="ft"><span>${t('आचार्य श्री हिनलभाई भोगायता · नियति','Acharya Shri Hinalbhai Bhogayata · Niyati')}</span><span class="pno">${n}</span></div>`;
   const blocks=[];
   if(!ART)blocks.push(`<div class="gu"><img src="guruji-cutout.webp" alt=""><div>॥ सद्गुरु कृपा से ॥<b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b>॥ गुरु कृपा ही केवलम् ॥</div></div>`);
-  blocks.push(`<div class="meta">${st.cn?`<div><b>${t('ग्राहक','Client')}:</b> ${E(st.cn)}</div>`:''}${st.ca?`<div><b>${t('पता','Address')}:</b> ${E(st.ca)}</div>`:''}<div><b>${t('दिनांक','Date')}:</b> ${dt}</div><div><b>${t('घर का मुख','Facing')}:</b> ${E(a.items.find(i=>i.k==='face')?tt(a.items.find(i=>i.k==='face').title).replace(/^.*— /,''):'—')}</div></div>`);
+  blocks.push(`<div class="meta">${st.cn?`<div><b>${t('ग्राहक','Client')}:</b> ${E(st.cn)}</div>`:''}${st.ca?`<div><b>${t('पता','Address')}:</b> ${E(st.ca)}</div>`:''}<div><b>${t('दिनांक','Date')}:</b> ${dt}</div><div style="grid-column:1/-1"><b>${t('आधार ग्रंथ','Texts used')}:</b> ${basisList()}</div><div><b>${t('घर का मुख','Facing')}:</b> ${E(a.items.find(i=>i.k==='face')?tt(a.items.find(i=>i.k==='face').title).replace(/^.*— /,''):'—')}</div></div>`);
   blocks.push(`<div class="plan"><img src="${plan}" alt="" style="aspect-ratio:${st.W}/${st.H}"><div class="score" style="border-color:${vc}"><b style="color:${vc}">${a.score}</b>/ 100<p style="margin:6px 0 0;font-weight:700;color:${vc}">${tb(vt)}</p><p style="margin:6px 0 0;font-size:12px">${g.bad.length} ${t('दोष','faults')} · ${g.mild.length} ${t('अल्प','minor')} · ${g.good.length} ${t('शुभ','good')}</p></div></div>`);
   [[H('दोष','Faults'),g.bad,'#b3261e'],[H('अल्प दोष / ध्यान दें','Minor faults / note'),g.mild,'#a36b00'],[H('अच्छाइयाँ (शुभ)','Good points'),g.good,'#1f7a45']].forEach(([h,l,c])=>{if(!l.length)return;blocks.push(`<h2 style="color:${c}">${tb(h)}</h2>`);l.forEach(i=>blocks.push(card(i).replace(/^<li/,'<div').replace(/<\/li>$/,'</div>')))});
   blocks.push(`<h2>${t('सामान्य शास्त्रीय उपाय','General remedies')}</h2>`+general(a));
@@ -530,19 +604,39 @@ async function addrGo(){const q=$('#aq').value.trim();if(!q)return;const s=$('#a
  catch(e){s.textContent='⚠️ '+(e.message||t('खोज नहीं हो सकी','Search failed'))+' — '+t('नेट जाँचें या पता बदलकर देखें।','check the connection or try another address.')}}
 $('#ago').addEventListener('click',addrGo);$('#aq').addEventListener('keydown',e=>{if(e.key==='Enter')addrGo()});
 
+
+// ---------------- ग्रंथ-आधार (side column) ----------------
+const GL=[['VK',H('विश्वकर्मा प्रकाश','Vishvakarma Prakasha'),H('गृह-विभाग: देवगृह, स्नान, पाकशाला, भाण्डार, शौच, विद्याभ्यास, रति-गृह की दिशाएँ।','Division of the house: shrine, bath, kitchen, store, toilet, study, couple\'s room.'),[1,3,4]],
+ ['RV',H('वास्तुराजवल्लभ (सूत्रधार मण्डन)','Vastu Rajavallabha (Sutradhara Mandana)'),H('दिशानुसार कक्ष: आग्नेय रसोई, दक्षिण शयन, पश्चिम भोजन, वायव्य धान्य, उत्तर धन, ईशान देवगृह।','Rooms by direction: SE kitchen, S bedroom, W dining, NW grain, N wealth, NE shrine.'),['R1','R2']],
+ ['BS',H('बृहत्संहिता (वराहमिहिर) अ. ५३','Brihat Samhita (Varahamihira) ch. 53'),H('वास्तुविद्या: मुख्य द्वार के ३२ बाह्य पद और उनके फल।','Vastu-vidya: the 32 outer door padas and their results.'),[]],
+ ['MM',H('मयमतम् · मानसार · समराङ्गण सूत्रधार','Mayamata · Manasara · Samarangana Sutradhara'),H('वास्तुपुरुष मण्डल (८१ पद), ब्रह्मस्थान, भवन का आकार, कटे/बढ़े कोने।','Vastu-purusha mandala (81 padas), Brahmasthan, shape, cut/extended corners.'),[]],
+ ['MO',H('आधुनिक वास्तु परम्परा','Modern Vastu tradition'),H('सीढ़ी, गैरेज, टंकी, शौचालय (आधुनिक) आदि — जिनका प्राचीन ग्रंथों में सीधा उल्लेख नहीं; वास्तु-आचार्यों की प्रचलित परम्परा।','Stairs, garage, tanks, modern toilets etc. — not named in the old texts; common practice of Vastu masters.'),[]]];
+function GR(){if(!st.gr)st.gr={VK:true,RV:true,BS:true,MM:true,MO:true};return st.gr}
+const basisChips=()=>GL.filter(g=>GR()[g[0]]).map(g=>`<span class="chip c${g[0]}">${E(tt(g[1]))}</span>`).join(' ')||t('कोई नहीं','none');
+const basisList=()=>GL.filter(g=>GR()[g[0]]).map(g=>E(tt(g[1]))).join(' · ');
+function side(){const el=$('#gside');if(!el)return;el.innerHTML=GL.map(g=>`<label class="gopt c${g[0]}"><input type="checkbox" data-g="${g[0]}"${GR()[g[0]]?' checked':''}><span class="gtx"><b>${E(tt(g[1]))}</b><small>${tb(g[2])}</small>${g[3].length?`<details><summary>${t('श्लोक देखें','See verses')}</summary>${g[3].map(k=>`<div class="sl">${E(SL[k][0])}<br>${E(SL[k][1])}</div>`).join('')}</details>`:''}</span></label>`).join('')+
+ `<div class="gopt cRG"><span class="gtx"><b>${t('ऋग्वेद ७.५४.१ — वास्तोष्पति','Rig Veda 7.54.1 — Vastoshpati')}</b><small>${t('सभी उपायों में वास्तु-देवता की प्रार्थना।','Prayer to the house deity in every remedy.')}</small></span></div>`;
+ el.querySelectorAll('input[data-g]').forEach(c=>c.addEventListener('change',()=>{GR()[c.dataset.g]=c.checked;save();if(st.img)draw();report()}))}
+// reveal-on-scroll + score count-up
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rio='IntersectionObserver' in window&&!RM?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function reveal(root){$$((root||'')+' .rv:not(.in)').forEach((el,i)=>{if(rio){el.style.transitionDelay=Math.min(i,8)*60+'ms';rio.observe(el)}else el.classList.add('in')})}
+function countUp(){const d=$('#report .dial');if(!d||RM)return;const n=+d.dataset.s,c=d.dataset.c,num=d.querySelector('.num');let t0=null;const f=ts=>{t0=t0||ts;const k=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-k,3),v=Math.round(n*e);d.style.background=`conic-gradient(${c} ${v*3.6}deg,var(--line) 0)`;num.textContent=v;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 // ---------------- दिक्-चक्र (hero) ----------------
-function dikSvg(){const D=[['N','उत्तर','कुबेर','Kubera'],['NE','ईशान','ईश','Isha'],['E','पूर्व','इन्द्र','Indra'],['SE','आग्नेय','अग्नि','Agni'],['S','दक्षिण','यम','Yama'],['SW','नैऋत्य','निरृति','Nirriti'],['W','पश्चिम','वरुण','Varuna'],['NW','वायव्य','वायु','Vayu']];
- let g='';const c=160,R1=150,R2=104;
- D.forEach((d,i)=>{const a=rad(i*45),a0=rad(i*45-22.5),a1=rad(i*45+22.5);const pt=(r,an)=>[c+r*Math.sin(an),c-r*Math.cos(an)];const [x0,y0]=pt(R1,a0),[x1,y1]=pt(R1,a1),[x2,y2]=pt(R2,a1),[x3,y3]=pt(R2,a0);
-  g+=`<path d="M${x0} ${y0}A${R1} ${R1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${R2} ${R2} 0 0 0 ${x3} ${y3}Z" fill="${i%2?'#6e1219':'#7f1a22'}" stroke="#d9ad3c" stroke-width="1"/>`;
-  const [tx,ty]=pt(134,a),[ux,uy]=pt(115,a);g+=`<text x="${tx}" y="${ty+5}" text-anchor="middle" font-size="${i%2?13:15}" font-weight="700" fill="${i===0?'#ffb199':'#ffe3a3'}">${LG==='en'?d[0]:d[1]}</text><text x="${ux}" y="${uy+4}" text-anchor="middle" font-size="10.5" fill="#f3dcb4">${LG==='en'?d[3]:d[2]}</text>`});
- let grid='';const s0=c-70,w=140/9;for(let i=1;i<9;i++)grid+=`<path d="M${s0+i*w} ${s0}v140M${s0} ${s0+i*w}h140"/>`;
- return `<svg class="dk" viewBox="0 0 320 320" role="img" aria-label="${t('वास्तुपुरुष मण्डल व दिक्पाल','Vastu-purusha mandala and dikpalas')}" font-family="Mukta,sans-serif"><circle cx="160" cy="160" r="157" fill="#3a070c" stroke="#d9ad3c" stroke-width="3"/>${g}<circle cx="160" cy="160" r="104" fill="#fbf0d8" stroke="#d9ad3c" stroke-width="2"/>
- <rect x="${s0}" y="${s0}" width="140" height="140" fill="#fff7e6" stroke="#8a1a2c" stroke-width="2"/><g stroke="#c9a14e" stroke-width=".8">${grid}</g><rect x="${s0+3*w}" y="${s0+3*w}" width="${3*w}" height="${3*w}" fill="#f1cf73" stroke="#8a1a2c" stroke-width="1.5"/>
- <rect x="${s0+6*w}" y="${s0}" width="${3*w}" height="${3*w}" fill="#2a6fb5" fill-opacity=".14"/><rect x="${s0+6*w}" y="${s0+6*w}" width="${3*w}" height="${3*w}" fill="#d84315" fill-opacity=".14"/><rect x="${s0}" y="${s0+6*w}" width="${3*w}" height="${3*w}" fill="#6d4c41" fill-opacity=".16"/><rect x="${s0}" y="${s0}" width="${3*w}" height="${3*w}" fill="#78909c" fill-opacity=".16"/>
- <text x="160" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#5c0f12">${LG==='en'?'Brahma':'ब्रह्म'}</text>
- <text x="${s0+7.5*w}" y="${s0+1.7*w}" text-anchor="middle" font-size="10" fill="#1d4f86">${t('जल','water')}</text><text x="${s0+7.5*w}" y="${s0+7.7*w}" text-anchor="middle" font-size="10" fill="#a33208">${t('अग्नि','fire')}</text><text x="${s0+1.5*w}" y="${s0+7.7*w}" text-anchor="middle" font-size="10" fill="#4e342e">${t('पृथ्वी','earth')}</text><text x="${s0+1.5*w}" y="${s0+1.7*w}" text-anchor="middle" font-size="10" fill="#455a64">${t('वायु','air')}</text>
- <path d="M160 6l7 14h-14z" fill="#ff7a59"/></svg>`}
+function dikSvg(){const D=[['N','उत्तर','कुबेर','Kubera','#2e7d32','#fff'],['NE','ईशान','ईश','Isha','#f9a825','#3a2400'],['E','पूर्व','इन्द्र','Indra','#e65100','#fff'],['SE','आग्नेय','अग्नि','Agni','#c62828','#fff'],['S','दक्षिण','यम','Yama','#7b1fa2','#fff'],['SW','नैऋत्य','निरृति','Nirriti','#5d4037','#fff'],['W','पश्चिम','वरुण','Varuna','#1565c0','#fff'],['NW','वायव्य','वायु','Vayu','#00838f','#fff']];
+ let g='',pet='';const c=160,R1=140,R2=96,pt=(r,an)=>[c+r*Math.sin(an),c-r*Math.cos(an)];
+ for(let i=0;i<24;i++){const an=rad(i*15),[x,y]=pt(149,an);pet+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="10" transform="rotate(${i*15} ${x} ${y})" fill="${['#ff8f00','#ffd54f','#e53935'][i%3]}" opacity=".9"/>`}
+ D.forEach((d,i)=>{const a=rad(i*45),a0=rad(i*45-22.5),a1=rad(i*45+22.5);const [x0,y0]=pt(R1,a0),[x1,y1]=pt(R1,a1),[x2,y2]=pt(R2,a1),[x3,y3]=pt(R2,a0);
+  g+=`<path class="seg" style="animation-delay:${i*.12}s" d="M${x0} ${y0}A${R1} ${R1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${R2} ${R2} 0 0 0 ${x3} ${y3}Z" fill="${d[4]}" stroke="#f1cf73" stroke-width="1.2"/>`;
+  const [tx,ty]=pt(124,a),[ux,uy]=pt(106,a);g+=`<text x="${tx}" y="${ty+5}" text-anchor="middle" font-size="${i%2?12.5:14.5}" font-weight="700" fill="${d[5]}">${LG==='en'?d[0]:d[1]}</text><text x="${ux}" y="${uy+4}" text-anchor="middle" font-size="10" fill="${d[5]}" opacity=".92">${LG==='en'?d[3]:d[2]}</text>`});
+ let grid='';const s0=c-65,w=130/9;for(let i=1;i<9;i++)grid+=`<path d="M${s0+i*w} ${s0}v130M${s0} ${s0+i*w}h130"/>`;
+ return `<svg class="dk" viewBox="0 0 320 320" role="img" aria-label="${t('वास्तुपुरुष मण्डल व दिक्पाल','Vastu-purusha mandala and dikpalas')}" font-family="Mukta,sans-serif"><circle cx="160" cy="160" r="159" fill="#3a070c"/><g class="pet">${pet}</g><circle cx="160" cy="160" r="141" fill="none" stroke="#f1cf73" stroke-width="2"/>${g}<circle cx="160" cy="160" r="96" fill="#fbf0d8" stroke="#f1cf73" stroke-width="2"/>
+ <rect x="${s0}" y="${s0}" width="130" height="130" fill="#fff7e6" stroke="#8a1a2c" stroke-width="2"/><g stroke="#c9a14e" stroke-width=".8">${grid}</g>
+ <rect x="${s0+6*w}" y="${s0}" width="${3*w}" height="${3*w}" fill="#1565c0" fill-opacity=".16"/><rect x="${s0+6*w}" y="${s0+6*w}" width="${3*w}" height="${3*w}" fill="#e65100" fill-opacity=".16"/><rect x="${s0}" y="${s0+6*w}" width="${3*w}" height="${3*w}" fill="#5d4037" fill-opacity=".18"/><rect x="${s0}" y="${s0}" width="${3*w}" height="${3*w}" fill="#00838f" fill-opacity=".16"/>
+ <rect class="brm" x="${s0+3*w}" y="${s0+3*w}" width="${3*w}" height="${3*w}" fill="#f1cf73" stroke="#8a1a2c" stroke-width="1.5"/>
+ <text x="160" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5c0f12">${LG==='en'?'Brahma':'ब्रह्म'}</text>
+ <text x="${s0+7.5*w}" y="${s0+1.7*w}" text-anchor="middle" font-size="9.5" fill="#0d47a1">${t('जल','water')}</text><text x="${s0+7.5*w}" y="${s0+7.7*w}" text-anchor="middle" font-size="9.5" fill="#a33208">${t('अग्नि','fire')}</text><text x="${s0+1.5*w}" y="${s0+7.7*w}" text-anchor="middle" font-size="9.5" fill="#3e2723">${t('पृथ्वी','earth')}</text><text x="${s0+1.5*w}" y="${s0+1.7*w}" text-anchor="middle" font-size="9.5" fill="#006064">${t('वायु','air')}</text>
+ <g class="dia" transform="translate(160 3)"><path d="M0 0c4 6 5 10 0 14c-5-4-4-8 0-14z" fill="#ffb300"/><path d="M0 5c2 3 2 6 0 8c-2-2-2-5 0-8z" fill="#fff3c4"/></g></svg>`}
 function granth(){const V=(k)=>`<div class="sl">${E(SL[k][0])}<br>${E(SL[k][1])}</div>`;return `<div class="gran">
  <div class="gv"><b>${tb(VSRC)}</b>${V(1)}${V(3)}${V(4)}<div class="src">${tb(H('पूजा, स्नान, रसोई, भाण्डार, शौचालय, अध्ययन, दम्पति-शयन की दिशाएँ।','Directions for shrine, bath, kitchen, store, toilet, study and the couple\'s room.'))}</div></div>
  <div class="gv"><b>${tb(RSRC)}</b>${V('R1')}${V('R2')}<div class="src">${tb(H('पूर्व श्रीगृह, आग्नेय रसोई, दक्षिण शयन, नैऋत्य आयुध (भारी वस्तु), पश्चिम भोजन, वायव्य धान्य, उत्तर धन, ईशान देवगृह।','East prosperity room, SE kitchen, S bedroom, SW armoury (heavy items), W dining, NW grain, N wealth, NE shrine.'))}</div></div>
@@ -552,8 +646,8 @@ function granth(){const V=(k)=>`<div class="sl">${E(SL[k][0])}<br>${E(SL[k][1])}
  <p class="note">${tb(H('📜 चिह्न वाले निर्णय सीधे ग्रंथ के श्लोक से हैं। “परम्परा” चिह्न वाले नियम (जैसे सीढ़ी, गैरेज, ऊपरी टंकी) आधुनिक भवनों हेतु वास्तु-आचार्यों की प्रचलित परम्परा से हैं, क्योंकि प्राचीन ग्रंथों में इनका सीधा उल्लेख नहीं है। श्लोक प्रचलित उद्धृत पाठ से हैं — आचार्य अपनी मूल प्रति से मिलान कर लें।','Findings marked 📜 come straight from a verse. Rules marked “Tradition” (stairs, garage, overhead tank etc.) follow the common practice of Vastu masters for modern houses, as the old texts do not name them. Verses are from commonly quoted readings — the acharya should check them against an original edition.'))}</p></div>`}
 $$('.tabs [data-tab]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
 $('#tpdf').addEventListener('click',()=>{const b=$('#pdf');if(b){$('#report').scrollIntoView({behavior:'smooth'});b.click()}else $('#plan').scrollIntoView({behavior:'smooth'})});
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.tabs [data-tab]').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['plan','facing','report'].forEach(i=>io.observe(document.getElementById(i)))}
-applyLang();show();
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.tabs [data-tab]').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['plan','facing','report','granth'].forEach(i=>io.observe(document.getElementById(i)))}
+if(!st.img)$('#gdet').open=true;$$('main>section').forEach(x=>x.classList.add('rv'));applyLang();show();reveal();
 }
 </script>
 </body>
