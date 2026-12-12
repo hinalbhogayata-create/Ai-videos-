@@ -40,6 +40,31 @@ html{background:#f8eedb}
 .svc div{border-radius:16px;padding:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,#fff),#fff);border:1px solid color-mix(in srgb,var(--c) 40%,#fff);text-align:center}
 .svc em{font-style:normal;font-size:28px;display:block}
 .svc b{display:block;color:var(--c);font-size:16px;line-height:1.3;margin-top:2px}.svc small{display:block;color:#6e5a4c;font-size:13px;line-height:1.35;margin-top:2px}
+.fold{margin:0 0 10px;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--oc) 7%,#fff),#fff);border:1px solid color-mix(in srgb,var(--oc) 35%,#ead9b9);box-shadow:0 4px 12px rgba(92,15,18,.06);overflow:hidden}
+.fold>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;min-height:68px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:focus-visible{outline:3px solid #d9ad3c;outline-offset:-3px;border-radius:18px}
+.fold .fi{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:26px;background:linear-gradient(145deg,color-mix(in srgb,var(--oc) 75%,#fff),var(--oc));box-shadow:0 0 0 3px #f6e3b8,0 4px 10px color-mix(in srgb,var(--oc) 40%,transparent);position:relative}
+.fold .fi:after{content:"";position:absolute;left:8px;top:-5px;width:20px;height:9px;border-radius:5px 5px 0 0;background:color-mix(in srgb,var(--oc) 80%,#fff);z-index:-1}
+.fold .ft{flex:1}.fold .ft b{display:block;font:400 1.22rem/1.3 "Yatra One",serif;color:var(--oc)}.fold .ft small{display:block;color:#6e5a4c;font-size:.88rem;line-height:1.35;margin-top:2px}
+.fold .fc{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;color:var(--oc);background:color-mix(in srgb,var(--oc) 12%,#fff);transition:transform .3s}
+.fold[open]>summary .fc{transform:rotate(90deg)}
+.fold[open]>summary{border-bottom:1px dashed color-mix(in srgb,var(--oc) 40%,transparent)}
+.fold>.grid,.fold>.svc,.fold>.in{padding:12px}.fold>.in{margin:0;padding-bottom:0;color:#6e5a4c}
+.fold[open]>.grid,.fold[open]>.svc{animation:gop .35s ease}
+@keyframes gop{from{opacity:0;transform:translateY(-6px)}}
+.fold.hid{display:none}
+.svf{margin:0;border:0;box-shadow:none;background:transparent}
+.svf>summary{padding:4px 2px}
+.fhint{margin:4px 0 0;text-align:center;color:#8a6a4c;font-size:.88rem}
+.sv{border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,#fff),#fff);border:1px solid color-mix(in srgb,var(--c) 40%,#fff);overflow:hidden}
+.sv>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;min-height:60px;touch-action:manipulation}
+.sv>summary::-webkit-details-marker{display:none}.sv>summary:focus-visible{outline:3px solid #d9ad3c;outline-offset:-3px}
+.sv em{font-style:normal;font-size:26px;flex:none}.sv span{flex:1}.sv b{display:block;color:var(--c);font-size:16px;line-height:1.3}.sv small{display:block;color:#6e5a4c;font-size:13px;line-height:1.35}
+.sv i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c);font-size:15px;transition:transform .3s}
+.sv[open] i{transform:rotate(45deg)}
+.sv ul{margin:0;padding:4px 14px 12px 34px;display:grid;gap:4px;animation:gop .3s ease}.sv li{color:#3d2a1e;line-height:1.45}.sv li::marker{color:var(--c)}
+.svc{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;align-items:start}
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
 .tool{display:grid;justify-items:center;gap:6px;text-align:center;padding:14px 8px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 6px 14px color-mix(in srgb,var(--c) 35%,transparent);transition:transform .15s}
 .tool:active{transform:scale(.97)}.tool:focus-visible{outline:3px solid #d9ad3c;outline-offset:3px}
@@ -90,26 +115,29 @@ def card(href, icon, title, sub, tags):
     return f'<a class="bk" href="{href}"><span class="i">{icon}</span><span><b>{title}</b><small>{sub}</small>{t}</span></a>'
 
 GROUPS = [
- ('📖 शास्त्र, पुराण एवं कथा', '#7b1fa2', [
+ ('shastra', '📖', 'शास्त्र, पुराण एवं कथा', 'गीता · भागवत', '#7b1fa2', [
    card('shrimad-bhagavad-gita/', 'गी', 'श्रीमद्भगवद्गीता प्रवचन पोथी', '॥ गुरु कृपा ही केवलम् ॥ · परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी · 18 अध्याय · प्रसंग, प्रमुख श्लोक-अर्थ, कथा-दृष्टान्त, धार्मिक · आधुनिक · वैज्ञानिक महत्व', ['ऐप', 'ऑफ़लाइन', '18 अध्याय']),
    card('shrimad-bhagavat/', 'भा', 'श्रीमद् भागवत सप्ताह अध्ययन', 'श्रीमद् भागवत महापुराण · 7 दिवस की सप्ताह कथा · मंगलाचरण, स्तोत्र, श्लोक, भावार्थ, कथा, उदाहरण', ['ऐप', 'ऑफ़लाइन', '7 दिवस'])]),
- ('🪔 नित्य कर्म एवं उपासना', '#c99700', [
+ ('nitya', '🪔', 'नित्य कर्म एवं उपासना', 'श्रीचक्र अर्चन · संकल्प', '#c99700', [
    card('shrichakra-nityarchan/', 'श्री', 'श्रीचक्र नित्यार्चन विधि', 'श्री विद्या नित्य कर्म · परम पूज्य डॉ. नरेन्द्र कुमार पंड्या जी · ॥ गुरु कृपा ही केवलम् ॥', ['ऐप', 'ऑफ़लाइन']),
-   card('nitya-tarpan-vidhi/', 'त', 'नित्य तर्पण विधि', 'सुगम याग विधान · संकल्प-पंचांग, देव-ऋषि-पितृ तर्पण, यम-भीष्म तर्पण, अर्घ्यदान', ['ऐप', 'नित्य']),
    card('aaj-ka-panchang/', 'सं', 'सङ्कल्प पञ्चाङ्ग · UK / India', 'आज का संकल्प-वाक्य — समय के साथ अपने-आप बदलता है · मोबाइल होम-स्क्रीन पर लगाएँ', ['ऐप', 'ऑफ़लाइन'])]),
- ('🔥 पूजा पद्धति', '#c43e00', [
-   card('dakshin-puja-paddhati/', 'द', 'दक्षिण भारतीय वैदिक पूजा पद्धति', 'महासंकल्प, पुरुषसूक्त, श्रीसूक्त, रुद्र (नमकम्–चमकम्), अय्यप्पा, सुब्रह्मण्य, वेङ्कटेश्वर, ललिता', ['ऐप', 'पंचांग सहित']),
-   card('markandeya-pujan/', 'मा', 'मार्कण्डेय पूजन विधान', 'वर्षवृद्धि (जन्मदिन) · दीर्घायु व आरोग्य हेतु · षोडश देवता आवाहन, षोडशोपचार, मार्कण्डेय व षष्ठी प्रार्थना', ['ऐप', 'जन्मदिन']),
-   card('vastu/', 'वा', 'वास्तु विचार · Vastu Vichar', 'घर का नक्शा, पता या फ़ोटो — कमरों की दिशा, मुख्य द्वार के ३२ पद, ब्रह्मस्थान; ग्रंथ-प्रमाण सहित सही/गलत, उपाय · नक्शे सहित PDF रिपोर्ट', ['ऐप', 'UK / India'])]),
- ('💍 संस्कार', '#00796b', [
+ ('puja', '🔥', 'पूजा पद्धति एवं कर्मकाण्ड', 'तर्पण · विवाह · संस्कार · पूजन', '#c43e00', [
+   card('nitya-tarpan-vidhi/', 'त', 'नित्य तर्पण विधि', 'सुगम याग विधान · संकल्प-पंचांग, देव-ऋषि-पितृ तर्पण, यम-भीष्म तर्पण, अर्घ्यदान', ['ऐप', 'नित्य']),
    card('vivah-paddhati/', 'वि', 'वैदिक विवाह पद्धति', 'वर पूजन से आशीर्वाद तक 18 विधियाँ · हर अंग्रेज़ी शब्द के नीचे गुजराती उच्चारण', ['ऐप', 'ऑफ़लाइन', '18 विधियाँ']),
-   card('sanskar-paddhati/', 'सं', 'संस्कार प्रयोग पद्धति', 'गर्भाधान से उपनयन-विवाह तक सभी संस्कार · नामकरण (नामाक्षर), अन्नप्राशन, कर्णवेध आदि · नियम, शुभ मुहूर्त व पूजा-विधि', ['ऐप', 'मुहूर्त', '19 संस्कार'])]),
+   card('sanskar-paddhati/', 'सं', 'संस्कार प्रयोग पद्धति', 'गर्भाधान से उपनयन-विवाह तक सभी संस्कार · नामकरण (नामाक्षर), अन्नप्राशन, कर्णवेध आदि · नियम, शुभ मुहूर्त व पूजा-विधि', ['ऐप', 'मुहूर्त', '19 संस्कार']),
+   card('dakshin-puja-paddhati/', 'द', 'दक्षिण भारतीय वैदिक पूजा पद्धति', 'महासंकल्प, पुरुषसूक्त, श्रीसूक्त, रुद्र (नमकम्–चमकम्), अय्यप्पा, सुब्रह्मण्य, वेङ्कटेश्वर, ललिता', ['ऐप', 'पंचांग सहित']),
+   card('markandeya-pujan/', 'मा', 'मार्कण्डेय पूजन विधान', 'वर्षवृद्धि (जन्मदिन) · दीर्घायु व आरोग्य हेतु · षोडश देवता आवाहन, षोडशोपचार, मार्कण्डेय व षष्ठी प्रार्थना', ['ऐप', 'जन्मदिन'])]),
 ]
-SERV = [('💍', '#b71c1c', 'वैदिक विवाह', 'सम्पूर्ण विधि · UK / India'), ('🌺', '#c43e00', 'देव पूजा', 'गणेश, सत्यनारायण, लक्ष्मी, रुद्राभिषेक'),
-        ('🏠', '#00796b', 'गृह एवं व्यापार', 'गृह प्रवेश, वास्तु शान्ति, व्यापार आरम्भ'), ('🔥', '#e65100', 'हवन एवं शान्ति', 'नवग्रह, महामृत्युञ्जय, शान्ति कर्म'),
-        ('👶', '#6a1b9a', 'षोडश संस्कार', 'नामकरण, अन्नप्राशन, मुण्डन, उपनयन'), ('📖', '#283593', 'पाठ एवं कथा', 'भागवत सप्ताह, गीता प्रवचन, सुन्दरकाण्ड'),
-        ('🪔', '#c99700', 'पर्व एवं उत्सव', 'दीपावली, नवरात्रि, शिवरात्रि'), ('🙏', '#5d4037', 'पितृ कार्य', 'श्राद्ध, तर्पण, नारायण बलि'),
-        ('🪐', '#1565c0', 'ज्योतिष', 'कुंडली, मुहूर्त, नामाक्षर'), ('🧭', '#2e7d32', 'वास्तु परामर्श', 'नक्शा जाँच, PDF रिपोर्ट')]
+SERV = [('💍', '#b71c1c', 'वैदिक विवाह', 'सम्पूर्ण विधि · UK / India', ['सगाई / वाग्दान', 'गणेश स्थापना एवं मण्डप मुहूर्त', 'हल्दी, मेंहदी एवं ग्रह शान्ति', 'वर पूजन, कन्यादान, पाणिग्रहण', 'अग्नि परिक्रमा (फेरे)', 'हर विधि का अर्थ अंग्रेज़ी में भी']),
+        ('🌺', '#c43e00', 'देव पूजा', 'गणेश, सत्यनारायण, लक्ष्मी, रुद्राभिषेक', ['गणेश पूजन', 'सत्यनारायण कथा', 'लक्ष्मी पूजन', 'रुद्राभिषेक', 'दुर्गा एवं हनुमान पूजन', 'मार्कण्डेय पूजन (जन्मदिन)']),
+        ('🏠', '#00796b', 'गृह एवं व्यापार', 'गृह प्रवेश, वास्तु शान्ति, व्यापार आरम्भ', ['भूमि पूजन एवं शिलान्यास', 'गृह प्रवेश', 'वास्तु शान्ति', 'नये व्यापार / दुकान का आरम्भ', 'वाहन पूजन']),
+        ('🔥', '#e65100', 'हवन एवं शान्ति', 'नवग्रह, महामृत्युञ्जय, शान्ति कर्म', ['नवग्रह शान्ति', 'महामृत्युञ्जय जप एवं हवन', 'चण्डी पाठ एवं हवन', 'ग्रह दोष शान्ति', 'आरोग्य एवं दीर्घायु हेतु अनुष्ठान']),
+        ('👶', '#6a1b9a', 'षोडश संस्कार', 'नामकरण, अन्नप्राशन, मुण्डन, उपनयन', ['सीमन्तोन्नयन (गोद भराई)', 'नामकरण (नामाक्षर सहित)', 'अन्नप्राशन', 'मुण्डन एवं कर्णवेध', 'उपनयन (जनेऊ) एवं विद्यारम्भ']),
+        ('📖', '#283593', 'पाठ एवं कथा', 'भागवत सप्ताह, गीता प्रवचन, सुन्दरकाण्ड', ['श्रीमद् भागवत सप्ताह', 'गीता प्रवचन', 'सुन्दरकाण्ड एवं रामायण पाठ', 'शिव महापुराण कथा', 'दुर्गा सप्तशती पाठ']),
+        ('🪔', '#c99700', 'पर्व एवं उत्सव', 'दीपावली, नवरात्रि, शिवरात्रि', ['दीपावली लक्ष्मी पूजन', 'नवरात्रि एवं दुर्गा पूजा', 'महाशिवरात्रि', 'जन्माष्टमी', 'गणेश चतुर्थी']),
+        ('🙏', '#5d4037', 'पितृ कार्य', 'श्राद्ध, तर्पण, नारायण बलि', ['श्राद्ध एवं पितृ पक्ष', 'तर्पण', 'नारायण बलि', 'अन्त्येष्टि एवं उत्तर क्रिया', 'पितृ दोष शान्ति']),
+        ('🪐', '#1565c0', 'ज्योतिष', 'कुंडली, मुहूर्त, नामाक्षर', ['जन्म कुंडली एवं फलादेश', 'कुंडली मिलान', 'शुभ मुहूर्त', 'नामाक्षर', 'वर्षफल']),
+        ('🧭', '#2e7d32', 'वास्तु परामर्श', 'नक्शा जाँच, PDF रिपोर्ट', ['घर / दुकान के नक्शे की जाँच', 'वास्तु विचार PDF रिपोर्ट', 'दिशा-दोष के शास्त्रीय उपाय', 'वास्तु शान्ति पूजा'])]
 TOOLS = [('vastu/', '🧭', '#2e7d32', 'वास्तु विचार', 'नक्शा · PDF'), ('aaj-ka-panchang/', '🕉️', '#c43e00', 'सङ्कल्प पञ्चाङ्ग', 'आज का संकल्प'),
          ('/kundli/', '🪐', '#283593', 'कुंडली', 'जन्मपत्री'), ('/muhurat/', '📅', '#b71c1c', 'मुहूर्त', 'शुभ समय'), ('/namkaran/', '👶', '#6a1b9a', 'नामकरण', 'नामाक्षर')]
 
@@ -119,24 +147,29 @@ body += ('<section class="gvb" aria-label="गुरु वंदना"><img sr
          '<p class="gvs">॥ सद्गुरु कृपा से ॥<b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b></p><p class="gvk">॥ गुरु कृपा ही केवलम् ॥</p></section>\n')
 body += ('<section class="aban"><img src="../images/acharya-portal.webp" alt="आचार्य श्री हिनलभाई भोगायता"><div><small>संचालक · नियति ग्रंथालय</small><b>आचार्य श्री हिनलभाई भोगायता</b>'
          '<span>M.A., B.Ed. · संस्कृत · धर्मशास्त्र · वैदिक कर्मकाण्ड</span><span>नियति — हिन्दू धार्मिक कार्य सेवा · UK / India</span></div></section>\n')
-body += '<section class="sec" style="--sc:#00796b"><h2><i>📱</i>आचार्यों के ऐप</h2><div class="tools">'
+body += '<section class="sec" style="--sc:#00796b"><h2><i>📱</i>आचार्यों के ऐप</h2><p class="in">वास्तु विचार, पञ्चाङ्ग, कुंडली, मुहूर्त, नामकरण — छूते ही खुलते हैं</p><div class="tools">'
 body += ''.join(f'<a class="tool" href="{u}" style="--c:{c}"><em>{e}</em><b>{h}</b><small>{d}</small></a>' for u, e, c, h, d in TOOLS) + '</div></section>\n'
 body += '<section class="sec" style="--sc:#7a1520" id="lib"><h2><i>📚</i>ग्रंथ एवं पद्धतियाँ</h2><label class="srch">🔍 <input id="gq" type="search" placeholder="ग्रंथ खोजें — जैसे विवाह, तर्पण, गीता…" aria-label="ग्रंथ खोजें"></label>'
-for name, col, cards in GROUPS:
-    body += f'<div class="orn" style="--oc:{col}">{name}</div><div class="grid" style="--oc:{col}">' + ''.join(cards) + '</div>'
-body += '</section>\n'
-body += '<section class="sec" style="--sc:#c43e00"><h2><i>🙏</i>नियति की सेवाएँ</h2><p class="in">Niyati — Hindu Religious Work Services · यूके और भारत में वैदिक विधि से सभी धार्मिक कार्य</p><div class="svc">'
-body += ''.join(f'<div style="--c:{c}"><em>{e}</em><b>{h}</b><small>{d}</small></div>' for e, c, h, d in SERV) + '</div></section>\n'
+for key, ic, name, sub, col, cards in GROUPS:
+    body += (f'<details class="fold" data-k="{key}" style="--oc:{col}"><summary><span class="fi">{ic}</span><span class="ft"><b>{name}</b><small>{sub} · {len(cards)} ग्रंथ</small></span><span class="fc" aria-hidden="true">›</span></summary>'
+             f'<div class="grid">' + ''.join(cards) + '</div></details>')
+body += '<p class="fhint">📁 फ़ोल्डर को छूकर खोलें · फिर छूकर बन्द करें</p></section>\n'
+body += ('<section class="sec" style="--sc:#c43e00"><details class="fold svf" data-k="seva" style="--oc:#c43e00"><summary><span class="fi">🙏</span><span class="ft"><b>नियति की सेवाएँ</b>'
+         f'<small>Niyati — Hindu Religious Work Services · {len(SERV)} सेवाएँ</small></span><span class="fc" aria-hidden="true">›</span></summary>'
+         '<p class="in">यूके और भारत में वैदिक विधि से सभी धार्मिक कार्य — किसी सेवा को छूकर उसका विवरण देखें।</p><div class="svc">')
+body += ''.join(f'<details class="sv" style="--c:{c}"><summary><em>{e}</em><span><b>{h}</b><small>{d}</small></span><i aria-hidden="true">＋</i></summary><ul>' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></details>' for e, c, h, d, L in SERV) + '</div></details></section>\n'
 body += ('<section class="sec how" style="--sc:#283593"><h2><i>📲</i>मोबाइल पर ऐप की तरह</h2><ol>'
          '<li>जो ग्रंथ चाहिए उसे खोलें (पासवर्ड एक बार डालें)।</li>'
          '<li>iPhone Safari में Share ⬆️ → “Add to Home Screen” — ग्रंथ अपने नाम से होम स्क्रीन पर आ जाएगा।</li>'
          '<li>एक बार खोलने के बाद बिना नेट के भी चलता है; पढ़ते समय स्क्रीन बंद नहीं होती।</li></ol></section>\n')
 body += '<div class="foot"><b>॥ सर्वे भवन्तु सुखिनः ॥</b>Niyati — Hindu Religious Work Services</div>\n</div>\n'
 body += ('<script>(function(){var q=document.getElementById("gq");if(q)q.addEventListener("input",function(){var v=q.value.trim().toLowerCase();'
-         'document.querySelectorAll("#lib .grid").forEach(function(g){var n=0;g.querySelectorAll(".bk").forEach(function(b){var h=v&&b.textContent.toLowerCase().indexOf(v)<0;b.classList.toggle("hid",h);if(!h)n++});'
-         'g.classList.toggle("hid",!n);var o=g.previousElementSibling;if(o)o.classList.toggle("hid",!n)})});'
+         'document.querySelectorAll("#lib .fold").forEach(function(f){var n=0;f.querySelectorAll(".bk").forEach(function(b){var h=v&&b.textContent.toLowerCase().indexOf(v)<0;b.classList.toggle("hid",h);if(!h)n++});'
+         'f.classList.toggle("hid",!n);if(v){if(!f.dataset.was)f.dataset.was=f.open?"1":"0";f.open=!!n}else if(f.dataset.was){f.open=f.dataset.was==="1";delete f.dataset.was}})});'
+         'var K="gfold",S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}'
+         'document.querySelectorAll(".fold").forEach(function(f){if(S[f.dataset.k])f.open=true;f.addEventListener("toggle",function(){if(q&&q.value.trim())return;S[f.dataset.k]=f.open?1:0;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}})});'
          'if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});'
-         'document.querySelectorAll(".w>section,.bk").forEach(function(el){el.classList.add("rv");io.observe(el)})}})();</script>\n')
+         'document.querySelectorAll(".w>section").forEach(function(el){el.classList.add("rv");io.observe(el)})}})();</script>\n')
 
 s, n = re.subn(r'(<style>)body\{margin:0;min-height:100vh.*?(</style>)', lambda m: m.group(1) + CSS + m.group(2), s, count=1, flags=re.S)
 assert n == 1, 'page css not found'
