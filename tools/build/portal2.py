@@ -3,6 +3,8 @@
 Order after unlock: header → Guru ji blessing strip → greeting/acharya → apps grid → search → sankalp panchang (fold) → folders.
 Usage: portal2.py <gh-pages worktree>"""
 import sys, re, os, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gurucard
 G = sys.argv[1]
 f = f'{G}/portal.html'
 s = open(f, encoding='utf-8').read()
@@ -12,7 +14,7 @@ if not os.path.exists(f'{G}/granthalaya/guruji-cutout.webp'):
 CSS = r'''<!--p2--><style>
 #portal[style*="block"]{display:flex!important;flex-direction:column}
 #portal .hero{display:contents}
-#portal .top{order:0}#portal .gvbp{order:1}#portal .greet{order:2;margin-bottom:1rem}
+#portal .top{order:0}#portal .gk{order:1}#portal .greet{order:2;margin-bottom:1rem}
 #list{display:contents}
 #portal .main{order:3}#portal .search input{min-width:0;width:100%}#portal .search{order:4}#portal .pskp{order:5;margin-bottom:1.2rem}
 #list>.sec,#list>.folders,#list>.fpanel{order:6}#portal .empty{order:7}#portal .foot{order:8}
@@ -22,7 +24,7 @@ CSS = r'''<!--p2--><style>
 .gvbp small{display:block;font:600 .78rem/1.3 'Tiro Devanagari Hindi',serif;color:var(--gl);letter-spacing:.03em}
 .gvbp b{display:block;font:400 1rem/1.3 'Yatra One',serif;color:#fff3dc}
 .greet{border-color:rgba(241,207,115,.4)!important;background:linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important}
-.pach img{border-radius:50%}
+.pach img{border-radius:50%;width:96px!important;height:96px!important}.pach .an{font-size:1.2rem!important}.pach .an:before{content:"रचयिता";display:block;font:600 .7rem/1.4 Poppins,sans-serif;letter-spacing:.14em;color:#c9a97a;opacity:.85;margin-bottom:.1rem}
 #portal .main::before{content:"📱 आचार्यों के ऐप";grid-column:1/-1;font-family:'Tiro Devanagari Hindi',serif;color:var(--gl);font-size:1.1rem;margin-bottom:-.2rem}
 #portal .main{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:.8rem!important}
 #portal .tile{display:block!important;text-align:center!important;padding:1.1rem .5rem 1rem!important}
@@ -46,8 +48,7 @@ CSS = r'''<!--p2--><style>
 .folder .fi{border-radius:50%!important;box-shadow:0 0 0 2px rgba(241,207,115,.6)}
 </style><!--/p2-->'''
 
-GV = ('<!--p2g--><div class="gvbp" aria-label="गुरु आशीर्वाद"><span class="gi"><img src="/granthalaya/guruji-cutout.webp" alt="परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी"></span>'
-      '<span><small>॥ सद्गुरु कृपा · आशीर्वाद ॥</small><b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b></span></div><!--/p2g-->')
+GV = '<!--p2g--><style>' + gurucard.css(dark=True, img='min(160px,42vw)') + '</style>' + gurucard.html('/granthalaya/guruji-cutout.webp') + '<!--/p2g-->'
 
 JS = ('<!--p2j--><script>(function(){var P=document.getElementById("portal");if(P)[".search","#list","#empty",".foot"].forEach(function(q){var e=document.querySelector(q);if(e&&e.parentNode!==P)P.appendChild(e)});'
       'var h=document.querySelector(".pskp>h3");if(!h)return;var p=h.parentNode,K="portal-pskp";'

@@ -3,6 +3,8 @@
 Keeps the lock, menu, PWA/auto-update head and the shared footer; replaces the page CSS and <div class="w"> content.
 Usage: gindex2.py <gh-pages worktree>"""
 import sys, re, shutil, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gurucard
 G = sys.argv[1]
 f = f'{G}/granthalaya/index.html'
 s = open(f, encoding='utf-8').read()
@@ -84,10 +86,15 @@ html{background:#f8eedb}
 .grid.hid,.orn.hid,.bk.hid{display:none}
 .how ol{margin:0;padding-left:1.3em;display:grid;gap:6px}.how li::marker{color:#c43e00;font-weight:700}
 .foot{text-align:center;margin-top:6px;color:#6e5a4c;font-size:.95rem}.foot b{display:block;font:400 1.3rem "Yatra One",serif;color:#7a1520;margin-bottom:.3rem}
+'''+gurucard.css(img='min(190px,48vw)')+r'''
+.aban{padding:12px 16px!important;background:linear-gradient(110deg,#fffaf2,#fbefd6)!important;box-shadow:none!important;border:1px solid #e3c88f!important}
+.aban img{width:84px!important;height:84px!important;border-width:3px!important}
+.aban small{font-size:12px!important;font-weight:600!important;color:#a07a50!important;letter-spacing:.12em!important}
+.aban b{font-size:clamp(19px,5vw,23px)!important}.aban span{font-size:13.5px!important;opacity:.85}
 @media(prefers-reduced-motion:no-preference){
 .gtop .pet{transform-origin:100px 100px;animation:gsp 70s linear infinite}
 .gtop .fl{transform-box:fill-box;transform-origin:50% 100%;animation:gfl 1.4s ease-in-out infinite alternate}
-.gvb img{animation:gflo 6s ease-in-out infinite}
+.gk .gkp img{animation:gflo 6s ease-in-out infinite}
 .aban img{animation:ghal 3.5s ease-in-out infinite}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}}
 @keyframes gsp{to{transform:rotate(360deg)}}
@@ -143,9 +150,8 @@ TOOLS = [('vastu/', '🧭', '#2e7d32', 'वास्तु विचार', '�
 
 body = '<div class="w">\n'
 body += f'<section class="gtop">{EMB}<div class="gtt"><p class="k">Niyati Granthalaya</p><h1>ग्रंथालय</h1><p>नियति का डिजिटल ग्रंथालय — पूजा पद्धति, संस्कार, कथा-ग्रंथ और आचार्यों के लिए उपयोगी ऐप, एक ही स्थान पर। हर ग्रंथ मोबाइल पर ऐप की तरह, बिना नेट के भी।</p><span class="lk">🔒 केवल आमंत्रित आचार्यों हेतु · पासवर्ड से सुरक्षित</span></div></section>\n'
-body += ('<section class="gvb" aria-label="गुरु वंदना"><img src="guruji-cutout.webp" alt="परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी" width="760" height="683">'
-         '<p class="gvs">॥ सद्गुरु कृपा से ॥<b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b></p><p class="gvk">॥ गुरु कृपा ही केवलम् ॥</p></section>\n')
-body += ('<section class="aban"><img src="../images/acharya-portal.webp" alt="आचार्य श्री हिनलभाई भोगायता"><div><small>संचालक · नियति ग्रंथालय</small><b>आचार्य श्री हिनलभाई भोगायता</b>'
+body += gurucard.html('guruji-cutout.webp') + '\n'
+body += ('<section class="aban"><img src="../images/acharya-portal.webp" alt="आचार्य श्री हिनलभाई भोगायता"><div><small>रचयिता · संचालक</small><b>आचार्य श्री हिनलभाई भोगायता</b>'
          '<span>M.A., B.Ed. · संस्कृत · धर्मशास्त्र · वैदिक कर्मकाण्ड</span><span>नियति — हिन्दू धार्मिक कार्य सेवा · UK / India</span></div></section>\n')
 body += '<section class="sec" style="--sc:#00796b"><h2><i>📱</i>आचार्यों के ऐप</h2><p class="in">वास्तु विचार, पञ्चाङ्ग, कुंडली, मुहूर्त, नामकरण — छूते ही खुलते हैं</p><div class="tools">'
 body += ''.join(f'<a class="tool" href="{u}" style="--c:{c}"><em>{e}</em><b>{h}</b><small>{d}</small></a>' for u, e, c, h, d in TOOLS) + '</div></section>\n'

@@ -16,13 +16,9 @@ page = page.replace('<head>\n', '<head>\n<meta name="robots" content="noindex, n
 page = page.replace('<link rel="preconnect"', '<link rel="icon" href="../../images/favicon.png" type="image/png">\n<link rel="preconnect"', 1)
 page = page.replace('<body>\n', '<body>\n' + block + '\n', 1)
 page = page.replace('<header class="top"><div class="in">', '<header class="top"><div class="in"><a href="../" aria-label="ग्रंथालय" style="color:#f1cf73;font-size:24px;text-decoration:none;padding:6px 4px;line-height:1">←</a>', 1)
-GURU = ('<style>.gvb{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px;margin:0;border-radius:999px;background:linear-gradient(90deg,#fffaf0,#f6e3b8 50%,#fffaf0);border:1px solid #d9ad3c;box-shadow:0 2px 8px rgba(92,15,18,.12);color:#5c0a0a;text-align:left;width:fit-content;max-width:100%;margin:0 auto}'
-        '.gvb .gvi{width:54px;height:54px;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff6dc,#e7b86a);border:2px solid #d9ad3c;box-shadow:0 0 0 3px #fffaf0}'
-        '.gvb .gvi img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}'
-        '.gvb small{display:block;font:600 13px/1.3 "Tiro Devanagari Sanskrit",serif;color:#a0521c;letter-spacing:.03em}'
-        '.gvb b{display:block;font:400 clamp(15px,4vw,18px)/1.3 "Yatra One",serif;color:#7a1508}</style>'
-        '<section class="gvb" aria-label="गुरु आशीर्वाद"><span class="gvi"><img src="guruji-cutout.webp" alt="परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी" width="760" height="683"></span>'
-        '<span><small>॥ सद्गुरु कृपा · आशीर्वाद ॥</small><b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b></span></section>')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build'))
+import gurucard
+GURU = '<style>' + gurucard.css() + '</style>' + gurucard.html('guruji-cutout.webp')
 assert '<!--guru-->' in page
 page = page.replace('<!--guru-->', GURU, 1)
 out = f'{G}/granthalaya/vastu'; os.makedirs(out, exist_ok=True)
@@ -36,20 +32,5 @@ if TILE not in pt:
     assert anc in pt
     pt = pt.replace(anc, anc + '\n  ' + TILE, 1); open(pp, 'w', encoding='utf-8').write(pt); print('portal tile added')
 
-gi = f'{G}/granthalaya/index.html'
-t = open(gi, encoding='utf-8').read()
-NEWC = ('<a class="bk" href="vastu/"><span class="i">वा</span><span><b>वास्तु विचार · Vastu Vichar</b>'
-        '<small>घर का नक्शा / फ़ोटो दें — कमरों की दिशा, मुख्य द्वार के ३२ पद, ब्रह्मस्थान; संस्कृत श्लोक व ग्रंथ-प्रमाण सहित सही/गलत; उपाय · नक्शे सहित PDF रिपोर्ट · हिन्दी / English</small>'
-        '<span class="tg app">ऐप</span><span class="tg">UK / India</span></span></a>')
-if 'href="vastu/"' in t:
-    i = t.index('<a class="bk" href="vastu/"'); j = t.index('</a>', i) + 4
-    pass  # card already present (index design is owned by tools/build/gindex2.py)
-else:
-    card = ('<a class="bk" href="vastu/"><span class="i">वा</span><span><b>वास्तु विश्लेषण</b>'
-            '<small>घर का नक्शा / फ़ोटो दें — कमरों की दिशा, मुख्य द्वार के ३२ पद, ब्रह्मस्थान, आकार; दोष, गुण व उपाय · पता/पोस्टकोड से भवन का मुख व सैटेलाइट मैप</small>'
-            '<span class="tg app">ऐप</span><span class="tg">UK / India</span></span></a>')
-    i = t.index('href="markandeya-pujan/"'); j = t.index('</a>', i) + 4
-    t = t[:j] + card + t[j:]
-    open(gi, 'w', encoding='utf-8').write(t)
-    print('index card added')
+# the granthalaya index card/tile is owned by tools/build/gindex2.py
 print('built', out, len(page))
