@@ -501,6 +501,20 @@ function pdfBuild(items,cmp){
  if(C.P)rows.push([(MW?C.P.who+' का ':'')+'नक्षत्र / राशि · '+(MW?WEN+'’s ':'')+'Nakshatra / Rashi',(C.P.nk!=null?NAK[C.P.nk]:'—')+' / '+(C.P.rashi!=null?RASHI[C.P.rashi]:'—'),(C.P.nk!=null?NAK_EN[C.P.nk]:'—')+' / '+(C.P.rashi!=null?RASHI_EN[C.P.rashi].split(' (')[0]:'—')]);
  if(k==='namkaran'){var jd=birthJd();if(jd!=null){var mb=moonAt(jd);rows.push(['नामाक्षर · Name syllable',PADA[mb.nk][mb.pada],NAK_EN[mb.nk]+' pada '+(mb.pada+1)])}}
  if(k==='upanayan'||k==='keshant'){var vv=$('mV');rows.push(['वर्ण · Varna',vv.options[vv.selectedIndex].text,{b:'Brahmin',k:'Kshatriya',v:'Vaishya'}[vv.value]])}
+ if(NP){var H=NP.h,HM=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'],HW=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+  var mr=[['संस्कार',N.hi+' · '+N.en]];rows.forEach(function(r){if(r)mr.push([r[0].split(' · ')[0],r[1]+(r[2]?' ('+r[2]+')':'')])});mr.push(['गणना तिथि',hiD(todayMs)]);
+  add(H.meta(mr));if(C.txt)add(H.note('<b>शास्त्रीय काल:</b> '+esc(C.txt)));
+  var nu=items.filter(function(x){return x.uttam}).length;add(H.sum([[items.length,'चयनित शुभ मुहूर्त']].concat(nu?[[nu,'उत्तम मुहूर्त']]:[])));
+  add(H.h2('⭐ शुभ मुहूर्त','#b8862b'));
+  items.forEach(function(it){var dt=new Date(it.ms),col=it.uttam?'#1f7a45':'#b26a00',ln,bs,ex='';
+   if(it.w){var a=M.stateAt(it.w.start+0.5/1440,L.lat,L.lon),t1=tm(it.w.start,L.zone),t2=tm(it.w.end,L.zone),nx=it.w.end-it.w.start>0&&t2<t1;
+    ln=tname(a.t)+' · '+NAK[a.nk]+' नक्षत्र';bs='⭐ शुभ समय: <b>'+t1+' – '+t2+'</b>'+(nx?' <small>(अगले दिन)</small>':'');
+    ex='<p>योग: <b>'+YOGA[a.yoga]+'</b> · लग्न: <b>'+RASHI[a.lagna]+'</b> <small>· '+L.zone+'</small></p>';
+   }else{ln=(it.night?'रात्रि · ':'')+'शुभ दिन';bs='⭐ '+esc(it.hi);ex='<p><small>'+esc(it.en)+'</small></p>'}
+   add('<div class="pi" style="--lc:'+col+'"><div class="dt"><div class="dn"><b>'+dt.getUTCDate()+'</b><span>'+HM[dt.getUTCMonth()]+' '+dt.getUTCFullYear()+'</span><span>'+HW[dt.getUTCDay()]+'</span></div><div>'+
+    '<div class="nph"><b>'+ln+'</b><span class="npb">'+(it.uttam?'उत्तम':'शुभ')+'</span></div><p class="best">'+bs+'</p>'+ex+'</div></div></div>')});
+  add(H.note('<b>आधार:</b> मुहूर्त चिन्तामणि · गृह्यसूत्र। गणना निरयण (लाहिड़ी अयनांश), संस्कार-स्थल के सूर्योदय से। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।'));
+  add(NP.sig());return {host:host,pages:pages}}
  if(rows.length%2)rows.push(null);
  add('<div class="pdet"><h3>विवरण · Details</h3><div class="pdg">'+rows.map(function(r){return r?'<div class="dc"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></div>':'<div class="dc"></div>'}).join('')+'</div>'+(C.txt?'<div class="pkal"><b>शास्त्रीय काल:</b> '+esc(C.txt)+'</div>':'')+'</div>');
  add('<h3 class="psec">शुभ मुहूर्त · Auspicious Muhurat'+(items.length>1?'s':'')+' <small>('+items.length+')</small></h3>');
@@ -514,7 +528,6 @@ function pdfBuild(items,cmp){
   }else{
    add('<div class="pcard"><div class="pnum">'+(i+1)+'</div><div class="pc1"><div class="pdate">'+hiD(it.ms)+(it.night?' की रात्रि':'')+'</div><div class="pdate2">'+enD(it.ms)+(it.night?' (night)':'')+'</div><div class="ptime sm">'+esc(it.hi)+'<small>'+esc(it.en)+'</small></div><p class="pline">इस दिन <b>'+esc(N.hi)+'</b> का शुभ दिन है। · <i>This is the auspicious day for '+esc(N.en)+'.</i></p></div></div>');
   }});
- if(NP){add('<div class="pprep" style="margin:10px 0 0">गणना तिथि · Prepared on: '+hiD(todayMs)+' · '+enD(todayMs)+'</div>');add(NP.sig());return {host:host,pages:pages}}
  add('<div class="pend"><div class="pach"><img src="../../kundli/img/acharya.webp" alt=""><div><div class="pan1">आचार्य श्री हिनलभाई भोगायता</div><div class="pan2">Acharya Shri Hinalbhai Bhogayata</div><div class="pdeg">M.A., B.Ed.</div><div class="porg">Niyati Hindu Religious Work Services · हिंदू धार्मिक कार्य सेवाएँ</div></div></div></div>');
  return {host:host,pages:pages};
 }
