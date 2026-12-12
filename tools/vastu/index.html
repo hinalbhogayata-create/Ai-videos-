@@ -301,13 +301,25 @@ body{padding-bottom:0}
 @media(prefers-reduced-motion:no-preference){.ask .hand{animation:tap 1.2s ease-in-out infinite}.sp.on{animation:fade .4s ease}.aban img{animation:halo 3.5s ease-in-out infinite}.tban .dk .pet{animation:spin 80s linear infinite;transform-origin:160px 160px}}
 @keyframes tap{50%{transform:translateY(-5px)}}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
+
+.pbtn.rst{background:linear-gradient(180deg,#fff3dc,#f1d9a8);box-shadow:0 2px 0 #9a7a3a}
+.pbtn.warn{background:linear-gradient(180deg,#ff8a65,#d84315);color:#fff}
+.hist{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.hist h3{margin:0 0 8px;font-size:17px;color:light-dark(#7a1508,#ffcf9a)}
+.hi{display:flex;gap:6px;align-items:stretch;margin-bottom:8px}
+.ho{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-height:60px}
+.ho:focus-visible,.hd2:focus-visible{outline:3px solid var(--gold)}
+.ho img{width:56px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none;background:#fff}
+.ho span{flex:1}.ho b{display:block;font-size:15.5px;line-height:1.3}.ho small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.ho em{font-style:normal;flex:none;min-width:42px;text-align:center;padding:4px 8px;border-radius:999px;color:#fff;font-weight:700}
+.hd2{all:unset;cursor:pointer;width:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);color:var(--mute)}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
 <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#3a070c" stroke="#d9ad3c" stroke-width="2"/><rect x="9" y="9" width="22" height="22" fill="none" stroke="#f1cf73" stroke-width="1.4"/><path d="M16.3 9v22M23.7 9v22M9 16.3h22M9 23.7h22" stroke="#f1cf73" stroke-width=".7" opacity=".7"/><rect x="16.3" y="16.3" width="7.4" height="7.4" fill="#f1cf73"/><path d="M20 2.5l2 5h-4z" fill="#ff8a6b"/></svg>
 <div class="tt"><b>वास्तु विचार</b></div>
-<button class="pbtn" id="pram" type="button">📜 <span data-t="प्रमाण||Sources"></span></button>
+<button class="pbtn rst" id="rst" type="button">🔄 <span data-t="नया||New"></span></button><button class="pbtn" id="pram" type="button">📜 <span data-t="प्रमाण||Sources"></span></button>
 <div class="lg" role="group" aria-label="भाषा / Language"><button type="button" data-lg="hi">हि</button><button type="button" data-lg="en">EN</button><button type="button" data-lg="both">दोनों</button></div>
 </div></header>
 <main>
@@ -334,6 +346,7 @@ body{padding-bottom:0}
 </div>
 <p class="note" style="margin-top:12px"><button class="lnk" id="demo" type="button" data-t="▶ नमूना देखें (उदाहरण घर)||▶ See a sample house"></button></p>
 <p class="st" id="aist"></p>
+<div class="hist" id="histw" hidden><h3 data-t="📁 पिछले विचार (अन्तिम 10 सहेजे रहते हैं)||📁 Previous checks (last 10 kept)"></h3><div id="hist"></div><button class="lnk" id="hclr" type="button" data-t="सारा इतिहास हटाएँ||Delete all history"></button></div>
 </div>
 
 <div class="sp" data-p="2">
@@ -461,11 +474,11 @@ const LV={best:H('उत्तम','Excellent'),ok:H('शुभ','Good'),mild:H(
 const BS=H('बृहत्संहिता (वास्तुविद्या अध्याय ५३) के ३२ बाह्य पद — प्रचलित व्याख्या','Brihat Samhita (ch. 53, Vastu-vidya): the 32 outer padas — popular reading');
 
 // ---------------- state ----------------
-let st={step:1,qi:0,tn:false,door:null,gr:null,img:null,W:0,H:0,th:0,plot:null,rooms:[],face:'',cuts:[],ext:[],ai:null,demo:false,addr:null,lang:'hi',cn:'',ca:''};
-let sel='';const K='vastu-v1';
+let st={id:null,step:1,qi:0,tn:false,door:null,gr:null,img:null,W:0,H:0,th:0,plot:null,rooms:[],face:'',cuts:[],ext:[],ai:null,demo:false,addr:null,lang:'hi',cn:'',ca:''};
+const ST0=JSON.stringify(st);let sel='';const K='vastu-v1';
 try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o)Object.assign(st,o)}catch(e){}
 LG=st.lang||'hi';
-function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){try{localStorage.setItem(K,JSON.stringify(Object.assign({},st,{img:null})))}catch(x){}}}
+function save(){hSave();try{localStorage.setItem(K,JSON.stringify(st))}catch(e){try{localStorage.setItem(K,JSON.stringify(Object.assign({},st,{img:null})))}catch(x){}}}
 
 // ---------------- language ----------------
 function applyLang(){$('#dk').innerHTML=dikSvg();side();document.documentElement.lang=LG==='en'?'en':'hi';$$('[data-t]').forEach(el=>{const [h,e]=el.dataset.t.split('||');el.textContent=t(h,e)});$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LG));
@@ -535,12 +548,12 @@ function autoNorth(force){const d=mainDoor();if(st.tn&&st.th!=null&&st.addr&&st.
 // ---------------- image input ----------------
 function loadFile(f){if(!f)return;const rd=new FileReader();rd.onload=()=>processImage(rd.result);rd.readAsDataURL(f)}
 function processImage(src){{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,demo:false,th:0,face:'',tn:false,addr:null,qi:0});img.removeAttribute('src');$('#aist').textContent='';save();show();goStep(2);if(S)runAI()};im.src=src}}
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,demo:false,th:0,face:'',tn:false,addr:null,qi:0,id:Date.now()});img.removeAttribute('src');$('#aist').textContent='';save();show();goStep(2);if(S)runAI()};im.src=src}}
 $('#file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});$('#filec').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
 $('#stage').addEventListener('dragover',e=>e.preventDefault());$('#stage').addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
 function demoPlan(){const s=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700"><rect width="900" height="700" fill="#fff"/><g fill="none" stroke="#222" stroke-width="6"><rect x="80" y="80" width="740" height="540"/><path d="M330 80v540M580 80v300M80 300h250M580 380h240M330 430h250M80 470h250"/></g><g font-family="Arial" font-size="24" fill="#222" text-anchor="middle"><text x="205" y="195">BEDROOM 2</text><text x="205" y="390">LIVING ROOM</text><text x="205" y="550">WC</text><text x="455" y="250">HALL</text><text x="455" y="530">BEDROOM 1</text><text x="700" y="230">KITCHEN</text><text x="700" y="500">STORE</text></g><path d="M455 620v-30" stroke="#222" stroke-width="10"/><text x="455" y="660" font-family="Arial" font-size="20" text-anchor="middle">ENTRANCE</text><g transform="translate(830,40)"><path d="M0 30L10 0L20 30Z" fill="#222"/><text x="10" y="50" font-family="Arial" font-size="18" text-anchor="middle">N</text></g></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
 $('#demo').addEventListener('click',()=>{const c=document.createElement('canvas'),im=new Image();im.onload=()=>{c.width=900;c.height=700;c.getContext('2d').drawImage(im,0,0);
- Object.assign(st,{img:c.toDataURL('image/jpeg',.9),W:0,H:0,th:0,face:'',demo:true,cuts:[],ext:[],plot:{x0:80/900,y0:80/700,x1:820/900,y1:620/700},
+ Object.assign(st,{id:null,img:c.toDataURL('image/jpeg',.9),W:0,H:0,th:0,face:'',demo:true,cuts:[],ext:[],plot:{x0:80/900,y0:80/700,x1:820/900,y1:620/700},
  rooms:[{t:'bed',x:205/900,y:190/700,label:'BEDROOM 2'},{t:'living',x:205/900,y:385/700,label:'LIVING ROOM'},{t:'toilet',x:205/900,y:545/700,label:'WC'},{t:'living',x:455/900,y:245/700,label:'HALL'},{t:'master',x:455/900,y:525/700,label:'BEDROOM 1'},{t:'kitchen',x:700/900,y:225/700,label:'KITCHEN'},{t:'store',x:700/900,y:495/700,label:'STORE'},{t:'entrance',x:455/900,y:618/700,main:true}]});
  st.tn=true;st.addr=null;st.qi=99;img.removeAttribute('src');save();show();goStep(4)};im.src=demoPlan()});
 
@@ -803,7 +816,7 @@ function addrPlan(ps,roads,face){const xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]),x0=
  x.save();x.translate(W-60,64);x.fillStyle='#b3261e';x.beginPath();x.moveTo(0,-40);x.lineTo(14,6);x.lineTo(-14,6);x.closePath();x.fill();x.fillStyle='#3a2a1a';x.font='700 26px sans-serif';x.textAlign='center';x.fillText('N',0,36);x.restore();
  x.fillStyle='#6b5a48';x.font='18px sans-serif';x.textAlign='left';x.fillText(`≈ ${Math.round(x1-x0)} × ${Math.round(y1-y0)} m · OpenStreetMap`,16,Hh-16);
  let door=null;if(face!=null){const cx=(x0+x1)/2,cy=(y0+y1)/2,R2=Math.max(x1-x0,y1-y0)*3,far=[cx+R2*Math.sin(rad(face)),cy+R2*Math.cos(rad(face))];let bd2=1e9;for(let i=0;i<ps.length-1;i++){const [d2,q]=segDist(far,ps[i],ps[i+1]);if(d2<bd2){bd2=d2;door=q}}}
- Object.assign(st,{img:c.toDataURL('image/jpeg',.9),W:0,H:0,th:0,tn:true,demo:false,cuts:[],ext:[],qi:0,face:face!=null?String(Math.round(face)):'',
+ Object.assign(st,{id:Date.now(),img:c.toDataURL('image/jpeg',.9),W:0,H:0,th:0,tn:true,demo:false,cuts:[],ext:[],qi:0,face:face!=null?String(Math.round(face)):'',
   plot:{x0:(x0-X0)*K/W,x1:(x1-X0)*K/W,y0:(Y1-y1)*K/Hh,y1:(Y1-y0)*K/Hh},rooms:door?[{t:'entrance',main:true,x:T(door)[0]/W,y:T(door)[1]/Hh}]:[]});
  st.addr.plan=true;img.removeAttribute('src');save();show();roseUI()}
 // ---------------- live camera with guidance ----------------
@@ -835,6 +848,30 @@ $('#cshot').addEventListener('click',()=>{const v=$('#cv');if(!v.videoWidth)retu
  else{st.door={img:c.toDataURL('image/jpeg',.8),h};save();dph();if(h!=null)setFace(h+180);else wizUI()}});
 function dph(){$('#dph').innerHTML=st.door&&st.door.img?`<img src="${st.door.img}" alt="${E(t('मुख्य द्वार','Main door'))}"><p class="note">${E(t('मुख्य द्वार की फ़ोटो (PDF में भी आएगी)','Main door photo (also in the PDF)'))}${st.door.h!=null?' · '+Math.round(st.door.h)+'°':''}</p>`:''}
 dph();
+
+// ---------------- history: last 10 checks, kept on this device (IndexedDB) ----------------
+const HDB=new Promise(res=>{try{const r=indexedDB.open('vastu-vichar',1);r.onupgradeneeded=()=>r.result.createObjectStore('h',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+async function hAll(){const db=await HDB;if(!db)return [];return new Promise(r=>{try{const q=db.transaction('h').objectStore('h').getAll();q.onsuccess=()=>r(q.result.sort((a,b)=>b.t-a.t));q.onerror=()=>r([])}catch(e){r([])}})}
+async function hTx(fn){const db=await HDB;if(!db)return;await new Promise(r=>{try{const tx=db.transaction('h','readwrite');fn(tx.objectStore('h'));tx.oncomplete=r;tx.onerror=r;tx.onabort=r}catch(e){r()}})}
+let hT=null;
+function hOk(){return st.img&&!st.demo&&st.id&&st.W&&st.rooms.length}
+async function hWrite(){if(!hOk())return;let sc=null;try{sc=analyze().score}catch(e){}
+ let th='';try{const k=180/Math.max(st.W,st.H),c=document.createElement('canvas');c.width=Math.round(st.W*k);c.height=Math.round(st.H*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);th=c.toDataURL('image/jpeg',.7)}catch(e){}
+ const e={id:st.id,t:Date.now(),cn:st.cn||'',ca:st.ca||(st.addr&&st.addr.name)||'',sc,n:st.rooms.length,thumb:th,s:JSON.parse(JSON.stringify(st))};
+ await hTx(o=>o.put(e));const all=await hAll();if(all.length>10)await hTx(o=>all.slice(10).forEach(x=>o.delete(x.id)));hList()}
+function hSave(){if(!hOk())return;clearTimeout(hT);hT=setTimeout(hWrite,900)}
+async function hList(){const all=await hAll(),w=$('#histw');if(!w)return;w.hidden=!all.length;
+ $('#hist').innerHTML=all.map(e=>{const d=new Date(e.t);return `<div class="hi"><button type="button" class="ho" data-o="${e.id}">${e.thumb?`<img src="${e.thumb}" alt="">`:''}<span><b>${E(e.cn||t('बिना नाम','No name'))}</b><small>${E(e.ca||'')}${e.ca?' · ':''}${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</small></span>${e.sc!=null?`<em style="background:${verdict(e.sc)[1]}">${e.sc}</em>`:''}</button><button type="button" class="hd2" data-d="${e.id}" aria-label="${E(t('हटाएँ','Delete'))}">✕</button></div>`}).join('')}
+$('#hist').addEventListener('click',async e=>{const o=e.target.closest('[data-o]'),d=e.target.closest('[data-d]');
+ if(d){await hTx(s2=>s2.delete(+d.dataset.d));hList();return}
+ if(o){const all=await hAll(),en=all.find(x=>x.id===+o.dataset.o);if(!en)return;await hWrite();const lg=st.lang;st=Object.assign(JSON.parse(ST0),en.s,{lang:lg});sel='';img.removeAttribute('src');$('#cn').value=st.cn||'';$('#ca').value=st.ca||'';dph();roseUI();save();show();goStep(4)}});
+let hc=0;$('#hclr').addEventListener('click',async e=>{if(!hc){hc=1;e.target.textContent=t('पक्का? फिर दबाएँ','Sure? Tap again');setTimeout(()=>{hc=0;e.target.textContent=t('सारा इतिहास हटाएँ','Delete all history')},4000);return}hc=0;await hTx(o=>o.clear());hList()});
+// reset: clear the current check and start fresh (it stays in history)
+let rc=0;$('#rst').addEventListener('click',async e=>{const b=$('#rst');if(!rc){rc=1;b.querySelector('span').textContent=t('पक्का? फिर दबाएँ','Sure? tap again');b.classList.add('warn');setTimeout(()=>{rc=0;b.classList.remove('warn');b.querySelector('span').textContent=t('नया','New')},4000);return}
+ rc=0;b.classList.remove('warn');b.querySelector('span').textContent=t('नया','New');clearTimeout(hT);await hWrite();
+ st=Object.assign(JSON.parse(ST0),{lang:st.lang,gr:st.gr});sel='';img.removeAttribute('src');['#cn','#ca','#aq'].forEach(q=>$(q).value='');$('#addr').hidden=true;$('#c-addr').classList.remove('on');$('#map').style.display='none';$('#ast').textContent='';$('#aist').textContent='✓ '+t('सब साफ़ — नया विचार शुरू करें। पिछला “पिछले विचार” में सहेजा है।','All clear — start a new check. The previous one is saved below.');
+ dph();roseUI();save();show();goStep(1)});
+hList();
 // ---------------- दिक्-चक्र (hero) ----------------
 function dikSvg(){const D=[['N','उत्तर','कुबेर','Kubera','#2e7d32','#fff'],['NE','ईशान','ईश','Isha','#f9a825','#3a2400'],['E','पूर्व','इन्द्र','Indra','#e65100','#fff'],['SE','आग्नेय','अग्नि','Agni','#c62828','#fff'],['S','दक्षिण','यम','Yama','#7b1fa2','#fff'],['SW','नैऋत्य','निरृति','Nirriti','#5d4037','#fff'],['W','पश्चिम','वरुण','Varuna','#1565c0','#fff'],['NW','वायव्य','वायु','Vayu','#00838f','#fff']];
  let g='',pet='';const c=160,R1=140,R2=96,pt=(r,an)=>[c+r*Math.sin(an),c-r*Math.cos(an)];
