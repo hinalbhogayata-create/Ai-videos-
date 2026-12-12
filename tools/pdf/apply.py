@@ -52,13 +52,16 @@ if '/*qk*/' not in s:
     s = s.replace(Q1, Q1 + '    /*qk*/ document.querySelectorAll("#ownQk button").forEach((b) => b.addEventListener("click", () => { const f = $("mFrom").value || iso(todayArr()); $("mFrom").value = f; const [y, m, d] = f.split("-").map(Number), dt = new Date(Date.UTC(y, m - 1 + +b.dataset.mo, d)); $("mTo").value = dt.toISOString().slice(0, 10); refresh(); }));\n', 1)
 assert '/*own*/' in s and '/*qk*/' in s, 'own range js'
 # 16 sanskars: one calculation only, per Naimittik Karma Prakash, in the sanskar paddhati
-SK0 = '  function choose(id) {\n    const T = M.byId[id]; if (!T) return;\n'
-SK1 = '  function choose(id) {\n    /*sk*/ if (["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant"].includes(id)) { location.href = "/granthalaya/sanskar-paddhati/#" + id + "/mu"; return; }\n    const T = M.byId[id]; if (!T) return;\n'
-if '/*sk*/' not in s: s = s.replace(SK0, SK1, 1)
-TG = '  $("typeGrid").querySelectorAll(".tile").forEach((b) => b.addEventListener("click", () => choose(b.dataset.t)));\n'
+SKL = '["garbhadhan", "pumsavan", "simant", "jatakarma", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant", "samavartan", "antyeshti"]'
+s = re.sub(r'    /\*sk\*/.*\n', '', s)
 s = re.sub(r'  /\*skt\*/.*\n', '', s)
-if '/*skt*/' not in s: s = s.replace(TG, TG + '  /*skt*/ $("typeGrid").querySelectorAll(".tile").forEach((b) => { if (["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan"].includes(b.dataset.t)) b.insertAdjacentHTML("beforeend", \'<small class="skl">📜 संस्कार पद्धति में (नैमित्तिककर्मप्रकाश) →</small>\'); });\n', 1)
-assert '/*sk*/' in s and '/*skt*/' in s, 'sanskar redirect'
+SK0 = '  function choose(id) {\n    const T = M.byId[id]; if (!T) return;\n'
+assert SK0 in s, 'choose anchor'
+s = s.replace(SK0, '  function choose(id) {\n    /*sk*/ if (' + SKL + '.includes(id)) return;\n    const T = M.byId[id]; if (!T) return;\n', 1)
+TG = '  $("typeGrid").querySelectorAll(".tile").forEach((b) => b.addEventListener("click", () => choose(b.dataset.t)));\n'
+assert TG in s, 'tile anchor'
+s = s.replace(TG, TG + '  /*skt*/ $("typeGrid").querySelectorAll(".tile").forEach((b) => { if (' + SKL + '.includes(b.dataset.t)) b.remove(); }); { const tl = $("typeGrid").querySelector(".tiles"); if (tl) tl.insertAdjacentHTML("beforeend", \'<a class="tile info" href="/granthalaya/sanskar-paddhati/"><span class="ti">📜</span><b>अन्य सभी संस्कार</b><small>मुहूर्त व पूजा-विधि — संस्कार पद्धति में (श्रीनैमित्तिककर्मप्रकाश)</small></a>\'); }\n', 1)
+assert s.count('/*sk*/') == 1 and s.count('/*skt*/') == 1, 'sanskar tiles'
 open(p, 'w', encoding='utf-8').write(s)
 # sanskar-paddhati page (built by tools/sanskar/build.py) also uses npdf.js: refresh its version
 p = f'{G}/granthalaya/sanskar-paddhati/index.html'
@@ -92,10 +95,14 @@ if D0 in t: t = t.replace(D0, D1, 1)
 assert D1 in t, 'kundli masa'
 KS = '["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant"]'
 F0 = '  $("muForm").addEventListener("submit", async (e) => {\n    e.preventDefault();\n'
-if '/*sk*/' not in t: t = t.replace(F0, F0 + '    /*sk*/ if (' + KS + '.includes($("m_type").value)) { location.href = "/granthalaya/sanskar-paddhati/#" + $("m_type").value + "/mu"; return; }\n', 1)
+t = re.sub(r'    /\*sk\*/.*\n', '', t)
+O0 = '${M.TYPES.filter((t) => t.grp === "s").map(opt).join("")}</optgroup>'
+O1 = '${M.TYPES.filter((t) => t.id === "vivah").map(opt).join("")}</optgroup>'
+t = t.replace(O0, O1)
+assert O1 in t, 'kundli options'
 R0 = '    const rows = T0 && T0.calc ? [T0] : M.CALC;\n'
 if '/*skr*/' not in t: t = t.replace(R0, '    const rows = (T0 && T0.calc ? [T0] : M.CALC).filter((T) => !' + KS + '.includes(T.id)); /*skr*/\n', 1)
-assert '/*sk*/' in t and '/*skr*/' in t, 'kundli sanskar'
+assert '/*sk*/' not in t and '/*skr*/' in t, 'kundli sanskar'
 open(p, 'w', encoding='utf-8').write(t)
 p = f'{G}/kundli/index.html'; t = open(p, encoding='utf-8').read()
 t = re.sub(r'muhurta-ui\.js\?v=[0-9a-z]+', 'muhurta-ui.js?v=' + V, t); open(p, 'w', encoding='utf-8').write(t)
