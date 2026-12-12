@@ -1,0 +1,31 @@
+{
+ "name": "सङ्कल्प पञ्चाङ्ग · UK / India",
+ "short_name": "सङ्कल्प पञ्चाङ्ग",
+ "id": "/granthalaya/aaj-ka-panchang/",
+ "start_url": "/granthalaya/aaj-ka-panchang/",
+ "scope": "/granthalaya/aaj-ka-panchang/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fbf5ea",
+ "theme_color": "#5c0f12",
+ "lang": "hi",
+ "icons": [
+  {
+   "src": "/images/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/images/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/images/app/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
