@@ -43,6 +43,7 @@ window.PUJA_CATS = [
     { hi: 'उपनयन / जनेऊ', en: 'Upanayan', d: 'Sacred thread ceremony.', t: '3–4 hrs' },
     { hi: 'सगाई / रोका', en: 'Engagement', d: 'Tilak, ring ceremony and blessings.', t: '1–1.5 hrs' },
     { hi: 'विवाह संस्कार', en: 'Vedic Wedding', d: 'Full Vedic wedding, explained in English.', t: '1.5–3 hrs', link: 'weddings.html' },
+    { hi: 'मार्कण्डेय पूजा (वर्षवृद्धि / जन्मदिन)', en: 'Markandeya Puja (Birthday)', d: 'Birthday puja of Rishi Markandeya for long life and good health.', t: '1–1.5 hrs' },
     { hi: 'षष्टिपूर्ति', en: 'Shashtipoorti', d: '60th birthday ceremony with Ayush homa.', t: '3 hrs' },
     { hi: 'अन्त्येष्टि', en: 'Antyeshti', d: 'Last rites performed with compassion.', t: 'As required' },
   ] },
