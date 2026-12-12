@@ -5,9 +5,40 @@ import hashlib, json, os, re, sys, glob
 
 S = sys.argv[1]
 ROOTS = ['granthalaya', 'kundli', 'namkaran', 'muhurat']
-EXTRA = ['portal.html', 'index.html', 'images/favicon.png', 'images/niyati-brand.webp', 'images/mandala.svg']
+EXTRA = ['portal.html', 'portal.webmanifest', 'images/app/icon-192.png', 'images/app/icon-512.png', 'images/app/icon-maskable-512.png', 'images/app/apple-touch-icon.png', 'index.html', 'images/favicon.png', 'images/niyati-brand.webp', 'images/mandala.svg']
 SKIP_EXT = {'.md', '.txt'}
 SKIP = {'granthalaya/version.json'}
+
+# ---------- पोर्टल को होम-स्क्रीन ऐप (PWA) बनाना ----------
+import shutil
+APPSRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'app')
+os.makedirs(os.path.join(S, 'images/app'), exist_ok=True)
+for f in os.listdir(APPSRC):
+    shutil.copyfile(os.path.join(APPSRC, f), os.path.join(S, 'images/app', f))
+json.dump({"name": "नियति पंडित पोर्टल · Niyati Pandit Portal", "short_name": "नियति पोर्टल", "id": "/portal.html",
+           "start_url": "/portal.html", "scope": "/", "display": "standalone", "orientation": "portrait",
+           "background_color": "#fbf5ea", "theme_color": "#5c0f12", "lang": "hi",
+           "description": "ग्रंथालय, संस्कार, मुहूर्त व कुंडली — बिना नेट भी",
+           "icons": [{"src": "/images/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                     {"src": "/images/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                     {"src": "/images/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
+          open(os.path.join(S, 'portal.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+PWAHEAD = ('<!--pwa--><link rel="manifest" href="/portal.webmanifest"><link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">'
+           '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
+           '<meta name="apple-mobile-web-app-title" content="नियति पोर्टल"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!--/pwa-->')
+HINT = ('<!--pwahint--><script>(function(){var sa=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(sa||localStorage.getItem("pwa-hint-off"))return;'
+        'var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);window.addEventListener("load",function(){var d=document.createElement("div");'
+        'd.style.cssText="position:fixed;left:10px;right:10px;bottom:56px;z-index:98;padding:12px 40px 12px 14px;border-radius:14px;background:#fffaf0;color:#3a1a10;border:1px solid #c9a25a;box-shadow:0 4px 18px rgba(0,0,0,.3);font:500 14px/1.55 system-ui,sans-serif;max-width:520px;margin:0 auto";'
+        'd.innerHTML="<b style=\\"color:#8a1c14\\">📲 पोर्टल को ऐप की तरह होम स्क्रीन पर रखें</b><br>"+(ios?"नीचे <b>Share ⬆️</b> दबाएँ → <b>Add to Home Screen</b> (होम स्क्रीन पर जोड़ें) → Add। फिर उस आइकन को एक बार नेट पर खोलें — उसके बाद बिना नेट चलेगा।":"ब्राउज़र मेनू ⋮ → <b>Install app / Add to Home screen</b>। फिर बिना नेट भी चलेगा।")+"<button aria-label=\\"बंद\\" style=\\"position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;color:#8a1c14;cursor:pointer\\">✕</button>";'
+        'd.querySelector("button").onclick=function(){d.remove();localStorage.setItem("pwa-hint-off","1")};document.body.appendChild(d)})})();</script><!--/pwahint-->')
+pp = os.path.join(S, 'portal.html')
+t = open(pp, encoding='utf-8').read()
+t = re.sub(r'<!--pwa-->.*?<!--/pwa-->', '', t, flags=re.S)
+t = re.sub(r'<!--pwahint-->.*?<!--/pwahint-->', '', t, flags=re.S)
+i = t.index('<meta charset="UTF-8" />') + len('<meta charset="UTF-8" />')
+t = t[:i] + PWAHEAD + t[i:]
+t = t.replace('</body>', HINT + '</body>', 1)
+open(pp, 'w', encoding='utf-8').write(t)
 
 files = {}
 def add(rel):
