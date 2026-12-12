@@ -160,6 +160,8 @@ a{color:inherit;text-decoration:none}
 
 
 
+
+
 <!--p2--><style>
 #portal[style*="block"]{display:flex!important;flex-direction:column}
 #portal .hero{display:contents}
@@ -173,7 +175,7 @@ a{color:inherit;text-decoration:none}
 .gvbp small{display:block;font:600 .78rem/1.3 'Tiro Devanagari Hindi',serif;color:var(--gl);letter-spacing:.03em}
 .gvbp b{display:block;font:400 1rem/1.3 'Yatra One',serif;color:#fff3dc}
 .greet{border-color:rgba(241,207,115,.4)!important;background:linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important}
-.pach img{border-radius:50%;width:96px!important;height:96px!important}.pach .an{font-size:1.2rem!important}.pach .an:before{content:"रचयिता";display:block;font:600 .7rem/1.4 Poppins,sans-serif;letter-spacing:.14em;color:#c9a97a;opacity:.85;margin-bottom:.1rem}
+.pach{align-items:flex-end!important}.pach img{border-radius:0!important;width:108px!important;height:136px!important;object-fit:cover;object-position:50% 0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))!important;background:radial-gradient(60% 55% at 50% 40%,rgba(255,200,110,.45),rgba(255,200,110,0) 70%)}.pach>div{padding-bottom:.4rem}.pach .an{font-size:1.2rem!important}.pach .an:before{content:"रचयिता";display:block;font:600 .7rem/1.4 Poppins,sans-serif;letter-spacing:.14em;color:#c9a97a;opacity:.85;margin-bottom:.1rem}
 #portal .main::before{content:"📱 आचार्यों के ऐप";grid-column:1/-1;font-family:'Tiro Devanagari Hindi',serif;color:var(--gl);font-size:1.1rem;margin-bottom:-.2rem}
 #portal .main{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:.8rem!important}
 #portal .tile{display:block!important;text-align:center!important;padding:1.1rem .5rem 1rem!important}
@@ -222,7 +224,7 @@ a{color:inherit;text-decoration:none}
     <div class="glass greet">
       <p class="g1" id="g1"></p>
       <p class="g2" hidden>आचार्य जी 🙏</p>
-      <!--pach--><style>.pach{display:flex;align-items:center;gap:16px;margin:.5rem 0 .6rem}.pach img{width:132px;height:132px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}.pach .an{font-family:"Yatra One",serif;font-size:1.45rem;line-height:1.25}.pach .ad{font:600 .95rem/1.4 Poppins,sans-serif;color:var(--gl);margin-top:.15rem}.pach .as{font-family:"Tiro Devanagari Hindi",serif;font-size:.98rem;color:#f1dfc8;margin-top:.15rem}@media(max-width:420px){.pach img{width:112px;height:112px}.pach .an{font-size:1.25rem}}</style><div class="pach"><img src="/images/acharya-portal.webp" alt="आचार्य श्री हिनलभाई भोगायता"><div><div class="an">आचार्य श्री हिनलभाई भोगायता</div><div class="ad">M.A., B.Ed.</div><div class="as">संस्कृत · धर्मशास्त्र · संस्कृत साहित्य · इतिहास</div></div></div><!--/pach--><div class="clock" id="clock" hidden></div>
+      <!--pach--><style>.pach{display:flex;align-items:center;gap:16px;margin:.5rem 0 .6rem}.pach img{width:132px;height:132px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}.pach .an{font-family:"Yatra One",serif;font-size:1.45rem;line-height:1.25}.pach .ad{font:600 .95rem/1.4 Poppins,sans-serif;color:var(--gl);margin-top:.15rem}.pach .as{font-family:"Tiro Devanagari Hindi",serif;font-size:.98rem;color:#f1dfc8;margin-top:.15rem}@media(max-width:420px){.pach img{width:112px;height:112px}.pach .an{font-size:1.25rem}}</style><div class="pach"><img src="/images/acharya-cutout.webp" alt="आचार्य श्री हिनलभाई भोगायता"><div><div class="an">आचार्य श्री हिनलभाई भोगायता</div><div class="ad">M.A., B.Ed.</div><div class="as">संस्कृत · धर्मशास्त्र · संस्कृत साहित्य · इतिहास</div></div></div><!--/pach--><div class="clock" id="clock" hidden></div>
       <p class="date" id="date"></p>
       <p class="india" id="india" hidden></p>
     </div>
@@ -399,6 +401,8 @@ addEventListener('pageshow',function(e){if(e.persisted)all()});
     
     
     
+    
+    
     </div>
   </div>
   <label class="glass search">🔍 <input id="q" placeholder="खोजें · Search (Kundli, Namkaran, Google, Instagram…)" autocomplete="off" /></label>
@@ -488,6 +492,8 @@ document.getElementById('out').addEventListener('click', () => { localStorage.re
 const saved = localStorage.getItem('niyatiPortal');
 if (saved) tryOpen(saved, true).then(ok => { if (!ok) localStorage.removeItem('niyatiPortal'); });
 </script>
+
+
 
 
 
