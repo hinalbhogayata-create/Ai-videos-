@@ -493,7 +493,7 @@ function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return
 function fmtBirth(){var dv=$('mD').value;if(!dv)return null;var p=dv.split('-').map(Number),ms=Date.UTC(p[0],p[1]-1,p[2]);return {hi:hiD(ms),en:enD(ms)}}
 function pdfPages(items){var r=pdfBuild(items,0);for(var lv=1;lv<=2&&r.pages.length>1;lv++){var c=pdfBuild(items,lv);if(c.pages.length<r.pages.length){r.host.remove();r=c}else c.host.remove()}return r}
 function pdfBuild(items,cmp){
- var C=CTX,k=C.k,N=NAMES[CTX.k]||{hi:'',en:''},L=C.L,pages=[],now=new Date();
+ var C=CTX,k=C.k,N=NAMES[cur]||NAMES[CTX.k]||{hi:'',en:''},L=C.L,pages=[],now=new Date();
  var todayMs=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
  var NP=window.NPDF;if(NP)NP.css();
  function head(first){if(NP)return NP.head(N.hi+' संस्कार मुहूर्त','शुभ मुहूर्त पत्रक · '+N.en+' Sanskar Muhurat'+(first?'':' · (क्रमशः)'));return '<div class="ph"><div class="pt"><div class="pk">शुभ मुहूर्त पत्रक · Auspicious Muhurat</div><h1>'+esc(N.hi)+' संस्कार मुहूर्त</h1><h2>'+esc(N.en)+' Sanskar Muhurat</h2>'+(first?'<div class="pprep">गणना तिथि · Prepared on: '+hiD(todayMs)+' · '+enD(todayMs)+'</div>':'<div class="pcont">(क्रमशः · continued)</div>')+'</div><img class="plogo" src="../../kundli/img/logo-round.webp" alt=""></div>'}
@@ -547,7 +547,7 @@ async function makePdf(btn){var items=sel();if(!items.length||!CTX)return;var ms
  document.querySelectorAll('#mR .pgo').forEach(function(b){b.disabled=true});var R0=null;
  try{show('PDF बन रही है…');await ls('../../kundli/js/vendor/html2canvas.min.js');await ls('../../kundli/js/vendor/jspdf.umd.min.js');if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   R0=pdfPages(items);if(document.fonts&&document.fonts.ready)await document.fonts.ready;await Promise.all([].slice.call(R0.host.querySelectorAll('img')).map(function(im){return im.decode?im.decode().catch(function(){}):0}));
-  var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true}),n=R0.pages.length,N=NAMES[CTX.k]||{en:'Sanskar'};
+  var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true}),n=R0.pages.length,N=NAMES[cur]||NAMES[CTX.k]||{en:'Sanskar'};
   pdf.setProperties({title:N.en+' Muhurat',author:'Niyati Hindu Religious Work Services',creator:'Niyati'});
   R0.pages.forEach(function(pg,i){pg.querySelector('.pno').textContent=(i+1)+' / '+n});
   for(var i=0;i<n;i++){show('PDF बन रही है… पृष्ठ '+(i+1)+' / '+n);var cv=await window.html2canvas(R0.pages[i],{scale:Math.min(screen.width,screen.height)<700?1.9:2.2,backgroundColor:'#ffffff',useCORS:true,logging:false,width:794,height:1123,windowWidth:794});
