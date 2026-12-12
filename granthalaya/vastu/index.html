@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261212w";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
+<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261212x";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(localStorage.getItem("niyati-acharya")!=="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97")document.documentElement.classList.add("nlock")}catch(e){document.documentElement.classList.add("nlock")}</script>
 <style>html.nlock body>*:not(#nLock){display:none!important}#nLock{display:none}html.nlock #nLock{display:grid;min-height:100vh;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 70%);font-family:Mukta,sans-serif}
@@ -343,6 +343,22 @@ body{padding-bottom:0}
 .ho span{flex:1}.ho b{display:block;font-size:15.5px;line-height:1.3}.ho small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 .ho em{font-style:normal;flex:none;min-width:42px;text-align:center;padding:4px 8px;border-radius:999px;color:#fff;font-weight:700}
 .hd2{all:unset;cursor:pointer;width:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);color:var(--mute)}
+
+button,a,.ho{touch-action:manipulation}
+.rdlg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:20px;background:rgba(40,6,8,.55);opacity:0;transition:opacity .2s}
+.rdlg.on{opacity:1}.rdlg[hidden]{display:none}
+.rbox{width:min(380px,100%);background:linear-gradient(180deg,#fffaf0,#fbe9c4);border:2px solid #d9ad3c;border-radius:22px;padding:20px 18px 16px;text-align:center;color:#4a0a10;box-shadow:0 20px 50px rgba(0,0,0,.35);transform:scale(.94);transition:transform .2s}
+.rdlg.on .rbox{transform:none}
+.ric{font-size:34px}.rbox h3{margin:4px 0 6px;font:400 24px/1.3 "Yatra One",serif;color:#7a1508}.rbox p{margin:0 0 16px;font-size:16px;line-height:1.55;color:#5a2a14}
+.rbt{display:flex;gap:10px}.rbt button{flex:1;min-height:50px;border-radius:14px;font:700 16px/1.2 inherit;cursor:pointer}
+.rno{background:#fff;border:2px solid #d9ad3c;color:#7a1508}.rok{background:linear-gradient(180deg,#c43e00,#8e1b08);border:0;color:#fff;box-shadow:0 3px 0 #5c0a0a}
+.rbt button:focus-visible{outline:3px solid #f1cf73;outline-offset:2px}
+.gvf img{width:min(150px,40vw)!important}
+.aban{padding:18px 18px;gap:18px}
+.aban img{width:118px;height:118px}
+.aban b{font-size:clamp(23px,5.8vw,31px)}
+.aban span{font-size:15px}
+.aban .acta{display:inline-flex;margin-top:8px;gap:6px;align-items:center;padding:7px 12px;border-radius:999px;background:#7a1508;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -421,6 +437,7 @@ body{padding-bottom:0}
 <div class="wnav"><button class="btn" id="wback" type="button" data-t="‹ पीछे||‹ Back"></button><button class="btn pri" id="wnext" type="button"></button></div>
 </section>
 </main>
+<div class="rdlg" id="rdlg" hidden role="dialog" aria-modal="true" aria-labelledby="rdt"><div class="rbox"><div class="ric">🔄</div><h3 id="rdt" data-t="नया विचार शुरू करें?||Start a new check?"></h3><p data-t="अभी का नक्शा, कमरे, दिशा, नाम व पता सब साफ़ हो जाएँगे। यह विचार “पिछले विचार” में सहेजा रहेगा।||The current plan, rooms, direction, name and address will be cleared. This check stays saved in “Previous checks”."></p><div class="rbt"><button type="button" class="rno" id="rno" data-t="नहीं||No"></button><button type="button" class="rok" id="rok" data-t="हाँ, नया शुरू करें||Yes, start new"></button></div></div></div>
 <footer class="nfoot"><div class="fin"><img src="/images/niyati-brand.webp" alt="नियति" onerror="this.remove()"><div><b>नियति · Niyati</b><span>Hindu Religious Work Services</span><span>niyatiweddings.co.uk</span></div></div></footer>
 
 <div id="sheet" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="shh">
@@ -885,27 +902,39 @@ function dph(){$('#dph').innerHTML=st.door&&st.door.img?`<img src="${st.door.img
 dph();
 
 // ---------------- history: last 10 checks, kept on this device (IndexedDB) ----------------
-const HDB=new Promise(res=>{try{const r=indexedDB.open('vastu-vichar',1);r.onupgradeneeded=()=>r.result.createObjectStore('h',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const HDB=new Promise(res=>{setTimeout(()=>res(null),3000);try{const r=indexedDB.open('vastu-vichar',1);r.onupgradeneeded=()=>r.result.createObjectStore('h',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
 async function hAll(){const db=await HDB;if(!db)return [];return new Promise(r=>{try{const q=db.transaction('h').objectStore('h').getAll();q.onsuccess=()=>r(q.result.sort((a,b)=>b.t-a.t));q.onerror=()=>r([])}catch(e){r([])}})}
 async function hTx(fn){const db=await HDB;if(!db)return;await new Promise(r=>{try{const tx=db.transaction('h','readwrite');fn(tx.objectStore('h'));tx.oncomplete=r;tx.onerror=r;tx.onabort=r}catch(e){r()}})}
 let hT=null;
 function hOk(){return st.img&&!st.demo&&st.id&&st.W&&st.rooms.length}
-async function hWrite(){if(!hOk())return;let sc=null;try{sc=analyze().score}catch(e){}
+function hEntry(){if(!hOk())return null;let sc=null;try{sc=analyze().score}catch(e){}
  let th='';try{const k=180/Math.max(st.W,st.H),c=document.createElement('canvas');c.width=Math.round(st.W*k);c.height=Math.round(st.H*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);th=c.toDataURL('image/jpeg',.7)}catch(e){}
- const e={id:st.id,t:Date.now(),cn:st.cn||'',ca:st.ca||(st.addr&&st.addr.name)||'',sc,n:st.rooms.length,thumb:th,s:JSON.parse(JSON.stringify(st))};
- await hTx(o=>o.put(e));const all=await hAll();if(all.length>10)await hTx(o=>all.slice(10).forEach(x=>o.delete(x.id)));hList()}
+ const e={id:st.id,t:Date.now(),cn:st.cn||'',ca:st.ca||(st.addr&&(st.addr.name||st.addr.q))||'',sc,n:st.rooms.length,thumb:th,s:JSON.parse(JSON.stringify(st))};
+ return e}
+async function hPut(e){if(!e)return;try{await hTx(o=>o.put(e));const all=await hAll();if(all.length>10)await hTx(o=>all.slice(10).forEach(x=>o.delete(x.id)))}catch(x){}hList()}
+function hWrite(){return hPut(hEntry())}
 function hSave(){if(!hOk())return;clearTimeout(hT);hT=setTimeout(hWrite,900)}
 async function hList(){const all=await hAll(),w=$('#histw');if(!w)return;w.hidden=!all.length;
- $('#hist').innerHTML=all.map(e=>{const d=new Date(e.t);return `<div class="hi"><button type="button" class="ho" data-o="${e.id}">${e.thumb?`<img src="${e.thumb}" alt="">`:''}<span><b>${E(e.cn||t('बिना नाम','No name'))}</b><small>${E(e.ca||'')}${e.ca?' · ':''}${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</small></span>${e.sc!=null?`<em style="background:${verdict(e.sc)[1]}">${e.sc}</em>`:''}</button><button type="button" class="hd2" data-d="${e.id}" aria-label="${E(t('हटाएँ','Delete'))}">✕</button></div>`}).join('')}
+ $('#hist').innerHTML=all.map(e=>{const d=new Date(e.t);return `<div class="hi"><button type="button" class="ho" data-o="${e.id}">${e.thumb?`<img src="${e.thumb}" alt="">`:''}<span><b>${E(e.cn||t('विचार','Check')+' · '+e.n+' '+t('कमरे','rooms'))}</b><small>${E(e.ca||'')}${e.ca?' · ':''}${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</small></span>${e.sc!=null?`<em style="background:${verdict(e.sc)[1]}">${e.sc}</em>`:''}</button><button type="button" class="hd2" data-d="${e.id}" aria-label="${E(t('हटाएँ','Delete'))}">✕</button></div>`}).join('')}
 $('#hist').addEventListener('click',async e=>{const o=e.target.closest('[data-o]'),d=e.target.closest('[data-d]');
  if(d){await hTx(s2=>s2.delete(+d.dataset.d));hList();return}
- if(o){const all=await hAll(),en=all.find(x=>x.id===+o.dataset.o);if(!en)return;await hWrite();const lg=st.lang;st=Object.assign(JSON.parse(ST0),en.s,{lang:lg});sel='';img.removeAttribute('src');$('#cn').value=st.cn||'';$('#ca').value=st.ca||'';dph();roseUI();save();show();goStep(4)}});
-let hc=0;$('#hclr').addEventListener('click',async e=>{if(!hc){hc=1;e.target.textContent=t('पक्का? फिर दबाएँ','Sure? Tap again');setTimeout(()=>{hc=0;e.target.textContent=t('सारा इतिहास हटाएँ','Delete all history')},4000);return}hc=0;await hTx(o=>o.clear());hList()});
+ if(o){const all=await hAll(),en=all.find(x=>x.id===+o.dataset.o);if(!en)return;hPut(hEntry());const lg=st.lang;st=Object.assign(JSON.parse(ST0),en.s,{lang:lg});sel='';img.removeAttribute('src');$('#cn').value=st.cn||'';$('#ca').value=st.ca||'';dph();roseUI();save();show();goStep(4)}});
+let hc=0;$('#hclr').addEventListener('click',async e=>{if(!hc){hc=1;e.target.textContent=t('पक्का? फिर दबाएँ','Sure? Tap again');setTimeout(()=>{hc=0;e.target.textContent=t('सारा इतिहास हटाएँ','Delete all history')},8000);return}hc=0;await hTx(o=>o.clear());hList()});
 // reset: clear the current check and start fresh (it stays in history)
-let rc=0;$('#rst').addEventListener('click',async e=>{const b=$('#rst');if(!rc){rc=1;b.querySelector('span').textContent=t('पक्का? फिर दबाएँ','Sure? tap again');b.classList.add('warn');setTimeout(()=>{rc=0;b.classList.remove('warn');b.querySelector('span').textContent=t('नया','New')},4000);return}
- rc=0;b.classList.remove('warn');b.querySelector('span').textContent=t('नया','New');clearTimeout(hT);await hWrite();
- st=Object.assign(JSON.parse(ST0),{lang:st.lang,gr:st.gr});sel='';img.removeAttribute('src');['#cn','#ca','#aq'].forEach(q=>$(q).value='');$('#addr').hidden=true;$('#c-addr').classList.remove('on');$('#map').style.display='none';$('#ast').textContent='';$('#aist').textContent='✓ '+t('सब साफ़ — नया विचार शुरू करें। पिछला “पिछले विचार” में सहेजा है।','All clear — start a new check. The previous one is saved below.');
- dph();roseUI();save();show();goStep(1)});
+function doReset(){const e=hEntry();clearTimeout(hT);
+ st=Object.assign(JSON.parse(ST0),{lang:st.lang,gr:st.gr});sel='';
+ const sf=f=>{try{f()}catch(x){}};
+ sf(()=>img.removeAttribute('src'));['#cn','#ca','#aq','#file','#cam'].forEach(q=>sf(()=>{$(q).value=''}));
+ sf(()=>{$('#addr').hidden=true});sf(()=>$('#c-addr').classList.remove('on'));sf(()=>{$('#map').style.display='none'});sf(()=>{$('#ast').textContent=''});
+ sf(()=>{$('#aist').textContent='✓ '+t('सब साफ़ — नया विचार शुरू करें। पिछला विचार नीचे “पिछले विचार” में सहेजा है।','All clear — start a new check. The previous one is saved below in “Previous checks”.')});
+ sf(dph);sf(roseUI);sf(save);sf(show);sf(()=>goStep(1));sf(()=>$('#wiz').scrollIntoView({behavior:'smooth',block:'start'}));
+ hPut(e)}
+function askReset(){const d=$('#rdlg');d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));$('#rok').focus()}
+function closeReset(){const d=$('#rdlg');d.classList.remove('on');setTimeout(()=>{d.hidden=true},200)}
+$('#rst').addEventListener('click',askReset);
+$('#rno').addEventListener('click',closeReset);
+$('#rdlg').addEventListener('click',e=>{if(e.target.id==='rdlg')closeReset()});
+$('#rok').addEventListener('click',()=>{closeReset();doReset()});
 hList();
 // ---------------- दिक्-चक्र (hero) ----------------
 function dikSvg(){const D=[['N','उत्तर','कुबेर','Kubera','#2e7d32','#fff'],['NE','ईशान','ईश','Isha','#f9a825','#3a2400'],['E','पूर्व','इन्द्र','Indra','#e65100','#fff'],['SE','आग्नेय','अग्नि','Agni','#c62828','#fff'],['S','दक्षिण','यम','Yama','#7b1fa2','#fff'],['SW','नैऋत्य','निरृति','Nirriti','#5d4037','#fff'],['W','पश्चिम','वरुण','Varuna','#1565c0','#fff'],['NW','वायव्य','वायु','Vayu','#00838f','#fff']];
