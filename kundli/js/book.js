@@ -249,7 +249,7 @@
     tail.innerHTML = `${basis ? basis.innerHTML : ""}<p class="note">${tt("⚠️ यह ज्योतिष-परम्परा पर आधारित फलादेश है। महत्वपूर्ण निर्णयों में आचार्य श्री से व्यक्तिगत परामर्श अवश्य लें।", "⚠️ These predictions are based on the Jyotisha tradition. For important decisions please consult Acharya Shri personally.")}</p>
       <div class="bk-tlogo"><img src="img/logo-round.webp" alt=""><img src="img/logo-wide.webp" alt=""></div>
       <div class="bk-sign"><div>${tt("आचार्य श्री हिनलभाई भोगायता", "Acharya Shri Hinalbhai Bhogayata")}<small>M.A., B.Ed.</small></div><div>${tt("शास्त्री रविभाई राजगुरु", "Shastri Ravibhai Rajguru")}<small>${tt("ज्योतिषाचार्य · वास्तुशास्त्र निष्णात", "Jyotishacharya · Vastu Shastra Nishnat")}</small></div></div>
-      <p class="bk-contact">📧 hinalbhogayata@gmail.com · www.niyatiweddings.co.uk/kundli</p>`;
+      <p class="bk-contact">www.niyatiweddings.co.uk/kundli · WhatsApp +44 7741 922710</p>${window.NPDF ? NPDF.sbar() : ""}`;
     flow(tail, ctx);
     cleanupEmpty(ctx.page);
     // खाली पृष्ठ हटाएँ (मुखपृष्ठ व अनुक्रमणिका को छोड़कर)
@@ -293,7 +293,7 @@
     const tail = document.createElement("div");
     tail.className = "bk-tail";
     tail.innerHTML = `<p class="note">${tt("⚠️ यह ज्योतिष-परम्परा पर आधारित फलादेश है। महत्वपूर्ण निर्णयों में आचार्य श्री से व्यक्तिगत परामर्श अवश्य लें।", "⚠️ These predictions are based on the Jyotisha tradition. For important decisions please consult Acharya Shri personally.")}</p>
-      <p class="bk-contact">${tt("आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)", "Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)")}<br>📧 hinalbhogayata@gmail.com · www.niyatiweddings.co.uk/kundli</p>`;
+      <p class="bk-contact">${tt("आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)", "Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)")}<br>www.niyatiweddings.co.uk/kundli · WhatsApp +44 7741 922710</p>${window.NPDF ? NPDF.sbar() : ""}`;
     flow(tail, ctx);
     cleanupEmpty(ctx.page);
     const n = pages.length;
@@ -578,7 +578,7 @@
     const tail = document.createElement("div");
     tail.className = "bk-tail";
     tail.innerHTML = `<p>${tt("यह कुंडली की मुख्य बातें हैं। पूरा विस्तार “सम्पूर्ण PDF” में है। महत्वपूर्ण निर्णयों में आचार्य श्री से व्यक्तिगत परामर्श अवश्य लें।", "These are the key points of the kundli. Full detail is in the “Complete PDF”. For important decisions please consult Acharya Shri personally.")}</p>
-      <p class="bk-contact">${tt("आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)", "Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)")}<br>hinalbhogayata@gmail.com · www.niyatiweddings.co.uk/kundli</p>`;
+      <p class="bk-contact">${tt("आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)", "Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)")}<br>www.niyatiweddings.co.uk/kundli · WhatsApp +44 7741 922710</p>${window.NPDF ? NPDF.sbar() : ""}`;
     flow(tail, ctx);
     cleanupEmpty(ctx.page);
     for (let i = pages.length - 1; i >= 1; i--) { const b = bodyOf(pages[i]); if (b && !b.textContent.replace(/\s+/g, "").length && !b.querySelector("img, svg, canvas")) { pages[i].remove(); pages.splice(i, 1); } }
@@ -605,7 +605,7 @@
     const tail = document.createElement("div");
     tail.className = "bk-tail";
     tail.innerHTML = `<p class="note">${tt("⚠️ यह ज्योतिष-परम्परा पर आधारित फलादेश है। महत्वपूर्ण निर्णयों में आचार्य श्री से व्यक्तिगत परामर्श अवश्य लें।", "⚠️ These predictions are based on the Jyotisha tradition. For important decisions please consult Acharya Shri personally.")}</p>
-      <p class="bk-contact">${tt("आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)", "Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)")}<br>📧 hinalbhogayata@gmail.com · www.niyatiweddings.co.uk/kundli</p>`;
+      <p class="bk-contact">${tt("आचार्य श्री हिनलभाई भोगायता (M.A., B.Ed.) · शास्त्री रविभाई राजगुरु (ज्योतिषाचार्य, वास्तुशास्त्र निष्णात)", "Acharya Shri Hinalbhai Bhogayata (M.A., B.Ed.) · Shastri Ravibhai Rajguru (Jyotishacharya, Vastu Shastra Nishnat)")}<br>www.niyatiweddings.co.uk/kundli · WhatsApp +44 7741 922710</p>${window.NPDF ? NPDF.sbar() : ""}`;
     flow(tail, ctx);
     cleanupEmpty(ctx.page);
     for (let i = pages.length - 1; i >= 1; i--) { const b = bodyOf(pages[i]); if (b && !b.textContent.replace(/\s+/g, "").length && !b.querySelector("img, svg, canvas")) { pages[i].remove(); pages.splice(i, 1); } }

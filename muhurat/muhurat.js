@@ -587,7 +587,7 @@
     cand.sort((a, b) => b.score - a.score || (b.e - b.s) - (a.e - a.s));
     return cand[0];
   }
-  const hinduDate = (x) => { const w = x.r.wins[0], f = x.r.di.flags; return `${MASA[f.month]}${f.adhika ? " (अधिक)" : ""} ${tithiName(w.t)} · ${NAK[w.nk]} नक्षत्र`; };
+  const hinduDate = (x) => { const w = x.r.wins[0], f = x.r.di.flags, pu = w.t > 15 ? (f.month + 1) % 12 : f.month; return `${tithiName(w.t)} · ${NAK[w.nk]} नक्षत्र · ${MASA[f.month]}${f.adhika ? " (अधिक)" : ""} मास (अमान्त) / ${MASA[pu]} मास (पूर्णिमान्त)`; };
 
   function winHtml(T, w, z, base, di) {
     const lg = w.lag.filter((l) => (l.end - l.start) * 1440 >= 20).map((l) => {
