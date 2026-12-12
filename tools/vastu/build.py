@@ -11,7 +11,7 @@ hlock = re.search(r'<script>try\{if\(localStorage\.getItem\("niyati-acharya"\).*
 hstyle = re.search(r'<style>html\.nlock.*?</style>', src, re.S).group(0) + re.search(r'<!--nb-->.*?<!--/nb-->', src, re.S).group(0)
 b0 = src.index('<body>') + 6; lk = src.index('document.getElementById("nLockF")', b0)
 block = src[b0:src.index('</script>', lk) + 9]
-block = block.replace('<h1>ग्रंथालय · Granthalaya</h1>', '<h1>वास्तु विश्लेषण</h1>', 1)
+block = block.replace('<h1>ग्रंथालय · Granthalaya</h1>', '<h1>वास्तु विचार · Vastu Vichar</h1>', 1)
 page = page.replace('<head>\n', '<head>\n<meta name="robots" content="noindex, nofollow">\n' + hlock + '\n' + hstyle + '\n', 1)
 page = page.replace('<link rel="preconnect"', '<link rel="icon" href="../../images/favicon.png" type="image/png">\n<link rel="preconnect"', 1)
 page = page.replace('<body>\n', '<body>\n' + block + '\n', 1)
@@ -21,7 +21,14 @@ open(f'{out}/index.html', 'w', encoding='utf-8').write(page)
 
 gi = f'{G}/granthalaya/index.html'
 t = open(gi, encoding='utf-8').read()
-if 'href="vastu/"' not in t:
+NEWC = ('<a class="bk" href="vastu/"><span class="i">वा</span><span><b>वास्तु विचार · Vastu Vichar</b>'
+        '<small>घर का नक्शा / फ़ोटो दें — कमरों की दिशा, मुख्य द्वार के ३२ पद, ब्रह्मस्थान; संस्कृत श्लोक व ग्रंथ-प्रमाण सहित सही/गलत; उपाय · नक्शे सहित PDF रिपोर्ट · हिन्दी / English</small>'
+        '<span class="tg app">ऐप</span><span class="tg">UK / India</span></span></a>')
+if 'href="vastu/"' in t:
+    i = t.index('<a class="bk" href="vastu/"'); j = t.index('</a>', i) + 4
+    if t[i:j] != NEWC:
+        t = t[:i] + NEWC + t[j:]; open(gi, 'w', encoding='utf-8').write(t); print('index card updated')
+else:
     card = ('<a class="bk" href="vastu/"><span class="i">वा</span><span><b>वास्तु विश्लेषण</b>'
             '<small>घर का नक्शा / फ़ोटो दें — कमरों की दिशा, मुख्य द्वार के ३२ पद, ब्रह्मस्थान, आकार; दोष, गुण व उपाय · पता/पोस्टकोड से भवन का मुख व सैटेलाइट मैप</small>'
             '<span class="tg app">ऐप</span><span class="tg">UK / India</span></span></a>')
