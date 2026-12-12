@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261212s";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
+<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261212t";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(localStorage.getItem("niyati-acharya")!=="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97")document.documentElement.classList.add("nlock")}catch(e){document.documentElement.classList.add("nlock")}</script>
 <style>html.nlock body>*:not(#nLock){display:none!important}#nLock{display:none}html.nlock #nLock{display:grid;min-height:100vh;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 70%);font-family:Mukta,sans-serif}
@@ -227,6 +227,92 @@ details summary{cursor:pointer;font-weight:700;color:var(--ac,var(--acc));min-he
 @keyframes halo{50%{box-shadow:0 0 0 6px rgba(241,207,115,.25)}}
 @keyframes float{50%{transform:translateY(-5px)}}
 @keyframes pop{50%{transform:scale(1.25)}}
+
+/* ===== v5 layout ===== */
+body{padding-bottom:0}
+.nbar{bottom:14px!important}
+.top{padding:8px 12px 10px}
+.top .tt{flex:1 1 auto}.top .tt b{font:400 22px/1 "Yatra One",serif;color:#ffe3a3}
+.pbtn{all:unset;cursor:pointer;min-height:36px;padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#f6d77d,#d9ad3c);color:#4a0a10;font-weight:700;font-size:14px;box-shadow:0 2px 0 #8a5a10}
+.pbtn:focus-visible{outline:3px solid #fff}
+.tban{position:relative;overflow:hidden;border-radius:24px;padding:18px 16px;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:center;color:#fbe9c6;
+ background:radial-gradient(90% 120% at 0% 0%,rgba(255,193,7,.35),transparent 60%),radial-gradient(90% 120% at 100% 100%,rgba(0,121,107,.45),transparent 60%),linear-gradient(120deg,#8e1b2b,#b5361b 55%,#7a1520);border:2px solid #d9ad3c;box-shadow:inset 0 0 0 5px rgba(0,0,0,.18),inset 0 0 0 6px rgba(241,207,115,.6),0 10px 24px rgba(92,15,18,.25)}
+.tban:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4l6 20 20 6-20 6-6 20-6-20-20-6 20-6z' fill='%23ffe3a3' fill-opacity='.07'/%3E%3C/svg%3E");pointer-events:none}
+.tban svg.dk{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.tbt{position:relative}
+.tbt h1{margin:0;font:400 clamp(40px,10vw,64px)/1.05 "Yatra One",serif;color:#ffe08a;text-shadow:0 2px 0 #5c0f12,0 0 18px rgba(255,193,7,.35)}
+.tbt .en1{margin:2px 0 0;font:600 18px Mukta,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#f8d9a0}
+.tbt .sub{margin:8px 0 0;color:#fff3dc;font-size:16px}
+.tbt .hq{margin:6px 0 0;font:17px/1.5 "Tiro Devanagari Sanskrit",serif;color:#ffe3a3}
+@media(max-width:560px){.tban{grid-template-columns:1fr;text-align:center}.tban #dk{max-width:190px;margin:auto}}
+.aban{display:flex;align-items:center;gap:16px;border-radius:22px;padding:14px 16px;background:linear-gradient(110deg,#fff8e7,#fde7b8 55%,#f3c97a);border:2px solid #d9ad3c;box-shadow:inset 0 0 0 4px #fffaf0,inset 0 0 0 5px rgba(217,173,60,.6);color:#4a0a10}
+.aban img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid #fff;box-shadow:0 0 0 3px #d9ad3c,0 6px 14px rgba(92,15,18,.25);flex:none;background:#f6e3b8}
+.aban small{display:block;color:#c43e00;font-weight:700;letter-spacing:.04em}.aban b{display:block;font:400 clamp(21px,5vw,28px)/1.25 "Yatra One",serif;color:#7a1508}.aban span{display:block;font-size:14px;color:#6b3a1a}
+.wiz{--ac:#c43e00}
+.stepper{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.stepper:before{content:"";position:absolute;left:12%;right:12%;top:17px;height:3px;background:var(--line)}
+.stepper li{position:relative;display:grid;justify-items:center;gap:3px;font-size:12.5px;font-weight:600;color:var(--mute);text-align:center;cursor:pointer}
+.stepper i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:16px;transition:all .3s}
+.stepper li.on i{background:linear-gradient(180deg,#ef6c00,#c43e00);border-color:#f1cf73;color:#fff;box-shadow:0 0 0 4px rgba(239,108,0,.2)}
+.stepper li.on{color:var(--ac)}
+.stepper li.dn i{background:#1f7a45;border-color:#1f7a45;color:#fff}
+.sp{display:none}.sp.on{display:block}
+.sp>h2{margin:4px 0 10px;font:400 22px/1.25 "Yatra One",serif;color:light-dark(#7a1508,#ffcf9a)}
+.choice{display:grid;gap:10px}
+@media(min-width:760px){.choice{grid-template-columns:repeat(3,1fr)}}
+.ch{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;border:2px solid var(--cc);background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 12%,var(--card)),var(--card));min-height:84px;transition:transform .15s,box-shadow .2s}
+.ch:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--cc) 30%,transparent)}.ch:active{transform:scale(.98)}
+.ch:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ch i{font-style:normal;font-size:30px;width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--cc);box-shadow:0 0 0 3px #f1cf73}
+.ch b{display:block;font-size:18px;color:var(--cc)}.ch small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.cA{--cc:#00796b}.cS{--cc:#c43e00}.cC{--cc:#b71c1c}
+@media(prefers-color-scheme:dark){.cA{--cc:#26a69a}.cS{--cc:#ff8a3d}.cC{--cc:#ef5350}}
+.ch.on{box-shadow:0 0 0 3px var(--cc)}
+#addr{margin-top:12px;padding:12px;border-radius:14px;background:light-dark(#e6f4f1,#0d2724);border:1px solid #00796b}
+#map{height:240px}
+.lnk{all:unset;cursor:pointer;color:var(--acc);font-weight:700;text-decoration:underline;min-height:36px}
+.ask{margin:0 0 10px;padding:12px 14px;border-radius:14px;background:light-dark(#fff3c4,#3a2d08);border:1px solid #e0a800;font-size:17px;font-weight:600;line-height:1.45}
+.ask .ok{color:var(--good)}
+.ask .hand{display:inline-block}
+#stw{display:none;margin:8px 0}#stw.on{display:block}
+#q3{margin-bottom:6px}
+.rose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:330px;margin:8px auto}
+.rose button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:8px 4px;min-height:52px;border-radius:12px;border:2px solid var(--rc);color:var(--rc);font-weight:700;font-size:14.5px;line-height:1.2;background:var(--card)}
+.rose button.on{background:var(--rc);color:#fff;box-shadow:0 0 0 3px #f1cf73}
+.rose .rc{display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center;line-height:1.3}
+.rose .rc b{font-size:18px;color:var(--ink)}
+.nd{margin:10px 0}
+.btn.cmp{background:linear-gradient(180deg,#00897b,#00574b);color:#fff;border-color:#f1cf73;font-size:16px}
+#dph img{max-width:160px;border-radius:12px;border:2px solid #d9ad3c;display:block;margin-top:8px}
+.wnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.wnav .btn.pri{min-width:150px;justify-content:center}
+.nfoot{margin-top:18px;background:linear-gradient(180deg,#5c0f12,#3a070c);color:#f3dcb4;position:relative;padding:22px 14px calc(22px + env(safe-area-inset-bottom))}
+.nfoot:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:radial-gradient(circle at 9px 0,#ff8f00 6px,transparent 6.5px) 0 0/36px 10px repeat-x,radial-gradient(circle at 27px 0,#ffd54f 6px,transparent 6.5px) 0 0/36px 10px repeat-x}
+.nfoot .fin{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
+.nfoot img{height:64px;width:auto;background:#fffaf0;border-radius:14px;padding:6px 10px;border:2px solid #d9ad3c}
+.nfoot b{display:block;font:400 22px "Yatra One",serif;color:#ffe3a3}.nfoot span{display:block;font-size:13.5px}
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(20,5,5,.55);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none!important}
+.shc{background:var(--card);width:min(720px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom));border-top:3px solid #d9ad3c;animation:up .3s ease}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:8px}.shh h2{margin:0;font:400 21px "Yatra One",serif;color:light-dark(#283593,#9fa8ff)}
+#gver .gran{margin-top:10px}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#cam{position:fixed;inset:0;z-index:80;background:#000;color:#fff}
+#cam[hidden]{display:none!important}
+#cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cg{position:absolute;inset:0;pointer-events:none}
+#cg svg{width:100%;height:100%}
+.ctop{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));margin:0;padding:10px 12px;border-radius:14px;background:rgba(58,7,12,.82);border:1px solid #d9ad3c;font-size:16px;line-height:1.45;text-align:center}
+.cbot{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75))}
+#chd{margin:0 0 10px;text-align:center;font-size:17px;font-weight:700;min-height:26px}
+#chd .g{color:#7dff9e}#chd .y{color:#ffd54f}
+.crow{display:flex;align-items:center;justify-content:space-between}
+#cx{background:rgba(0,0,0,.4);color:#fff;border-color:#fff}
+#cshot{all:unset;cursor:pointer;width:74px;height:74px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.35),inset 0 0 0 4px #000}
+#cshot:active{transform:scale(.93)}
+@media(prefers-reduced-motion:no-preference){.ask .hand{animation:tap 1.2s ease-in-out infinite}.sp.on{animation:fade .4s ease}.aban img{animation:halo 3.5s ease-in-out infinite}.tban .dk .pet{animation:spin 80s linear infinite;transform-origin:160px 160px}}
+@keyframes tap{50%{transform:translateY(-5px)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 </style>
 </head>
 <body>
@@ -237,69 +323,84 @@ details summary{cursor:pointer;font-weight:700;color:var(--ac,var(--acc));min-he
 <script>document.getElementById("nLockF").addEventListener("submit",async e=>{e.preventDefault();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("niyati-jyotish-karyalaya:"+document.getElementById("nLockP").value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h==="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97"){localStorage.setItem("niyati-acharya",h);document.documentElement.classList.remove("nlock")}else document.getElementById("nLockE").textContent="पासवर्ड ग़लत है · Wrong password"}catch(x){document.getElementById("nLockE").textContent="https से खोलें"}});</script>
 <header class="top"><div class="in"><a href="../" aria-label="ग्रंथालय" style="color:#f1cf73;font-size:24px;text-decoration:none;padding:6px 4px;line-height:1">←</a>
 <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#3a070c" stroke="#d9ad3c" stroke-width="2"/><rect x="9" y="9" width="22" height="22" fill="none" stroke="#f1cf73" stroke-width="1.4"/><path d="M16.3 9v22M23.7 9v22M9 16.3h22M9 23.7h22" stroke="#f1cf73" stroke-width=".7" opacity=".7"/><rect x="16.3" y="16.3" width="7.4" height="7.4" fill="#f1cf73"/><path d="M20 2.5l2 5h-4z" fill="#ff8a6b"/></svg>
-<div class="tt"><h1>वास्तु विचार <small>Vastu Vichar</small></h1></div>
-<div class="lg" role="group" aria-label="भाषा / Language"><button type="button" data-lg="hi">हिन्दी</button><button type="button" data-lg="en">EN</button><button type="button" data-lg="both">दोनों</button></div>
+<div class="tt"><b>वास्तु विचार</b></div>
+<button class="pbtn" id="pram" type="button">📜 <span data-t="प्रमाण||Sources"></span></button>
+<div class="lg" role="group" aria-label="भाषा / Language"><button type="button" data-lg="hi">हि</button><button type="button" data-lg="en">EN</button><button type="button" data-lg="both">दोनों</button></div>
 </div></header>
 <main>
+<section class="tban" aria-label="वास्तु विचार"><div id="dk"></div><div class="tbt"><h1>वास्तु विचार</h1><p class="en1">Vastu Vichar</p><p class="sub" data-t="शास्त्रीय वास्तु परीक्षण · ग्रंथ-प्रमाण सहित रिपोर्ट||Classical Vastu check · report with scriptural proof"></p><p class="hq">ॐ वास्तोष्पते प्रति जानीह्यस्मान्…</p></div></section>
 <style>.gvb{position:relative;overflow:hidden;text-align:center;padding:14px 12px;margin:0;border-radius:22px;background:radial-gradient(120% 95% at 50% 30%,#fffaf0 0%,#f6e3b8 48%,#d9a85a 82%,#8a4a1c 100%);color:#5c0a0a}.gvf{position:relative;display:inline-block;isolation:isolate}.gvs{margin:6px 0 0;font:600 clamp(13px,3vw,16px)/1.5 "Tiro Devanagari Sanskrit",serif;color:#6b2a10}.gvs b{display:block;font:400 clamp(19px,4.4vw,26px)/1.3 "Yatra One",serif;color:#7a1508}.gvk{margin:2px 0 0;font:400 clamp(16px,3.8vw,22px)/1.3 "Yatra One",serif;color:#7a1508}</style><section class="gvb" aria-label="गुरु वंदना"><div class="gvf"><img src="guruji-cutout.webp" alt="परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी" width="760" height="683"></div><p class="gvs">॥ सद्गुरु कृपा से ॥<b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b></p><p class="gvk">॥ गुरु कृपा ही केवलम् ॥</p></section>
-<section class="hero" aria-label="वास्तु विचार">
-<div class="hg"><div id="dk"></div>
-<div>
-<div class="ach"><img src="/images/acharya-portal.webp" alt="" onerror="this.remove()"><div><b data-t="आचार्य श्री हिनलभाई भोगायता||Acharya Shri Hinalbhai Bhogayata"></b><small data-t="वास्तु परामर्श · नियति||Vastu consultation · Niyati"></small></div></div>
-<p class="sub" data-t="घर का नक्शा या फ़ोटो दें — हर कमरे की दिशा, मुख्य द्वार का पद, ब्रह्मस्थान और आकार का विचार वास्तु-ग्रंथों के श्लोक-प्रमाण सहित; दोष, गुण, शास्त्रीय उपाय और नक्शे सहित PDF रिपोर्ट।||Give a house plan or photo — each room's direction, the main-door pada, Brahmasthan and shape are judged by verses from the Vastu texts; faults, good points, shastric remedies and a PDF report with the plan."></p>
-<p class="hq">ॐ वास्तोष्पते प्रति जानीह्यस्मान्…</p>
-<div class="feat"><span data-t="📜 ग्रंथ-प्रमाण||📜 Text-based"></span><span data-t="🚪 ३२ द्वार-पद||🚪 32 door padas"></span><span data-t="🧭 दिक्पाल||🧭 Dikpalas"></span><span data-t="📄 PDF रिपोर्ट||📄 PDF report"></span></div>
-</div></div></section>
-<section class="card th-haldi" id="guide">
-<h2 data-t="उपयोग विधि — कैसे प्रयोग करें||How to use"></h2>
-<details id="gdet"><summary data-t="▸ ७ सरल चरण (खोलने के लिए दबाएँ)||▸ 7 simple steps (tap to open)"></summary>
-<ol class="steps">
-<li><b data-t="नक्शा लें||Get the plan"></b><span data-t="सबसे अच्छा: बिल्डर/एजेंट का Floor plan (Rightmove/Zoopla में “Floorplan”) का स्क्रीनशॉट। कागज़ के नक्शे की फ़ोटो लें तो फ़ोन को ठीक ऊपर सीधा रखें, पूरा पन्ना, अच्छी रोशनी, छाया नहीं। हाथ से बनाएँ तो हर कमरे का नाम और मुख्य द्वार लिखें। हर मंज़िल अलग से।||Best: a screenshot of the builder/agent floor plan (“Floorplan” on Rightmove/Zoopla). For a paper plan, hold the phone straight above it — whole page, good light, no shadow. For a hand sketch, write each room name and mark the main door. One floor at a time."></span></li>
-<li><b data-t="नक्शा चुनें||Choose it"></b><span data-t="“📷 नक्शा / फ़ोटो चुनें” दबाएँ — Photos से चुनें या कैमरे से तुरन्त लें।||Tap “📷 Choose plan / photo” — pick from Photos or take one now."></span></li>
-<li><b data-t="उत्तर दिशा||Set north"></b><span data-t="नक्शे पर N-तीर हो तो लाल तीर उसी ओर करें। न हो तो मुख्य द्वार पर बाहर की ओर मुँह करके खड़े हों, iPhone का Compass ऐप खोलें (फ़ोन सपाट, लोहे से दूर) — जो दिशा दिखे वही नीचे “घर का मुख” में चुनें।||If the plan has an N arrow, turn the red arrow to match. If not, stand at the main door facing outwards, open the iPhone Compass app (phone flat, away from metal) and choose that direction under “House faces”."></span></li>
-<li><b data-t="सीमा व कमरे||Outline and rooms"></b><span data-t="बिन्दुदार रेखा के कोने खींचकर बाहरी दीवारों पर बैठाएँ। पहले “🚪 मुख्य द्वार” चुनकर द्वार पर टैप करें, फिर रसोई, पूजा, शयन, शौचालय आदि — प्रकार चुनें और कमरे के बीच टैप करें।||Drag the dotted corners onto the outer walls. First choose “🚪 Main door” and tap the door, then kitchen, puja, bedrooms, toilets — choose a type and tap the middle of the room."></span></li>
-<li><b data-t="पता (UK)||Address (UK)"></b><span data-t="चाहें तो मकान नंबर सहित पता या पोस्टकोड डालें — सैटेलाइट मैप पर भवन व सड़क देखकर घर का मुख अपने-आप (नेट चाहिए)।||Optionally enter the address with house number or postcode — the satellite map finds the building and road and sets the facing (needs internet)."></span></li>
-<li><b data-t="ग्रंथ चुनें व रिपोर्ट पढ़ें||Choose texts, read the report"></b><span data-t="📚 ग्रंथ-आधार में चुनें कि किन ग्रंथों के अनुसार निष्कर्ष चाहिए। रिपोर्ट में लाल = दोष, पीला = अल्प दोष, हरा = शुभ; 📜 ✓ = श्लोक के अनुसार सही, ✗ = श्लोक के विपरीत; हर दोष के साथ शास्त्रीय उपाय।||In 📚 Texts, pick which texts to judge by. In the report red = fault, yellow = minor, green = good; 📜 ✓ = correct by the verse, ✗ = against it; each fault has a shastric remedy."></span></li>
-<li><b data-t="PDF भेजें||Send the PDF"></b><span data-t="ग्राहक का नाम-पता भरें → 📄 PDF → खुलने पर Share ⬆️ → WhatsApp / Mail।||Fill the client's name and address → 📄 PDF → when it opens, Share ⬆️ → WhatsApp / Mail."></span></li>
-</ol></details></section>
-<aside class="card th-neel" id="granth">
-<h2 data-t="ग्रंथ-आधार||Texts consulted"></h2>
-<p class="note" data-t="जिन ग्रंथों को चुनेंगे, रिपोर्ट का निष्कर्ष उन्हीं के अनुसार बनेगा।||The report's conclusion follows only the texts you tick."></p>
-<div id="gside"></div><p id="gtally" class="note"></p>
-</aside>
-<section class="card th-kesar" id="plan">
-<h2 data-t="१. नक्शा||1. Plan"></h2>
-<div class="row">
-<label class="btn pri" for="file" data-t="📷 नक्शा / फ़ोटो चुनें||📷 Choose plan / photo"></label><input type="file" id="file" accept="image/*" hidden>
-<button class="btn" id="demo" type="button" data-t="नमूना नक्शा||Sample plan"></button>
-<button class="btn ai" id="ai" type="button" hidden data-t="✨ AI से कमरे पहचानें||✨ Read rooms with AI"></button>
-<button class="btn" id="clr" type="button" data-t="कमरे हटाएँ||Clear rooms"></button>
-<span class="st" id="aist"></span>
-</div>
-<div id="stage"><div id="empty"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#b8862b" stroke-width="1.5"><rect x="15" y="15" width="90" height="90"/><path d="M45 15v90M75 15v90M15 45h90M15 75h90M15 15l90 90M105 15l-90 90"/></g><rect x="45" y="45" width="30" height="30" fill="#d9ad3c" fill-opacity=".35"/><path d="M60 2l5 11h-10z" fill="#b3261e"/></svg><span data-t="ऊपर बटन से घर का नक्शा या फ़ोटो चुनें (iPhone पर कैमरा भी खुलेगा), या “नमूना नक्शा” से देखें।||Choose a house plan or photo above (the iPhone camera opens too), or try the sample plan."></span></div><img id="img" alt="plan" hidden><svg id="ov" hidden></svg><div id="comp" hidden><i><b>N</b></i></div><div id="pop"></div></div>
-<div class="row nrow" style="margin-top:10px"><b data-t="उत्तर दिशा (लाल तीर)||North (red arrow)"></b><input type="range" id="nr" min="0" max="359" value="0" aria-label="north"><output id="nv">0°</output>
-<button class="btn" type="button" data-n="0">↑</button><button class="btn" type="button" data-n="90">→</button><button class="btn" type="button" data-n="180">↓</button><button class="btn" type="button" data-n="270">←</button></div>
-<div class="pal" id="pal" role="toolbar"></div>
-<p class="hint" id="hint"></p>
-</section>
+<section class="aban"><img src="/images/acharya-portal.webp" alt="" onerror="this.remove()"><div><small data-t="वास्तु परामर्श||Vastu consultation"></small><b data-t="आचार्य श्री हिनलभाई भोगायता||Acharya Shri Hinalbhai Bhogayata"></b><span data-t="M.A., B.Ed. · संस्कृत · धर्मशास्त्र||M.A., B.Ed. · Sanskrit · Dharmashastra"></span></div></section>
 
-<section class="card th-mor" id="facing">
-<h2 data-t="२. घर का मुख · पता · ग्राहक||2. Facing · Address · Client"></h2>
-<div class="row"><label for="fc" data-t="मुख्य द्वार / घर का मुख किस दिशा में है?||Which way does the main door / house face?"></label>
-<select id="fc"></select></div>
-<p class="note" data-t="नक्शे पर “मुख्य द्वार” लगाकर यह चुनें तो उत्तर दिशा अपने-आप सेट हो जाती है।||Mark the main door on the plan and choose this — north is set automatically."></p>
-<div class="cl"><label><span data-t="ग्राहक का नाम||Client name"></span><input type="text" id="cn" autocomplete="off"></label><label><span data-t="पता (रिपोर्ट हेतु)||Address (for the report)"></span><input type="text" id="ca" autocomplete="off"></label></div>
+<section class="card wiz" id="wiz">
+<ol class="stepper" id="stp"><li data-s="1"><i>१</i><span data-t="घर||House"></span></li><li data-s="2"><i>२</i><span data-t="द्वार व दिशा||Door & north"></span></li><li data-s="3"><i>३</i><span data-t="कमरे||Rooms"></span></li><li data-s="4"><i>४</i><span data-t="रिपोर्ट||Report"></span></li></ol>
+
+<div class="sp" data-p="1">
+<h2 data-t="घर का नक्शा कैसे देंगे?||How will you give the house plan?"></h2>
+<div class="choice">
+<button class="ch cA" id="c-addr" type="button"><i>📍</i><span><b data-t="पते से (UK)||From the address (UK)"></b><small data-t="पोस्टकोड या पूरा पता — भवन की बाहरी रूपरेखा और दिशा अपने-आप||Postcode or full address — outline and directions automatically"></small></span></button>
+<label class="ch cS" for="file"><i>🗺️</i><span><b data-t="नक्शे का स्क्रीनशॉट / फ़ोटो||Plan screenshot / photo"></b><small data-t="Rightmove/Zoopla का Floorplan या बिल्डर का नक्शा — Photos से चुनें||A Rightmove/Zoopla floorplan or builder's plan — pick from Photos"></small></span></label>
+<button class="ch cC" id="c-cam" type="button"><i>📷</i><span><b data-t="कैमरे से नक्शा||Photograph a paper plan"></b><small data-t="कागज़ का नक्शा — कैमरे में ही फ्रेम और निर्देश दिखेंगे||A paper plan — the camera shows a frame and guidance"></small></span></button>
+</div>
+<input type="file" id="file" accept="image/*" hidden><input type="file" id="filec" accept="image/*" capture="environment" hidden>
 <div id="addr" hidden>
-<div class="row" style="margin-top:10px"><input type="text" id="aq" style="flex:1 1 260px" autocomplete="street-address"><button class="btn pri" id="ago" type="button" data-t="🔍 पता खोजें||🔍 Find address"></button></div>
+<div class="row"><input type="text" id="aq" style="flex:1 1 240px" autocomplete="street-address"><button class="btn pri" id="ago" type="button" data-t="🔍 खोजें||🔍 Find"></button></div>
 <p class="st" id="ast"></p>
+<p class="note" data-t="ℹ️ किसी घर के अन्दर का ब्लूप्रिंट (कमरों का नक्शा) किसी सार्वजनिक स्रोत में उपलब्ध नहीं होता। पते से भवन की बाहरी रूपरेखा, सड़क और सही उत्तर दिशा अपने-आप आती है; कमरे आप अगले चरण में टैप करके बताएँगे। उस घर का Floorplan Rightmove/Zoopla पर हो तो “नक्शे का स्क्रीनशॉट” अधिक अच्छा है।||ℹ️ No public source gives the inside blueprint (room layout) of a house. From the address the outline, road and true north come automatically; you tap the rooms in the next step. If Rightmove/Zoopla has the floorplan, the screenshot option is better."></p>
 <div id="map"></div>
 </div>
-<p class="note" id="noaddr" hidden data-t="पता / पोस्टकोड से मैप वाली सुविधा वेबसाइट (ग्रंथालय) वाले वास्तु विचार में चलती है।||The address / postcode map works in the website (Granthalaya) version of Vastu Vichar."></p>
-</section>
+<p class="note" style="margin-top:12px"><button class="lnk" id="demo" type="button" data-t="▶ नमूना देखें (उदाहरण घर)||▶ See a sample house"></button></p>
+<p class="st" id="aist"></p>
+</div>
 
-<section id="report" class="card th-kumkum"></section>
+<div class="sp" data-p="2">
+<h2 data-t="मुख्य द्वार और उत्तर दिशा||Main door and north"></h2>
+<p class="ask" id="ask2"></p>
+</div>
+<div class="sp" data-p="3">
+<h2 data-t="कमरे बताएँ||Mark the rooms"></h2>
+<p class="ask" id="ask3"></p>
+<div class="row" id="q3"><button class="btn" id="qback" type="button">‹</button><button class="btn" id="qmore" type="button"></button><button class="btn pri" id="qnext" type="button"></button></div>
+</div>
+
+<div id="stw">
+<div id="stage"><div id="empty"></div><img id="img" alt="plan" hidden><svg id="ov" hidden></svg><div id="comp" hidden><i><b>N</b></i></div><div id="pop"></div></div>
+<p class="hint" id="hint"></p>
+</div>
+
+<div class="sp" data-p="2" id="ctl2">
+<div class="row"><button class="btn cmp" id="c-door" type="button" data-t="🧭 द्वार पर जाकर कम्पास से (कैमरा)||🧭 Use the compass at the door (camera)"></button></div>
+<p class="note" data-t="या नीचे चुनें — मुख्य द्वार पर बाहर की ओर मुँह करके खड़े हों, जिस दिशा में देख रहे हैं वही घर का मुख है:||Or choose below — stand at the main door facing outwards; the direction you face is the house facing:"></p>
+<div class="rose" id="rose"></div>
+<details class="nd"><summary data-t="नक्शे पर N (उत्तर) का तीर बना है? तो लाल तीर उसी ओर घुमाएँ||Plan has an N arrow? Turn the red arrow to match"></summary>
+<div class="row nrow" style="margin-top:8px"><input type="range" id="nr" min="0" max="359" value="0" aria-label="north"><output id="nv">0°</output>
+<button class="btn" type="button" data-n="0">↑</button><button class="btn" type="button" data-n="90">→</button><button class="btn" type="button" data-n="180">↓</button><button class="btn" type="button" data-n="270">←</button></div></details>
+<div id="dph"></div>
+</div>
+<div class="sp" data-p="3" id="ctl3">
+<details class="nd"><summary data-t="+ अन्य कमरा / वस्तु जोड़ें||+ Add another room / item"></summary><div class="pal" id="pal" role="toolbar"></div></details>
+<div class="row"><button class="btn ai" id="ai" type="button" hidden data-t="✨ AI से कमरे पहचानें||✨ Read rooms with AI"></button><button class="btn" id="clr" type="button" data-t="कमरे हटाएँ||Clear rooms"></button></div>
+</div>
+
+<div class="sp" data-p="4">
+<div class="cl"><label><span data-t="ग्राहक का नाम (PDF हेतु)||Client name (for the PDF)"></span><input type="text" id="cn" autocomplete="off"></label><label><span data-t="पता (PDF हेतु)||Address (for the PDF)"></span><input type="text" id="ca" autocomplete="off"></label></div>
+<div id="report"></div>
+</div>
+
+<div class="wnav"><button class="btn" id="wback" type="button" data-t="‹ पीछे||‹ Back"></button><button class="btn pri" id="wnext" type="button"></button></div>
+</section>
 </main>
-<nav class="tabs" aria-label="menu"><a href="#plan" data-tab><i>🗺️</i><span data-t="नक्शा||Plan"></span></a><a href="#facing" data-tab><i>🧭</i><span data-t="दिशा||Facing"></span></a><a href="#report" data-tab><i>📜</i><span data-t="रिपोर्ट||Report"></span></a><a href="#granth" data-tab><i>📚</i><span data-t="ग्रंथ||Texts"></span></a><button type="button" id="tpdf"><i>📄</i><span>PDF</span></button></nav>
+<footer class="nfoot"><div class="fin"><img src="/images/niyati-brand.webp" alt="नियति" onerror="this.remove()"><div><b>नियति · Niyati</b><span>Hindu Religious Work Services</span><span>niyatiweddings.co.uk</span></div></div></footer>
+
+<div id="sheet" hidden><div class="shc" role="dialog" aria-modal="true" aria-labelledby="shh">
+<div class="shh"><h2 id="shh" data-t="📜 प्रमाण — किस ग्रंथ के आधार पर||📜 Sources — which texts"></h2><button class="btn" id="shx" type="button" aria-label="close">✕</button></div>
+<p class="note" data-t="रिपोर्ट का हर निष्कर्ष इन्हीं ग्रंथों से है। जिन पर ✓ है, निष्कर्ष उन्हीं के अनुसार बनता है।||Every finding comes from these texts. Only ticked texts are used."></p>
+<div id="gside"></div><p id="gtally" class="note"></p><div id="gver"></div>
+</div></div>
+
+<div id="cam" hidden><video id="cv" playsinline muted autoplay></video><div id="cg"></div>
+<p class="ctop" id="ctop"></p>
+<div class="cbot"><p id="chd"></p><div class="crow"><button class="btn" id="cx" type="button">✕</button><button id="cshot" type="button" aria-label="photo"></button><span style="width:56px"></span></div></div></div>
 <div id="pdfh"></div>
 
 <script>
@@ -377,7 +478,7 @@ const LV={best:H('उत्तम','Excellent'),ok:H('शुभ','Good'),mild:H(
 const BS=H('बृहत्संहिता (वास्तुविद्या अध्याय ५३) के ३२ बाह्य पद — प्रचलित व्याख्या','Brihat Samhita (ch. 53, Vastu-vidya): the 32 outer padas — popular reading');
 
 // ---------------- state ----------------
-let st={gr:null,img:null,W:0,H:0,th:0,plot:null,rooms:[],face:'',cuts:[],ext:[],ai:null,demo:false,addr:null,lang:'hi',cn:'',ca:''};
+let st={step:1,qi:0,tn:false,door:null,gr:null,img:null,W:0,H:0,th:0,plot:null,rooms:[],face:'',cuts:[],ext:[],ai:null,demo:false,addr:null,lang:'hi',cn:'',ca:''};
 let sel='';const K='vastu-v1';
 try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o)Object.assign(st,o)}catch(e){}
 LG=st.lang||'hi';
@@ -386,10 +487,9 @@ function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){try{loca
 // ---------------- language ----------------
 function applyLang(){$('#dk').innerHTML=dikSvg();side();document.documentElement.lang=LG==='en'?'en':'hi';$$('[data-t]').forEach(el=>{const [h,e]=el.dataset.t.split('||');el.textContent=t(h,e)});$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LG));
  $('#pal').innerHTML=Object.keys(RT).map(k=>`<button type="button" data-k="${k}" class="${k===sel?'on':''}">${k==='entrance'?'🚪 ':''}${E(t(RT[k].h,RT[k].e))}</button>`).join('');
- const fv=$('#fc').value||st.face;$('#fc').innerHTML=`<option value="">${t('— पता नहीं —','— not known —')}</option>`+[['0','N'],['45','NE'],['90','E'],['135','SE'],['180','S'],['225','SW'],['270','W'],['315','NW']].map(([v,z])=>`<option value="${v}">${E(tt(ZN[z]))}</option>`).join('');$('#fc').value=fv||'';
  $('#aq').placeholder=t('पूरा पता या पोस्टकोड','Full address or postcode');$('#cn').value=st.cn||'';$('#ca').value=st.ca||'';
- hint();if(st.img)draw();report()}
-function hint(){$('#hint').textContent=sel?t(`अब नक्शे पर “${RT[sel].h}” के स्थान पर टैप करें।`,`Now tap the plan where the ${RT[sel].e} is.`):t('कमरा जोड़ने के लिए ऊपर से प्रकार चुनें, फिर नक्शे पर टैप करें। लेबल खींचकर सरकाएँ, टैप करके बदलें/हटाएँ। बिन्दुदार सीमा के कोने खींचकर भवन की सीमा ठीक करें।','Pick a room type above, then tap the plan. Drag labels to move them, tap to change or delete. Drag the corners of the dotted outline to fit the building.')}
+ $('#gver').innerHTML=granth();roseUI();wizUI();if(st.img)draw();report()}
+function hint(){wizUI()}
 $('.lg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LG=st.lang=b.dataset.lg;save();applyLang()});
 $('#pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=sel===b.dataset.k?'':b.dataset.k;$$('#pal button').forEach(x=>x.classList.toggle('on',x.dataset.k===sel));hint()});
 $('#cn').addEventListener('input',e=>{st.cn=e.target.value;save()});$('#ca').addEventListener('input',e=>{st.ca=e.target.value;save()});
@@ -434,7 +534,7 @@ function pt(ev){const r=ov.getBoundingClientRect();return [(ev.clientX-r.left)/r
 ov.addEventListener('pointerdown',ev=>{const [u,v]=pt(ev);const hd=ev.target.closest('.hd'),rm=ev.target.closest('.rm');hidePop();
  if(hd){drag={k:hd.dataset.k};ov.setPointerCapture(ev.pointerId);return}
  if(rm){drag={i:+rm.dataset.i,u,v,moved:false};ov.setPointerCapture(ev.pointerId);return}
- if(sel){st.rooms.push({t:sel,x:u,y:v,main:sel==='entrance'});if(sel==='entrance'){sel='';$$('#pal button').forEach(x=>x.classList.remove('on'));hint()}autoNorth();save();draw();report()}});
+ if(sel)placed(u,v)});
 ov.addEventListener('pointermove',ev=>{if(!drag)return;const [u,v]=pt(ev);if(drag.k){const p=st.plot;if(drag.k==='tl'){p.x0=Math.min(u,p.x1-.05);p.y0=Math.min(v,p.y1-.05)}else{p.x1=Math.max(u,p.x0+.05);p.y1=Math.max(v,p.y0+.05)}draw();return}
  const r=st.rooms[drag.i];if(Math.abs(u-drag.u)+Math.abs(v-drag.v)>.01)drag.moved=true;if(drag.moved){r.x=Math.min(1,Math.max(0,u));r.y=Math.min(1,Math.max(0,v));draw()}});
 ov.addEventListener('pointerup',ev=>{if(!drag)return;const d=drag;drag=null;if(d.i!=null&&!d.moved)openPop(d.i,ev);else{if(d.i!=null&&st.rooms[d.i].t==='entrance')autoNorth();save();draw();report()}});
@@ -443,28 +543,28 @@ function openPop(i,ev){const r=st.rooms[i],pop=$('#pop'),sr=$('#stage').getBound
  pop.innerHTML=`<select id="pt" aria-label="type">${Object.keys(RT).map(k=>`<option value="${k}"${k===r.t?' selected':''}>${E(t(RT[k].h,RT[k].e))}</option>`).join('')}</select><button class="btn" id="pdel" type="button">${t('हटाएँ','Delete')}</button><button class="btn" id="pok" type="button">${t('ठीक','OK')}</button>`+(r.label?`<div class="note" style="width:100%">${t('नक्शे पर लिखा','Written on plan')}: ${E(r.label)}</div>`:'');
  pop.style.display='flex';pop.style.left=Math.min(sr.width-300,Math.max(4,ev.clientX-sr.left-100))+'px';pop.style.top=Math.min(sr.height-110,ev.clientY-sr.top+18)+'px';
  $('#pt').onchange=e=>{r.t=e.target.value;save();draw();report()};$('#pdel').onclick=()=>{st.rooms.splice(i,1);hidePop();save();draw();report()};$('#pok').onclick=hidePop}
-$('#nr').addEventListener('input',e=>{st.th=+e.target.value;st.face='';$('#fc').value='';draw();report();save()});
-$$('[data-n]').forEach(b=>b.addEventListener('click',()=>{st.th=+b.dataset.n;st.face='';$('#fc').value='';draw();report();save()}));
-$('#fc').addEventListener('change',e=>{st.face=e.target.value;autoNorth(true);draw();report();save()});
+$('#nr').addEventListener('input',e=>{st.th=+e.target.value;st.face='';st.tn=true;roseUI();wizUI();draw();report();save()});
+$$('[data-n]').forEach(b=>b.addEventListener('click',()=>{st.th=+b.dataset.n;st.face='';st.tn=true;roseUI();wizUI();draw();report();save()}));
 $('#clr').addEventListener('click',()=>{st.rooms=[];st.cuts=[];st.ext=[];save();draw();report()});
 function mainDoor(){return st.rooms.find(r=>r.t==='entrance'&&r.main)||st.rooms.find(r=>r.t==='entrance')}
-function autoNorth(force){const d=mainDoor();if(st.face===''||!d||!st.W)return;const sb=Math.round(imgBearing(...P(d.x,d.y))/90)*90;st.th=nrm(sb-(+st.face));if(force)$('#aist').textContent=t('मुख्य द्वार व घर के मुख से उत्तर दिशा सेट की गई।','North was set from the main door and the facing.')}
+function autoNorth(force){const d=mainDoor();if(st.tn&&st.th!=null&&st.addr&&st.addr.plan)return;if(st.face===''||!d||!st.W)return;st.tn=false;const sb=Math.round(imgBearing(...P(d.x,d.y))/90)*90;st.th=nrm(sb-(+st.face));}
 
 // ---------------- image input ----------------
-function loadFile(f){if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,demo:false,th:0});img.removeAttribute('src');$('#aist').textContent='';save();show();if(S)runAI()};im.src=rd.result};rd.readAsDataURL(f)}
-$('#file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+function loadFile(f){if(!f)return;const rd=new FileReader();rd.onload=()=>processImage(rd.result);rd.readAsDataURL(f)}
+function processImage(src){{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,demo:false,th:0,face:'',tn:false,addr:null,qi:0});img.removeAttribute('src');$('#aist').textContent='';save();show();goStep(2);if(S)runAI()};im.src=src}}
+$('#file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});$('#filec').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
 $('#stage').addEventListener('dragover',e=>e.preventDefault());$('#stage').addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
 function demoPlan(){const s=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700"><rect width="900" height="700" fill="#fff"/><g fill="none" stroke="#222" stroke-width="6"><rect x="80" y="80" width="740" height="540"/><path d="M330 80v540M580 80v300M80 300h250M580 380h240M330 430h250M80 470h250"/></g><g font-family="Arial" font-size="24" fill="#222" text-anchor="middle"><text x="205" y="195">BEDROOM 2</text><text x="205" y="390">LIVING ROOM</text><text x="205" y="550">WC</text><text x="455" y="250">HALL</text><text x="455" y="530">BEDROOM 1</text><text x="700" y="230">KITCHEN</text><text x="700" y="500">STORE</text></g><path d="M455 620v-30" stroke="#222" stroke-width="10"/><text x="455" y="660" font-family="Arial" font-size="20" text-anchor="middle">ENTRANCE</text><g transform="translate(830,40)"><path d="M0 30L10 0L20 30Z" fill="#222"/><text x="10" y="50" font-family="Arial" font-size="18" text-anchor="middle">N</text></g></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
 $('#demo').addEventListener('click',()=>{const c=document.createElement('canvas'),im=new Image();im.onload=()=>{c.width=900;c.height=700;c.getContext('2d').drawImage(im,0,0);
  Object.assign(st,{img:c.toDataURL('image/jpeg',.9),W:0,H:0,th:0,face:'',demo:true,cuts:[],ext:[],plot:{x0:80/900,y0:80/700,x1:820/900,y1:620/700},
  rooms:[{t:'bed',x:205/900,y:190/700,label:'BEDROOM 2'},{t:'living',x:205/900,y:385/700,label:'LIVING ROOM'},{t:'toilet',x:205/900,y:545/700,label:'WC'},{t:'living',x:455/900,y:245/700,label:'HALL'},{t:'master',x:455/900,y:525/700,label:'BEDROOM 1'},{t:'kitchen',x:700/900,y:225/700,label:'KITCHEN'},{t:'store',x:700/900,y:495/700,label:'STORE'},{t:'entrance',x:455/900,y:618/700,main:true}]});
- $('#fc').value='';img.removeAttribute('src');save();show();$('#aist').textContent=t('नमूना नक्शा (काल्पनिक)।','Sample plan (imaginary).')};im.src=demoPlan()});
+ st.tn=true;st.addr=null;st.qi=99;img.removeAttribute('src');save();show();goStep(4)};im.src=demoPlan()});
 
 // ---------------- AI (Claude, where available) ----------------
 let S=null,DL=null;const ART=!!(window.claude&&window.claude.use);
 if(ART){window.claude.use('sample').then(async s=>{if(!s)return;try{const l=await s.limits();if(!l||!l.images)return}catch(e){return}S=s;$('#ai').hidden=false}).catch(()=>{});
- window.claude.use('downloads').then(d=>{DL=d;report()}).catch(()=>{});$('#noaddr').hidden=false}else{$('#addr').hidden=false}
+ window.claude.use('downloads').then(d=>{DL=d;report()}).catch(()=>{});$('#c-addr').hidden=true}
 const KEYS=Object.keys(RT).filter(k=>k!=='entrance');
 const PROMPT=`You are reading a house floor plan, a photo of a plan, or a hand sketch, for a Vastu Shastra analysis.
 Return ONLY one JSON object, no prose, in this shape:
@@ -491,7 +591,7 @@ function applyAI(j){st.ai=j;if(j.plot)st.plot={x0:cl(j.plot.x0),y0:cl(j.plot.y0)
  const ok=c=>/^(top|bottom)-(left|right)$/.test(c);st.cuts=(j.missing_corners||[]).filter(ok);st.ext=(j.extended_corners||[]).filter(ok);
  if(!hasN&&st.face)autoNorth();
  $('#aist').textContent=t(`✨ AI ने ${st.rooms.length} स्थान पहचाने। `,`✨ AI found ${st.rooms.length} spaces. `)+(hasN?t('उत्तर-चिह्न से दिशा ली गई। ','North taken from the plan\'s arrow. '):t('⚠️ उत्तर-चिह्न नहीं मिला — “घर का मुख” चुनें या लाल तीर घुमाएँ। ','⚠️ No north arrow — choose the facing below or turn the red arrow. '))+(j.notes?String(j.notes).slice(0,200):'');
- save();draw();report()}
+ st.qi=99;save();draw();report();goStep(mainDoor()&&(hasN||st.face!=='')?4:2)}
 $('#ai').addEventListener('click',runAI);
 
 // ---------------- analysis ----------------
@@ -544,18 +644,17 @@ function general(a){const dz=dzList(a);return `<p>${tb(H('दोष होने
  ${dz.length?`<p>${t('दोष वाली दिशाओं हेतु','For the faulty directions')}: ${dz.map(z=>`<b>${E(tt(ZS[z]))}</b> — ${E(tt(ZL[z][1]))} “${ZL[z][2]}”`).join(' · ')} ${t('(108 जप)','(108 times)')}</p>`:''}
  <p class="note">${tb(H('ईशान सदा स्वच्छ, हल्का व खुला; नैऋत्य भारी व ऊँचा; ब्रह्मस्थान खाली; मुख्य द्वार स्वच्छ व प्रकाशयुक्त।','Keep the north-east clean, light and open; the south-west heavy and high; the centre empty; the main door clean and well lit.'))}</p>`}
 let busy=false;
-function report(){const R=$('#report');if(!R)return;const head=`<h2>${t('३. वास्तु रिपोर्ट','3. Vastu report')}</h2>`;
+function report(){const R=$('#report');if(!R)return;const head=`<h2 class="rh">${t('वास्तु रिपोर्ट','Vastu report')}</h2>`;
  if(!st.img||!st.W||!st.plot){R.innerHTML=head+`<p class="note">${t('नक्शा चुनकर कमरे लगाएँ — रिपोर्ट यहाँ अपने-आप बनेगी।','Choose a plan and mark rooms — the report appears here.')}</p>`;return}
  const a=analyze(),[vt,vc]=verdict(a.score),g=groups(a);const canPdf=!ART||DL;const vok=a.items.filter(i=>i.pr&&i.pr.ok).length,vno=a.items.filter(i=>i.pr&&!i.pr.ok).length;const tl=$('#gtally');if(tl)tl.innerHTML=`<b>${t('इस नक्शे में','In this plan')}:</b> <span class="ok">✓ ${vok} ${t('ग्रंथ-सम्मत','agree')}</span> · <span class="no">✗ ${vno} ${t('ग्रंथ-विरुद्ध','against')}</span>`;
  R.innerHTML=head+`<div class="sum"><div class="dial" data-s="${a.score}" data-c="${vc}" style="background:conic-gradient(${vc} ${a.score*3.6}deg,var(--line) 0)"><div class="dial" style="width:88px;height:88px;background:var(--card)"><span class="num">${a.score}</span><small>/ 100</small></div></div>
  <div><p class="verd" style="color:${vc}">${tb(vt)}</p><p class="note">${g.bad.length} ${t('दोष','faults')} · ${g.mild.length} ${t('अल्प दोष','minor')} · ${g.good.length} ${t('शुभ','good')}${st.demo?' · '+t('नमूना','sample'):''}</p>
- <p class="basis">📚 ${t('आधार','Based on')}: ${basisChips()}</p><div class="row">${canPdf?`<button class="btn pri" id="pdf" type="button">📄 ${t('PDF रिपोर्ट','PDF report')}</button>`:''}<button class="btn" id="cp" type="button">📋 ${t('रिपोर्ट कॉपी करें','Copy report')}</button></div><p id="pmsg"></p></div></div>
+ <p class="basis">📜 ${t('प्रमाण','Sources')}: ${basisChips()} <button class="lnk" type="button" onclick="document.getElementById('pram').click()">${t('देखें','view')}</button></p><div class="row">${canPdf?`<button class="btn pri" id="pdf" type="button">📄 ${t('PDF रिपोर्ट','PDF report')}</button>`:''}<button class="btn" id="cp" type="button">📋 ${t('रिपोर्ट कॉपी करें','Copy report')}</button></div><p id="pmsg"></p></div></div>
  ${a.skip.length?`<p class="note">ℹ️ ${t('चुने गए ग्रंथों में इनका उल्लेख नहीं, इसलिए विचार नहीं किया','Not covered by the chosen texts, so not judged')}: ${a.skip.map(x=>E(t(x.h,x.e))).join(', ')}</p>`:''}
  ${g.bad.length?`<h2 style="margin-top:16px;color:var(--bad)">${t('दोष','Faults')}</h2><ul class="lst">${g.bad.map(card).join('')}</ul>`:''}
  ${g.mild.length?`<h2 style="margin-top:16px;color:var(--mid)">${t('अल्प दोष / ध्यान दें','Minor faults / note')}</h2><ul class="lst">${g.mild.map(card).join('')}</ul>`:''}
  ${g.good.length?`<h2 style="margin-top:16px;color:var(--good)">${t('अच्छाइयाँ (शुभ)','Good points')}</h2><ul class="lst">${g.good.map(card).join('')}</ul>`:''}
  <h2 style="margin-top:16px">${t('सामान्य शास्त्रीय उपाय','General remedies')}</h2>${general(a)}
- <h2 style="margin-top:16px">📜 ${t('शास्त्र-आधार (ग्रंथ व श्लोक)','Scriptural basis (texts and verses)')}</h2>${granth()}
  <p class="note">${tb(H('दिशाएँ नक्शे के उत्तर-चिह्न / चुने गए मुख से ली गई हैं। यह नक्शे पर आधारित प्रारम्भिक विचार है — अन्तिम निर्णय आचार्य स्थल-निरीक्षण, कम्पास और कुल-परम्परा देखकर करें।','Directions are taken from the plan\'s north mark / the chosen facing. This is a preliminary reading from the plan — the final decision rests with the acharya after a site visit with a compass.'))}</p>`+addrHTML();
  $('#cp').onclick=e=>{navigator.clipboard.writeText(plain(a)).then(()=>{e.target.textContent='✓ '+t('कॉपी हो गई','Copied')},()=>{e.target.textContent=t('कॉपी नहीं हो सकी','Copy failed')})};
  const pb=$('#pdf');if(pb)pb.onclick=()=>makePdf(a);R.querySelectorAll('.it').forEach(x=>x.classList.add('rv'));reveal('#report');if(R._s!==a.score){R._s=a.score;countUp()}}
@@ -580,6 +679,7 @@ async function makePdf(a){if(busy)return;busy=true;const m=$('#pmsg'),host=$('#p
   if(!ART)blocks.push(`<div class="gu"><img src="guruji-cutout.webp" alt=""><div>॥ सद्गुरु कृपा से ॥<b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b>॥ गुरु कृपा ही केवलम् ॥</div></div>`);
   blocks.push(`<div class="meta">${st.cn?`<div><b>${t('ग्राहक','Client')}:</b> ${E(st.cn)}</div>`:''}${st.ca?`<div><b>${t('पता','Address')}:</b> ${E(st.ca)}</div>`:''}<div><b>${t('दिनांक','Date')}:</b> ${dt}</div><div style="grid-column:1/-1"><b>${t('आधार ग्रंथ','Texts used')}:</b> ${basisList()}</div><div><b>${t('घर का मुख','Facing')}:</b> ${E(a.items.find(i=>i.k==='face')?tt(a.items.find(i=>i.k==='face').title).replace(/^.*— /,''):'—')}</div></div>`);
   blocks.push(`<div class="plan"><img src="${plan}" alt="" style="aspect-ratio:${st.W}/${st.H}"><div class="score" style="border-color:${vc}"><b style="color:${vc}">${a.score}</b>/ 100<p style="margin:6px 0 0;font-weight:700;color:${vc}">${tb(vt)}</p><p style="margin:6px 0 0;font-size:12px">${g.bad.length} ${t('दोष','faults')} · ${g.mild.length} ${t('अल्प','minor')} · ${g.good.length} ${t('शुभ','good')}</p></div></div>`);
+  if(st.door&&st.door.img)blocks.push(`<div style="display:flex;gap:12px;align-items:center;border:1px solid #e6d3b3;border-radius:8px;padding:6px;margin-top:8px"><img src="${st.door.img}" alt="" style="height:110px;width:auto;border-radius:6px"><div style="font-size:13px"><b style="color:#5c0f12">${t('मुख्य द्वार','Main door')}</b><br>${st.door.h!=null?t('कम्पास','Compass')+': '+Math.round(st.door.h)+'° → '+E(tt(ZN[dir8(st.door.h+180)]))+' '+t('मुखी','facing'):''}</div></div>`);
   [[H('दोष','Faults'),g.bad,'#b3261e'],[H('अल्प दोष / ध्यान दें','Minor faults / note'),g.mild,'#a36b00'],[H('अच्छाइयाँ (शुभ)','Good points'),g.good,'#1f7a45']].forEach(([h,l,c])=>{if(!l.length)return;blocks.push(`<h2 style="color:${c}">${tb(h)}</h2>`);l.forEach(i=>blocks.push(card(i).replace(/^<li/,'<div').replace(/<\/li>$/,'</div>')))});
   blocks.push(`<h2>${t('सामान्य शास्त्रीय उपाय','General remedies')}</h2>`+general(a));
   blocks.push(`<h2>${t('शास्त्र-आधार (ग्रंथ व श्लोक)','Scriptural basis (texts and verses)')}</h2>`);[...new DOMParser().parseFromString(granth(),'text/html').querySelector('.gran').children].forEach(x=>blocks.push(x.outerHTML));
@@ -631,11 +731,10 @@ async function addrGo(){const q=$('#aq').value.trim();if(!q)return;const s=$('#a
     items.push({k:'acut',lv:dz==='NE'?'bad':'mild',title:J(H('रूपरेखा में ','Outline: '),ZN[dz],H(' कोना कटा',' corner cut')),txt:dz==='NE'?H('ईशान कटा — गम्भीर दोष।','North-east cut — serious fault.'):H(`${ZS[dz].h} कोना अपूर्ण।`,`${ZS[dz].e} corner missing.`),rem:H(`मन्त्र “${ZL[dz][2]}”; कटे भाग को प्रतीकात्मक रूप से पूर्ण करें; वास्तु शान्ति।`,`Mantra “${ZL[dz][2]}”; complete the cut symbolically; Vastu shanti.`),s:CL})}}}
   else items.push({k:'anb',lv:'mild',title:H('भवन की रूपरेखा नहीं मिली','Building outline not found'),txt:g.pc?H('पोस्टकोड का केन्द्र कई घरों के बीच होता है — मकान नंबर सहित पूरा पता डालें।','A postcode centre lies among many houses — enter the full address with house number.'):H('इस स्थान पर OpenStreetMap में भवन अंकित नहीं है।','No building is mapped here in OpenStreetMap.')});
   st.addr={name:g.name,face,items};if(!st.ca){st.ca=q;$('#ca').value=q}
-  if(face!=null){$('#fc').value=String(Math.round(face/45)*45%360);st.face=$('#fc').value;autoNorth(true)}
-  s.textContent='✓ '+g.name;save();if(st.img)draw();report();
-  const L=await loadLeaflet(),m=$('#map');m.style.display='block';if(m._m)m._m.remove();const mp=L.map(m).setView([g.lat,g.lon],19);m._m=mp;
+  if(best){addrPlan(best.ps,rd.map(w=>({n:w.tags.name||'',g:w.geometry.map(p2=>xy(g.lat,g.lon,p2.lat,p2.lon))})),face);s.innerHTML='✓ '+E(g.name)+'<br>'+E(t('भवन मिला — बाहरी नक्शा और उत्तर दिशा अपने-आप बन गए।','Building found — outline and north are set automatically.'))}else s.textContent='⚠️ '+tt(items[0].title)+' — '+tt(items[0].txt);save();
+  if(best)setTimeout(()=>goStep(3),900);try{const L=await loadLeaflet(),m=$('#map');m.style.display='block';if(m._m)m._m.remove();const mp=L.map(m).setView([g.lat,g.lon],19);m._m=mp;
   const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri'});
-  sat.addTo(mp);L.control.layers({[t('सैटेलाइट','Satellite')]:sat,[t('नक्शा','Map')]:osm}).addTo(mp);if(poly)L.polygon(poly,{color:'#ffb300',weight:3,fillOpacity:.15}).addTo(mp);L.circleMarker([g.lat,g.lon],{radius:6,color:'#b3261e'}).addTo(mp)}
+  sat.addTo(mp);L.control.layers({[t('सैटेलाइट','Satellite')]:sat,[t('नक्शा','Map')]:osm}).addTo(mp);if(poly)L.polygon(poly,{color:'#ffb300',weight:3,fillOpacity:.15}).addTo(mp);L.circleMarker([g.lat,g.lon],{radius:6,color:'#b3261e'}).addTo(mp)}catch(e2){}}
  catch(e){s.textContent='⚠️ '+(e.message||t('खोज नहीं हो सकी','Search failed'))+' — '+t('नेट जाँचें या पता बदलकर देखें।','check the connection or try another address.')}}
 $('#ago').addEventListener('click',addrGo);$('#aq').addEventListener('keydown',e=>{if(e.key==='Enter')addrGo()});
 
@@ -657,6 +756,90 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rio='IntersectionObserver' in window&&!RM?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 function reveal(root){$$((root||'')+' .rv:not(.in)').forEach((el,i)=>{if(rio){el.style.transitionDelay=Math.min(i,8)*60+'ms';rio.observe(el)}else el.classList.add('in')})}
 function countUp(){const d=$('#report .dial');if(!d||RM)return;const n=+d.dataset.s,c=d.dataset.c,num=d.querySelector('.num');let t0=null;const f=ts=>{t0=t0||ts;const k=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-k,3),v=Math.round(n*e);d.style.background=`conic-gradient(${c} ${v*3.6}deg,var(--line) 0)`;num.textContent=v;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+// ---------------- wizard ----------------
+const Q=[['kitchen',0],['pooja',0],['master',0],['bed',1],['toilet',1],['bath',1],['living',0],['dining',0],['stairs',0],['store',0]];
+function goStep(n,quiet){if(n>1&&!st.img)n=1;st.step=n;save();$$('.sp').forEach(x=>x.classList.toggle('on',+x.dataset.p===n));$('#stw').classList.toggle('on',n>1);
+ $$('#stp li').forEach(li=>{const k=+li.dataset.s;li.classList.toggle('on',k===n);li.classList.toggle('dn',k<n)});
+ if(n===2&&!mainDoor())sel='entrance';else if(n===3)sel=st.qi<Q.length?Q[st.qi][0]:'';else sel='';$$('#pal button').forEach(x=>x.classList.toggle('on',x.dataset.k===sel));
+ wizUI();if(st.img)draw();report();if(!quiet)$('#wiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+const nm=k=>t(RT[k].h,RT[k].e);
+function wizUI(){const n=st.step||1;$('#wback').hidden=n===1;const nx=$('#wnext');nx.hidden=n===1||n===4;
+ if(n===2){const d=mainDoor(),ok=d&&(st.face!==''||st.tn);
+  $('#ask2').innerHTML=!d?`<span class="hand">👆</span> ${E(t('नक्शे पर मुख्य द्वार (Entrance) जहाँ है, वहाँ टैप करें।','Tap the plan where the main door (entrance) is.'))}`:
+   ok?`<span class="ok">✓</span> ${E(t('उत्तर दिशा सेट हो गई — लाल तीर उत्तर दिखाता है। आगे बढ़ें।','North is set — the red arrow points north. Continue.'))}`:
+   `✓ ${E(t('द्वार लग गया।','Door marked.'))} <span class="hand">🧭</span> ${E(t('अब बताएँ घर का मुख किस दिशा में है — कम्पास बटन दबाएँ या नीचे दिशा चुनें।','Now tell which way the house faces — use the compass button or pick below.'))}`;
+  nx.textContent=t('आगे: कमरे ›','Next: rooms ›');nx.disabled=!ok}
+ if(n===3){const q=Q[st.qi];if(q){const c=st.rooms.filter(r=>r.t===q[0]).length;
+   $('#ask3').innerHTML=c&&!q[1]?`✓ ${E(nm(q[0]))}`:`<span class="hand">👆</span> ${E(c?t(`और ${RT[q[0]].h} है? फिर टैप करें — नहीं तो “आगे”।`,`Another ${RT[q[0]].e}? Tap again — or “Next”.`):t(`${RT[q[0]].h} कहाँ है? नक्शे पर उसके बीच में टैप करें।`,`Where is the ${RT[q[0]].e}? Tap the middle of it on the plan.`))}`;
+   $('#qnext').textContent=c?t('आगे ›','Next ›'):t('नहीं है · आगे ›','None · next ›');$('#qmore').hidden=true;$('#q3').hidden=false}
+  else{$('#ask3').innerHTML=`<span class="ok">✓</span> ${E(t('मुख्य कमरे हो गए। कोई और कमरा हो तो नीचे “अन्य कमरा” से जोड़ें, नहीं तो रिपोर्ट देखें।','Main rooms done. Add any other room below, or see the report.'))}`;$('#q3').hidden=true}
+  $('#qback').hidden=st.qi===0;nx.textContent=t('रिपोर्ट देखें ›','See report ›');nx.disabled=false}
+ $('#hint').textContent=n>1&&st.img?t('लेबल खींचकर सरकाएँ · लेबल पर टैप करके बदलें/हटाएँ · नारंगी कोने खींचकर घर की बाहरी दीवार पर बैठाएँ।','Drag labels to move · tap a label to change/delete · drag the orange corners onto the outer walls.'):''}
+function placed(u,v){const k=sel;st.rooms.push({t:k,x:u,y:v,main:k==='entrance'&&!mainDoor()});
+ if(k==='entrance'){sel='';autoNorth()}
+ else if(st.step===3&&Q[st.qi]&&Q[st.qi][0]===k&&!Q[st.qi][1]){st.qi++;sel=st.qi<Q.length?Q[st.qi][0]:''}
+ else if(st.step===3&&!(Q[st.qi]&&Q[st.qi][0]===k)){sel=st.qi<Q.length?Q[st.qi][0]:''}
+ $$('#pal button').forEach(x=>x.classList.toggle('on',x.dataset.k===sel));save();draw();report();wizUI()}
+$('#qnext').addEventListener('click',()=>{st.qi++;sel=st.qi<Q.length?Q[st.qi][0]:'';save();wizUI()});
+$('#qback').addEventListener('click',()=>{st.qi=Math.max(0,st.qi-1);sel=Q[st.qi][0];save();wizUI()});
+$('#wnext').addEventListener('click',()=>goStep(Math.min(4,(st.step||1)+1)));
+$('#wback').addEventListener('click',()=>goStep(Math.max(1,(st.step||1)-1)));
+$$('#stp li').forEach(li=>li.addEventListener('click',()=>{const k=+li.dataset.s;if(k===1||st.img)goStep(k)}));
+$('#c-addr').addEventListener('click',()=>{const a=$('#addr');a.hidden=!a.hidden;$('#c-addr').classList.toggle('on',!a.hidden);if(!a.hidden)$('#aq').focus()});
+// facing rose
+const RO=[['NW',315],['N',0],['NE',45],['W',270],null,['E',90],['SW',225],['S',180],['SE',135]],RC={N:'#2e7d32',NE:'#c99700',E:'#e65100',SE:'#c62828',S:'#7b1fa2',SW:'#5d4037',W:'#1565c0',NW:'#00838f'};
+function roseUI(){const f=st.face===''?null:+st.face,on=f==null?null:dir8(f);$('#rose').innerHTML=RO.map(o=>o?`<button type="button" data-f="${o[1]}" style="--rc:${RC[o[0]]}" class="${on===o[0]?'on':''}">${E(LG==='en'?ZN[o[0]].e.replace(/ \(.*\)/,''):ZS[o[0]].h)}</button>`:`<div class="rc">${t('घर का मुख','Facing')}<b>${f==null?'—':Math.round(f)+'°'}</b></div>`).join('')}
+$('#rose').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setFace(+b.dataset.f)});
+function setFace(v){st.face=String(Math.round(nrm(v)));if(!(st.addr&&st.addr.plan))st.tn=false;autoNorth(true);roseUI();save();draw();report();wizUI()}
+// प्रमाण sheet
+$('#pram').addEventListener('click',()=>{$('#sheet').hidden=false;$('#shx').focus()});
+$('#shx').addEventListener('click',()=>{$('#sheet').hidden=true;$('#pram').focus()});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;closeCam()}});
+// ---------------- plan from address outline ----------------
+function addrPlan(ps,roads,face){const xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const m=Math.max(x1-x0,y1-y0)*.28+4,X0=x0-m,X1=x1+m,Y0=y0-m,Y1=y1+m,K=1100/Math.max(X1-X0,Y1-Y0),W=Math.round((X1-X0)*K),Hh=Math.round((Y1-Y0)*K);
+ const c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d'),T=p=>[(p[0]-X0)*K,(Y1-p[1])*K];
+ x.fillStyle='#f6f1e4';x.fillRect(0,0,W,Hh);x.strokeStyle='rgba(120,100,60,.12)';x.lineWidth=1;for(let g=0;g<W;g+=40){x.beginPath();x.moveTo(g,0);x.lineTo(g,Hh);x.stroke()}for(let g=0;g<Hh;g+=40){x.beginPath();x.moveTo(0,g);x.lineTo(W,g);x.stroke()}
+ x.lineCap='round';x.lineJoin='round';roads.forEach(r=>{x.strokeStyle='#cfc6b4';x.lineWidth=Math.max(18,7*K);x.beginPath();r.g.forEach((p,i)=>{const [a,b]=T(p);i?x.lineTo(a,b):x.moveTo(a,b)});x.stroke()});
+ roads.forEach(r=>{if(!r.n)return;const mid=r.g[Math.floor(r.g.length/2)],[a,b]=T(mid);if(a<0||b<0||a>W||b>Hh)return;x.fillStyle='#6b5a48';x.font='600 22px sans-serif';x.textAlign='center';x.fillText(r.n,a,b+7)});
+ x.fillStyle='#ffffff';x.strokeStyle='#3a2a1a';x.lineWidth=6;x.beginPath();ps.forEach((p,i)=>{const [a,b]=T(p);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath();x.fill();x.stroke();
+ x.save();x.translate(W-60,64);x.fillStyle='#b3261e';x.beginPath();x.moveTo(0,-40);x.lineTo(14,6);x.lineTo(-14,6);x.closePath();x.fill();x.fillStyle='#3a2a1a';x.font='700 26px sans-serif';x.textAlign='center';x.fillText('N',0,36);x.restore();
+ x.fillStyle='#6b5a48';x.font='18px sans-serif';x.textAlign='left';x.fillText(`≈ ${Math.round(x1-x0)} × ${Math.round(y1-y0)} m · OpenStreetMap`,16,Hh-16);
+ let door=null;if(face!=null){const cx=(x0+x1)/2,cy=(y0+y1)/2,R2=Math.max(x1-x0,y1-y0)*3,far=[cx+R2*Math.sin(rad(face)),cy+R2*Math.cos(rad(face))];let bd2=1e9;for(let i=0;i<ps.length-1;i++){const [d2,q]=segDist(far,ps[i],ps[i+1]);if(d2<bd2){bd2=d2;door=q}}}
+ Object.assign(st,{img:c.toDataURL('image/jpeg',.9),W:0,H:0,th:0,tn:true,demo:false,cuts:[],ext:[],qi:0,face:face!=null?String(Math.round(face)):'',
+  plot:{x0:(x0-X0)*K/W,x1:(x1-X0)*K/W,y0:(Y1-y1)*K/Hh,y1:(Y1-y0)*K/Hh},rooms:door?[{t:'entrance',main:true,x:T(door)[0]/W,y:T(door)[1]/Hh}]:[]});
+ st.addr.plan=true;img.removeAttribute('src');save();show();roseUI()}
+// ---------------- live camera with guidance ----------------
+let camMode='',stream=null,head=null,tilt=null;
+function onOri(e){let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null){const a=rad(e.alpha),b=rad(e.beta||0),g=rad(e.gamma||0);const vx=-Math.cos(a)*Math.sin(g)-Math.sin(a)*Math.sin(b)*Math.cos(g),vy=-Math.sin(a)*Math.sin(g)+Math.cos(a)*Math.sin(b)*Math.cos(g);h=nrm(deg(Math.atan2(vx,vy)))}
+ if(h!=null)head=nrm(h+((screen.orientation&&screen.orientation.angle)||0));if(e.beta!=null)tilt=[e.beta,e.gamma];if(camMode)camUI()}
+let sensOn=false;function sensors(){if(sensOn)return;const add=()=>{sensOn=true;addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri)};
+ try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')add()}).catch(()=>{});else add()}catch(e){}}
+function guide(){const w=innerWidth,h=innerHeight;if(camMode==='plan'){const m=.08*w,top=h*.2,bt=h*.24,L=34;const pts=[[m,top],[w-m,top],[w-m,h-bt],[m,h-bt]];
+  return `<svg viewBox="0 0 ${w} ${h}"><path d="M0 0H${w}V${h}H0Z M${m} ${top}V${h-bt}H${w-m}V${top}Z" fill="rgba(0,0,0,.35)" fill-rule="evenodd"/><rect x="${m}" y="${top}" width="${w-2*m}" height="${h-bt-top}" fill="none" stroke="#fff" stroke-dasharray="8 8" stroke-width="2"/>${pts.map(([x,y],i)=>{const sx=i===0||i===3?1:-1,sy=i<2?1:-1;return `<path d="M${x} ${y+sy*L}V${y}H${x+sx*L}" fill="none" stroke="#f1cf73" stroke-width="6" stroke-linecap="round"/>`}).join('')}<text x="${w/2}" y="${(top+h-bt)/2}" text-anchor="middle" fill="#fff" fill-opacity=".55" font-size="20" font-family="sans-serif">${t('नक्शा यहाँ','plan here')}</text></svg>`}
+ const dw=Math.min(w*.46,220),dh=dw*1.9,x0=(w-dw)/2,y0=h*.2;return `<svg viewBox="0 0 ${w} ${h}"><path d="M${x0} ${y0+dh}V${y0+dw/2}A${dw/2} ${dw/2} 0 0 1 ${x0+dw} ${y0+dw/2}V${y0+dh}" fill="none" stroke="#f1cf73" stroke-width="5" stroke-dasharray="14 8"/><text x="${w/2}" y="${y0+dh+30}" text-anchor="middle" fill="#fff" font-size="18" font-family="sans-serif">🚪 ${t('मुख्य द्वार इस आकृति में','main door in this shape')}</text></svg>`}
+function camUI(){const c=$('#chd');if(camMode==='plan'){$('#ctop').textContent=t('📄 पूरा नक्शा फ्रेम के अन्दर लाएँ। फ़ोन को नक्शे के ठीक ऊपर सपाट रखें, छाया न पड़े, सब लिखा हुआ पढ़ने में आए।','📄 Fit the whole plan inside the frame. Hold the phone flat right above it, no shadow, all writing readable.');
+  if(tilt){const fl=Math.abs(tilt[0])<9&&Math.abs(tilt[1])<9;c.innerHTML=fl?`<span class="g">✓ ${E(t('फ़ोन सीधा है — अब फ़ोटो लें','Phone is level — take the photo'))}</span>`:`<span class="y">↔ ${E(t('फ़ोन को और सपाट करें','Hold the phone flatter'))}</span>`}else c.textContent=t('तैयार हो तो सफ़ेद बटन दबाएँ','Press the white button when ready')}
+ else{$('#ctop').textContent=t('🏠 घर के बाहर सामने खड़े हों और फ़ोन को मुख्य द्वार की ओर सीधा पकड़ें — दरवाज़ा पीली आकृति में आए। (लोहे/गाड़ी से थोड़ा दूर)','🏠 Stand outside in front of the house and hold the phone upright towards the main door — fit the door in the yellow shape. (Keep away from cars/metal)');
+  c.innerHTML=head!=null?`${E(t('आप देख रहे हैं','You are looking'))}: <span class="y">${E(tt(ZS[dir8(head)]))} ${Math.round(head)}°</span> → ${E(t('घर का मुख','house faces'))}: <span class="g">${E(tt(ZN[dir8(head+180)]))}</span>`:E(t('कम्पास शुरू हो रहा है… (न चले तो फ़ोटो के बाद दिशा स्वयं चुनें)','Starting compass… (if it does not work, choose the direction after the photo)'))}}
+async function openCam(mode){camMode=mode;head=null;tilt=null;sensors();
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){camMode='';if(mode==='plan')$('#filec').click();else alertMsg(t('इस ब्राउज़र में कैमरा नहीं खुल सका — नीचे से दिशा चुनें।','The camera could not open here — choose the direction below.'));return}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
+ catch(e){camMode='';if(mode==='plan')$('#filec').click();else alertMsg(t('कैमरे की अनुमति नहीं मिली — Settings › Safari › Camera में “Allow” करें, या नीचे से दिशा चुनें।','Camera permission was not given — allow it in Settings › Safari › Camera, or choose the direction below.'));return}
+ $('#cv').srcObject=stream;$('#cam').hidden=false;$('#cg').innerHTML=guide();camUI()}
+function closeCam(){if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}camMode='';$('#cam').hidden=true}
+function alertMsg(m){const el=st.step===2?$('#ask2'):$('#aist');el.textContent='⚠️ '+m}
+$('#c-cam').addEventListener('click',()=>openCam('plan'));
+$('#c-door').addEventListener('click',()=>openCam('door'));
+$('#cx').addEventListener('click',closeCam);
+addEventListener('resize',()=>{if(camMode)$('#cg').innerHTML=guide()});
+$('#cshot').addEventListener('click',()=>{const v=$('#cv');if(!v.videoWidth)return;const mode=camMode,h=head;const k=mode==='door'?Math.min(1,900/Math.max(v.videoWidth,v.videoHeight)):1;const c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);closeCam();
+ if(mode==='plan')processImage(c.toDataURL('image/jpeg',.9));
+ else{st.door={img:c.toDataURL('image/jpeg',.8),h};save();dph();if(h!=null)setFace(h+180);else wizUI()}});
+function dph(){$('#dph').innerHTML=st.door&&st.door.img?`<img src="${st.door.img}" alt="${E(t('मुख्य द्वार','Main door'))}"><p class="note">${E(t('मुख्य द्वार की फ़ोटो (PDF में भी आएगी)','Main door photo (also in the PDF)'))}${st.door.h!=null?' · '+Math.round(st.door.h)+'°':''}</p>`:''}
+dph();
 // ---------------- दिक्-चक्र (hero) ----------------
 function dikSvg(){const D=[['N','उत्तर','कुबेर','Kubera','#2e7d32','#fff'],['NE','ईशान','ईश','Isha','#f9a825','#3a2400'],['E','पूर्व','इन्द्र','Indra','#e65100','#fff'],['SE','आग्नेय','अग्नि','Agni','#c62828','#fff'],['S','दक्षिण','यम','Yama','#7b1fa2','#fff'],['SW','नैऋत्य','निरृति','Nirriti','#5d4037','#fff'],['W','पश्चिम','वरुण','Varuna','#1565c0','#fff'],['NW','वायव्य','वायु','Vayu','#00838f','#fff']];
  let g='',pet='';const c=160,R1=140,R2=96,pt=(r,an)=>[c+r*Math.sin(an),c-r*Math.cos(an)];
@@ -679,10 +862,7 @@ function granth(){const V=(k)=>`<div class="sl">${E(SL[k][0])}<br>${E(SL[k][1])}
  <div class="gv"><b>${tb(H('मयमतम् · मानसार · समराङ्गण सूत्रधार','Mayamata · Manasara · Samarangana Sutradhara'))}</b><div>${tb(H('वास्तुपुरुष मण्डल (८१ पद), ब्रह्मस्थान को खुला रखना, सम-चतुरस्र भूखण्ड, दिक्पाल।','The Vastu-purusha mandala (81 padas), keeping the Brahmasthan open, regular plots, the dikpalas.'))}</div></div>
  <div class="gv"><b>${tb(H('ऋग्वेद ७.५४.१ — वास्तोष्पति सूक्त','Rig Veda 7.54.1 — Vastoshpati hymn'))}</b><div class="sl">${E(RV)}</div></div>
  <p class="note">${tb(H('📜 चिह्न वाले निर्णय सीधे ग्रंथ के श्लोक से हैं। “परम्परा” चिह्न वाले नियम (जैसे सीढ़ी, गैरेज, ऊपरी टंकी) आधुनिक भवनों हेतु वास्तु-आचार्यों की प्रचलित परम्परा से हैं, क्योंकि प्राचीन ग्रंथों में इनका सीधा उल्लेख नहीं है। श्लोक प्रचलित उद्धृत पाठ से हैं — आचार्य अपनी मूल प्रति से मिलान कर लें।','Findings marked 📜 come straight from a verse. Rules marked “Tradition” (stairs, garage, overhead tank etc.) follow the common practice of Vastu masters for modern houses, as the old texts do not name them. Verses are from commonly quoted readings — the acharya should check them against an original edition.'))}</p></div>`}
-$$('.tabs [data-tab]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
-$('#tpdf').addEventListener('click',()=>{const b=$('#pdf');if(b){$('#report').scrollIntoView({behavior:'smooth'});b.click()}else $('#plan').scrollIntoView({behavior:'smooth'})});
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.tabs [data-tab]').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['plan','facing','report','granth'].forEach(i=>io.observe(document.getElementById(i)))}
-if(!st.img)$('#gdet').open=true;$$('main>section').forEach(x=>x.classList.add('rv'));applyLang();show();reveal();
+$$('main>section').forEach(x=>x.classList.add('rv'));applyLang();show();goStep(st.img?Math.max(2,st.step||2):1,true);reveal();
 }
 </script>
 <!--sw--><script>/* ऑफलाइन: पूरा ग्रंथालय व पोर्टल फ़ोन में सहेजें */(function(){if(!('serviceWorker' in navigator)||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});var sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches,show=sa||/\/(portal\.html|granthalaya\/(index\.html)?)$/.test(location.pathname),el=null,tm=null;function pill(h,hide){if(!show)return;if(!el){el=document.createElement('div');el.id='offpill';el.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;padding:6px 12px;border-radius:999px;background:#2f6f4f;color:#fff;font:600 12.5px/1.4 Mukta,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:80vw';document.body.appendChild(el)}el.innerHTML=h;el.style.display='block';clearTimeout(tm);if(hide)tm=setTimeout(function(){el.style.display='none'},hide)}navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.t!=='off')return;if(d.end)pill(d.fail?'⚠️ ऑफलाइन: '+(d.total-d.fail)+'/'+d.total+' सहेजे — नेट पर फिर खोलें':'✅ ऑफलाइन तैयार · सभी ग्रंथ बिना नेट खुलेंगे',d.fail?9000:5000);else pill('📥 ऑफलाइन हेतु सहेजा जा रहा है… '+Math.round(100*d.done/d.total)+'%')});navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({t:'status',pre:location.pathname.replace(/[^\/]*$/,'')})});if(!navigator.onLine&&show)window.addEventListener('load',function(){pill('📴 ऑफलाइन मोड — सहेजे हुए ग्रंथ',4000)})})();</script><!--/sw--><!--wake--><script>/* पेज खुला और सामने हो तब तक फ़ोन की स्क्रीन बंद न हो; ऐप से बाहर जाते ही फ़ोन की सामान्य सेटिंग */(function(){var lock=null,vid=null,sup="wakeLock" in navigator;function vd(){if(!vid){vid=document.createElement("video");vid.setAttribute("playsinline","");vid.setAttribute("muted","");vid.muted=true;vid.loop=true;vid.src="/images/app/keepawake.mp4";vid.style.cssText="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none";document.body.appendChild(vid)}var p=vid.play();if(p&&p.catch)p.catch(function(){})}function on(){if(document.visibilityState!=="visible")return;if(sup){if(lock)return;navigator.wakeLock.request("screen").then(function(l){lock=l;l.addEventListener("release",function(){lock=null})},function(){vd()})}else if(!vid||vid.paused)vd()}function off(){if(lock){lock.release().catch(function(){});lock=null}if(vid)vid.pause()}document.addEventListener("visibilitychange",function(){document.visibilityState==="visible"?on():off()});addEventListener("pagehide",off);addEventListener("pageshow",on);addEventListener("focus",on);["touchstart","pointerdown","keydown"].forEach(function(e){addEventListener(e,on,{passive:true,capture:true})});setInterval(on,20000);on()})();</script><!--/wake--></body>
