@@ -616,7 +616,7 @@ route();
 </script>
 '''
 cfg = json.dumps(CFGJS, ensure_ascii=False)
-EN = {'garbhadhan':'Garbhadhana','pumsavan':'Pumsavana','simant':'Simantonnayana (Shrimant)','sutika':'Sutika Snana','namkaran':'Namakarana (Naming Ceremony)','dolarohan':'Dolarohana (Cradle Ceremony)','dugdhapan':'Dugdhapana','shashthi':'Shashthi Pujan (Chhathi)','nishkraman':'Nishkramana (First Outing)','annaprashan':'Annaprashana (First Feeding)','mundan':'Chudakarma (Mundan)','karnavedh':'Karnavedha (Ear Piercing)','vidyarambh':'Vidyarambha (Akshararambha)','upanayan':'Upanayana (Yajnopavita)','keshant':'Keshanta (Godana)','vivah':'Vivaha (Marriage)','vardhapan':'Vardhapana (Birthday)'}
+EN = {'garbhadhan':'Garbhadhana','pumsavan':'Pumsavana','simant':'Simantonnayana (Shrimant)','sutika':'Sutika Snana','namkaran':'Namakarana (Naming Ceremony)','dolarohan':'Dolarohana (Cradle Ceremony)','dugdhapan':'Dugdhapana','shashthi':'Shashthi Pujan (Chhathi)','nishkraman':'Nishkramana (First Outing)','annaprashan':'Annaprashana (First Feeding)','mundan':'Chudakarma (Mundan)','karnavedh':'Karnavedha (Ear Piercing)','vidyarambh':'Vidyarambha (Akshararambha)','upanayan':'Upanayana (Yajnopavita)','keshant':'Keshanta (Godana)','vivah':'Vivaha (Marriage)','vardhapan':'Vardhapana (Birthday)','markandeya':'Varshavriddhi · Markandeya Pujan (Birthday)'}
 NAMES = {x['id']: {'hi': x['name'], 'en': EN.get(x['id'], x['id'])} for x in C.SANS if x['mu']}
 APP = APP.replace('__NAMES__', json.dumps(NAMES, ensure_ascii=False)).replace('__CFG__', cfg).replace('__NK__', nkdata)
 BODY = '\n<main class="wrap">\n' + '\n'.join(home) + '\n'.join(views) + MU + '\n</main>\n'

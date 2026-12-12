@@ -40,6 +40,44 @@ t = t[:i] + PWAHEAD + t[i:]
 t = t.replace('</body>', HINT + '</body>', 1)
 open(pp, 'w', encoding='utf-8').write(t)
 
+# ---------- हर ग्रंथ अपने नाम से अलग होम-स्क्रीन ऐप ----------
+APPS = [  # (folder, home-screen name, full name)
+    ('granthalaya', 'ग्रंथालय', 'नियति ग्रंथालय'),
+    ('granthalaya/shrimad-bhagavat', 'श्रीमद् भागवत', 'श्रीमद् भागवत सप्ताह अध्ययन'),
+    ('granthalaya/shrimad-bhagavad-gita', 'भगवद्गीता', 'श्रीमद्भगवद्गीता प्रवचन पोथी'),
+    ('granthalaya/vivah-paddhati', 'विवाह पद्धति', 'वैदिक विवाह पद्धति'),
+    ('granthalaya/sanskar-paddhati', 'संस्कार पद्धति', 'संस्कार प्रयोग पद्धति · मुहूर्त सहित'),
+    ('granthalaya/shrichakra-nityarchan', 'श्रीचक्र अर्चन', 'श्रीचक्र नित्यार्चन विधि'),
+    ('granthalaya/dakshin-puja-paddhati', 'दक्षिण पूजा', 'दक्षिण भारतीय वैदिक पूजा पद्धति'),
+    ('granthalaya/nitya-tarpan-vidhi', 'नित्य तर्पण', 'नित्य तर्पण विधि'),
+    ('granthalaya/aaj-ka-panchang', 'सङ्कल्प पञ्चाङ्ग', 'सङ्कल्प पञ्चाङ्ग · UK / India'),
+    ('kundli', 'कुंडली', 'नियति कुंडली'),
+    ('muhurat', 'मुहूर्त', 'नियति मुहूर्त'),
+]
+OLDTAGS = re.compile(r'<link rel="(?:manifest|apple-touch-icon)"[^>]*>\s*|<meta name="(?:apple-mobile-web-app-[a-z-]+|mobile-web-app-capable)"[^>]*>\s*')
+for d, short, full in APPS:
+    p = os.path.join(S, d, 'index.html')
+    if not os.path.isfile(p):
+        continue
+    u = '/' + d + '/'
+    json.dump({"name": full, "short_name": short, "id": u, "start_url": u, "scope": u, "display": "standalone",
+               "orientation": "portrait", "background_color": "#fbf5ea", "theme_color": "#5c0f12", "lang": "hi",
+               "icons": [{"src": "/images/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                         {"src": "/images/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                         {"src": "/images/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
+              open(os.path.join(S, d, 'app.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    head = (f'<!--pwa--><link rel="manifest" href="{u}app.webmanifest"><link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">'
+            '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
+            f'<meta name="apple-mobile-web-app-title" content="{short}"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!--/pwa-->')
+    t = open(p, encoding='utf-8').read()
+    t = re.sub(r'<!--pwa-->.*?<!--/pwa-->', '', t, flags=re.S)
+    t = OLDTAGS.sub('', t)
+    m = re.search(r'<meta charset="?utf-8"?\s*/?>', t, flags=re.I)
+    i = m.end() if m else t.index('<head>') + 6
+    t = t[:i] + head + t[i:]
+    open(p, 'w', encoding='utf-8').write(t)
+    EXTRA.append(d + '/app.webmanifest')
+
 files = {}
 def add(rel):
     p = os.path.join(S, rel)
@@ -65,12 +103,13 @@ const FILES=__FILES__;
 const C='niyati-offline',F='niyati-fonts',MK='/__offline-manifest__';
 function dirKey(u){return u.endsWith('/index.html')?u.slice(0,-10):null}
 async function say(m){const cs=await self.clients.matchAll({includeUncontrolled:true});cs.forEach(c=>c.postMessage(m))}
-let job=null;
+let job=null,PRE='';
 async function sync(){
  const c=await caches.open(C);let old={};
  try{const r=await c.match(MK);if(r)old=await r.json()}catch(e){}
  const keys=Object.keys(FILES),need=[];
  for(const k of keys){if(old[k]!==FILES[k]||!(await c.match(k)))need.push(k)}
+ if(PRE)need.sort((a,b)=>(b.startsWith(PRE)?1:0)-(a.startsWith(PRE)?1:0));
  let done=keys.length-need.length,fail=0;await say({t:'off',done,total:keys.length});
  let i=0;const N=4;
  async function worker(){while(i<need.length){const k=need[i++];
@@ -87,6 +126,7 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==C&&k!==F&&/^(gita|vivah|shri|panchang|aaj|niyati)/.test(k)).map(k=>caches.delete(k)));
  await self.clients.claim();})());run()});
 self.addEventListener('message',e=>{const d=e.data||{};
+ if(d.pre&&!job)PRE=d.pre;
  if(d.t==='status')e.waitUntil((async()=>{const c=await caches.open(C);let o={};try{const r=await c.match(MK);if(r)o=await r.json()}catch(x){}
   const keys=Object.keys(FILES),ok=keys.filter(k=>o[k]===FILES[k]).length;if(e.source)e.source.postMessage({t:'off',done:ok,total:keys.length,end:ok===keys.length?1:0,busy:!!job,ver:VER});if(ok<keys.length)run()})());
  if(d.t==='sync')e.waitUntil(run())});
@@ -121,13 +161,13 @@ for f in glob.glob(os.path.join(S, 'granthalaya/*/sw.js')):
 
 REG = ("<!--sw--><script>/* ऑफलाइन: पूरा ग्रंथालय व पोर्टल फ़ोन में सहेजें */(function(){if(!('serviceWorker' in navigator)||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;"
        "navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});"
-       "var show=/\\/(portal\\.html|granthalaya\\/(index\\.html)?)$/.test(location.pathname),el=null,tm=null;"
+       "var sa=navigator.standalone||matchMedia(\"(display-mode: standalone)\").matches,show=sa||/\\/(portal\\.html|granthalaya\\/(index\\.html)?)$/.test(location.pathname),el=null,tm=null;"
        "function pill(h,hide){if(!show)return;if(!el){el=document.createElement('div');el.id='offpill';el.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;padding:6px 12px;border-radius:999px;background:#2f6f4f;color:#fff;font:600 12.5px/1.4 Mukta,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:80vw';document.body.appendChild(el)}"
        "el.innerHTML=h;el.style.display='block';clearTimeout(tm);if(hide)tm=setTimeout(function(){el.style.display='none'},hide)}"
        "navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.t!=='off')return;"
        "if(d.end)pill(d.fail?'⚠️ ऑफलाइन: '+(d.total-d.fail)+'/'+d.total+' सहेजे — नेट पर फिर खोलें':'✅ ऑफलाइन तैयार · सभी ग्रंथ बिना नेट खुलेंगे',d.fail?9000:5000);"
        "else pill('📥 ऑफलाइन हेतु सहेजा जा रहा है… '+Math.round(100*d.done/d.total)+'%')});"
-       "navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({t:'status'})});"
+       "navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({t:'status',pre:location.pathname.replace(/[^\\/]*$/,'')})});"
        "if(!navigator.onLine&&show)window.addEventListener('load',function(){pill('📴 ऑफलाइन मोड — सहेजे हुए ग्रंथ',4000)})})();</script><!--/sw-->")
 
 pages = ['portal.html', 'granthalaya/index.html', 'kundli/index.html', 'muhurat/index.html', 'namkaran/index.html'] + \
