@@ -8,3 +8,6 @@ for f in glob.glob(S+'/granthalaya/*/index.html')+[S+'/granthalaya/index.html',S
     t=open(f).read();t=re.sub(r'<!--au-->.*?<!--/au-->','',t,flags=re.S)
     i=t.index('<head>')+6;t=t[:i]+js+t[i:];open(f,'w').write(t)
 print('ok',V)
+
+import subprocess,os
+subprocess.run(['python3',os.path.join(os.path.dirname(os.path.abspath(__file__)),'offline','gen_sw.py'),S],check=True)
