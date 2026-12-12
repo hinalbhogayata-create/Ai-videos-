@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261212q";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
+<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261212r";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(localStorage.getItem("niyati-acharya")!=="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97")document.documentElement.classList.add("nlock")}catch(e){document.documentElement.classList.add("nlock")}</script>
 <style>html.nlock body>*:not(#nLock){display:none!important}#nLock{display:none}html.nlock #nLock{display:grid;min-height:100vh;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 70%);font-family:Mukta,sans-serif}
@@ -120,7 +120,58 @@ select,input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 
 .pg .ft{position:absolute;left:46px;right:46px;bottom:18px;display:flex;justify-content:space-between;font-size:11px;color:#7a6450;border-top:1px solid #e6d3b3;padding-top:5px}
 .pg .mantra{font-size:15px;background:#fff3dc}
 .pg .sig{display:flex;gap:12px;align-items:center;margin-top:14px}
+.pg .gv{border:1px solid #d9ad3c;border-radius:8px;padding:6px 10px;margin:6px 0;background:#fffaf0;font-size:12.5px}.pg .gv b{color:#5c0f12}.pg .gv .sl{font:14.5px/1.6 'Tiro Devanagari Sanskrit',serif;color:#6e0d0d}.pg .bdg{font-size:10.5px;margin-top:3px}.pg .bdg.g{background:#fde9c4;color:#7a1508}.pg .bdg.p{background:#eceae6;color:#6b5a48}.pg .note{font-size:11.5px;color:#7a6450}.pg .gu{display:flex;align-items:center;gap:10px;justify-content:center;background:radial-gradient(120% 95% at 50% 30%,#fffaf0,#f6e3b8 60%,#e3bd77);border:1px solid #d9ad3c;border-radius:10px;padding:4px 10px;margin-bottom:10px;color:#6b2a10;font-size:12.5px}.pg .gu img{height:62px;width:auto}.pg .gu b{font:400 15px 'Yatra One',serif;color:#7a1508;display:block}
 .pg .sig img{width:64px;height:64px;object-fit:contain}
+
+/* ===== वास्तु design layer ===== */
+:root{--mar2:#7a1520;--gold2:#f1cf73;--par:light-dark(#f8eedb,#1b130d)}
+body{background-color:var(--par);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23b8862b' stroke-opacity='.13'%3E%3Crect x='10' y='10' width='160' height='160'/%3E%3Cpath d='M10 63h160M10 117h160M63 10v160M117 10v160'/%3E%3Crect x='63' y='63' width='54' height='54' stroke-opacity='.22'/%3E%3Ccircle cx='90' cy='90' r='14'/%3E%3Cpath d='M10 10l160 160M170 10L10 170' stroke-dasharray='2 6'/%3E%3C/g%3E%3C/svg%3E");padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:20;padding:10px 14px 12px;border-bottom:0;box-shadow:0 4px 14px rgba(60,5,10,.35)}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:radial-gradient(circle at 9px 0,#d9ad3c 6px,transparent 6.5px) 0 0/18px 9px repeat-x}
+.top .in{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .logo{width:40px;height:40px;flex:none}
+.top .tt{flex:1 1 auto}
+.top h1{font-size:clamp(26px,6.4vw,38px)}
+.top p{display:none}
+.lg{margin:0}
+.lg button{padding:6px 11px;font-size:14px}
+.hero{position:relative;border-radius:22px;overflow:hidden;padding:16px;color:#fbe9c6;background:radial-gradient(110% 120% at 50% 0%,#8a1a2c 0%,#5c0f12 55%,#2e0508 100%);border:2px solid var(--gold);box-shadow:inset 0 0 0 5px #5c0f12,inset 0 0 0 6px rgba(241,207,115,.6)}
+.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center}
+.hero svg.dk{width:100%;height:auto;display:block;max-width:330px;margin:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.hero .sub{margin:0;font-size:15.5px;color:#f3dcb4}
+.hero .hq{margin:8px 0 0;font:17px/1.6 "Tiro Devanagari Sanskrit",serif;color:#ffe3a3}
+.ach{display:flex;gap:12px;align-items:center;background:rgba(255,227,163,.1);border:1px solid rgba(255,227,163,.35);border-radius:16px;padding:10px;margin-bottom:10px}
+.ach img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--gold);background:#f6e3b8;flex:none}
+.ach b{display:block;color:#ffe3a3;font-size:16.5px;line-height:1.3}.ach small{color:#f3dcb4}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.feat span{font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,227,163,.14);border:1px solid rgba(255,227,163,.4);color:#ffe3a3}
+@media(max-width:620px){.hero .hg{grid-template-columns:1fr}.hero svg.dk{max-width:280px}}
+.gvb{border:2px solid var(--gold);box-shadow:inset 0 0 0 4px #fffaf0,inset 0 0 0 5px #d9ad3c}
+.gvf img{width:min(220px,56vw);height:auto;display:block}
+.card{border:1px solid var(--gold);border-radius:20px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px light-dark(rgba(217,173,60,.45),rgba(217,173,60,.3)),0 6px 18px light-dark(rgba(92,15,18,.08),rgba(0,0,0,.3));padding:16px 14px;position:relative}
+.card>h2{display:flex;align-items:center;gap:10px;font:400 22px/1.2 "Yatra One",serif;color:light-dark(#5c0f12,#ffcf9a);padding-bottom:8px;margin-bottom:10px;border-bottom:1px dashed light-dark(rgba(194,87,12,.45),rgba(240,145,74,.4))}
+.card>h2:before{content:"";width:30px;height:30px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='14' fill='%235c0f12' stroke='%23d9ad3c' stroke-width='2'/%3E%3Cpath d='M15 4l2.6 8.4L26 15l-8.4 2.6L15 26l-2.6-8.4L4 15l8.4-2.6z' fill='%23f1cf73'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn.pri{background:linear-gradient(180deg,#7a1520,#5c0f12);border-color:#d9ad3c;color:#ffe3a3;box-shadow:0 2px 0 #3a070c}
+.pal button.on{background:linear-gradient(180deg,#c2570c,#9a3f07)}
+#stage{border:2px solid var(--gold);box-shadow:inset 0 0 0 3px light-dark(#fffaf0,#2b2018)}
+#empty{padding:30px 16px}
+#empty svg{width:120px;height:120px;display:block;margin:0 auto 8px;opacity:.75}
+.it{background:var(--card);box-shadow:0 1px 0 light-dark(rgba(92,15,18,.06),transparent)}
+.bdg{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin:6px 6px 0 0}
+.bdg.g{background:light-dark(#fde9c4,#4a3410);color:light-dark(#7a1508,#ffcf9a);border:1px solid #d9ad3c}
+.bdg.p{background:light-dark(#eceae6,#2e2a26);color:var(--mute);border:1px solid var(--line)}
+.gran{display:grid;gap:10px}
+.gran .gv{border:1px solid var(--gold);border-radius:12px;padding:10px 12px;background:light-dark(#fffaf0,#2a1d12)}
+.gran .gv b{color:light-dark(#5c0f12,#ffcf9a)}
+.gran .gv .sl{font:18px/1.75 "Tiro Devanagari Sanskrit",serif;color:light-dark(#6e0d0d,#ffcf9a);margin:4px 0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,#5c0f12,#3a070c);border-top:2px solid var(--gold);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabs a,.tabs button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:1px;padding:6px 2px;min-height:44px;color:#f3dcb4;font-size:12.5px;font-weight:600;border-radius:12px;text-align:center}
+.tabs i{font-style:normal;font-size:21px;line-height:1}
+.tabs .on{background:rgba(241,207,115,.16);color:#ffe3a3}
+.tabs a:focus-visible,.tabs button:focus-visible{outline:2px solid var(--gold)}
+main{scroll-padding-top:80px}
+section[id]{scroll-margin-top:124px}
+.nbar{bottom:calc(84px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body>
@@ -129,12 +180,21 @@ select,input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 
 <input type="password" id="nLockP" placeholder="Password" autocomplete="current-password" required><button type="submit">🔓 खोलें · Open</button><p class="e" id="nLockE"></p><div class="nlk"><a class="pri" href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v12h13V9"/><path d="M10 21v-6h4v6"/></svg> मुख्य वेबसाइट</a><a href="../../portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-3.8 4.4-6 8-6s6.6 2.2 8 6"/></svg> Pandit Portal</a></div></form></div>
 <div class="nbar"><button type="button" class="nb-t" aria-label="मेनू — वेबसाइट, ग्रंथालय, पोर्टल" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg></button><div class="nb-m"><a href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v12h13V9"/><path d="M10 21v-6h4v6"/></svg><span>वेबसाइट</span></a><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7"/></svg><span>ग्रंथालय</span></a><a href="../../portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-3.8 4.4-6 8-6s6.6 2.2 8 6"/></svg><span>पोर्टल</span></a></div><script>(()=>{const n=document.querySelector(".nbar");if(!n||n.dataset.on)return;n.dataset.on=1;const t=n.querySelector(".nb-t");t.onclick=e=>{e.stopPropagation();const o=n.classList.toggle("open");t.setAttribute("aria-expanded",o)};document.addEventListener("click",e=>{if(!n.contains(e.target)){n.classList.remove("open");t.setAttribute("aria-expanded",false)}});document.addEventListener("keydown",e=>{if(e.key==="Escape")n.classList.remove("open")});let y=scrollY;addEventListener("scroll",()=>{const d=scrollY-y;if(Math.abs(d)<8)return;const end=innerHeight+scrollY>=document.documentElement.scrollHeight-40;n.classList.toggle("away",d>0&&scrollY>200&&!end);y=scrollY},{passive:true})})()</script></div>
 <script>document.getElementById("nLockF").addEventListener("submit",async e=>{e.preventDefault();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("niyati-jyotish-karyalaya:"+document.getElementById("nLockP").value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h==="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97"){localStorage.setItem("niyati-acharya",h);document.documentElement.classList.remove("nlock")}else document.getElementById("nLockE").textContent="पासवर्ड ग़लत है · Wrong password"}catch(x){document.getElementById("nLockE").textContent="https से खोलें"}});</script>
-<header class="top"><div class="in"><p style="margin:0 0 6px"><a href="../" style="color:#f1cf73">← ग्रंथालय</a></p>
-<h1>वास्तु विचार <small>Vastu Vichar</small></h1>
-<p data-t="घर का नक्शा या उसकी फ़ोटो दें — हर कमरे की दिशा, मुख्य द्वार का पद, ब्रह्मस्थान और आकार का शास्त्रीय विचार, ग्रंथ-प्रमाण (संस्कृत श्लोक) सहित; दोष, गुण, उपाय और नक्शे सहित PDF रिपोर्ट।||Give a house plan or photo — each room's direction, the main-door pada, Brahmasthan and shape are checked against the shastra with Sanskrit verses and text references; faults, good points, remedies and a PDF report with the plan."></p>
-<div class="lg" role="group" aria-label="भाषा / Language"><button type="button" data-lg="hi">हिन्दी</button><button type="button" data-lg="en">English</button><button type="button" data-lg="both">दोनों · Both</button></div>
+<header class="top"><div class="in"><a href="../" aria-label="ग्रंथालय" style="color:#f1cf73;font-size:24px;text-decoration:none;padding:6px 4px;line-height:1">←</a>
+<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#3a070c" stroke="#d9ad3c" stroke-width="2"/><rect x="9" y="9" width="22" height="22" fill="none" stroke="#f1cf73" stroke-width="1.4"/><path d="M16.3 9v22M23.7 9v22M9 16.3h22M9 23.7h22" stroke="#f1cf73" stroke-width=".7" opacity=".7"/><rect x="16.3" y="16.3" width="7.4" height="7.4" fill="#f1cf73"/><path d="M20 2.5l2 5h-4z" fill="#ff8a6b"/></svg>
+<div class="tt"><h1>वास्तु विचार <small>Vastu Vichar</small></h1></div>
+<div class="lg" role="group" aria-label="भाषा / Language"><button type="button" data-lg="hi">हिन्दी</button><button type="button" data-lg="en">EN</button><button type="button" data-lg="both">दोनों</button></div>
 </div></header>
 <main>
+<style>.gvb{position:relative;overflow:hidden;text-align:center;padding:14px 12px;margin:0;border-radius:22px;background:radial-gradient(120% 95% at 50% 30%,#fffaf0 0%,#f6e3b8 48%,#d9a85a 82%,#8a4a1c 100%);color:#5c0a0a}.gvf{position:relative;display:inline-block;isolation:isolate}.gvs{margin:6px 0 0;font:600 clamp(13px,3vw,16px)/1.5 "Tiro Devanagari Sanskrit",serif;color:#6b2a10}.gvs b{display:block;font:400 clamp(19px,4.4vw,26px)/1.3 "Yatra One",serif;color:#7a1508}.gvk{margin:2px 0 0;font:400 clamp(16px,3.8vw,22px)/1.3 "Yatra One",serif;color:#7a1508}</style><section class="gvb" aria-label="गुरु वंदना"><div class="gvf"><img src="guruji-cutout.webp" alt="परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी" width="760" height="683"></div><p class="gvs">॥ सद्गुरु कृपा से ॥<b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b></p><p class="gvk">॥ गुरु कृपा ही केवलम् ॥</p></section>
+<section class="hero" aria-label="वास्तु विचार">
+<div class="hg"><div id="dk"></div>
+<div>
+<div class="ach"><img src="/images/acharya-portal.webp" alt="" onerror="this.remove()"><div><b data-t="आचार्य श्री हिनलभाई भोगायता||Acharya Shri Hinalbhai Bhogayata"></b><small data-t="वास्तु परामर्श · नियति||Vastu consultation · Niyati"></small></div></div>
+<p class="sub" data-t="घर का नक्शा या फ़ोटो दें — हर कमरे की दिशा, मुख्य द्वार का पद, ब्रह्मस्थान और आकार का विचार वास्तु-ग्रंथों के श्लोक-प्रमाण सहित; दोष, गुण, शास्त्रीय उपाय और नक्शे सहित PDF रिपोर्ट।||Give a house plan or photo — each room's direction, the main-door pada, Brahmasthan and shape are judged by verses from the Vastu texts; faults, good points, shastric remedies and a PDF report with the plan."></p>
+<p class="hq">ॐ वास्तोष्पते प्रति जानीह्यस्मान्…</p>
+<div class="feat"><span data-t="📜 ग्रंथ-प्रमाण||📜 Text-based"></span><span data-t="🚪 ३२ द्वार-पद||🚪 32 door padas"></span><span data-t="🧭 दिक्पाल||🧭 Dikpalas"></span><span data-t="📄 PDF रिपोर्ट||📄 PDF report"></span></div>
+</div></div></section>
 <section class="card" id="plan">
 <h2 data-t="१. नक्शा||1. Plan"></h2>
 <div class="row">
@@ -144,7 +204,7 @@ select,input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 
 <button class="btn" id="clr" type="button" data-t="कमरे हटाएँ||Clear rooms"></button>
 <span class="st" id="aist"></span>
 </div>
-<div id="stage"><div id="empty" data-t="ऊपर बटन से घर का नक्शा या फ़ोटो चुनें (iPhone पर कैमरा भी खुलेगा), या “नमूना नक्शा” से देखें।||Choose a house plan or photo above (the iPhone camera opens too), or try the sample plan."></div><img id="img" alt="plan" hidden><svg id="ov" hidden></svg><div id="comp" hidden><i><b>N</b></i></div><div id="pop"></div></div>
+<div id="stage"><div id="empty"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#b8862b" stroke-width="1.5"><rect x="15" y="15" width="90" height="90"/><path d="M45 15v90M75 15v90M15 45h90M15 75h90M15 15l90 90M105 15l-90 90"/></g><rect x="45" y="45" width="30" height="30" fill="#d9ad3c" fill-opacity=".35"/><path d="M60 2l5 11h-10z" fill="#b3261e"/></svg><span data-t="ऊपर बटन से घर का नक्शा या फ़ोटो चुनें (iPhone पर कैमरा भी खुलेगा), या “नमूना नक्शा” से देखें।||Choose a house plan or photo above (the iPhone camera opens too), or try the sample plan."></span></div><img id="img" alt="plan" hidden><svg id="ov" hidden></svg><div id="comp" hidden><i><b>N</b></i></div><div id="pop"></div></div>
 <div class="row nrow" style="margin-top:10px"><b data-t="उत्तर दिशा (लाल तीर)||North (red arrow)"></b><input type="range" id="nr" min="0" max="359" value="0" aria-label="north"><output id="nv">0°</output>
 <button class="btn" type="button" data-n="0">↑</button><button class="btn" type="button" data-n="90">→</button><button class="btn" type="button" data-n="180">↓</button><button class="btn" type="button" data-n="270">←</button></div>
 <div class="pal" id="pal" role="toolbar"></div>
@@ -167,6 +227,7 @@ select,input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 
 
 <section id="report" class="card"></section>
 </main>
+<nav class="tabs" aria-label="menu"><a href="#plan" data-tab><i>🗺️</i><span data-t="नक्शा||Plan"></span></a><a href="#facing" data-tab><i>🧭</i><span data-t="दिशा||Facing"></span></a><a href="#report" data-tab><i>📜</i><span data-t="रिपोर्ट||Report"></span></a><button type="button" id="tpdf"><i>📄</i><span>PDF</span></button></nav>
 <div id="pdfh"></div>
 
 <script>
@@ -182,19 +243,30 @@ const ZN={NE:H('ईशान (उत्तर-पूर्व)','North-east (Ish
 const ZS={NE:H('ईशान','NE'),E:H('पूर्व','E'),SE:H('आग्नेय','SE'),S:H('दक्षिण','S'),SW:H('नैऋत्य','SW'),W:H('पश्चिम','W'),NW:H('वायव्य','NW'),N:H('उत्तर','N'),C:H('ब्रह्म','Centre')};
 const D8=['N','NE','E','SE','S','SW','W','NW'];
 const D16=[['उत्तर','N'],['उत्तर-ईशान','NNE'],['ईशान','NE'],['पूर्व-ईशान','ENE'],['पूर्व','E'],['पूर्व-आग्नेय','ESE'],['आग्नेय','SE'],['दक्षिण-आग्नेय','SSE'],['दक्षिण','S'],['दक्षिण-नैऋत्य','SSW'],['नैऋत्य','SW'],['पश्चिम-नैऋत्य','WSW'],['पश्चिम','W'],['पश्चिम-वायव्य','WNW'],['वायव्य','NW'],['उत्तर-वायव्य','NNW']];
-const ZL={NE:[H('ईशान (शिव)','Ishana (Shiva)'),H('बृहस्पति','Jupiter'),'ॐ बृं बृहस्पतये नमः'],E:[H('इन्द्र','Indra'),H('सूर्य','Sun'),'ॐ घृणिः सूर्याय नमः'],SE:[H('अग्नि','Agni'),H('शुक्र','Venus'),'ॐ शुं शुक्राय नमः'],S:[H('यम','Yama'),H('मंगल','Mars'),'ॐ अं अङ्गारकाय नमः'],SW:[H('निरृति','Nirriti'),H('राहु','Rahu'),'ॐ रां राहवे नमः'],W:[H('वरुण','Varuna'),H('शनि','Saturn'),'ॐ शं शनैश्चराय नमः'],NW:[H('वायु','Vayu'),H('चन्द्र','Moon'),'ॐ सों सोमाय नमः'],N:[H('कुबेर','Kubera'),H('बुध','Mercury'),'ॐ बुं बुधाय नमः'],C:[H('ब्रह्मा','Brahma'),H('—','—'),'ॐ ब्रह्मणे नमः']};
+const ZL={NE:[H('ईशान (शिव)','Ishana (Shiva)'),H('बृहस्पति','Jupiter'),'ॐ ईशानाय नमः'],E:[H('इन्द्र','Indra'),H('सूर्य','Sun'),'ॐ इन्द्राय नमः'],SE:[H('अग्नि','Agni'),H('शुक्र','Venus'),'ॐ अग्नये नमः'],S:[H('यम','Yama'),H('मंगल','Mars'),'ॐ यमाय नमः'],SW:[H('निरृति','Nirriti'),H('राहु','Rahu'),'ॐ निर्ऋतये नमः'],W:[H('वरुण','Varuna'),H('शनि','Saturn'),'ॐ वरुणाय नमः'],NW:[H('वायु','Vayu'),H('चन्द्र','Moon'),'ॐ वायवे नमः'],N:[H('कुबेर','Kubera'),H('बुध','Mercury'),'ॐ कुबेराय नमः'],C:[H('ब्रह्मा','Brahma'),H('—','—'),'ॐ ब्रह्मणे नमः']};
 const CL=H('शास्त्रीय दिशा-विभाजन (विश्वकर्मा प्रकाश, मत्स्य पुराण, मयमतम् परम्परा)','Classical direction scheme (Vishvakarma Prakasha, Matsya Purana, Mayamata tradition)'),MO=H('प्रचलित वास्तु (आधुनिक भवन हेतु)','Popular Vastu practice (for modern houses)');
 // ---- Sanskrit verses: विश्वकर्मा प्रकाश, गृह-विभाग (प्रचलित पाठ) ----
-const VSRC=H('विश्वकर्मा प्रकाश — गृह-विभाग (प्रचलित पाठ)','Vishvakarma Prakasha — division of the house (popular reading)');
+const VSRC=H('विश्वकर्मा प्रकाश — गृह-विभाग (प्रचलित उद्धृत पाठ)','Vishvakarma Prakasha — division of the house (commonly quoted reading)');
+const RSRC=H('वास्तुराजवल्लभ (सूत्रधार मण्डन) — गृह-विभाग (प्रचलित उद्धृत पाठ)','Vastu Rajavallabha (Sutradhara Mandana) — division of the house (commonly quoted reading)');
 const SL={
  1:['ऐशान्यां देवतागेहं पूर्वस्यां स्नानमन्दिरम्।','आग्नेय्यां पाकसदनं भाण्डारं चोत्तरे गृहे॥'],
  3:['याम्यनैर्ऋत्ययोर्मध्ये पुरीषत्यागमन्दिरम्।','नैर्ऋत्याम्बुपयोर्मध्ये विद्याभ्यासस्य मन्दिरम्॥'],
- 4:['पश्चिमानिलयोर्मध्ये रोदनार्थं गृहं स्मृतम्।','वायव्योत्तरयोर्मध्ये रतिगेहं प्रशस्यते॥']};
-const VR={pooja:[1,45,H('ईशान में देवगृह (पूजा-स्थान)।','The shrine (deva-griha) in the north-east.')],bath:[1,90,H('पूर्व में स्नान-गृह।','The bathing room in the east.')],kitchen:[1,135,H('आग्नेय में पाकशाला (रसोई)।','The kitchen (paka-sadana) in the south-east.')],
- store:[1,0,H('उत्तर में भाण्डार (भण्डार/कोष)।','The store / treasury (bhandara) in the north.')],safe:[1,0,H('उत्तर में भाण्डार (धन-कोष)।','The treasury (bhandara) in the north.')],
- toilet:[3,202.5,H('दक्षिण और नैऋत्य के मध्य मल-त्याग का स्थान (शौचालय)।','The place for evacuation (toilet) between south and south-west.')],
- study:[3,247.5,H('नैऋत्य और पश्चिम के मध्य विद्याभ्यास का कक्ष।','The study room between south-west and west.')],
- master:[4,337.5,H('वायव्य और उत्तर के मध्य रति-गृह (दम्पति का शयन) प्रशस्त।','The couple\'s room (rati-griha) is praised between north-west and north.')]};
+ 4:['पश्चिमानिलयोर्मध्ये रोदनार्थं गृहं स्मृतम्।','वायव्योत्तरयोर्मध्ये रतिगेहं प्रशस्यते॥'],
+ R1:['पूर्वस्यां श्रीगृहं कार्यमाग्नेय्यां च महानसम्।','शयनं दक्षिणस्यां तु नैर्ऋत्यामायुधाश्रयम्॥'],
+ R2:['भुजिक्रिया पश्चिमायां वायव्ये धान्यसङ्ग्रहः।','उत्तरे द्रव्यसंस्थानमैशान्यां देवतागृहम्॥']};
+const SSRC={1:VSRC,3:VSRC,4:VSRC,R1:RSRC,R2:RSRC};
+// each room: list of [verse, zone (3x3) or bearing, meaning]
+const VR={
+ pooja:[['R2','NE',H('ईशान में देवता-गृह।','The house of the deity in the north-east.')],[1,'NE',H('ईशान में देवगृह (पूजा-स्थान)।','The shrine (deva-griha) in the north-east.')]],
+ kitchen:[['R1','SE',H('आग्नेय में महानस (रसोई)।','The kitchen (mahanasa) in the south-east.')],[1,'SE',H('आग्नेय में पाकशाला।','The kitchen (paka-sadana) in the south-east.')]],
+ bath:[[1,'E',H('पूर्व में स्नान-गृह।','The bathing room in the east.')]],
+ master:[['R1','S',H('दक्षिण में शयन-कक्ष।','The bedroom in the south.')],[4,337.5,H('वायव्य और उत्तर के मध्य रति-गृह (दम्पति का शयन) प्रशस्त।','The couple\'s room (rati-griha) is praised between north-west and north.')]],
+ bed:[['R1','S',H('दक्षिण में शयन-कक्ष।','The bedroom in the south.')]],
+ dining:[['R2','W',H('पश्चिम में भोजन-क्रिया (भोजन-कक्ष)।','Dining (bhuji-kriya) in the west.')]],
+ store:[['R2','NW',H('वायव्य में धान्य-संग्रह (अन्न-भण्डार)।','Grain store in the north-west.')],[1,'N',H('उत्तर में भाण्डार।','The store-house (bhandara) in the north.')]],
+ safe:[['R2','N',H('उत्तर में द्रव्य-संस्थान (धन)।','Wealth (dravya) kept in the north.')],[1,'N',H('उत्तर में भाण्डार (कोष)।','The treasury (bhandara) in the north.')]],
+ toilet:[[3,202.5,H('दक्षिण और नैऋत्य के मध्य मल-त्याग का स्थान।','The place for evacuation between south and south-west.')]],
+ study:[[3,247.5,H('नैऋत्य और पश्चिम के मध्य विद्याभ्यास का कक्ष।','The study room between south-west and west.')]]};
 const RV='ॐ वास्तोष्पते प्रति जानीह्यस्मान्त्स्वावेशो अनमीवो भवा नः। यत्त्वेमहे प्रति तन्नो जुषस्व शं नो भव द्विपदे शं चतुष्पदे॥';
 // ---- room types ----
 const RT={
@@ -205,7 +277,7 @@ const RT={
  bed:{h:'शयनकक्ष',e:'Bedroom',b:['S','W','NW'],o:['E','N','SW'],x:['C'],m:['NE','SE'],w:1,s:MO,g:H('दक्षिण, पश्चिम और वायव्य शयन के लिए उपयुक्त।','South, west and north-west suit bedrooms.'),r:H('सिर दक्षिण या पूर्व की ओर रखकर सोएँ, उत्तर की ओर कभी नहीं; पलंग के ऊपर बीम न हो।','Sleep with the head to the south or east, never north; no beam over the bed.')},
  kids:{h:'बच्चों का कक्ष',e:'Children\'s room',b:['W','NW','E'],o:['N','S'],x:['C'],m:['NE','SE','SW'],w:1,s:MO,g:H('पश्चिम, वायव्य, पूर्व बच्चों के लिए उपयुक्त।','West, north-west and east suit children.'),r:H('पढ़ते समय मुख पूर्व या उत्तर; सिर पूर्व की ओर करके सोएँ।','Study facing east or north; sleep with the head to the east.')},
  guest:{h:'अतिथि कक्ष',e:'Guest room',b:['NW'],o:['W','N'],x:['C'],m:['SW','NE','SE'],w:.8,s:MO,g:H('वायव्य (चलायमान वायु) अतिथि के लिए उपयुक्त।','North-west (moving air) suits guests.'),r:H('अतिथि को नैऋत्य कक्ष न दें; वायव्य/पश्चिम का कक्ष अतिथि हेतु रखें।','Do not give the south-west room to guests; keep a north-west/west room for them.')},
- toilet:{h:'शौचालय',e:'Toilet / WC',b:['NW','W'],o:['S'],x:['NE','C','SW'],m:['E','N','SE'],w:1.5,s:MO,g:H('वायव्य/पश्चिम (आधुनिक) और दक्षिण-नैऋत्य के मध्य (शास्त्र) शौचालय हेतु उपयुक्त।','North-west/west (modern) and between south and south-west (shastra) suit the toilet.'),r:H('स्थानान्तरण सम्भव न हो तो: दरवाज़ा सदा बंद, सीट उत्तर-दक्षिण अक्ष में, निकास-पंखा व स्वच्छता; प्रचलित उपाय — भीतर समुद्री नमक का पात्र (साप्ताहिक बदलें), बाहर की दीवार पर वास्तु दोष निवारण यन्त्र।','If it cannot be moved: keep the door shut, seat on the north–south axis, exhaust fan and cleanliness; popular remedy — a bowl of sea salt inside (change weekly) and a Vastu dosha nivarana yantra on the outer wall.')},
+ toilet:{h:'शौचालय',e:'Toilet / WC',b:['NW','W'],o:['S'],x:['NE','C','SW'],m:['E','N','SE'],w:1.5,s:MO,g:H('वायव्य/पश्चिम (आधुनिक) और दक्षिण-नैऋत्य के मध्य (शास्त्र) शौचालय हेतु उपयुक्त।','North-west/west (modern) and between south and south-west (shastra) suit the toilet.'),r:H('स्थानान्तरण सम्भव न हो तो: दरवाज़ा सदा बंद, सीट उत्तर-दक्षिण अक्ष में, निकास-पंखा व स्वच्छता; वास्तु शान्ति में निर्ऋति व दिक्पाल पूजन।','If it cannot be moved: keep the door shut, seat on the north–south axis, exhaust fan and cleanliness; worship of Nirriti and the dikpalas in Vastu shanti.')},
  bath:{h:'स्नानघर',e:'Bathroom',b:['E','N'],o:['NE','NW','W'],x:['C','SW'],m:['SE','S'],w:.8,s:CL,g:H('पूर्व/उत्तर स्नान के लिए उपयुक्त (प्रातः सूर्य)।','East/north suit bathing (morning sun).'),r:H('स्नानघर हल्का व सूखा रखें, जल-निकास उत्तर/पूर्व की ओर।','Keep it light and dry; drain water to the north/east.')},
  living:{h:'बैठक / हॉल',e:'Living / hall',b:['N','E','NE'],o:['NW','W','C'],x:[],m:['SW','S','SE'],w:.8,s:MO,g:H('उत्तर, पूर्व, ईशान बैठक के लिए शुभ — प्रकाश व स्वागत।','North, east and north-east are good for living rooms — light and welcome.'),r:H('भारी सोफ़ा दक्षिण/पश्चिम दीवार पर; गृहस्वामी नैऋत्य भाग में मुख उत्तर/पूर्व करके बैठें।','Heavy sofas on south/west walls; the head of the house sits in the south-west part facing north/east.')},
  dining:{h:'भोजन कक्ष',e:'Dining',b:['W'],o:['E','N','S','NW','C'],x:[],m:['NE','SW','SE'],w:.7,s:CL,g:H('पश्चिम भोजन की दिशा मानी गई है; पूर्व/उत्तर भी ठीक।','West is the classical direction for dining; east/north also fine.'),r:H('भोजन करते समय मुख पूर्व या उत्तर की ओर।','Eat facing east or north.')},
@@ -240,7 +312,7 @@ LG=st.lang||'hi';
 function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){try{localStorage.setItem(K,JSON.stringify(Object.assign({},st,{img:null})))}catch(x){}}}
 
 // ---------------- language ----------------
-function applyLang(){document.documentElement.lang=LG==='en'?'en':'hi';$$('[data-t]').forEach(el=>{const [h,e]=el.dataset.t.split('||');el.textContent=t(h,e)});$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LG));
+function applyLang(){$('#dk').innerHTML=dikSvg();document.documentElement.lang=LG==='en'?'en':'hi';$$('[data-t]').forEach(el=>{const [h,e]=el.dataset.t.split('||');el.textContent=t(h,e)});$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LG));
  $('#pal').innerHTML=Object.keys(RT).map(k=>`<button type="button" data-k="${k}" class="${k===sel?'on':''}">${k==='entrance'?'🚪 ':''}${E(t(RT[k].h,RT[k].e))}</button>`).join('');
  const fv=$('#fc').value||st.face;$('#fc').innerHTML=`<option value="">${t('— पता नहीं —','— not known —')}</option>`+[['0','N'],['45','NE'],['90','E'],['135','SE'],['180','S'],['225','SW'],['270','W'],['315','NW']].map(([v,z])=>`<option value="${v}">${E(tt(ZN[z]))}</option>`).join('');$('#fc').value=fv||'';
  $('#aq').placeholder=t('पूरा पता या पोस्टकोड','Full address or postcode');$('#cn').value=st.cn||'';$('#ca').value=st.ca||'';
@@ -352,8 +424,9 @@ $('#ai').addEventListener('click',runAI);
 
 // ---------------- analysis ----------------
 function baseLevel(t2,z){const r=RT[t2];if(!r||!r.b)return 'ok';return r.b.includes(z)?'best':r.o.includes(z)?'ok':r.x.includes(z)?'bad':'mild'}
-function roomLevel(r){const [px,py]=P(r.x,r.y),z=zone(px,py),b=bearing(px,py);let lv=baseLevel(r.t,z),v=null;const V=VR[r.t];
- if(V){const okv=adiff(b,V[1])<=(V[1]%45?15:34);v={ok:okv,n:V[0],m:V[2]};if(okv&&lv!=='best')lv=(lv==='bad'&&z==='C')?'mild':'best';else if(!okv&&lv==='best'&&(r.t==='toilet'||r.t==='master'))lv='ok'}
+function roomLevel(r){const [px,py]=P(r.x,r.y),z=zone(px,py),b=bearing(px,py);let lv=baseLevel(r.t,z),v=null;const VV=VR[r.t];
+ if(VV){const m=x=>typeof x[1]==='string'?z===x[1]:adiff(b,x[1])<=15;const hit=VV.find(m),x=hit||VV[0];v={ok:!!hit,n:x[0],m:x[2],src:SSRC[x[0]]};
+  if(hit)lv='best';else if(lv==='best')lv='ok'}
  return {z,b,lv,v}}
 const CORN={'top-left':[-1,1],'top-right':[1,1],'bottom-left':[-1,-1],'bottom-right':[1,-1]};
 function cornerDir(c){const p=st.plot,[cx,cy]=center(),[sx,sy]=CORN[c];return dir8(bearing(cx+sx*(p.x1-p.x0)/2*st.W,cy-sy*(p.y1-p.y0)/2*st.H))}
@@ -364,7 +437,7 @@ function analyze(){const out={items:[],score:100};if(!st.img||!st.W||!st.plot)re
  if(d){const [px,py]=P(d.x,d.y),pd=pada(px,py),q=PADA[pd.s][pd.i],lv=q[2]==='g'?'best':q[2]==='m'?'mild':'bad',gd=PADA[pd.s].map((x,i)=>x[2]==='g'?[i+1,x[0],x[1]]:null).filter(Boolean);
   out.items.push({k:'entrance',lv,title:H(`मुख्य द्वार — ${SIDE[pd.s].h} दिशा, ${pd.i+1}वाँ पद “${q[0]}”`,`Main door — ${SIDE[pd.s].e} side, pada ${pd.i+1} “${q[1]}”`),
    txt:H(`${SIDE[pd.s].h} भुजा को ${SFROM[pd.s].h} आठ भागों में बाँटने पर द्वार ${pd.i+1}वें पद (${q[0]}) में — फल: ${q[3]}। इस भुजा के शुभ पद: ${gd.map(g=>g[0]+' '+g[1]).join(', ')}।`,`Dividing the ${SIDE[pd.s].e} side into eight parts ${SFROM[pd.s].e}, the door falls in pada ${pd.i+1} (${q[1]}) — result: ${q[4]}. Good padas on this side: ${gd.map(g=>g[0]+' '+g[2]).join(', ')}.`),
-   rem:lv==='best'?null:H(`सम्भव हो तो द्वार शुभ पद (${gd.map(g=>g[0]+' '+g[1]).join(', ')}) में खिसकाएँ। न हो सके तो द्वार पर मंगल-चिह्न (स्वस्तिक, ॐ, शुभ-लाभ), गणपति (भीतर-बाहर), देहली पर ताम्र/पंचधातु पट्टी, द्वार-देवता पूजन; मन्त्र “${ZL[pd.s][2]}”।`,`If possible shift the door into a good pada (${gd.map(g=>g[0]+' '+g[2]).join(', ')}). Otherwise: auspicious symbols on the door (swastika, Om, shubh-labh), Ganapati inside and outside, a copper / panchadhatu strip on the threshold, worship of the door deities; mantra “${ZL[pd.s][2]}”.`),
+   rem:lv==='best'?null:H(`सम्भव हो तो द्वार शुभ पद (${gd.map(g=>g[0]+' '+g[1]).join(', ')}) में खिसकाएँ। न हो सके तो द्वार पर मंगल-चिह्न (स्वस्तिक, ॐ, शुभ-लाभ), गणपति (भीतर-बाहर), द्वार-देवता पूजन; मन्त्र “${ZL[pd.s][2]}”।`,`If possible shift the door into a good pada (${gd.map(g=>g[0]+' '+g[2]).join(', ')}). Otherwise: auspicious symbols on the door (swastika, Om, shubh-labh), Ganapati inside and outside, worship of the door deities; mantra “${ZL[pd.s][2]}”.`),
    pr:{src:BS,ok:lv==='best',m:H(`${q[0]} पद का फल — ${q[3]}।`,`Result of the ${q[1]} pada — ${q[4]}.`)}});pen(lv,1.6)}
  else out.items.push({k:'nodoor',lv:'mild',title:H('मुख्य द्वार — नक्शे पर नहीं लगाया','Main door — not marked'),txt:H('“🚪 मुख्य द्वार” चुनकर नक्शे पर द्वार के स्थान पर टैप करें — तब ३२ पदों के अनुसार द्वार-फल दिखेगा।','Choose “🚪 Main door” and tap its place on the plan to see the result by the 32 padas.')});
  const fb=st.face!==''?+st.face:(d?bearing(...P(d.x,d.y)):null);
@@ -372,13 +445,13 @@ function analyze(){const out={items:[],score:100};if(!st.img||!st.W||!st.plot)re
  const off=Math.min(...[0,90,180,270,360].map(a=>Math.abs(nrm(st.th)-a)));if(off>15)out.items.push({k:'vid',lv:'mild',title:H('विदिशा भवन (दिशाएँ कोणों में)','Diagonal (vidisha) building'),txt:H(`दीवारें मुख्य दिशाओं से लगभग ${Math.round(off)}° घूमी हैं — कोण-दिशाएँ प्रबल; स्थल पर कम्पास से पुष्टि करें।`,`Walls are turned about ${Math.round(off)}° from the cardinal directions — corner directions dominate; confirm with a compass on site.`),s:MO});
  const pw=(st.plot.x1-st.plot.x0)*st.W,ph=(st.plot.y1-st.plot.y0)*st.H,ar=Math.max(pw,ph)/Math.min(pw,ph);
  {const lv=ar<=1.3?'best':ar<=2?'ok':'bad';out.items.push({k:'shape',lv,title:H(`भवन का आकार — ${ar<=1.1?'वर्गाकार':'आयताकार'} (1 : ${ar.toFixed(2)})`,`Shape — ${ar<=1.1?'square':'rectangular'} (1 : ${ar.toFixed(2)})`),txt:lv==='bad'?H('लम्बाई चौड़ाई के दोगुने से अधिक — अति-दीर्घ भवन शुभ नहीं।','Length is more than twice the width — a very long building is not auspicious.'):H('वर्गाकार या 1:2 तक का आयत शुभ।','A square or a rectangle up to 1:2 is auspicious.'),rem:lv==='bad'?H('भीतरी विभाजन से दो सम-आकार भाग बनाएँ; वास्तु शान्ति।','Divide inside into two balanced parts; Vastu shanti.'):null,s:CL});pen(lv,.8)}
- (st.cuts||[]).forEach(c=>{const dz=cornerDir(c),lv=dz==='NE'?'bad':'mild';out.items.push({k:'cut',lv,title:J(ZN[dz],H(' कोना कटा हुआ',' corner cut')),txt:dz==='NE'?H('ईशान कटा — गम्भीर दोष (सन्तान, धन, आध्यात्मिक उन्नति)।','North-east cut — a serious fault (children, wealth, spiritual growth).'):H(`${ZS[dz].h} कोना अपूर्ण — उस दिशा के फल कमज़ोर।`,`${ZS[dz].e} corner missing — that direction's results weaken.`),rem:H(`कटे भाग को प्रतीकात्मक रूप से पूर्ण करें (बाड़/दीवार-रेखा, ताम्र-पिरामिड); मन्त्र “${ZL[dz][2]}”; वास्तु शान्ति।`,`Complete the cut symbolically (fence / wall line, copper pyramid); mantra “${ZL[dz][2]}”; Vastu shanti.`),s:CL});pen(lv,1.2)});
+ (st.cuts||[]).forEach(c=>{const dz=cornerDir(c),lv=dz==='NE'?'bad':'mild';out.items.push({k:'cut',lv,title:J(ZN[dz],H(' कोना कटा हुआ',' corner cut')),txt:dz==='NE'?H('ईशान कटा — गम्भीर दोष (सन्तान, धन, आध्यात्मिक उन्नति)।','North-east cut — a serious fault (children, wealth, spiritual growth).'):H(`${ZS[dz].h} कोना अपूर्ण — उस दिशा के फल कमज़ोर।`,`${ZS[dz].e} corner missing — that direction's results weaken.`),rem:H(`कटे भाग को प्रतीकात्मक रूप से पूर्ण करें (बाड़/दीवार से भूखण्ड को सम-चतुरस्र बनाएँ); मन्त्र “${ZL[dz][2]}”; वास्तु शान्ति।`,`Complete the cut symbolically (make the plot a regular rectangle with a fence/wall); mantra “${ZL[dz][2]}”; Vastu shanti.`),s:CL});pen(lv,1.2)});
  (st.ext||[]).forEach(c=>{const dz=cornerDir(c),lv=dz==='NE'?'best':['N','E'].includes(dz)?'ok':'bad';out.items.push({k:'ext',lv,title:J(ZN[dz],H(' की ओर बढ़ा भाग',' extension')),txt:dz==='NE'?H('ईशान का बढ़ाव शुभ।','A north-east extension is auspicious.'):H(`${ZS[dz].h} दिशा का बढ़ाव — असन्तुलन।`,`${ZS[dz].e} extension — imbalance.`),rem:lv==='bad'?H('बढ़े भाग को दीवार/बाड़ से पृथक् करें या भारी बनाकर सन्तुलित करें।','Separate the extension with a wall/fence or balance it with weight.'):null,s:CL});pen(lv,1)});
  st.rooms.forEach(r=>{if(r.t==='entrance')return;const T=RT[r.t];if(!T)return;const R=roomLevel(r),z=R.z,lv=R.lv;
   const best=H(T.b.map(k=>ZS[k].h).join(', '),T.b.map(k=>ZS[k].e).join(', '));
   const txt=lv==='best'?T.g:lv==='ok'?H(`${ZN[z].h} में ${T.h} स्वीकार्य। श्रेष्ठ: ${best.h}।`,`${T.e} in the ${ZN[z].e} is acceptable. Best: ${best.e}.`):J(SP[r.t+'-'+z]||H(`${ZN[z].h} में ${T.h} शास्त्र-सम्मत नहीं।`,`${T.e} in the ${ZN[z].e} is not as per shastra.`),H(` श्रेष्ठ: ${best.h}।`,` Best: ${best.e}.`));
-  const rem=lv==='best'||lv==='ok'?null:J(T.r,H(` धार्मिक उपाय: ${ZL[z][0].h} दिशा (ग्रह ${ZL[z][1].h}) — “${ZL[z][2]}” का 108 जप।`,` Religious remedy: ${ZL[z][0].e} direction (planet ${ZL[z][1].e}) — chant “${ZL[z][2]}” 108 times.`));
-  const pr=R.v?{src:VSRC,ok:R.v.ok,n:R.v.n,m:R.v.m}:null;
+  const rem=lv==='best'||lv==='ok'?null:J(T.r,H(` शास्त्रीय उपाय: ${ZN[z].h} के दिक्पाल ${ZL[z][0].h} का पूजन — “${ZL[z][2]}” 108 जप (ग्रह: ${ZL[z][1].h})।`,` Shastric remedy: worship ${ZL[z][0].e}, guardian (dikpala) of the ${ZN[z].e} — “${ZL[z][2]}” 108 times (planet: ${ZL[z][1].e}).`));
+  const pr=R.v?{src:R.v.src,ok:R.v.ok,n:R.v.n,m:R.v.m}:null;
   out.items.push({k:'room',lv,title:H(`${T.h}${r.label?' ('+r.label+')':''} — ${ZN[z].h} · ${dir16(R.b).h}`,`${T.e}${r.label?' ('+r.label+')':''} — ${ZN[z].e} · ${dir16(R.b).e}`),txt,rem,pr,s:T.s});pen(lv,T.w)});
  const heavy=st.rooms.filter(r=>['toilet','kitchen','stairs','wug','woh','store'].includes(r.t)&&zone(...P(r.x,r.y))==='C').map(r=>RT[r.t]);
  out.items.push(heavy.length?{k:'brahma',lv:'bad',title:H('ब्रह्मस्थान (भवन का मध्य)','Brahmasthan (centre)'),txt:H(`मध्य में ${heavy.map(x=>x.h).join(', ')} — ब्रह्मस्थान खुला, हल्का व स्वच्छ रहना चाहिए।`,`${heavy.map(x=>x.e).join(', ')} in the centre — the Brahmasthan should be open, light and clean.`),rem:H('मध्य भाग खाली रखें — भारी फ़र्नीचर, खम्भा, जल नहीं; स्वस्तिक/रंगोली; वास्तु शान्ति में ब्रह्म-पद का विशेष पूजन।','Keep the centre empty — no heavy furniture, pillar or water; swastika / rangoli; special worship of the Brahma pada in Vastu shanti.'),pr:{src:H('मयमतम् / मानसार — वास्तुपुरुष मण्डल का ब्रह्म-पद (मर्म-स्थान)','Mayamata / Manasara — the Brahma pada of the Vastu-purusha mandala (vital centre)'),ok:false,m:H('मण्डल का मध्य ब्रह्मा का पद है — इसे भार व अशुद्धि से मुक्त रखना कहा गया है।','The centre of the mandala is Brahma\'s pada — it is to be kept free of weight and impurity.')}}
@@ -389,9 +462,8 @@ function analyze(){const out={items:[],score:100};if(!st.img||!st.W||!st.plot)re
 
 // ---------------- report ----------------
 function verdict(s){return s>=80?[H('उत्तम — वास्तु के अनुकूल','Excellent — in harmony with Vastu'),'#1f7a45']:s>=60?[H('अच्छा — कुछ सुधार उपयोगी','Good — a few improvements help'),'#3d8a55']:s>=40?[H('मध्यम — सुधार आवश्यक','Average — corrections needed'),'#a36b00']:[H('गम्भीर दोष — उपाय आवश्यक','Serious faults — remedies needed'),'#b3261e']}
-function prHTML(p){if(!p)return '';const sl=p.n?SL[p.n]:null;return `<div class="pr"><b>${t('शास्त्र-प्रमाण','Scriptural reference')}:</b> ${p.ok?`<span class="ok">✓ ${t('अनुकूल (सही)','agrees (correct)')}</span>`:`<span class="no">✗ ${t('प्रतिकूल (इस स्थान पर नहीं)','does not agree (not here)')}</span>`}`+
- (sl?`<div class="sl">${E(sl[0])}<br>${E(sl[1])}</div>`:'')+`<div>${tb(p.m)}</div><div class="src">— ${tb(p.src)}</div></div>`}
-function card(i){return `<li class="it ${LC[i.lv]}"><h3>${tb(i.title)} <span>${E(tt(LV[i.lv]))}</span></h3><p>${tb(i.txt)}</p>${prHTML(i.pr)}${i.rem?`<p class="rm"><b>${t('उपाय','Remedy')}:</b> ${tb(i.rem)}</p>`:''}${i.s?`<p class="src">${t('आधार','Basis')}: ${tb(i.s)}</p>`:''}</li>`}
+function prHTML(p){if(!p)return '';const sl=p.n!=null?SL[p.n]:null;return `<div class="pr"><b>📜 ${t('शास्त्र-प्रमाण','Scriptural reference')}:</b> ${p.ok?`<span class="ok">✓ ${t('ग्रंथ-सम्मत (सही)','agrees with the text (correct)')}</span>`:`<span class="no">✗ ${t('ग्रंथ के विपरीत (इस स्थान पर नहीं)','against the text (not here)')}</span>`}`+(sl?`<div class="sl">${E(sl[0])}<br>${E(sl[1])}</div>`:'')+`<div>${tb(p.m)}</div><div class="src">— ${tb(p.src)}</div></div>`}
+function card(i){return `<li class="it ${LC[i.lv]}"><h3>${tb(i.title)} <span>${E(tt(LV[i.lv]))}</span></h3><p>${tb(i.txt)}</p>${prHTML(i.pr)}${i.rem?`<p class="rm"><b>${t('उपाय','Remedy')}:</b> ${tb(i.rem)}</p>`:''}${i.pr?`<span class="bdg g">📜 ${t('ग्रंथ-आधारित','Text-based')}</span>`:i.s?`<span class="bdg ${i.s===MO?'p':'g'}">${i.s===MO?t('परम्परा (आधुनिक वास्तु-आचार्य)','Tradition (modern Vastu masters)'):t('शास्त्रीय','Classical')}</span>`:''}${i.s?`<p class="src">${t('आधार','Basis')}: ${tb(i.s)}</p>`:''}</li>`}
 function groups(a){return {bad:a.items.filter(i=>i.lv==='bad'),mild:a.items.filter(i=>i.lv==='mild'),good:a.items.filter(i=>i.lv==='best'||(i.lv==='ok'&&i.k!=='miss'))}}
 function dzList(a){const s=new Set();a.items.forEach(i=>{if((i.lv==='bad'||i.lv==='mild')&&i.k==='room'){const r=i.title.h.match(/— (ईशान|पूर्व|आग्नेय|दक्षिण|नैऋत्य|पश्चिम|वायव्य|उत्तर)/);if(r)s.add(Object.keys(ZS).find(z=>ZS[z].h===r[1]))}});return [...s]}
 function general(a){const dz=dzList(a);return `<p>${tb(H('दोष होने पर वास्तु शान्ति पूजन — वास्तु पुरुष एवं ४५ पद-देवताओं का पूजन, नवग्रह पूजन और वास्तु होम — सर्वोत्तम उपाय है।','For faults, Vastu shanti puja — worship of the Vastu-purusha and the 45 pada deities, Navagraha puja and Vastu homa — is the best remedy.'))}</p>
@@ -409,6 +481,7 @@ function report(){const R=$('#report');if(!R)return;const head=`<h2>${t('३. �
  ${g.mild.length?`<h2 style="margin-top:16px;color:var(--mid)">${t('अल्प दोष / ध्यान दें','Minor faults / note')}</h2><ul class="lst">${g.mild.map(card).join('')}</ul>`:''}
  ${g.good.length?`<h2 style="margin-top:16px;color:var(--good)">${t('अच्छाइयाँ (शुभ)','Good points')}</h2><ul class="lst">${g.good.map(card).join('')}</ul>`:''}
  <h2 style="margin-top:16px">${t('सामान्य शास्त्रीय उपाय','General remedies')}</h2>${general(a)}
+ <h2 style="margin-top:16px">📜 ${t('शास्त्र-आधार (ग्रंथ व श्लोक)','Scriptural basis (texts and verses)')}</h2>${granth()}
  <p class="note">${tb(H('दिशाएँ नक्शे के उत्तर-चिह्न / चुने गए मुख से ली गई हैं। यह नक्शे पर आधारित प्रारम्भिक विचार है — अन्तिम निर्णय आचार्य स्थल-निरीक्षण, कम्पास और कुल-परम्परा देखकर करें।','Directions are taken from the plan\'s north mark / the chosen facing. This is a preliminary reading from the plan — the final decision rests with the acharya after a site visit with a compass.'))}</p>`+addrHTML();
  $('#cp').onclick=e=>{navigator.clipboard.writeText(plain(a)).then(()=>{e.target.textContent='✓ '+t('कॉपी हो गई','Copied')},()=>{e.target.textContent=t('कॉपी नहीं हो सकी','Copy failed')})};
  const pb=$('#pdf');if(pb)pb.onclick=()=>makePdf(a)}
@@ -430,10 +503,12 @@ async function makePdf(a){if(busy)return;busy=true;const m=$('#pmsg'),host=$('#p
   const hd=`<div class="hd"><h1>वास्तु विचार<small>Vastu Vichar · ${t('वास्तु रिपोर्ट','Vastu report')}</small></h1><div class="br">${brand}<b>नियति · Niyati</b>Hindu Religious Work Services</div></div>`;
   const ft=n=>`<div class="ft"><span>${t('आचार्य श्री हिनलभाई भोगायता · नियति','Acharya Shri Hinalbhai Bhogayata · Niyati')}</span><span class="pno">${n}</span></div>`;
   const blocks=[];
+  if(!ART)blocks.push(`<div class="gu"><img src="guruji-cutout.webp" alt=""><div>॥ सद्गुरु कृपा से ॥<b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b>॥ गुरु कृपा ही केवलम् ॥</div></div>`);
   blocks.push(`<div class="meta">${st.cn?`<div><b>${t('ग्राहक','Client')}:</b> ${E(st.cn)}</div>`:''}${st.ca?`<div><b>${t('पता','Address')}:</b> ${E(st.ca)}</div>`:''}<div><b>${t('दिनांक','Date')}:</b> ${dt}</div><div><b>${t('घर का मुख','Facing')}:</b> ${E(a.items.find(i=>i.k==='face')?tt(a.items.find(i=>i.k==='face').title).replace(/^.*— /,''):'—')}</div></div>`);
-  blocks.push(`<div class="plan"><img src="${plan}" alt=""><div class="score" style="border-color:${vc}"><b style="color:${vc}">${a.score}</b>/ 100<p style="margin:6px 0 0;font-weight:700;color:${vc}">${tb(vt)}</p><p style="margin:6px 0 0;font-size:12px">${g.bad.length} ${t('दोष','faults')} · ${g.mild.length} ${t('अल्प','minor')} · ${g.good.length} ${t('शुभ','good')}</p></div></div>`);
+  blocks.push(`<div class="plan"><img src="${plan}" alt="" style="aspect-ratio:${st.W}/${st.H}"><div class="score" style="border-color:${vc}"><b style="color:${vc}">${a.score}</b>/ 100<p style="margin:6px 0 0;font-weight:700;color:${vc}">${tb(vt)}</p><p style="margin:6px 0 0;font-size:12px">${g.bad.length} ${t('दोष','faults')} · ${g.mild.length} ${t('अल्प','minor')} · ${g.good.length} ${t('शुभ','good')}</p></div></div>`);
   [[H('दोष','Faults'),g.bad,'#b3261e'],[H('अल्प दोष / ध्यान दें','Minor faults / note'),g.mild,'#a36b00'],[H('अच्छाइयाँ (शुभ)','Good points'),g.good,'#1f7a45']].forEach(([h,l,c])=>{if(!l.length)return;blocks.push(`<h2 style="color:${c}">${tb(h)}</h2>`);l.forEach(i=>blocks.push(card(i).replace(/^<li/,'<div').replace(/<\/li>$/,'</div>')))});
   blocks.push(`<h2>${t('सामान्य शास्त्रीय उपाय','General remedies')}</h2>`+general(a));
+  blocks.push(`<h2>${t('शास्त्र-आधार (ग्रंथ व श्लोक)','Scriptural basis (texts and verses)')}</h2>`);[...new DOMParser().parseFromString(granth(),'text/html').querySelector('.gran').children].forEach(x=>blocks.push(x.outerHTML));
   blocks.push(`<p style="font-size:11.5px;color:#7a6450">${tb(H('यह रिपोर्ट नक्शे पर आधारित प्रारम्भिक वास्तु विचार है; अन्तिम निर्णय आचार्य स्थल-निरीक्षण व कम्पास से करें। श्लोक: विश्वकर्मा प्रकाश (प्रचलित पाठ); द्वार-पद: बृहत्संहिता अ. ५३।','This report is a preliminary Vastu reading from the plan; the final decision rests with the acharya after a site visit. Verses: Vishvakarma Prakasha (popular reading); door padas: Brihat Samhita ch. 53.'))}</p>`+
    `<div class="sig">${ART?'':'<img src="/images/acharya-portal.webp" alt="">'}<div><b style="color:#5c0f12">${t('आचार्य श्री हिनलभाई भोगायता','Acharya Shri Hinalbhai Bhogayata')}</b><br>M.A., B.Ed. · ${t('संस्कृत · धर्मशास्त्र','Sanskrit · Dharmashastra')}<br>${t('नियति — हिन्दू धार्मिक कार्य सेवा','Niyati — Hindu Religious Work Services')}</div></div>`);
   host.innerHTML='';const pages=[];const LIM=1123-78;const bot=pg=>{const t0=pg.getBoundingClientRect().top;let m=0;[...pg.querySelector('.bd').children].forEach(c=>{m=Math.max(m,c.getBoundingClientRect().bottom-t0)});return m};
@@ -489,6 +564,30 @@ async function addrGo(){const q=$('#aq').value.trim();if(!q)return;const s=$('#a
   sat.addTo(mp);L.control.layers({[t('सैटेलाइट','Satellite')]:sat,[t('नक्शा','Map')]:osm}).addTo(mp);if(poly)L.polygon(poly,{color:'#ffb300',weight:3,fillOpacity:.15}).addTo(mp);L.circleMarker([g.lat,g.lon],{radius:6,color:'#b3261e'}).addTo(mp)}
  catch(e){s.textContent='⚠️ '+(e.message||t('खोज नहीं हो सकी','Search failed'))+' — '+t('नेट जाँचें या पता बदलकर देखें।','check the connection or try another address.')}}
 $('#ago').addEventListener('click',addrGo);$('#aq').addEventListener('keydown',e=>{if(e.key==='Enter')addrGo()});
+
+// ---------------- दिक्-चक्र (hero) ----------------
+function dikSvg(){const D=[['N','उत्तर','कुबेर','Kubera'],['NE','ईशान','ईश','Isha'],['E','पूर्व','इन्द्र','Indra'],['SE','आग्नेय','अग्नि','Agni'],['S','दक्षिण','यम','Yama'],['SW','नैऋत्य','निरृति','Nirriti'],['W','पश्चिम','वरुण','Varuna'],['NW','वायव्य','वायु','Vayu']];
+ let g='';const c=160,R1=150,R2=104;
+ D.forEach((d,i)=>{const a=rad(i*45),a0=rad(i*45-22.5),a1=rad(i*45+22.5);const pt=(r,an)=>[c+r*Math.sin(an),c-r*Math.cos(an)];const [x0,y0]=pt(R1,a0),[x1,y1]=pt(R1,a1),[x2,y2]=pt(R2,a1),[x3,y3]=pt(R2,a0);
+  g+=`<path d="M${x0} ${y0}A${R1} ${R1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${R2} ${R2} 0 0 0 ${x3} ${y3}Z" fill="${i%2?'#6e1219':'#7f1a22'}" stroke="#d9ad3c" stroke-width="1"/>`;
+  const [tx,ty]=pt(134,a),[ux,uy]=pt(115,a);g+=`<text x="${tx}" y="${ty+5}" text-anchor="middle" font-size="${i%2?13:15}" font-weight="700" fill="${i===0?'#ffb199':'#ffe3a3'}">${LG==='en'?d[0]:d[1]}</text><text x="${ux}" y="${uy+4}" text-anchor="middle" font-size="10.5" fill="#f3dcb4">${LG==='en'?d[3]:d[2]}</text>`});
+ let grid='';const s0=c-70,w=140/9;for(let i=1;i<9;i++)grid+=`<path d="M${s0+i*w} ${s0}v140M${s0} ${s0+i*w}h140"/>`;
+ return `<svg class="dk" viewBox="0 0 320 320" role="img" aria-label="${t('वास्तुपुरुष मण्डल व दिक्पाल','Vastu-purusha mandala and dikpalas')}" font-family="Mukta,sans-serif"><circle cx="160" cy="160" r="157" fill="#3a070c" stroke="#d9ad3c" stroke-width="3"/>${g}<circle cx="160" cy="160" r="104" fill="#fbf0d8" stroke="#d9ad3c" stroke-width="2"/>
+ <rect x="${s0}" y="${s0}" width="140" height="140" fill="#fff7e6" stroke="#8a1a2c" stroke-width="2"/><g stroke="#c9a14e" stroke-width=".8">${grid}</g><rect x="${s0+3*w}" y="${s0+3*w}" width="${3*w}" height="${3*w}" fill="#f1cf73" stroke="#8a1a2c" stroke-width="1.5"/>
+ <rect x="${s0+6*w}" y="${s0}" width="${3*w}" height="${3*w}" fill="#2a6fb5" fill-opacity=".14"/><rect x="${s0+6*w}" y="${s0+6*w}" width="${3*w}" height="${3*w}" fill="#d84315" fill-opacity=".14"/><rect x="${s0}" y="${s0+6*w}" width="${3*w}" height="${3*w}" fill="#6d4c41" fill-opacity=".16"/><rect x="${s0}" y="${s0}" width="${3*w}" height="${3*w}" fill="#78909c" fill-opacity=".16"/>
+ <text x="160" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#5c0f12">${LG==='en'?'Brahma':'ब्रह्म'}</text>
+ <text x="${s0+7.5*w}" y="${s0+1.7*w}" text-anchor="middle" font-size="10" fill="#1d4f86">${t('जल','water')}</text><text x="${s0+7.5*w}" y="${s0+7.7*w}" text-anchor="middle" font-size="10" fill="#a33208">${t('अग्नि','fire')}</text><text x="${s0+1.5*w}" y="${s0+7.7*w}" text-anchor="middle" font-size="10" fill="#4e342e">${t('पृथ्वी','earth')}</text><text x="${s0+1.5*w}" y="${s0+1.7*w}" text-anchor="middle" font-size="10" fill="#455a64">${t('वायु','air')}</text>
+ <path d="M160 6l7 14h-14z" fill="#ff7a59"/></svg>`}
+function granth(){const V=(k)=>`<div class="sl">${E(SL[k][0])}<br>${E(SL[k][1])}</div>`;return `<div class="gran">
+ <div class="gv"><b>${tb(VSRC)}</b>${V(1)}${V(3)}${V(4)}<div class="src">${tb(H('पूजा, स्नान, रसोई, भाण्डार, शौचालय, अध्ययन, दम्पति-शयन की दिशाएँ।','Directions for shrine, bath, kitchen, store, toilet, study and the couple\'s room.'))}</div></div>
+ <div class="gv"><b>${tb(RSRC)}</b>${V('R1')}${V('R2')}<div class="src">${tb(H('पूर्व श्रीगृह, आग्नेय रसोई, दक्षिण शयन, नैऋत्य आयुध (भारी वस्तु), पश्चिम भोजन, वायव्य धान्य, उत्तर धन, ईशान देवगृह।','East prosperity room, SE kitchen, S bedroom, SW armoury (heavy items), W dining, NW grain, N wealth, NE shrine.'))}</div></div>
+ <div class="gv"><b>${tb(BS)}</b><div>${tb(H('मुख्य द्वार के ३२ बाह्य पद और उनके फल।','The 32 outer padas for the main door and their results.'))}</div></div>
+ <div class="gv"><b>${tb(H('मयमतम् · मानसार · समराङ्गण सूत्रधार','Mayamata · Manasara · Samarangana Sutradhara'))}</b><div>${tb(H('वास्तुपुरुष मण्डल (८१ पद), ब्रह्मस्थान को खुला रखना, सम-चतुरस्र भूखण्ड, दिक्पाल।','The Vastu-purusha mandala (81 padas), keeping the Brahmasthan open, regular plots, the dikpalas.'))}</div></div>
+ <div class="gv"><b>${tb(H('ऋग्वेद ७.५४.१ — वास्तोष्पति सूक्त','Rig Veda 7.54.1 — Vastoshpati hymn'))}</b><div class="sl">${E(RV)}</div></div>
+ <p class="note">${tb(H('📜 चिह्न वाले निर्णय सीधे ग्रंथ के श्लोक से हैं। “परम्परा” चिह्न वाले नियम (जैसे सीढ़ी, गैरेज, ऊपरी टंकी) आधुनिक भवनों हेतु वास्तु-आचार्यों की प्रचलित परम्परा से हैं, क्योंकि प्राचीन ग्रंथों में इनका सीधा उल्लेख नहीं है। श्लोक प्रचलित उद्धृत पाठ से हैं — आचार्य अपनी मूल प्रति से मिलान कर लें।','Findings marked 📜 come straight from a verse. Rules marked “Tradition” (stairs, garage, overhead tank etc.) follow the common practice of Vastu masters for modern houses, as the old texts do not name them. Verses are from commonly quoted readings — the acharya should check them against an original edition.'))}</p></div>`}
+$$('.tabs [data-tab]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
+$('#tpdf').addEventListener('click',()=>{const b=$('#pdf');if(b){$('#report').scrollIntoView({behavior:'smooth'});b.click()}else $('#plan').scrollIntoView({behavior:'smooth'})});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.tabs [data-tab]').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['plan','facing','report'].forEach(i=>io.observe(document.getElementById(i)))}
 applyLang();show();
 }
 </script>
