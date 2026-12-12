@@ -26,8 +26,8 @@
     '.npg .nph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.npg .nph b{font-size:17px;line-height:1.35;color:#1f140d}' +
     '.npg .npb{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--lc,#7a1520);border-radius:999px;padding:2px 10px}' +
     '.npg .pi p{margin:4px 0 0;font-size:15px}.npg .pi small{color:#6b5a48}' +
-    '.npg .dt{display:flex;gap:14px;align-items:flex-start}.npg .dn{flex:none;width:74px;text-align:center;border-radius:10px;background:var(--lc,#7a1520);color:#fff;padding:6px 4px}' +
-    '.npg .dn b{display:block;font:700 30px/1 Mukta,sans-serif}.npg .dn span{display:block;font-size:12.5px;line-height:1.3;margin-top:3px}.npg .dt>div:last-child{flex:1;min-width:0}' +
+    '.npg .dt{display:flex;gap:14px;align-items:flex-start}.npg .dn{flex:none;width:88px;text-align:center;border-radius:10px;background:var(--lc,#7a1520);color:#fff;padding:6px 4px}' +
+    '.npg .dn b{display:block;color:#fff!important;font:700 29px/1.05 Poppins,Mukta,sans-serif;letter-spacing:-.02em;font-variant-numeric:lining-nums}.npg .dn span{display:block;color:#fff;font:600 13px/1.2 Mukta,sans-serif;margin-top:2px}.npg .dn span+span{margin-top:3px;padding-top:2px;border-top:1px solid rgba(255,255,255,.35);font-weight:500}.npg .dt>div:last-child{flex:1;min-width:0}' +
     '.npg .best{margin-top:6px!important;padding:6px 10px;border-radius:8px;background:#fff1d6;font-weight:600}' +
     '.npg .tb{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 10px}.npg .tb th{background:#7a1520;color:#fff;text-align:left;padding:6px 8px;font-weight:700}' +
     '.npg .tb td{border-bottom:1px solid #ead9b9;padding:6px 8px;vertical-align:top}.npg .tb tr:nth-child(even) td{background:#fdf8ee}' +
@@ -52,15 +52,15 @@
   var ACH = '/images/acharya-portal.webp', BRAND = '/images/niyati-brand.webp';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ls(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); }); }
-  function head(title, sub) { return '<div class="hd"><h1' + (String(title).length > 20 ? ' class="lg"' : '') + '>' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h1><div class="br"><div><b>नियति · Niyati</b>Hindu Religious Work Services</div><img src="' + BRAND + '" alt=""></div></div>'; }
-  function foot() { return '<div class="ft"><img src="' + ACH + '" alt=""><div class="fn"><b>आचार्य श्री हिनलभाई भोगायता</b>niyatiweddings.co.uk · WhatsApp +44 7741 922710</div><div class="so">' + IC.ig + IC.yt + IC.fb + IC.wa + '</div><span class="pno"></span></div>'; }
-  /*sbar-html*/function sbar() { return '<div class="sbar"><div class="sic">' + IC.fb + IC.wa + IC.ig + IC.yt + '</div><div class="sid"><b>Niyati Hindu Religious Work Services</b><small>Facebook · WhatsApp · Instagram · YouTube — सभी पर इसी एक नाम (ID) से जुड़ें</small></div></div>'; }/*/sbar-html*/
-  function sig() {
-    return '<div class="sig"><div class="sg1"><img src="' + ACH + '" alt=""><div><div class="nm">आचार्य श्री हिनलभाई भोगायता</div><div>M.A., B.Ed. · संस्कृत · धर्मशास्त्र · ज्योतिष · वास्तु</div><div style="color:#7a1520;font-weight:700">नियति — हिन्दू धार्मिक कार्य सेवा</div>' +
-      '<div class="web">' + IC.web.replace('class="ic"', 'class="ic" style="display:inline-block;vertical-align:-6px;margin-right:4px"') + ' niyatiweddings.co.uk · ' + IC.wa.replace('class="ic"', 'class="ic" style="display:inline-block;vertical-align:-6px;margin:0 4px"') + '+44 7741 922710</div></div></div>' + sbar() + '</div>';
+  function head(title, sub, en) { return '<div class="hd"><h1' + (String(title).length > 20 ? ' class="lg"' : '') + '>' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h1><div class="br"><div><b>' + (en ? 'Niyati' : 'नियति · Niyati') + '</b>Hindu Religious Work Services</div><img src="' + BRAND + '" alt=""></div></div>'; }
+  function foot(en) { return '<div class="ft"><img src="' + ACH + '" alt=""><div class="fn"><b>' + (en ? 'Acharya Shri Hinalbhai Bhogayata' : 'आचार्य श्री हिनलभाई भोगायता') + '</b>niyatiweddings.co.uk · WhatsApp 07459088180</div><div class="so">' + IC.ig + IC.yt + IC.fb + IC.wa + '</div><span class="pno"></span></div>'; }
+  /*sbar-html*/function sbar(en) { return '<div class="sbar"><div class="sic">' + IC.fb + IC.wa + IC.ig + IC.yt + '</div><div class="sid"><b>Niyati Hindu Religious Work Services</b><small>Facebook · WhatsApp · Instagram · YouTube — ' + (en ? 'one name (ID) on every platform' : 'सभी पर इसी एक नाम (ID) से जुड़ें') + '</small></div></div>'; }/*/sbar-html*/
+  function sig(en) {
+    return '<div class="sig"><div class="sg1"><img src="' + ACH + '" alt=""><div><div class="nm">' + (en ? 'Acharya Shri Hinalbhai Bhogayata' : 'आचार्य श्री हिनलभाई भोगायता') + '</div><div>M.A., B.Ed. · ' + (en ? 'Sanskrit · Dharmashastra · Jyotish · Vastu' : 'संस्कृत · धर्मशास्त्र · ज्योतिष · वास्तु') + '</div><div style="color:#7a1520;font-weight:700">' + (en ? 'Niyati — Hindu Religious Work Services' : 'नियति — हिन्दू धार्मिक कार्य सेवा') + '</div>' +
+      '<div class="web">' + IC.web.replace('class="ic"', 'class="ic" style="display:inline-block;vertical-align:-6px;margin-right:4px"') + ' niyatiweddings.co.uk · ' + IC.wa.replace('class="ic"', 'class="ic" style="display:inline-block;vertical-align:-6px;margin:0 4px"') + '07459088180</div></div></div>' + sbar(en) + '</div>';
   }
 
-  function css() { if (document.getElementById('npdfCss')) return; var s = document.createElement('style'); s.id = 'npdfCss'; s.textContent = CSS; document.head.appendChild(s); if (!document.querySelector('link[href*="Yatra+One"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Yatra+One&display=swap'; document.head.appendChild(l); } }
+  function css() { if (document.getElementById('npdfCss')) return; var s = document.createElement('style'); s.id = 'npdfCss'; s.textContent = CSS; document.head.appendChild(s); if (!document.getElementById('npdfFont')) { var l = document.createElement('link'); l.id = 'npdfFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap'; document.head.appendChild(l); } }
   var H = {
     esc: esc,
     meta: function (rows) { var r = rows.filter(function (x) { return x && x[1]; }), out = ''; for (var i = 0; i < r.length; i += 2) { var a = r[i], b = r[i + 1]; out += '<tr><td>' + esc(a[0]) + '</td><td' + (b ? '' : ' colspan="3"') + '>' + esc(a[1]) + '</td>' + (b ? '<td>' + esc(b[0]) + '</td><td>' + esc(b[1]) + '</td>' : '') + '</tr>'; } return '<table class="meta">' + out + '</table>'; },
@@ -71,17 +71,17 @@
   };
   async function make(o) {
     var msg = o.msg || { textContent: '' }, say = function (t) { msg.textContent = t; };
-    css(); say('PDF बन रही है…');
+    var en = !!o.en, L = function (h, e) { return en ? e : h; }; css(); say(L('PDF बन रही है…', 'Making the PDF…'));
     if (!window.html2canvas) await ls(V + 'html2canvas.min.js');
     if (!window.jspdf) await ls(V + 'jspdf.umd.min.js');
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     var host = document.getElementById('npdfh'); if (!host) { host = document.createElement('div'); host.id = 'npdfh'; document.body.appendChild(host); }
     host.innerHTML = '';
     try {
-      var pages = [], LIM = 1123 - 72, hd = head(o.title, o.sub);
+      var pages = [], LIM = 1123 - 72, hd = head(o.title, o.sub, o.en);
       var bot = function (pg) { var t0 = pg.getBoundingClientRect().top, m = 0; [].forEach.call(pg.querySelector('.bd').children, function (c) { m = Math.max(m, c.getBoundingClientRect().bottom - t0); }); return m; };
-      var newPage = function () { var p = document.createElement('div'); p.className = 'npg'; p.innerHTML = hd + '<div class="bd"></div>' + foot(); host.appendChild(p); pages.push(p); return p.querySelector('.bd'); };
-      var bd = newPage(), blocks = o.blocks.concat(o.noSig ? [] : [sig()]);
+      var newPage = function () { var p = document.createElement('div'); p.className = 'npg'; p.innerHTML = hd + '<div class="bd"></div>' + foot(en); host.appendChild(p); pages.push(p); return p.querySelector('.bd'); };
+      var bd = newPage(), blocks = o.blocks.concat(o.noSig ? [] : [sig(en)]);
       for (var k = 0; k < blocks.length; k++) {
         var w = document.createElement('div'); w.innerHTML = blocks[k]; var el = w.childElementCount === 1 ? w.firstElementChild : w; bd.appendChild(el);
         if (bot(pages[pages.length - 1]) > LIM && bd.childElementCount > 1) {
@@ -89,20 +89,21 @@
           bd = newPage(); if (mv) bd.appendChild(mv); bd.appendChild(el);
         }
       }
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
       await Promise.all([].map.call(host.querySelectorAll('img'), function (i) { return i.decode ? i.decode().catch(function () {}) : 0; }));
       var pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
       pdf.setProperties({ title: o.title, author: 'Niyati', creator: 'Niyati' });
       var sc = o.scale || (Math.min(screen.width, screen.height) < 700 ? 2.4 : 3);
       for (var i = 0; i < pages.length; i++) {
-        pages[i].querySelector('.pno').textContent = (i + 1) + ' / ' + pages.length; say('PDF बन रही है… पृष्ठ ' + (i + 1) + ' / ' + pages.length);
+        pages[i].querySelector('.pno').textContent = (i + 1) + ' / ' + pages.length; say(L('PDF बन रही है… पृष्ठ ', 'Making the PDF… page ') + (i + 1) + ' / ' + pages.length);
         var cv = await window.html2canvas(pages[i], { scale: sc, backgroundColor: '#ffffff', useCORS: true, logging: false, width: 794, height: 1123, windowWidth: 794 });
         if (i) pdf.addPage('a4', 'portrait'); pdf.addImage(cv.toDataURL('image/jpeg', .93), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); cv.width = cv.height = 0;
       }
       var blob = pdf.output('blob'), fn = o.filename || 'Niyati.pdf', url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
-      if (msg.innerHTML !== undefined) msg.innerHTML = '✓ PDF तैयार — <a href="' + url + '" target="_blank" rel="noopener">' + esc(fn) + '</a>' + (/iPhone|iPad/.test(navigator.userAgent) ? '<br><small>iPhone: PDF खुलने पर Share ⬆️ से WhatsApp / Files में भेजें।</small>' : '');
+      if (msg.innerHTML !== undefined) msg.innerHTML = L('✓ PDF तैयार — ', '✓ PDF ready — ') + '<a href="' + url + '" target="_blank" rel="noopener">' + esc(fn) + '</a>' + (/iPhone|iPad/.test(navigator.userAgent) ? '<br><small>' + L('iPhone: PDF खुलने पर Share ⬆️ से WhatsApp / Files में भेजें।', 'iPhone: open the PDF, then use Share ⬆️ to send it to WhatsApp / Files.') + '</small>' : '');
       return { pages: pages.length, blob: blob };
-    } catch (e) { console.error(e); say('⚠️ PDF नहीं बन सकी — फिर प्रयास करें।'); throw e; }
+    } catch (e) { console.error(e); say(L('⚠️ PDF नहीं बन सकी — फिर प्रयास करें।', '⚠️ Could not make the PDF — please try again.')); throw e; }
     finally { host.innerHTML = ''; }
   }
   try { css(); } catch (e) { }

@@ -427,6 +427,7 @@
   function choose(id) {
     const T = M.byId[id]; if (!T) return;
     CUR = T;
+    /*own*/ $("ownRange").checked = !["child", "preg"].includes(WHO[T.id]); $("ownBox").hidden = !$("ownRange").checked;
     document.querySelectorAll(".tile").forEach((b) => b.classList.toggle("sel", b.dataset.t === id));
     $("mOut").innerHTML = "";
     if (!T.calc) {
@@ -713,7 +714,7 @@
   // ---------- start ----------
   function start() {
     const today = iso(todayArr());
-    $("pDate").value = today; $("mFrom").value = today; $("mTo").value = iso(ymd(jdOf(...todayArr()) + 180));
+    $("pDate").value = today; $("mFrom").value = today; $("mTo").value = iso(ymd(jdOf(...todayArr()) + 60));
     let saved = null; try { saved = JSON.parse(localStorage.getItem("mh-place2") || "null"); } catch (e) { /* */ }
     const lon0 = CITIES.find((c) => /London/.test(c.name)) || CITIES[0];
     const def = label(lon0);
@@ -728,6 +729,7 @@
     $("ownRange").addEventListener("change", () => { $("ownBox").hidden = !$("ownRange").checked; refresh(); });
     $("nearOpt").addEventListener("change", refresh);
     ["mFrom", "mTo"].forEach((id) => $(id).addEventListener("change", refresh));
+    /*qk*/ document.querySelectorAll("#ownQk button").forEach((b) => b.addEventListener("click", () => { const f = $("mFrom").value || iso(todayArr()); $("mFrom").value = f; const [y, m, d] = f.split("-").map(Number), dt = new Date(Date.UTC(y, m - 1 + +b.dataset.mo, d)); $("mTo").value = dt.toISOString().slice(0, 10); refresh(); }));
     const q = new URLSearchParams(location.search).get("t");
     if (q && M.byId[q]) choose(q);
   }
