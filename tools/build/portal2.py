@@ -24,7 +24,7 @@ CSS = r'''<!--p2--><style>
 .gvbp small{display:block;font:600 .78rem/1.3 'Tiro Devanagari Hindi',serif;color:var(--gl);letter-spacing:.03em}
 .gvbp b{display:block;font:400 1rem/1.3 'Yatra One',serif;color:#fff3dc}
 .greet{border-color:rgba(241,207,115,.4)!important;background:linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important}
-.pach img{border-radius:50%;width:96px!important;height:96px!important}.pach .an{font-size:1.2rem!important}.pach .an:before{content:"रचयिता";display:block;font:600 .7rem/1.4 Poppins,sans-serif;letter-spacing:.14em;color:#c9a97a;opacity:.85;margin-bottom:.1rem}
+.pach{align-items:flex-end!important}.pach img{border-radius:0!important;width:108px!important;height:136px!important;object-fit:cover;object-position:50% 0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))!important;background:radial-gradient(60% 55% at 50% 40%,rgba(255,200,110,.45),rgba(255,200,110,0) 70%)}.pach>div{padding-bottom:.4rem}.pach .an{font-size:1.2rem!important}.pach .an:before{content:"रचयिता";display:block;font:600 .7rem/1.4 Poppins,sans-serif;letter-spacing:.14em;color:#c9a97a;opacity:.85;margin-bottom:.1rem}
 #portal .main::before{content:"📱 आचार्यों के ऐप";grid-column:1/-1;font-family:'Tiro Devanagari Hindi',serif;color:var(--gl);font-size:1.1rem;margin-bottom:-.2rem}
 #portal .main{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:.8rem!important}
 #portal .tile{display:block!important;text-align:center!important;padding:1.1rem .5rem 1rem!important}
@@ -60,6 +60,8 @@ s = re.sub(r'<!--p2-->.*?<!--/p2-->', '', s, flags=re.S)
 s = re.sub(r'<!--p2g-->.*?<!--/p2g-->', '', s, flags=re.S)
 s = re.sub(r'<!--p2j-->.*?<!--/p2j-->', '', s, flags=re.S)
 s = s.replace('</head>', CSS + '\n</head>', 1)
+s = s.replace('<div class="pach"><img src="/images/acharya-portal.webp"', '<div class="pach"><img src="/images/acharya-cutout.webp"', 1)
+shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'acharya-cutout.webp'), f'{G}/images/acharya-cutout.webp')
 assert '<div class="hero">' in s
 s = s.replace('<div class="hero">', GV + '<div class="hero">', 1)
 s = s.replace('</body>', JS + '\n</body>', 1)
