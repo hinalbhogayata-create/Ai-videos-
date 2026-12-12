@@ -5,7 +5,7 @@ import hashlib, json, os, re, sys, glob
 
 S = sys.argv[1]
 ROOTS = ['granthalaya', 'kundli', 'namkaran', 'muhurat']
-EXTRA = ['portal.html', 'portal.webmanifest', 'images/app/icon-192.png', 'images/app/icon-512.png', 'images/app/icon-maskable-512.png', 'images/app/apple-touch-icon.png', 'index.html', 'images/favicon.png', 'images/niyati-brand.webp', 'images/mandala.svg']
+EXTRA = ['portal.html', 'images/acharya-portal.webp', 'portal.webmanifest', 'images/app/icon-192.png', 'images/app/icon-512.png', 'images/app/icon-maskable-512.png', 'images/app/apple-touch-icon.png', 'index.html', 'images/favicon.png', 'images/niyati-brand.webp', 'images/mandala.svg']
 SKIP_EXT = {'.md', '.txt'}
 SKIP = {'granthalaya/version.json'}
 
