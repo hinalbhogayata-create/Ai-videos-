@@ -36,26 +36,30 @@
     '.npg .ft img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #d9ad3c;background:#f6e3b8}' +
     '.npg .ft .fn{flex:1;line-height:1.3}.npg .ft .fn b{display:block;color:#ffe3a3;font-size:13.5px}.npg .ft .so{display:flex;gap:6px}.npg .ft .pno{color:#ffe3a3;font-weight:700;margin-left:6px}' +
     '.npg .ic{width:22px;height:22px;display:block}' +
-    '.npg .sig{display:flex;gap:18px;align-items:center;margin-top:18px;padding:16px;border-radius:14px;background:linear-gradient(110deg,#fff8e7,#fde7b8);border:1px solid #d9ad3c}' +
-    '.npg .sig>img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid #fff;box-shadow:0 0 0 3px #d9ad3c}' +
+    '.npg .sig{margin-top:18px;padding:16px 18px 14px;border-radius:14px;background:linear-gradient(110deg,#fff8e7,#fde7b8);border:1px solid #d9ad3c}' +
+    '.npg .sg1{display:flex;gap:18px;align-items:center}.npg .sg1>div{flex:1;min-width:0}' +
+    '.npg .sig .sg1>img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid #fff;box-shadow:0 0 0 3px #d9ad3c;flex:none}' +
     '.npg .sig .nm{font:400 26px/1.2 "Yatra One",serif;color:#7a1520}' +
-    '.npg .soc{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:8px;font-size:14px}.npg .soc span{display:flex;align-items:center;gap:7px}.npg .soc .ic{width:24px;height:24px}';
+    '.npg .sig .web{margin-top:4px;font-size:14px;color:#5a3a22}' +
+    /*sbar-css*/'.sbar{margin-top:12px;padding:12px 14px;border-radius:999px;background:#7a1520;display:flex;align-items:center;gap:16px;color:#fff}.sbar .sic{display:flex;gap:9px;flex:none}.sbar .sic svg{width:40px;height:40px;display:block;border-radius:50%;box-shadow:0 0 0 2.5px #fff,0 3px 8px rgba(0,0,0,.35)}.sbar .sid{flex:1;min-width:0;line-height:1.3}.sbar .sid b{display:block;font:400 21px/1.25 "Yatra One",serif;color:#ffe3a3}.sbar .sid small{display:block;font:500 12.5px Mukta,sans-serif;color:#fff;opacity:.92}'/*/sbar-css*/;
   var IC = {
-    ig: '<svg class="ic" viewBox="0 0 24 24"><defs><linearGradient id="nigg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a825"/><stop offset=".5" stop-color="#e91e63"/><stop offset="1" stop-color="#6a1b9a"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#nigg)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg>',
-    yt: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#e53935"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>',
-    fb: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1877f2"/><path d="M13.3 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7h-2V13h2v6z" fill="#fff"/></svg>',
-    wa: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#25d366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.9 10.2L5.2 18.8l3.5-.9A6.8 6.8 0 1 0 12 5.2z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9.6 8.9c.2-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .1.1.3 0 .4l-.3.5c-.1.1-.2.3 0 .5.5.9 1.3 1.6 2.2 2 .2.1.4.1.5-.1l.5-.6c.1-.2.3-.2.5-.1l1.3.6c.2.1.3.2.3.3 0 .5-.2 1-.6 1.2-.5.3-1.3.4-2.6-.1a7 7 0 0 1-3.6-3.4c-.5-1-.5-1.9-.2-2.5z" fill="#fff"/></svg>',
-    web: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#c43e00"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5.5 12h13M12 5.5c2.2 2.2 2.2 10.8 0 13M12 5.5c-2.2 2.2-2.2 10.8 0 13" fill="none" stroke="#fff" stroke-width="1.4"/></svg>'
+    ig: '<svg class="ic" viewBox="0 0 24 24"><defs><linearGradient id="nigg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a825"/><stop offset=".5" stop-color="#e91e63"/><stop offset="1" stop-color="#6a1b9a"/></linearGradient></defs><rect width="24" height="24" rx="12" fill="url(#nigg)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg>',
+    yt: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#e53935"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>',
+    fb: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#1877f2"/><path d="M13.3 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7h-2V13h2v6z" fill="#fff"/></svg>',
+    wa: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#25d366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.9 10.2L5.2 18.8l3.5-.9A6.8 6.8 0 1 0 12 5.2z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9.6 8.9c.2-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .1.1.3 0 .4l-.3.5c-.1.1-.2.3 0 .5.5.9 1.3 1.6 2.2 2 .2.1.4.1.5-.1l.5-.6c.1-.2.3-.2.5-.1l1.3.6c.2.1.3.2.3.3 0 .5-.2 1-.6 1.2-.5.3-1.3.4-2.6-.1a7 7 0 0 1-3.6-3.4c-.5-1-.5-1.9-.2-2.5z" fill="#fff"/></svg>',
+    web: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#c43e00"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5.5 12h13M12 5.5c2.2 2.2 2.2 10.8 0 13M12 5.5c-2.2 2.2-2.2 10.8 0 13" fill="none" stroke="#fff" stroke-width="1.4"/></svg>'
   };
   var ACH = '/images/acharya-portal.webp', BRAND = '/images/niyati-brand.webp';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ls(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); }); }
   function head(title, sub) { return '<div class="hd"><h1' + (String(title).length > 20 ? ' class="lg"' : '') + '>' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h1><div class="br"><div><b>नियति · Niyati</b>Hindu Religious Work Services</div><img src="' + BRAND + '" alt=""></div></div>'; }
   function foot() { return '<div class="ft"><img src="' + ACH + '" alt=""><div class="fn"><b>आचार्य श्री हिनलभाई भोगायता</b>niyatiweddings.co.uk · WhatsApp +44 7741 922710</div><div class="so">' + IC.ig + IC.yt + IC.fb + IC.wa + '</div><span class="pno"></span></div>'; }
+  /*sbar-html*/function sbar() { return '<div class="sbar"><div class="sic">' + IC.fb + IC.wa + IC.ig + IC.yt + '</div><div class="sid"><b>Niyati Hindu Religious Work Services</b><small>Facebook · WhatsApp · Instagram · YouTube — सभी पर इसी एक नाम (ID) से जुड़ें</small></div></div>'; }/*/sbar-html*/
   function sig() {
-    return '<div class="sig"><img src="' + ACH + '" alt=""><div><div class="nm">आचार्य श्री हिनलभाई भोगायता</div><div>M.A., B.Ed. · संस्कृत · धर्मशास्त्र · ज्योतिष · वास्तु</div><div style="color:#7a1520;font-weight:700">नियति — हिन्दू धार्मिक कार्य सेवा</div>' +
-      '<div class="soc"><span>' + IC.web + ' niyatiweddings.co.uk</span><span>' + IC.wa + ' +44 7741 922710</span><span>' + IC.ig + ' @uk_hindu_priest_service</span><span>' + IC.yt + ' @acharya_shree_hinalbhai</span><span>' + IC.fb + ' Niyati · Facebook</span></div></div></div>';
+    return '<div class="sig"><div class="sg1"><img src="' + ACH + '" alt=""><div><div class="nm">आचार्य श्री हिनलभाई भोगायता</div><div>M.A., B.Ed. · संस्कृत · धर्मशास्त्र · ज्योतिष · वास्तु</div><div style="color:#7a1520;font-weight:700">नियति — हिन्दू धार्मिक कार्य सेवा</div>' +
+      '<div class="web">' + IC.web.replace('class="ic"', 'class="ic" style="display:inline-block;vertical-align:-6px;margin-right:4px"') + ' niyatiweddings.co.uk · ' + IC.wa.replace('class="ic"', 'class="ic" style="display:inline-block;vertical-align:-6px;margin:0 4px"') + '+44 7741 922710</div></div></div>' + sbar() + '</div>';
   }
+
   function css() { if (document.getElementById('npdfCss')) return; var s = document.createElement('style'); s.id = 'npdfCss'; s.textContent = CSS; document.head.appendChild(s); if (!document.querySelector('link[href*="Yatra+One"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Yatra+One&display=swap'; document.head.appendChild(l); } }
   var H = {
     esc: esc,
@@ -102,5 +106,5 @@
     finally { host.innerHTML = ''; }
   }
   try { css(); } catch (e) { }
-  window.NPDF = { make: make, h: H, head: head, foot: foot, sig: sig, css: css, IC: IC };
+  window.NPDF = { make: make, h: H, head: head, foot: foot, sig: sig, sbar: sbar, css: css, IC: IC };
 })();

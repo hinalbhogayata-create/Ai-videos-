@@ -347,6 +347,7 @@ var TN=["प्रतिपदा","द्वितीया","तृतीय�
 var MASA=["चैत्र","वैशाख","ज्येष्ठ","आषाढ़","श्रावण","भाद्रपद","आश्विन","कार्तिक","मार्गशीर्ष","पौष","माघ","फाल्गुन"];
 var VAAR=["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"];
 var FL={ast:"गुरु-शुक्र अस्त",kh:"खरमास",ch:"चातुर्मास",adh:"अधिक मास",ho:"होलाष्टक",pp:"पितृपक्ष",ky:"क्षय तिथि"};
+function msa(jd,t){try{var lm=M.lunarMonth(jd),am=MASA[lm.idx]+(lm.adhika?' (अधिक)':''),pu=MASA[t>15?(lm.idx+1)%12:lm.idx];return am+' मास (अमान्त) / '+pu+' मास (पूर्णिमान्त)'}catch(e){return ''}}
 function tname(t){if(t===30)return 'अमावस्या';return (t>15?'कृष्ण ':'शुक्ल ')+TN[(t-1)%15]}
 var OLDLOC=[["London",51.5072,-0.1276,"Europe/London"],["Leicester",52.6369,-1.1398,"Europe/London"],["Birmingham",52.4862,-1.8904,"Europe/London"],["Manchester",53.4808,-2.2426,"Europe/London"],["Edinburgh",55.9533,-3.1883,"Europe/London"],["Glasgow",55.8642,-4.2518,"Europe/London"],["Ahmedabad",23.0225,72.5714,"Asia/Kolkata"],["Vadodara",22.3072,73.1812,"Asia/Kolkata"],["Surat",21.1702,72.8311,"Asia/Kolkata"],["Rajkot",22.3039,70.8022,"Asia/Kolkata"],["Mumbai",19.076,72.8777,"Asia/Kolkata"],["Delhi",28.6139,77.209,"Asia/Kolkata"]];
 NAK.forEach(function(n,i){var o=document.createElement('option');o.value=i;o.textContent=n;$('mNk').appendChild(o)});
@@ -455,7 +456,7 @@ function birthJd(){var dv=$('mD').value,tv=$('mTm').value;if(!dv||!tv)return nul
 function moonAt(jd){var s=A.siderealPositionsAt(jd),NKD=360/27;return {nk:Math.floor(s.Moon/NKD),pada:Math.floor((s.Moon%NKD)/(NKD/4)),rashi:Math.floor(s.Moon/30),t:Math.floor((((s.Moon-s.Sun)%360+360)%360)/12)+1}}
 function birthT(){var jd=birthJd();if(jd==null){var b=di(dOf($('mD').value.split('-').map(Number)),bloc());return b?b.samples[0].t:null}return moonAt(jd).t}
 function ord(n){return n+'वाँ'}
-function wins(d,L,list){return list.map(function(w){return '<span class="w">⏰ '+tm(w.start,L.zone)+' – '+tm(w.end,L.zone)+'</span><small>'+tname(w.t)+' · '+NAK[w.nk]+' नक्षत्र</small>'}).join('')}
+function wins(d,L,list){return list.map(function(w){return '<span class="w">⏰ '+tm(w.start,L.zone)+' – '+tm(w.end,L.zone)+'</span><small>'+tname(w.t)+' · '+NAK[w.nk]+' नक्षत्र · '+msa(w.start,w.t)+'</small>'}).join('')}
 function akshar(){var jd=birthJd();if(jd==null)return '<div class="kal">नामाक्षर के लिए <b>जन्म समय</b> भी भरें।</div>';
  var b=moonAt(jd),pl=PADA[b.nk],boy=$('mG').value!=='f';
  return '<div class="ak"><div class="big">'+pl[b.pada]+'<small>नामाक्षर</small></div><p><b>'+NAK[b.nk]+'</b> नक्षत्र, '+(b.pada+1)+'वाँ चरण · राशि <b>'+RASHI[b.rashi]+'</b><br>चारों चरण-अक्षर: '+pl.join(' · ')+'<br>राशि-अक्षर (गुजराती परम्परा): <b>'+RASHI_HI[b.rashi]+'</b> · '+RASHI_GU[b.rashi]+'<br><small>नक्षत्र देवता: '+NAK_DEVA[b.nk]+' · '+(boy?'बालक: सम अक्षरों (2, 4) का नाम शुभ':'बालिका: विषम अक्षरों (3, 5) का नाम शुभ')+'</small></p></div>'+(GANDA.indexOf(b.nk)>=0?'<div class="kal">⚠️ '+NAK[b.nk]+' गण्डमूल नक्षत्र है — 27वें दिन इसी नक्षत्र में मूल-शान्ति का विचार करें।</div>':'')}
@@ -506,13 +507,13 @@ function pdfBuild(items,cmp){
   add(H.meta(mr));if(C.txt)add(H.note('<b>शास्त्रीय काल:</b> '+esc(C.txt)));
   var nu=items.filter(function(x){return x.uttam}).length;add(H.sum([[items.length,'चयनित शुभ मुहूर्त']].concat(nu?[[nu,'उत्तम मुहूर्त']]:[])));
   add(H.h2('⭐ शुभ मुहूर्त','#b8862b'));
-  items.forEach(function(it){var dt=new Date(it.ms),col=it.uttam?'#1f7a45':'#b26a00',ln,bs,ex='';
+  items.forEach(function(it){var dt=new Date(it.ms),col=it.uttam?'#1f7a45':'#b26a00',ln,bs,ex='',ex0='';
    if(it.w){var a=M.stateAt(it.w.start+0.5/1440,L.lat,L.lon),t1=tm(it.w.start,L.zone),t2=tm(it.w.end,L.zone),nx=it.w.end-it.w.start>0&&t2<t1;
-    ln=tname(a.t)+' · '+NAK[a.nk]+' नक्षत्र';bs='⭐ शुभ समय: <b>'+t1+' – '+t2+'</b>'+(nx?' <small>(अगले दिन)</small>':'');
+    ln=tname(a.t)+' · '+NAK[a.nk]+' नक्षत्र';ex0='<p>📅 <b>'+msa(it.w.start,a.t)+'</b></p>';bs='⭐ शुभ समय: <b>'+t1+' – '+t2+'</b>'+(nx?' <small>(अगले दिन)</small>':'');
     ex='<p>योग: <b>'+YOGA[a.yoga]+'</b> · लग्न: <b>'+RASHI[a.lagna]+'</b> <small>· '+L.zone+'</small></p>';
-   }else{ln=(it.night?'रात्रि · ':'')+'शुभ दिन';bs='⭐ '+esc(it.hi);ex='<p><small>'+esc(it.en)+'</small></p>'}
+   }else{var dj=it.d&&(it.night?it.d.set:it.d.rise);if(dj){var q=M.stateAt(dj+0.01,L.lat,L.lon);ln=(it.night?'रात्रि · ':'')+tname(q.t)+' · '+NAK[q.nk]+' नक्षत्र';ex0='<p>📅 <b>'+msa(dj,q.t)+'</b></p>'}else ln=(it.night?'रात्रि · ':'')+'शुभ दिन';bs='⭐ '+esc(it.hi);ex='<p><small>'+esc(it.en)+'</small></p>'}
    add('<div class="pi" style="--lc:'+col+'"><div class="dt"><div class="dn"><b>'+dt.getUTCDate()+'</b><span>'+HM[dt.getUTCMonth()]+' '+dt.getUTCFullYear()+'</span><span>'+HW[dt.getUTCDay()]+'</span></div><div>'+
-    '<div class="nph"><b>'+ln+'</b><span class="npb">'+(it.uttam?'उत्तम':'शुभ')+'</span></div><p class="best">'+bs+'</p>'+ex+'</div></div></div>')});
+    '<div class="nph"><b>'+ln+'</b><span class="npb">'+(it.uttam?'उत्तम':'शुभ')+'</span></div>'+ex0+'<p class="best">'+bs+'</p>'+ex+'</div></div></div>')});
   add(H.note('<b>आधार:</b> मुहूर्त चिन्तामणि · गृह्यसूत्र। गणना निरयण (लाहिड़ी अयनांश), संस्कार-स्थल के सूर्योदय से। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।'));
   add(NP.sig());return {host:host,pages:pages}}
  if(rows.length%2)rows.push(null);
@@ -594,8 +595,8 @@ $('mGo').onclick=function(){RES=[];
   var jd=birthJd();if(jd==null){out.innerHTML=LH+head+'<p class="none">जन्म-नक्षत्र वाले दिन देखने के लिए जन्म समय भी भरें।</p>';return}
   var nk=moonAt(jd).nk;head+='<div class="kal">अथवा जन्म-नक्षत्र <b>'+NAK[nk]+'</b> वाला दिन — यह नक्षत्र जिन दिनों सूर्योदय पर है (जन्म से 60 दिन तक):</div>';
   if(now>b+60*DAY){out.innerHTML=LH+head+'<p class="none">जन्म से 60 दिन बीत चुके हैं — दुग्धपान का काल निकल गया।</p>';return}
-  scan([[Math.max(b+DAY,now),b+60*DAY]],function(d,ms){if(d.samples[0].nk!==nk)return false;var vk=R.dolarohan.T.vg.indexOf(d.wd)>=0;RES.push({ms:ms,d:d,day:1,hi:'सूर्योदय '+tm(d.rise,L.zone)+' से · जन्म-नक्षत्र '+NAK[nk],en:'From sunrise '+tm(d.rise,L.zone)+' · Janma nakshatra '+NAK_EN[nk],dn:Math.round((ms-b)/DAY)+1});rows.push('<div class="d">'+'<label class="ck"><input type="checkbox" checked data-i="'+(RES.length-1)+'"><span>PDF</span></label>'+'<b>'+hiD(ms)+'</b><span class="w">सूर्योदय '+tm(d.rise,L.zone)+' · '+NAK[nk]+'</span><small>'+tname(d.samples[0].t)+' · जन्म से '+ord(Math.round((ms-b)/DAY)+1)+' दिन'+(vk?'<span class="ut">शुभ वार</span>':'')+'</small></div>');return true},6,fin);return}
- if(k==='shashthi'){var rowsS=[4,5].map(function(n){var ms=b+n*DAY,dd=di(ms,L);RES.push({ms:ms,d:dd,day:1,night:1,hi:'जन्म से '+ord(n+1)+' रात्रि'+(dd?' · सूर्यास्त '+tm(dd.set,L.zone)+' के बाद':''),en:'Night '+(n+1)+' after birth'+(dd?' · after sunset '+tm(dd.set,L.zone):'')});return '<div class="d">'+'<label class="ck"><input type="checkbox" checked data-i="'+(RES.length-1)+'"><span>PDF</span></label>'+'<b>'+hiD(ms)+' की रात्रि</b><span class="w">जन्म से '+ord(n+1)+' रात्रि'+(dd?' · सूर्यास्त '+tm(dd.set,L.zone):'')+'</span>'+(ms+DAY<now?'<small>बीत चुकी</small>':'')+'</div>'});
+  scan([[Math.max(b+DAY,now),b+60*DAY]],function(d,ms){if(d.samples[0].nk!==nk)return false;var vk=R.dolarohan.T.vg.indexOf(d.wd)>=0;RES.push({ms:ms,d:d,day:1,hi:'सूर्योदय '+tm(d.rise,L.zone)+' से · जन्म-नक्षत्र '+NAK[nk],en:'From sunrise '+tm(d.rise,L.zone)+' · Janma nakshatra '+NAK_EN[nk],dn:Math.round((ms-b)/DAY)+1});rows.push('<div class="d">'+'<label class="ck"><input type="checkbox" checked data-i="'+(RES.length-1)+'"><span>PDF</span></label>'+'<b>'+hiD(ms)+'</b><span class="w">सूर्योदय '+tm(d.rise,L.zone)+' · '+NAK[nk]+'</span><small>'+tname(d.samples[0].t)+' · '+msa(d.rise,d.samples[0].t)+' · जन्म से '+ord(Math.round((ms-b)/DAY)+1)+' दिन'+(vk?'<span class="ut">शुभ वार</span>':'')+'</small></div>');return true},6,fin);return}
+ if(k==='shashthi'){var rowsS=[4,5].map(function(n){var ms=b+n*DAY,dd=di(ms,L);RES.push({ms:ms,d:dd,day:1,night:1,hi:'जन्म से '+ord(n+1)+' रात्रि'+(dd?' · सूर्यास्त '+tm(dd.set,L.zone)+' के बाद':''),en:'Night '+(n+1)+' after birth'+(dd?' · after sunset '+tm(dd.set,L.zone):'')});return '<div class="d">'+'<label class="ck"><input type="checkbox" checked data-i="'+(RES.length-1)+'"><span>PDF</span></label>'+'<b>'+hiD(ms)+' की रात्रि</b><span class="w">जन्म से '+ord(n+1)+' रात्रि'+(dd?' · सूर्यास्त '+tm(dd.set,L.zone):'')+'</span>'+(dd?(function(){var q=M.stateAt(dd.set+0.01,L.lat,L.lon);return '<small>'+tname(q.t)+' · '+NAK[q.nk]+' नक्षत्र · '+msa(dd.set,q.t)+'</small>'})():'')+(ms+DAY<now?'<small>बीत चुकी</small>':'')+'</div>'});
   head='<div class="kal"><b>षष्ठी पूजन (ग्रन्थ):</b> जन्म से पाँचवीं या छठी रात्रि — मुहूर्त-विचार नहीं; सूर्यास्त के बाद पूजन।</div>';rows=rowsS;fin();return}
  if(k==='vardhapan'){
   var bt=birthT();if(bt==null){out.innerHTML='<p class="none">गणना नहीं हो सकी।</p>';return}
@@ -604,7 +605,7 @@ $('mGo').onclick=function(){RES=[];
   var bm=null;try{var bd=di(b,L);bm=bd?M.lunarMonth(bd.rise).idx:null}catch(e){}
   var last=-1e15;scan([[Math.max(now,b+DAY),now+400*DAY]],function(d,ms){var hit=d.samples[0].t===bt||(d.flags.kshaya||[]).indexOf(bt)>=0;if(!hit||ms-last<=DAY*1.5){if(hit)last=ms;return false}last=ms;var lm=M.lunarMonth(d.rise).idx,yr=(age>=330&&lm===bm);
    RES.push({ms:ms,d:d,day:1,hi:tname(bt)+' · '+MASA[lm]+' मास'+(yr?' · वर्षगाँठ':'')+' · सूर्योदय '+tm(d.rise,L.zone),en:tnameEn(bt)+' · '+MASA_EN[lm]+' month'+(yr?' · Birthday (anniversary)':'')+' · sunrise '+tm(d.rise,L.zone)});
-   rows.push('<div class="d">'+'<label class="ck"><input type="checkbox" checked data-i="'+(RES.length-1)+'"><span>PDF</span></label>'+'<b>'+hiD(ms)+'</b><span class="w">'+tname(bt)+' · '+MASA[lm]+' मास'+(yr?' · 🎉 वर्षगाँठ':'')+'</span><small>सूर्योदय '+tm(d.rise,L.zone)+'</small></div>');return true},age<365?12:13,fin);return}
+   rows.push('<div class="d">'+'<label class="ck"><input type="checkbox" checked data-i="'+(RES.length-1)+'"><span>PDF</span></label>'+'<b>'+hiD(ms)+'</b><span class="w">'+tname(bt)+' · '+msa(d.rise,bt)+(yr?' · 🎉 वर्षगाँठ':'')+'</span><small>सूर्योदय '+tm(d.rise,L.zone)+'</small></div>');return true},age<365?12:13,fin);return}
  var Q=R[k],r=Q.r;
  if(k==='upanayan'){var n={b:8,k:11,v:12}[$('mV').value];r=[[(n-1)*365-270,n*365-270]];Q.txt='गर्भ से '+n+'वाँ वर्ष; माघ से ज्येष्ठ'}
  if(k==='keshant'){var n2={b:16,k:22,v:24}[$('mV').value];r=[[(n2-1)*365,n2*365]];Q.txt=n2+'वाँ वर्ष; उत्तरायण, शुक्ल पक्ष (चौल के नियम)'}
@@ -624,7 +625,7 @@ $('mGo').onclick=function(){RES=[];
   var extra='';
   if(bk==='birth'){var dn=Math.round((ms-b)/DAY)+1;extra=dn<=60?' · जन्म से '+ord(dn)+' दिन':' · आयु '+Math.floor((dn-1)/365.25)+' वर्ष '+Math.floor(((dn-1)%365.25)/30.44)+' मास';if((k==='namkaran'&&[11,12,13,16,18,22].indexOf(dn)>=0)||(k==='dolarohan'&&[10,12,13,16,22].indexOf(dn)>=0))extra+='<span class="ut">ग्रन्थोक्त दिन</span>'}
   if(k==='garbhadhan'){var nt=Math.round((ms-b)/DAY)+1;extra=' · '+ord(nt)+' रात्रि ('+(nt%2?'विषम':'सम')+')'}
-  rows.push('<div class="d"><b>'+hiD(ms)+'</b><small>'+extra+(res.grade==='uttam'?'<span class="ut">उत्तम</span>':'')+'</small>'+ws.map(function(w){var h='<div class="wn">'+'<label class="ck"><input type="checkbox" checked data-i="'+RES.length+'"><span>PDF</span></label>'+'<span class="w">⏰ '+tm(w.start,L.zone)+' – '+tm(w.end,L.zone)+'</span></div><small>'+tname(w.t)+' · '+NAK[w.nk]+' नक्षत्र</small>'+proof(Q.T,d,w,L,P);RES.push({ms:ms,d:d,w:w,uttam:res.grade==='uttam',dn:bk==='birth'?Math.round((ms-b)/DAY)+1:null,nt:k==='garbhadhan'?Math.round((ms-b)/DAY)+1:null});return h}).join('')+'</div>');return true};
+  rows.push('<div class="d"><b>'+hiD(ms)+'</b><small>'+extra+(res.grade==='uttam'?'<span class="ut">उत्तम</span>':'')+'</small>'+ws.map(function(w){var h='<div class="wn">'+'<label class="ck"><input type="checkbox" checked data-i="'+RES.length+'"><span>PDF</span></label>'+'<span class="w">⏰ '+tm(w.start,L.zone)+' – '+tm(w.end,L.zone)+'</span></div><small>'+tname(w.t)+' · '+NAK[w.nk]+' नक्षत्र · '+msa(w.start,w.t)+'</small>'+proof(Q.T,d,w,L,P);RES.push({ms:ms,d:d,w:w,uttam:res.grade==='uttam',dn:bk==='birth'?Math.round((ms-b)/DAY)+1:null,nt:k==='garbhadhan'?Math.round((ms-b)/DAY)+1:null});return h}).join('')+'</div>');return true};
  var mx=k==='vivah'?20:15,last=rs[rs.length-1][1];
  scan(rs,fn,mx,function(){if(rows.length||k==='garbhadhan'||k==='vivah'){if(!rows.length&&k==='garbhadhan')head+='<p class="none">इस ऋतुकाल में नियमों के अनुसार शुभ रात्रि नहीं मिली — अगले ऋतुकाल (अगले मास) की तारीख भरकर देखें।</p>';return fin()}
   head+='<p class="none">इस शास्त्रीय काल में नियमों के अनुसार कोई शुभ दिन नहीं मिला। आगे के शुभ दिन (कुल-परम्परा व आचार्य की सम्मति से):</p>';var f=Math.max(last+DAY,now);scan([[f,f+(Q.fb||365)*DAY]],fn,mx,fin)})};
