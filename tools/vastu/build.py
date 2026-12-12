@@ -16,11 +16,13 @@ page = page.replace('<head>\n', '<head>\n<meta name="robots" content="noindex, n
 page = page.replace('<link rel="preconnect"', '<link rel="icon" href="../../images/favicon.png" type="image/png">\n<link rel="preconnect"', 1)
 page = page.replace('<body>\n', '<body>\n' + block + '\n', 1)
 page = page.replace('<header class="top"><div class="in">', '<header class="top"><div class="in"><a href="../" aria-label="ग्रंथालय" style="color:#f1cf73;font-size:24px;text-decoration:none;padding:6px 4px;line-height:1">←</a>', 1)
-GURU = ('<style>.gvb{position:relative;overflow:hidden;text-align:center;padding:14px 12px;margin:0;border-radius:22px;background:radial-gradient(120% 95% at 50% 30%,#fffaf0 0%,#f6e3b8 48%,#d9a85a 82%,#8a4a1c 100%);color:#5c0a0a}'
-        '.gvf{position:relative;display:inline-block;isolation:isolate}.gvs{margin:6px 0 0;font:600 clamp(13px,3vw,16px)/1.5 "Tiro Devanagari Sanskrit",serif;color:#6b2a10}.gvs b{display:block;font:400 clamp(19px,4.4vw,26px)/1.3 "Yatra One",serif;color:#7a1508}'
-        '.gvk{margin:2px 0 0;font:400 clamp(16px,3.8vw,22px)/1.3 "Yatra One",serif;color:#7a1508}</style>'
-        '<section class="gvb" aria-label="गुरु वंदना"><div class="gvf"><img src="guruji-cutout.webp" alt="परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी" width="760" height="683"></div>'
-        '<p class="gvs">॥ सद्गुरु कृपा से ॥<b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b></p><p class="gvk">॥ गुरु कृपा ही केवलम् ॥</p></section>')
+GURU = ('<style>.gvb{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px;margin:0;border-radius:999px;background:linear-gradient(90deg,#fffaf0,#f6e3b8 50%,#fffaf0);border:1px solid #d9ad3c;box-shadow:0 2px 8px rgba(92,15,18,.12);color:#5c0a0a;text-align:left;width:fit-content;max-width:100%;margin:0 auto}'
+        '.gvb .gvi{width:54px;height:54px;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff6dc,#e7b86a);border:2px solid #d9ad3c;box-shadow:0 0 0 3px #fffaf0}'
+        '.gvb .gvi img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}'
+        '.gvb small{display:block;font:600 13px/1.3 "Tiro Devanagari Sanskrit",serif;color:#a0521c;letter-spacing:.03em}'
+        '.gvb b{display:block;font:400 clamp(15px,4vw,18px)/1.3 "Yatra One",serif;color:#7a1508}</style>'
+        '<section class="gvb" aria-label="गुरु आशीर्वाद"><span class="gvi"><img src="guruji-cutout.webp" alt="परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी" width="760" height="683"></span>'
+        '<span><small>॥ सद्गुरु कृपा · आशीर्वाद ॥</small><b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b></span></section>')
 assert '<!--guru-->' in page
 page = page.replace('<!--guru-->', GURU, 1)
 out = f'{G}/granthalaya/vastu'; os.makedirs(out, exist_ok=True)

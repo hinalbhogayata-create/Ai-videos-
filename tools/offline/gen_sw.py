@@ -16,7 +16,7 @@ os.makedirs(os.path.join(S, 'images/app'), exist_ok=True)
 for f in os.listdir(APPSRC):
     shutil.copyfile(os.path.join(APPSRC, f), os.path.join(S, 'images/app', f))
 json.dump({"name": "नियति पंडित पोर्टल · Niyati Pandit Portal", "short_name": "नियति पोर्टल", "id": "/portal.html",
-           "start_url": "/portal.html", "scope": "/", "display": "standalone", "orientation": "portrait",
+           "start_url": "/portal.html", "scope": "/", "display": "standalone", "orientation": "any",
            "background_color": "#fbf5ea", "theme_color": "#5c0f12", "lang": "hi",
            "description": "ग्रंथालय, संस्कार, मुहूर्त व कुंडली — बिना नेट भी",
            "icons": [{"src": "/images/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
@@ -63,7 +63,7 @@ for d, short, full in APPS:
         continue
     u = '/' + d + '/'
     json.dump({"name": full, "short_name": short, "id": u, "start_url": u, "scope": u, "display": "standalone",
-               "orientation": "portrait", "background_color": "#fbf5ea", "theme_color": "#5c0f12", "lang": "hi",
+               "orientation": "any", "background_color": "#fbf5ea", "theme_color": "#5c0f12", "lang": "hi",
                "icons": [{"src": "/images/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
                          {"src": "/images/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
                          {"src": "/images/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
