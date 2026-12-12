@@ -367,6 +367,7 @@
   $("typeGrid").innerHTML = GROUPS.map(([g, list]) => `<h3 class="sec">${g}</h3><div class="tiles">${list.map((t) =>
     `<button type="button" class="tile${t.calc ? "" : " info"}" data-t="${t.id}"><span class="ti">${t.ic}</span><b>${esc(tileName(t))}</b><small>${esc(t.en)}${t.calc ? "" : " · जानकारी"}</small></button>`).join("")}</div>`).join("");
   $("typeGrid").querySelectorAll(".tile").forEach((b) => b.addEventListener("click", () => choose(b.dataset.t)));
+  /*skt*/ $("typeGrid").querySelectorAll(".tile").forEach((b) => { if (["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan"].includes(b.dataset.t)) b.insertAdjacentHTML("beforeend", '<small class="skl">📜 संस्कार पद्धति में (नैमित्तिककर्मप्रकाश) →</small>'); });
 
   function setFlow(n) { document.querySelectorAll("#flow li").forEach((li) => { const s = +li.dataset.s; li.classList.toggle("on", s <= n); }); }
 
@@ -425,6 +426,7 @@
   }
 
   function choose(id) {
+    /*sk*/ if (["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant"].includes(id)) { location.href = "/granthalaya/sanskar-paddhati/#" + id + "/mu"; return; }
     const T = M.byId[id]; if (!T) return;
     CUR = T;
     /*own*/ $("ownRange").checked = !["child", "preg"].includes(WHO[T.id]); $("ownBox").hidden = !$("ownRange").checked;

@@ -116,6 +116,7 @@
   }
   $("muForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    /*sk*/ if (["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant"].includes($("m_type").value)) { location.href = "/granthalaya/sanskar-paddhati/#" + $("m_type").value + "/mu"; return; }
     if (!place.ensure()) { alert(tt("कृपया स्थान चुनें।", "Please choose the place.")); return; }
     const loc = locNow();
     if (!loc.zone) { const off = Math.round(loc.tzH * 60); loc.zone = `Etc/GMT${off <= 0 ? "+" : "-"}${Math.abs(Math.round(off / 60))}`; }
@@ -148,7 +149,7 @@
     if (!last) return;
     const { year, data } = last;
     const T0 = M.byId[$("m_type").value];
-    const rows = T0 && T0.calc ? [T0] : M.CALC;
+    const rows = (T0 && T0.calc ? [T0] : M.CALC).filter((T) => !["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant"].includes(T.id)); /*skr*/
     const p1 = person("m_n1", "m_r1", "m_nk1"), p2 = T0 && T0.id === "vivah" ? person("m_n2", "m_r2") : null;
     // वर्ष-सारणी
     let h = `<section class="card mu-year"><h2>📅 ${tt(`मुहूर्त वर्ष-सारणी ${year}`, `Muhurta year table ${year}`)}</h2>
