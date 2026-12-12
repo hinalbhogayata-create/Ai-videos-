@@ -86,6 +86,7 @@
     <div class="grid"><label class="wide">विवाह कहाँ होगा? <small>Place of the wedding</small><input id="vWPlace" list="cityList" placeholder="शहर लिखें · Type a city" autocomplete="off" /></label></div>
     <div class="custom-place" id="vWCustom" hidden><label>अक्षांश Lat<input id="vWLat" type="number" step="0.0001" /></label><label>देशान्तर Lon<input id="vWLon" type="number" step="0.0001" /></label><label>समय-क्षेत्र Time zone<input id="vWZone" placeholder="Europe/London" /></label></div>
     <div class="grid"><label>किस मास से <small>From month</small><input type="month" id="vpF" value="${ym(now)}" /></label><label>किस मास तक <small>To month</small><input type="month" id="vpT" value="${ym(new Date(now.getFullYear(), now.getMonth() + 11, 1))}" /></label></div>
+    <label class="check"><input type="checkbox" id="vpBoth" checked /> 🇮🇳 भारत (अहमदाबाद) व 🇬🇧 UK (लन्दन) — <b>दोनों के समय</b> दिखाएँ</label>
     <label class="check"><input type="checkbox" id="vpAll" /> जो तारीखें वर-कन्या के लिए शुभ नहीं, उन्हें भी कारण सहित दिखाएँ</label>
     <button class="btn big" type="button" id="vpGo">💍 विवाह मुहूर्त निकालें</button>
   </section><div id="vpOut"></div>`;
@@ -192,6 +193,12 @@
 
   // ---------- गणना ----------
   let LAST = null;
+  function cityLoc(re, nm, lat, lon, zone) { const c = (window.CITIES || []).find((x) => re.test(x.name)); return c ? { name: c.name, lat: c.lat, lon: c.lon, zone: c.tz } : { name: nm, lat, lon, zone }; }
+  function dualTxt(x, br) {
+    if (!x.dual) return "";
+    const one = (w, L, flag, lab) => { const c = w ? clip(x.r, w) : null; return `${flag} <b>${lab}</b> (${L.zone === "Asia/Kolkata" ? "IST" : "UK समय"}): ` + (c && c.length ? c.map((q) => tm(q.start, L.zone) + " – " + tm(q.end, L.zone)).join(", ") : "इस दिन शुभ समय नहीं"); };
+    return one(x.dual.in, LAST.LIN, "🇮🇳", "भारत") + br + one(x.dual.uk, LAST.LUK, "🇬🇧", "UK");
+  }
   $("vpGo").addEventListener("click", run);
   async function run() {
     const out = $("vpOut"), sel = [...document.querySelectorAll(".vpS:checked")].map((i) => i.value);
@@ -207,19 +214,20 @@
     out.innerHTML = `<div class="card"><p>🔎 गणना हो रही है…</p></div>`;
     await new Promise((r) => setTimeout(r, 30));
     // नियति गणना (मुहूर्त चिन्तामणि) — दिन-दिन
-    const T = M.byId.vivah;
+    const T = M.byId.vivah, both = $("vpBoth").checked, LIN = cityLoc(/Ahmedabad/, "अहमदाबाद (Ahmedabad)", 23.0225, 72.5714, "Asia/Kolkata"), LUK = cityLoc(/London/, "लन्दन (London)", 51.5072, -0.1276, "Europe/London");
     if (sel.includes("niyati") && T) {
       let cur = Date.UTC(fy, fm - 1, 1), end = toD.getTime(), n = 0;
       while (cur <= end) {
-        const dt = new Date(cur), y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
-        const di = M.dayInfo(y, m, d, loc), r = di && M.evalDay(T, di);
-        if (r) { const k = isoOf(y, m, d); (map[k] = map[k] || { src: [] }).src.push(OWN.name); map[k].wins = r.wins; }
+        const dt = new Date(cur), y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate(), k = isoOf(y, m, d);
+        const ev = (L) => { const di = M.dayInfo(y, m, d, L); return di && M.evalDay(T, di); };
+        if (both) { const a = ev(LIN), b = ev(LUK); if (a || b) { (map[k] = map[k] || { src: [] }).src.push(OWN.name); map[k].dual = { in: a && a.wins, uk: b && b.wins }; map[k].wins = (a || b).wins; } }
+        else { const r = ev(loc); if (r) { (map[k] = map[k] || { src: [] }).src.push(OWN.name); map[k].wins = r.wins; } }
         cur += 86400000; if (++n % 20 === 0) { out.querySelector("p").textContent = `🔎 गणना हो रही है… ${MONTH[m - 1]} ${y}`; await new Promise((r) => setTimeout(r, 0)); }
       }
     }
     const keys = Object.keys(map).sort(), rows = [];
-    for (const k of keys) { const [y, m, d] = k.split("-").map(Number); const r = checkDay(y, m, d, loc, qa.r, qb.r); if (!r) continue; const w = map[k].wins && map[k].wins[0]; if (w) { r.t = w.t; r.nk = w.nk; } if (r.ok && r.part && map[k].wins && map[k].src.length === 1 && !clip(r, map[k].wins).length) { r.ok = false; r.noWin = true; } rows.push({ k, y, m, d, ...map[k], r }); }
-    LAST = { rows, qa, qb, loc, from, to, S, sel };
+    for (const k of keys) { const [y, m, d] = k.split("-").map(Number); const r = checkDay(y, m, d, loc, qa.r, qb.r); if (!r) continue; const w = map[k].wins && map[k].wins[0]; if (w) { r.t = w.t; r.nk = w.nk; } if (r.ok && r.part && map[k].wins && map[k].src.length === 1 && !(map[k].dual ? [map[k].dual.in, map[k].dual.uk].some((w) => w && clip(r, w).length) : clip(r, map[k].wins).length)) { r.ok = false; r.noWin = true; } rows.push({ k, y, m, d, ...map[k], r }); }
+    LAST = { rows, qa, qb, loc, from, to, S, sel, LIN, LUK };
     draw();
   }
   function draw() {
@@ -240,7 +248,7 @@
       h += `<div class="vp-d" style="--c:${c}"><div class="dn"><b>${x.d}</b><span>${MONTH[x.m - 1]}</span><span>${VAAR[x.r.di.wd]}</span></div><div>
         <p><b>${tname(x.r.t)} · ${NAK[x.r.nk]} नक्षत्र</b> ${x.r.ok ? `<span class="ok">✅ शुभ${x.r.part ? " — केवल " + partTxt(x.r, z) : ""}</span>` : '<span class="no">❌ अनुकूल नहीं</span>'}</p>
         <p><small>${masaTxt(x.r)}</small></p>
-        ${wn && wn.length ? `<p>⏰ शुभ समय: ${wn.map((w) => tm(w.start, z) + " – " + tm(w.end, z)).join(", ")}</p>` : ""}
+        ${x.dual ? `<p>⏰ ${dualTxt(x, "<br>⏰ ")}</p>` : wn && wn.length ? `<p>⏰ शुभ समय: ${wn.map((w) => tm(w.start, z) + " – " + tm(w.end, z)).join(", ")}</p>` : ""}
         <p><small>${rs.moon.join("<br>")}<br>${rs.sun}<br>${rs.guru}${x.r.noWin ? "<br>❌ चन्द्र जिस भाग में शुभ है, उसमें शास्त्रीय शुभ समय नहीं" : ""}</small></p>
         <p>${x.src.map((s) => `<span class="vp-tag">📜 ${esc(s)}</span>`).join("")}</p></div></div>`;
     }
@@ -248,7 +256,7 @@
     $("vpOut").innerHTML = h;
     $("vpPdf").addEventListener("click", () => pdf(list, nA, nB));
     $("vpWa").addEventListener("click", () => {
-      const txt = `💍 विवाह मुहूर्त — ${nA} व ${nB}\n📍 ${loc.name}\n\n` + good.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]} — ${tname(x.r.t)}${x.r.part ? " (केवल " + partTxt(x.r, z) + ")" : ""}\n📜 ${x.src.join(", ")}`).join("\n\n") + `\n\n— Niyati Hindu Religious Work Services · WhatsApp 07459088180`;
+      const txt = `💍 विवाह मुहूर्त — ${nA} व ${nB}\n📍 ${loc.name}\n\n` + good.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]} — ${tname(x.r.t)}${x.r.part ? " (केवल " + partTxt(x.r, z) + ")" : ""}${x.dual ? "\n⏰ " + dualTxt(x, "\n⏰ ").replace(/<\/?b>/g, "") : ""}\n📜 ${x.src.join(", ")}`).join("\n\n") + `\n\n— Niyati Hindu Religious Work Services · WhatsApp 07459088180`;
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
     });
     $("vpOut").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -267,7 +275,7 @@
       const rs = reasons(x.r, z), col = x.r.ok ? (x.r.part ? "#b26a00" : "#1f7a45") : "#8a7a6a", wn = clip(x.r, x.wins);
       blocks.push(`<div class="pi" style="--lc:${col}"><div class="dt"><div class="dn"><b>${x.d}</b><span>${MONTH[x.m - 1]} ${x.y}</span><span>${VAAR[x.r.di.wd]}</span></div><div>` +
         `<div class="nph"><b>${tname(x.r.t)} · ${NAK[x.r.nk]} नक्षत्र</b><span class="npb">${x.r.ok ? (x.r.part ? "शुभ · " + partTxt(x.r, z) : "शुभ") : "अनुकूल नहीं"}</span></div><p><small>${masaTxt(x.r)}</small></p>` +
-        (wn && wn.length ? `<p class="best">⏰ शुभ समय: ${wn.map((w) => tm(w.start, z) + " – " + tm(w.end, z)).join(", ")}</p>` : "") +
+        (x.dual ? `<p class="best">⏰ ${dualTxt(x, "<br>⏰ ")}</p>` : wn && wn.length ? `<p class="best">⏰ शुभ समय: ${wn.map((w) => tm(w.start, z) + " – " + tm(w.end, z)).join(", ")}</p>` : "") +
         `<p><small>${rs.moon.join("<br>")}<br>${rs.sun}<br>${rs.guru}</small></p><p><small>📜 ${x.src.map(H.esc).join(" · ")}</small></p></div></div></div>`);
     }
     blocks.push(H.note("<b>नियम:</b> वर व कन्या दोनों की राशि से चन्द्र 4, 8, 12वें न हो; वर की राशि से सूर्य 4, 8, 12वें न हो; कन्या की राशि से गुरु 4, 8, 12वें न हो। गणना निरयण (लाहिड़ी अयनांश), विवाह-स्थल के सूर्योदय से। तारीखें ऊपर लिखे पंचांग से ली गई हैं।"));
