@@ -33,10 +33,16 @@ if old in t:
 css = ('<style id="dkNew">.step .sh .lb{display:table;margin:2px 0 3px;padding:0 9px;border-radius:999px;font:600 12px/1.7 Mukta,sans-serif;'
        'background:color-mix(in srgb,var(--red) 12%,var(--paper));color:var(--red)}h4.sub{font-family:Mukta,sans-serif;font-weight:700;font-size:17px;'
        'color:var(--red);margin:18px 0 6px;padding-top:8px;border-top:1px dashed var(--line)}details.suk{margin:6px 0 0;grid-column:2/4}details.suk summary{cursor:pointer;'
-       'color:var(--red);font:600 14px/1.6 Mukta,sans-serif}details.suk .sh{max-height:none}</style>')
+       'color:var(--red);font:600 14px/1.6 Mukta,sans-serif}details.suk .sh{max-height:none}'
+       '.pick{font:700 16px/1.5 Mukta,sans-serif;color:var(--red);margin:4px 0 8px}#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}#tabs button{min-height:58px;font-size:17px;border-radius:14px}'
+       '.dtitle{margin:6px 0 14px;padding:16px 18px;border-radius:14px;background:var(--red);color:#fff}.dtitle small{font:600 13px/1.4 Mukta,sans-serif;opacity:.85}.dtitle h2{color:#fff!important;margin:2px 0 4px;font-size:clamp(22px,6vw,30px)}.dtitle p{margin:0;font:500 14.5px/1.55 Mukta,sans-serif;opacity:.95}'
+       '.dend{margin-top:18px;font-weight:600}</style>')
 t = re.sub(r'<style id="dkNew">.*?</style>', '', t, flags=re.S)
 t = t.replace('</head>', css + '</head>', 1)
 t = t.replace('हर देवता का अपना ध्यान, अभिषेक, षोडशोपचार, पूरी १०८ नामावली और अलग मन्त्रपुष्पाञ्जलि यहाँ पहले से भरी है।',
               'शास्त्रीय षोडशोपचार क्रम — ध्यान, आवाहन, आसन, पाद्य, अर्घ्य, आचमनीय, फिर स्नान व अभिषेक (हर द्रव्य के वेदोक्त व पुराणोक्त मन्त्र, देवता-विशेष सूक्त अभिषेक), वस्त्र से नीराजन तक। हर देवता की पूरी १०८ नामावली व मन्त्रपुष्पाञ्जलि सहित।')
+t = t.replace('देवता चुनें। शास्त्रीय षोडशोपचार', 'शास्त्रीय षोडशोपचार')
+if 'class="pick"' not in t:
+    t = t.replace('<div class="tabs" role="tablist" id="tabs"></div>', '<p class="pick">🙏 देवता चुनें — नीचे केवल उसी देवता की सम्पूर्ण पूजा (अभिषेक से महामन्त्र पुष्पाञ्जलि व आशीर्वाद तक) दिखेगी:</p><div class="tabs" role="tablist" id="tabs"></div>', 1)
 open(p, 'w', encoding='utf-8').write(t)
 print('dakshin ok', len(t))

@@ -18,8 +18,24 @@ box = ('<!--pskp--><style>.hero{grid-template-columns:1fr!important}.pskp{paddin
        '.pskp .skw{margin:0 auto}</style>'
        '<div class="glass pskp"><h3>📿 सङ्कल्प पञ्चाङ्ग · UK / India</h3>' + skp.block() + '</div><!--/pskp-->')
 i = t.index('<div class="hero">')
-j = t.index('<p class="india" id="india"></p>', i)
+j = re.search(r'<p class="india" id="india"( hidden)?></p>', t[i:]).end() + i
 j = t.index('</div>', j) + len('</div>')
 t = t[:j] + '\n    ' + box + t[j:]
+
+# 4) घड़ी हटाकर आचार्य का चित्र, नाम व उपाधि
+t = re.sub(r'<!--pach-->.*?<!--/pach-->', '', t, flags=re.S)
+t = t.replace('<div class="clock" id="clock">--:--<small>UK</small></div>', '<div class="clock" id="clock" hidden></div>')
+t = t.replace('<p class="india" id="india"></p>', '<p class="india" id="india" hidden></p>')
+t = t.replace('<p class="g2">आचार्य जी 🙏</p>', '<p class="g2" hidden>आचार्य जी 🙏</p>')
+ACH = ('<!--pach--><style>.pach{display:flex;align-items:center;gap:16px;margin:.5rem 0 .6rem}'
+       '.pach img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--gl);box-shadow:0 4px 18px rgba(0,0,0,.35)}'
+       '.pach .an{font-family:"Yatra One",serif;font-size:1.45rem;line-height:1.25}.pach .ad{font:600 .95rem/1.4 Poppins,sans-serif;color:var(--gl);margin-top:.15rem}'
+       '.pach .as{font-family:"Tiro Devanagari Hindi",serif;font-size:.98rem;color:#f1dfc8;margin-top:.15rem}'
+       '@media(max-width:420px){.pach img{width:80px;height:80px}.pach .an{font-size:1.25rem}}</style>'
+       '<div class="pach"><img src="/kundli/img/acharya.webp" alt="आचार्य श्री हिनलभाई भोगायता">'
+       '<div><div class="an">आचार्य श्री हिनलभाई भोगायता</div><div class="ad">M.A., B.Ed.</div>'
+       '<div class="as">संस्कृत · धर्मशास्त्र · संस्कृत साहित्य · इतिहास</div></div></div><!--/pach-->')
+k = t.index('<div class="clock" id="clock" hidden></div>')
+t = t[:k] + ACH + t[k:]
 open(p, 'w', encoding='utf-8').write(t)
 print('portal panchang ok', 'pan' not in re.findall(r'class="glass (pan)"', t))
