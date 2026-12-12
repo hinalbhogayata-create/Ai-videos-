@@ -13,4 +13,5 @@ import subprocess,os
 subprocess.run(['python3',os.path.join(os.path.dirname(os.path.abspath(__file__)),'panchang','portal.py'),S],check=True)
 subprocess.run(['python3',os.path.join(os.path.dirname(os.path.abspath(__file__)),'build','portal2.py'),S],check=True)
 subprocess.run(['python3',os.path.join(os.path.dirname(os.path.abspath(__file__)),'build','intro.py'),S],check=True)
+subprocess.run(['python3',os.path.join(os.path.dirname(os.path.abspath(__file__)),'build','rotate.py'),S],check=True)
 subprocess.run(['python3',os.path.join(os.path.dirname(os.path.abspath(__file__)),'offline','gen_sw.py'),S],check=True)
