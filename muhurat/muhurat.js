@@ -706,9 +706,10 @@
   }
 
   // ---------- tabs ----------
+  /*mh*/ window.__MH = { placeBox, placeOf };
   function showTab(id) {
     document.querySelectorAll(".mtabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === id));
-    $("tabMuhurat").hidden = id !== "tabMuhurat"; $("tabPanchang").hidden = id !== "tabPanchang";
+    $("tabMuhurat").hidden = id !== "tabMuhurat"; $("tabPanchang").hidden = id !== "tabPanchang"; /*vt*/ if ($("tabVivah")) $("tabVivah").hidden = id !== "tabVivah";
     if (id === "tabPanchang") panchang();
   }
   document.querySelectorAll(".mtabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
