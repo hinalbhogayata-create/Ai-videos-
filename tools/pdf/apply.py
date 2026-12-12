@@ -13,6 +13,18 @@ t = re.sub(r'muhurat\.js\?v=[0-9a-z]+', 'muhurat.js?v=' + V, t)
 if '.pdfb' not in t:
     t = t.replace('</head>', '<style>.pdfb{background:#7a1520!important;color:#fff!important;border-color:#7a1520!important}.pdfrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}.pmsg{margin:6px 0 0;font-size:14px}.pmsg:empty{display:none}.pmsg a{color:#c43e00;font-weight:700}</style>\n</head>', 1)
 open(p, 'w', encoding='utf-8').write(t)
+# muhurat page: a clear "from date – to date" choice
+OWN0 = '<label class="check"><input type="checkbox" id="ownRange" /> अपनी अवधि स्वयं चुनें <small>Choose my own dates</small></label>'
+OWN1 = '<label class="check own"><input type="checkbox" id="ownRange" /> <span>📅 <b>तारीख़ से तारीख़ तक</b> मुहूर्त देखें <small>Choose dates · From – To</small></span></label>'
+t = re.sub(r'<label class="check[^"]*"><input type="checkbox" id="ownRange" />.*?</label>', lambda m: OWN1, t, count=1, flags=re.S)
+Q0 = '<label>कब तक <small>To</small><input type="date" id="mTo" /></label>\n    </div>'
+if 'class="qk"' not in t and Q0 in t:
+    t = t.replace(Q0, Q0 + '\n    <div class="qk" id="ownQk"><span>झट से चुनें:</span><button type="button" data-mo="1">1 मास</button><button type="button" data-mo="2">2 मास</button><button type="button" data-mo="3">3 मास</button><button type="button" data-mo="6">6 मास</button></div>', 1)
+t = t.replace('Poppins:wght@300;400;500&', 'Poppins:wght@300;400;500;600;700&')
+t = re.sub(r'<style>label\.check\.own.*?</style>\n?', '', t, flags=re.S)
+t = re.sub(r'<style id="npdfx">.*?</style>\n?', '', t, flags=re.S)
+t = t.replace('</head>', '<style id="npdfx">label.check.own{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1.5px solid #d9ad3c;background:linear-gradient(110deg,#fff8e7,#fdeec8);font-size:15.5px;line-height:1.4;color:#3a2414}label.check.own input{flex:none;width:20px;height:20px;accent-color:#7a1520}label.check.own small{display:block;color:#8a6a4a}.qk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px;font-size:13px;color:#6a4a32}.qk button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;background:#7a1520;color:#fff;font-weight:600;font-size:13px;touch-action:manipulation}#ownBox[hidden]+.qk{display:none}.mc-date b{font-family:Poppins,sans-serif!important;font-weight:700!important;font-size:2.1rem!important;letter-spacing:-.02em;font-variant-numeric:lining-nums}.mc-date span{font-size:.92rem!important;font-weight:600}.mc-date em{font-size:.85rem!important}.mc-date small{font-family:Poppins,sans-serif;font-size:.68rem!important}</style>\n</head>', 1)
+open(f'{G}/muhurat/index.html', 'w', encoding='utf-8').write(t)
 # muhurat.js: PDF in results and in the day panchang
 p = f'{G}/muhurat/muhurat.js'; s = open(p, encoding='utf-8').read()
 s = re.sub(r'\n?\s*/\*npdf-r\*/.*?/\*/npdf-r\*/', '', s, flags=re.S)
@@ -30,6 +42,15 @@ Pn = open(f'{HERE}/muhurat_js_panchang.js', encoding='utf-8').read().rstrip()
 B = '    box.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { showTab("tabMuhurat"); choose(b.dataset.t); }));'
 assert s.count(B) == 1, 'panchang anchor'
 s = s.replace(B, B + '\n' + Pn, 1)
+J0 = '    CUR = T;\n'
+J1 = '    CUR = T;\n    /*own*/ $("ownRange").checked = !["child", "preg"].includes(WHO[T.id]); $("ownBox").hidden = !$("ownRange").checked;\n'
+if '/*own*/' not in s: s = s.replace(J0, J1, 1)
+T0 = '$("mTo").value = iso(ymd(jdOf(...todayArr()) + 180));'
+s = s.replace(T0, '$("mTo").value = iso(ymd(jdOf(...todayArr()) + 60));')
+Q1 = '    ["mFrom", "mTo"].forEach((id) => $(id).addEventListener("change", refresh));\n'
+if '/*qk*/' not in s:
+    s = s.replace(Q1, Q1 + '    /*qk*/ document.querySelectorAll("#ownQk button").forEach((b) => b.addEventListener("click", () => { const f = $("mFrom").value || iso(todayArr()); $("mFrom").value = f; const [y, m, d] = f.split("-").map(Number), dt = new Date(Date.UTC(y, m - 1 + +b.dataset.mo, d)); $("mTo").value = dt.toISOString().slice(0, 10); refresh(); }));\n', 1)
+assert '/*own*/' in s and '/*qk*/' in s, 'own range js'
 open(p, 'w', encoding='utf-8').write(s)
 # sanskar-paddhati page (built by tools/sanskar/build.py) also uses npdf.js: refresh its version
 p = f'{G}/granthalaya/sanskar-paddhati/index.html'
@@ -45,8 +66,10 @@ open(p, 'w', encoding='utf-8').write(t)
 p = f'{G}/kundli/js/book.js'; t = open(p, encoding='utf-8').read()
 t = re.sub(r'(📧 )?[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,} · ', '', t)
 END = 'www.niyatiweddings.co.uk/kundli</p>`;'
-t = t.replace(END, 'www.niyatiweddings.co.uk/kundli · WhatsApp +44 7741 922710</p>${window.NPDF ? NPDF.sbar() : ""}`;')
-assert 'NPDF.sbar()' in t, 'kundli tail'
+t = t.replace(END, 'www.niyatiweddings.co.uk/kundli · WhatsApp 07459088180</p>${window.NPDF ? NPDF.sbar() : ""}`;')
+t = t.replace('WhatsApp +44 7741 922710', 'WhatsApp 07459088180')
+t = t.replace('NPDF.sbar()', 'NPDF.sbar(window.I18N && window.I18N.lang === "en")')
+assert 'NPDF.sbar(window.I18N' in t, 'kundli tail'
 open(p, 'w', encoding='utf-8').write(t)
 # kundli muhurta: PDF button + amant / purnimant month on every day card
 p = f'{G}/kundli/js/muhurta-ui.js'; t = open(p, encoding='utf-8').read()
