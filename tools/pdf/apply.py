@@ -107,3 +107,27 @@ open(p, 'w', encoding='utf-8').write(t)
 p = f'{G}/kundli/index.html'; t = open(p, encoding='utf-8').read()
 t = re.sub(r'muhurta-ui\.js\?v=[0-9a-z]+', 'muhurta-ui.js?v=' + V, t); open(p, 'w', encoding='utf-8').write(t)
 print('pdf standard applied (muhurat)')
+# 💍 विवाह मुहूर्त — पंचांग आधारित (third tab of the muhurat portal; source in tools/muhurat/)
+MU = os.path.join(os.path.dirname(HERE), 'muhurat')
+for f in ('vivah_p.js', 'vivah_panchang.js'): shutil.copyfile(f'{MU}/{f}', f'{G}/muhurat/{f}')
+VV = str(int(max(os.path.getmtime(f'{MU}/vivah_p.js'), os.path.getmtime(f'{MU}/vivah_panchang.js'))))
+p = f'{G}/muhurat/index.html'; t = open(p, encoding='utf-8').read()
+t = re.sub(r'\s*<button type="button" data-tab="tabVivah">.*?</button>', '', t)
+TB = '<button type="button" data-tab="tabPanchang">📅 दैनिक पंचांग</button>'
+assert TB in t, 'vivah tab anchor'
+t = t.replace(TB, TB + '\n  <button type="button" data-tab="tabVivah">💍 विवाह मुहूर्त (पंचांग)</button>', 1)
+t = re.sub(r'<main class="wrap" id="tabVivah" hidden></main>\n?', '', t)
+t = t.replace('<datalist id="cityList">', '<main class="wrap" id="tabVivah" hidden></main>\n<datalist id="cityList">', 1)
+t = re.sub(r'<script src="vivah_(panchang|p)\.js[^"]*"></script>\n?', '', t)
+t = re.sub(r'(<script src="muhurat\.js\?v=[0-9a-z]+"></script>\n?)', lambda m: m.group(1).rstrip('\n') + f'\n<script src="vivah_panchang.js?v={VV}"></script>\n<script src="vivah_p.js?v={VV}"></script>\n', t, count=1)
+t = t.replace('<nav class="mtabs" role="tablist">', '<nav class="mtabs" role="tablist" style="flex-wrap:wrap">', 1)
+assert 'vivah_p.js' in t and 'id="tabVivah"' in t, 'vivah page'
+open(p, 'w', encoding='utf-8').write(t)
+p = f'{G}/muhurat/muhurat.js'; s = open(p, encoding='utf-8').read()
+S0 = '$("tabMuhurat").hidden = id !== "tabMuhurat"; $("tabPanchang").hidden = id !== "tabPanchang";'
+if '/*vt*/' not in s:
+    assert S0 in s, 'showTab anchor'
+    s = s.replace(S0, S0 + ' /*vt*/ if ($("tabVivah")) $("tabVivah").hidden = id !== "tabVivah";', 1)
+    s = s.replace('  // ---------- tabs ----------\n', '  // ---------- tabs ----------\n  /*mh*/ window.__MH = { placeBox, placeOf };\n', 1)
+assert '/*vt*/' in s and '/*mh*/' in s, 'vivah js'
+open(p, 'w', encoding='utf-8').write(s)
