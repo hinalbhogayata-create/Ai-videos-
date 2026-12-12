@@ -41,8 +41,7 @@ NEWC = ('<a class="bk" href="vastu/"><span class="i">वा</span><span><b>व�
         '<span class="tg app">ऐप</span><span class="tg">UK / India</span></span></a>')
 if 'href="vastu/"' in t:
     i = t.index('<a class="bk" href="vastu/"'); j = t.index('</a>', i) + 4
-    if t[i:j] != NEWC:
-        t = t[:i] + NEWC + t[j:]; open(gi, 'w', encoding='utf-8').write(t); print('index card updated')
+    pass  # card already present (index design is owned by tools/build/gindex2.py)
 else:
     card = ('<a class="bk" href="vastu/"><span class="i">वा</span><span><b>वास्तु विश्लेषण</b>'
             '<small>घर का नक्शा / फ़ोटो दें — कमरों की दिशा, मुख्य द्वार के ३२ पद, ब्रह्मस्थान, आकार; दोष, गुण व उपाय · पता/पोस्टकोड से भवन का मुख व सैटेलाइट मैप</small>'
