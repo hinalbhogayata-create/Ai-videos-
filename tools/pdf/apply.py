@@ -23,7 +23,7 @@ if 'class="qk"' not in t and Q0 in t:
 t = t.replace('Poppins:wght@300;400;500&', 'Poppins:wght@300;400;500;600;700&')
 t = re.sub(r'<style>label\.check\.own.*?</style>\n?', '', t, flags=re.S)
 t = re.sub(r'<style id="npdfx">.*?</style>\n?', '', t, flags=re.S)
-t = t.replace('</head>', '<style id="npdfx">label.check.own{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1.5px solid #d9ad3c;background:linear-gradient(110deg,#fff8e7,#fdeec8);font-size:15.5px;line-height:1.4;color:#3a2414}label.check.own input{flex:none;width:20px;height:20px;accent-color:#7a1520}label.check.own small{display:block;color:#8a6a4a}.qk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px;font-size:13px;color:#6a4a32}.qk button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;background:#7a1520;color:#fff;font-weight:600;font-size:13px;touch-action:manipulation}#ownBox[hidden]+.qk{display:none}.mc-date b{font-family:Poppins,sans-serif!important;font-weight:700!important;font-size:2.1rem!important;letter-spacing:-.02em;font-variant-numeric:lining-nums}.mc-date span{font-size:.92rem!important;font-weight:600}.mc-date em{font-size:.85rem!important}.mc-date small{font-family:Poppins,sans-serif;font-size:.68rem!important}</style>\n</head>', 1)
+t = t.replace('</head>', '<style id="npdfx">label.check.own{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1.5px solid #d9ad3c;background:linear-gradient(110deg,#fff8e7,#fdeec8);font-size:15.5px;line-height:1.4;color:#3a2414}label.check.own input{flex:none;width:20px;height:20px;accent-color:#7a1520}label.check.own small{display:block;color:#8a6a4a}.qk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px;font-size:13px;color:#6a4a32}.qk button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;background:#7a1520;color:#fff;font-weight:600;font-size:13px;touch-action:manipulation}#ownBox[hidden]+.qk{display:none}.mc-date b{font-family:Poppins,sans-serif!important;font-weight:700!important;font-size:2.1rem!important;letter-spacing:-.02em;font-variant-numeric:lining-nums}.mc-date span{font-size:.92rem!important;font-weight:600}.mc-date em{font-size:.85rem!important}.mc-date small{font-family:Poppins,sans-serif;font-size:.68rem!important}.tile .skl{display:block;margin-top:4px;font-size:.72rem;color:#7a1520;font-weight:600}</style>\n</head>', 1)
 open(f'{G}/muhurat/index.html', 'w', encoding='utf-8').write(t)
 # muhurat.js: PDF in results and in the day panchang
 p = f'{G}/muhurat/muhurat.js'; s = open(p, encoding='utf-8').read()
@@ -51,6 +51,14 @@ Q1 = '    ["mFrom", "mTo"].forEach((id) => $(id).addEventListener("change", refr
 if '/*qk*/' not in s:
     s = s.replace(Q1, Q1 + '    /*qk*/ document.querySelectorAll("#ownQk button").forEach((b) => b.addEventListener("click", () => { const f = $("mFrom").value || iso(todayArr()); $("mFrom").value = f; const [y, m, d] = f.split("-").map(Number), dt = new Date(Date.UTC(y, m - 1 + +b.dataset.mo, d)); $("mTo").value = dt.toISOString().slice(0, 10); refresh(); }));\n', 1)
 assert '/*own*/' in s and '/*qk*/' in s, 'own range js'
+# 16 sanskars: one calculation only, per Naimittik Karma Prakash, in the sanskar paddhati
+SK0 = '  function choose(id) {\n    const T = M.byId[id]; if (!T) return;\n'
+SK1 = '  function choose(id) {\n    /*sk*/ if (["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant"].includes(id)) { location.href = "/granthalaya/sanskar-paddhati/#" + id + "/mu"; return; }\n    const T = M.byId[id]; if (!T) return;\n'
+if '/*sk*/' not in s: s = s.replace(SK0, SK1, 1)
+TG = '  $("typeGrid").querySelectorAll(".tile").forEach((b) => b.addEventListener("click", () => choose(b.dataset.t)));\n'
+s = re.sub(r'  /\*skt\*/.*\n', '', s)
+if '/*skt*/' not in s: s = s.replace(TG, TG + '  /*skt*/ $("typeGrid").querySelectorAll(".tile").forEach((b) => { if (["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan"].includes(b.dataset.t)) b.insertAdjacentHTML("beforeend", \'<small class="skl">📜 संस्कार पद्धति में (नैमित्तिककर्मप्रकाश) →</small>\'); });\n', 1)
+assert '/*sk*/' in s and '/*skt*/' in s, 'sanskar redirect'
 open(p, 'w', encoding='utf-8').write(s)
 # sanskar-paddhati page (built by tools/sanskar/build.py) also uses npdf.js: refresh its version
 p = f'{G}/granthalaya/sanskar-paddhati/index.html'
@@ -82,6 +90,12 @@ D0 = '${L2(MASA[masa.idx])}${masa.adhika ? tt(" (अधिक)", " (adhika)") : 
 D1 = '${tName(w0.t)} · ${L2(MASA[masa.idx])}${masa.adhika ? tt(" (अधिक)", " (adhika)") : ""} ${tt("मास (अमान्त)", "(amanta)")} / ${L2(MASA[w0.t > 15 ? (masa.idx + 1) % 12 : masa.idx])} ${tt("मास (पूर्णिमान्त)", "(purnimanta)")}</span>'
 if D0 in t: t = t.replace(D0, D1, 1)
 assert D1 in t, 'kundli masa'
+KS = '["garbhadhan", "pumsavan", "simant", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "keshant"]'
+F0 = '  $("muForm").addEventListener("submit", async (e) => {\n    e.preventDefault();\n'
+if '/*sk*/' not in t: t = t.replace(F0, F0 + '    /*sk*/ if (' + KS + '.includes($("m_type").value)) { location.href = "/granthalaya/sanskar-paddhati/#" + $("m_type").value + "/mu"; return; }\n', 1)
+R0 = '    const rows = T0 && T0.calc ? [T0] : M.CALC;\n'
+if '/*skr*/' not in t: t = t.replace(R0, '    const rows = (T0 && T0.calc ? [T0] : M.CALC).filter((T) => !' + KS + '.includes(T.id)); /*skr*/\n', 1)
+assert '/*sk*/' in t and '/*skr*/' in t, 'kundli sanskar'
 open(p, 'w', encoding='utf-8').write(t)
 p = f'{G}/kundli/index.html'; t = open(p, encoding='utf-8').read()
 t = re.sub(r'muhurta-ui\.js\?v=[0-9a-z]+', 'muhurta-ui.js?v=' + V, t); open(p, 'w', encoding='utf-8').write(t)
