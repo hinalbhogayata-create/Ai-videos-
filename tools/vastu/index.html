@@ -34,6 +34,8 @@ h2{margin:0 0 8px;font-size:21px;color:var(--acc)}
 #stage{position:relative;margin-top:10px;border-radius:12px;overflow:hidden;background:light-dark(#f1e6d2,#2b2018);touch-action:none;user-select:none;-webkit-user-select:none}
 #img{display:block;width:100%;height:auto}
 #ov{position:absolute;inset:0;width:100%;height:100%}
+.flr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.flr:empty{display:none}.flr button{all:unset;cursor:pointer;padding:7px 13px;border-radius:999px;border:1.5px solid #d9ad3c;background:#fff8e7;color:#5c0f12;font-weight:700;font-size:14px;touch-action:manipulation}.flr button.on{background:#7a1520;color:#fff;border-color:#7a1520}.flr button.add{border-style:dashed}.flr button.del{border-color:#c62828;color:#c62828;background:#fff}
+#loupe{position:absolute;z-index:6;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 2px #7a1520,0 6px 18px rgba(0,0,0,.35);background:#fff;pointer-events:none}#loupe i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid #7a1520;border-radius:50%}#loupe i:before,#loupe i:after{content:'';position:absolute;background:#7a1520}#loupe i:before{left:7px;top:-8px;width:2px;height:30px}#loupe i:after{top:7px;left:-8px;height:2px;width:30px}
 #empty{padding:46px 16px;text-align:center;color:var(--mute)}
 #comp{position:absolute;right:8px;top:8px;width:58px;height:58px;border-radius:50%;background:rgba(255,250,240,.92);border:2px solid var(--mar);pointer-events:none}
 #comp i{position:absolute;inset:0;transition:transform .2s}
@@ -382,6 +384,7 @@ button,a,.ho{touch-action:manipulation}
 </div>
 
 <div id="stw">
+<div id="flr" class="flr"></div>
 <div id="stage"><div id="empty"></div><img id="img" alt="plan" hidden><svg id="ov" hidden></svg><div id="comp" hidden><i><b>N</b></i></div><div id="pop"></div></div>
 <p class="hint" id="hint"></p>
 </div>
@@ -537,7 +540,7 @@ let st={id:null,step:1,qi:0,tn:false,door:null,gr:null,img:null,W:0,H:0,th:0,plo
 const ST0=JSON.stringify(st);let sel='';const K='vastu-v1';
 try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o)Object.assign(st,o)}catch(e){}
 LG=st.lang||'hi';
-function save(){hSave();try{localStorage.setItem(K,JSON.stringify(st))}catch(e){try{localStorage.setItem(K,JSON.stringify(Object.assign({},st,{img:null})))}catch(x){}}}
+function save(){if(typeof syncF==='function')syncF();hSave();try{localStorage.setItem(K,JSON.stringify(st))}catch(e){try{localStorage.setItem(K,JSON.stringify(Object.assign({},st,{img:null})))}catch(x){}}}
 
 // ---------------- language ----------------
 function applyLang(){$('#dk').innerHTML=dikSvg();side();document.documentElement.lang=LG==='en'?'en':'hi';$$('[data-t]').forEach(el=>{const [h,e]=el.dataset.t.split('||');el.textContent=t(h,e)});$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LG));
@@ -566,9 +569,32 @@ function nearB(px,py){const x=ext(),[e,n]=en(px,py),fe=(e-x.e0)/(x.e1-x.e0),fn=(
 function pada(px,py){const x=ext(),[e,n]=en(px,py);const d={E:(x.e1-e)/(x.e1-x.e0),W:(e-x.e0)/(x.e1-x.e0),N:(x.n1-n)/(x.n1-x.n0),S:(n-x.n0)/(x.n1-x.n0)};const s=Object.keys(d).reduce((a,b)=>d[a]<d[b]?a:b);
  let q=s==='E'?(x.n1-n)/(x.n1-x.n0):s==='S'?(x.e1-e)/(x.e1-x.e0):s==='W'?(n-x.n0)/(x.n1-x.n0):(e-x.e0)/(x.e1-x.e0);q=Math.min(.999,Math.max(0,q));return {s,i:Math.floor(q*8)}}
 
+// ---------------- मंज़िलें (floors) ----------------
+const FK=['img','W','H','plot','rooms','cuts','ext','ai','th'],FN=[H('भूतल','Ground floor'),H('पहली मंज़िल','First floor'),H('दूसरी मंज़िल','Second floor'),H('तीसरी मंज़िल','Third floor')];
+const pickF=()=>{const o={};FK.forEach(k=>o[k]=st[k]);return o};
+function nFloors(){return st.floors&&st.floors.length>1?st.floors.length:1}
+function syncF(){if(st.floors&&st.floors.length)st.floors[st.cf||0]=pickF()}
+function withFloor(k,fn){const c=st.cf||0;if(!st.floors||k===c)return fn();const keep=pickF();Object.assign(st,JSON.parse(JSON.stringify(st.floors[k])));try{return fn()}finally{Object.assign(st,keep)}}
+async function withFloorA(k,fn){const c=st.cf||0;if(!st.floors||k===c)return fn();const keep=pickF();Object.assign(st,JSON.parse(JSON.stringify(st.floors[k])));try{return await fn()}finally{Object.assign(st,keep)}}
+function goFloor(k){if(!st.floors)st.floors=[pickF()];syncF();if(k>=st.floors.length)st.floors.push({img:null,W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,th:st.floors[0].th});
+ st.cf=k;Object.assign(st,JSON.parse(JSON.stringify(st.floors[k])));sel='';img.removeAttribute('src');hidePop();save();flrUI();show();goStep(st.img?3:1);if(!st.img)$('#aist').textContent=t(`📷 ${FN[k].h} का नक्शा चुनें — दिशा भूतल जैसी ली जाएगी।`,`📷 Choose the ${FN[k].e} plan — the direction will be taken from the ground floor.`)}
+function delFloor(){const k=st.cf||0;if(!k||!st.floors)return;st.floors.splice(k,1);st.cf=0;Object.assign(st,JSON.parse(JSON.stringify(st.floors[0])));if(st.floors.length<2){st.floors=null;st.cf=0}img.removeAttribute('src');save();flrUI();show();goStep(st.img?4:1)}
+function flrUI(){const b=$('#flr');if(!b)return;const n=st.floors?st.floors.length:1,c=st.cf||0;
+ b.innerHTML=(st.img||n>1?[...Array(n)].map((_,i)=>`<button type="button" data-f="${i}" class="${i===c?'on':''}">🏠 ${E(tt(FN[i]))}</button>`).join('')+(n<4&&(st.img||n>1)?`<button type="button" data-f="${n}" class="add">+ ${E(t('मंज़िल जोड़ें','Add floor'))}</button>`:'')+(c>0?`<button type="button" class="del" data-del="1">✕ ${E(t('यह मंज़िल हटाएँ','Remove this floor'))}</button>`:''):'')}
+function analyzeAll(){syncF();const n=nFloors();const a=withFloor(0,()=>analyze());if(n<2)return a;
+ a.items.forEach(i=>{if(i.k==='room'||i.k==='brahma')i.title=J(H(FN[0].h+': ',FN[0].e+': '),i.title)});
+ for(let k=1;k<n;k++){const b=withFloor(k,()=>analyze());b.items.filter(i=>i.k==='room'||(i.k==='brahma'&&i.lv==='bad')).forEach(i=>{i.title=J(H(FN[k].h+': ',FN[k].e+': '),i.title);i.fl=k;a.items.push(i);a.score-=({best:0,ok:2,mild:6,bad:14}[i.lv]||0)*(i.w||1)*.6});b.skip.forEach(s=>a.skip.includes(s)||a.skip.push(s))}
+ a.score=Math.max(0,Math.min(100,Math.round(a.score)));return a}
+// ---------------- loupe: पॉइंट खिसकाते समय बड़ा दृश्य ----------------
+function loupe(u,v,on){let L=$('#loupe');if(!on){if(L)L.hidden=true;return}const sg=$('#stage');if(!L){L=document.createElement('div');L.id='loupe';sg.appendChild(L)}
+ const r=sg.getBoundingClientRect(),Z=2.6,D=Math.round(Math.min(160,r.width*.4)),px=u*r.width,py=v*r.height;
+ L.hidden=false;L.style.width=L.style.height=D+'px';const lx=px>r.width/2?8:r.width-D-8,ly=8;L.style.left=lx+'px';L.style.top=ly+'px';
+ const w=r.width*Z,h=r.height*Z,ox=D/2-px*Z,oy=D/2-py*Z;
+ L.innerHTML=`<div style="position:absolute;left:${ox}px;top:${oy}px;width:${w}px;height:${h}px"><img src="${st.img}" alt="" style="width:100%;height:100%;display:block"><svg viewBox="0 0 ${st.W} ${st.H}" style="position:absolute;inset:0;width:100%;height:100%">${ov.innerHTML}</svg></div><i></i>`}
+
 // ---------------- drawing ----------------
 const img=$('#img'),ov=$('#ov');
-function show(){const has=!!st.img;$('#empty').hidden=has;img.hidden=!has;ov.toggleAttribute('hidden',!has);$('#comp').hidden=!has;if(!has){report();return}
+function show(){flrUI();const has=!!st.img;$('#empty').hidden=has;img.hidden=!has;ov.toggleAttribute('hidden',!has);$('#comp').hidden=!has;if(!has){report();return}
  if(img.getAttribute('src')!==st.img){img.onload=()=>{st.W=img.naturalWidth;st.H=img.naturalHeight;if(!st.plot)st.plot={x0:.04,y0:.04,x1:.96,y1:.96};draw();report()};img.src=st.img}else{draw();report()}}
 function overlay(f){const W=st.W,H2=st.H,p=st.plot,[x0,y0]=P(p.x0,p.y0),[x1,y1]=P(p.x1,p.y1),x=ext();let g='',zl='',rs='';
  const L=(a,b)=>{const [ax,ay]=fromEn(...a),[bx,by]=fromEn(...b);return `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`};
@@ -591,10 +617,11 @@ function pt(ev){const r=ov.getBoundingClientRect();return [(ev.clientX-r.left)/r
 ov.addEventListener('pointerdown',ev=>{const [u,v]=pt(ev);const hd=ev.target.closest('.hd'),rm=ev.target.closest('.rm');hidePop();
  if(hd){drag={k:hd.dataset.k};ov.setPointerCapture(ev.pointerId);return}
  if(rm){drag={i:+rm.dataset.i,u,v,moved:false};ov.setPointerCapture(ev.pointerId);return}
- if(sel)placed(u,v)});
-ov.addEventListener('pointermove',ev=>{if(!drag)return;const [u,v]=pt(ev);if(drag.k){const p=st.plot;if(drag.k==='tl'){p.x0=Math.min(u,p.x1-.05);p.y0=Math.min(v,p.y1-.05)}else{p.x1=Math.max(u,p.x0+.05);p.y1=Math.max(v,p.y0+.05)}draw();return}
- const r=st.rooms[drag.i];if(Math.abs(u-drag.u)+Math.abs(v-drag.v)>.01)drag.moved=true;if(drag.moved){r.x=Math.min(1,Math.max(0,u));r.y=Math.min(1,Math.max(0,v));draw()}});
-ov.addEventListener('pointerup',ev=>{if(!drag)return;const d=drag;drag=null;if(d.i!=null&&!d.moved)openPop(d.i,ev);else{if(d.i!=null&&st.rooms[d.i].t==='entrance')autoNorth();save();draw();report()}});
+ if(sel){placed(u,v);drag={i:st.rooms.length-1,u,v,moved:true,nw:1};try{ov.setPointerCapture(ev.pointerId)}catch(e){}loupe(u,v,true)}});
+ov.addEventListener('pointermove',ev=>{if(!drag)return;const [u,v]=pt(ev);if(drag.k){const p=st.plot;if(drag.k==='tl'){p.x0=Math.min(u,p.x1-.05);p.y0=Math.min(v,p.y1-.05)}else{p.x1=Math.max(u,p.x0+.05);p.y1=Math.max(v,p.y0+.05)}draw();loupe(u,v,true);return}
+ const r=st.rooms[drag.i];if(Math.abs(u-drag.u)+Math.abs(v-drag.v)>.01)drag.moved=true;if(drag.moved){r.x=Math.min(1,Math.max(0,u));r.y=Math.min(1,Math.max(0,v));draw();loupe(r.x,r.y,true)}});
+ov.addEventListener('pointercancel',()=>{loupe(0,0,false)});
+ov.addEventListener('pointerup',ev=>{if(!drag)return;loupe(0,0,false);const d=drag;drag=null;if(d.i!=null&&!d.moved)openPop(d.i,ev);else{if(d.i!=null&&st.rooms[d.i].t==='entrance')autoNorth();save();draw();report()}});
 function hidePop(){$('#pop').style.display='none'}
 function openPop(i,ev){const r=st.rooms[i],pop=$('#pop'),sr=$('#stage').getBoundingClientRect();
  pop.innerHTML=`<select id="pt" aria-label="type">${Object.keys(RT).map(k=>`<option value="${k}"${k===r.t?' selected':''}>${E(t(RT[k].h,RT[k].e))}</option>`).join('')}</select><button class="btn" id="pdel" type="button">${t('हटाएँ','Delete')}</button><button class="btn" id="pok" type="button">${t('ठीक','OK')}</button>`+(r.label?`<div class="note" style="width:100%">${t('नक्शे पर लिखा','Written on plan')}: ${E(r.label)}</div>`:'');
@@ -602,6 +629,7 @@ function openPop(i,ev){const r=st.rooms[i],pop=$('#pop'),sr=$('#stage').getBound
  $('#pt').onchange=e=>{r.t=e.target.value;save();draw();report()};$('#pdel').onclick=()=>{st.rooms.splice(i,1);hidePop();save();draw();report()};$('#pok').onclick=hidePop}
 $('#nr').addEventListener('input',e=>{st.th=+e.target.value;st.face='';st.tn=true;roseUI();wizUI();draw();report();save()});
 $$('[data-n]').forEach(b=>b.addEventListener('click',()=>{st.th=+b.dataset.n;st.face='';st.tn=true;roseUI();wizUI();draw();report();save()}));
+$('#flr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.del){delFloor();return}const k=+b.dataset.f;if(k!==(st.cf||0)||b.classList.contains('add'))goFloor(k)});
 $('#clr').addEventListener('click',()=>{st.rooms=[];st.cuts=[];st.ext=[];save();draw();report()});
 function mainDoor(){return st.rooms.find(r=>r.t==='entrance'&&r.main)||st.rooms.find(r=>r.t==='entrance')}
 function autoNorth(force){const d=mainDoor();if(st.tn&&st.th!=null&&st.addr&&st.addr.plan)return;if(st.face===''||!d||!st.W)return;st.tn=false;const pl=st.plot,dd={0:Math.abs(d.y-pl.y0)*st.H,90:Math.abs(pl.x1-d.x)*st.W,180:Math.abs(pl.y1-d.y)*st.H,270:Math.abs(d.x-pl.x0)*st.W};const sb=+Object.keys(dd).reduce((p2,q)=>dd[p2]<=dd[q]?p2:q);st.th=nrm(sb-(+st.face));}
@@ -609,12 +637,12 @@ function autoNorth(force){const d=mainDoor();if(st.tn&&st.th!=null&&st.addr&&st.
 // ---------------- image input ----------------
 function loadFile(f){if(!f)return;const rd=new FileReader();rd.onload=()=>processImage(rd.result);rd.readAsDataURL(f)}
 function processImage(src){{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,demo:false,th:0,face:'',tn:false,addr:null,qi:0,id:Date.now()});img.removeAttribute('src');$('#aist').textContent='';save();show();goStep(2);if(S)runAI()};im.src=src}}
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);if(st.cf>0){Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,th:st.floors[0].th});img.removeAttribute('src');$('#aist').textContent='';syncF();save();flrUI();show();goStep(3)}else{Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,demo:false,th:0,face:'',tn:false,addr:null,qi:0,id:Date.now(),floors:null,cf:0});img.removeAttribute('src');$('#aist').textContent='';save();show();goStep(2);flrUI()}if(S)runAI()};im.src=src}}
 $('#file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});$('#filec').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
 $('#stage').addEventListener('dragover',e=>e.preventDefault());$('#stage').addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
 function demoPlan(){const s=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700"><rect width="900" height="700" fill="#fff"/><g fill="none" stroke="#222" stroke-width="6"><rect x="80" y="80" width="740" height="540"/><path d="M330 80v540M580 80v300M80 300h250M580 380h240M330 430h250M80 470h250"/></g><g font-family="Arial" font-size="24" fill="#222" text-anchor="middle"><text x="205" y="195">BEDROOM 2</text><text x="205" y="390">LIVING ROOM</text><text x="205" y="550">WC</text><text x="455" y="250">HALL</text><text x="455" y="530">BEDROOM 1</text><text x="700" y="230">KITCHEN</text><text x="700" y="500">STORE</text></g><path d="M455 620v-30" stroke="#222" stroke-width="10"/><text x="455" y="660" font-family="Arial" font-size="20" text-anchor="middle">ENTRANCE</text><g transform="translate(830,40)"><path d="M0 30L10 0L20 30Z" fill="#222"/><text x="10" y="50" font-family="Arial" font-size="18" text-anchor="middle">N</text></g></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
 $('#demo').addEventListener('click',()=>{const c=document.createElement('canvas'),im=new Image();im.onload=()=>{c.width=900;c.height=700;c.getContext('2d').drawImage(im,0,0);
- Object.assign(st,{id:null,img:c.toDataURL('image/jpeg',.9),W:0,H:0,th:0,face:'',demo:true,cuts:[],ext:[],plot:{x0:80/900,y0:80/700,x1:820/900,y1:620/700},
+ Object.assign(st,{id:null,img:c.toDataURL('image/jpeg',.9),W:0,H:0,th:0,face:'',demo:true,floors:null,cf:0,cuts:[],ext:[],plot:{x0:80/900,y0:80/700,x1:820/900,y1:620/700},
  rooms:[{t:'bed',x:205/900,y:190/700,label:'BEDROOM 2'},{t:'living',x:205/900,y:385/700,label:'LIVING ROOM'},{t:'toilet',x:205/900,y:545/700,label:'WC'},{t:'living',x:455/900,y:245/700,label:'HALL'},{t:'master',x:455/900,y:525/700,label:'BEDROOM 1'},{t:'kitchen',x:700/900,y:225/700,label:'KITCHEN'},{t:'store',x:700/900,y:495/700,label:'STORE'},{t:'entrance',x:455/900,y:618/700,main:true}]});
  st.tn=true;st.addr=null;st.qi=99;img.removeAttribute('src');save();show();goStep(4)};im.src=demoPlan()});
 
@@ -705,7 +733,7 @@ function analyze(){const out={items:[],score:100,skip:[]};if(!st.img||!st.W||!st
   const txt=lv==='best'?T.g:lv==='ok'?H(`${ZN[z].h} में ${T.h} स्वीकार्य। श्रेष्ठ: ${best.h}।`,`${T.e} in the ${ZN[z].e} is acceptable. Best: ${best.e}.`):J(SP[r.t+'-'+z]||H(`${ZN[z].h} में ${T.h} शास्त्र-सम्मत नहीं।`,`${T.e} in the ${ZN[z].e} is not as per shastra.`),H(` श्रेष्ठ: ${best.h}।`,` Best: ${best.e}.`));
   const rem=lv==='best'||lv==='ok'?null:remBlock(T,z,lv==='bad');const F=RF[r.t];const fal=F?(lv==='best'||lv==='ok'?{k:'g',v:F[0]}:{k:'d',v:J(F[1],H(` · ${ZS[z].h} दिशा के दोष से: ${ZF[z].d.h}`,` · from a faulty ${ZS[z].e}: ${ZF[z].d.e}`))}):null;
   const pr=R.v?{src:R.v.src,ok:R.v.ok,n:R.v.n,m:R.v.m}:null;
-  const nbz=nearB(...P(r.x,r.y))?H(' ⚠ यह बिन्दु दो दिशाओं की सीमा-रेखा के पास है — बिन्दु को कमरे के ठीक मध्य में रखें; स्थल पर कम्पास से पुष्टि करें।',' ⚠ This point is close to the line between two directions — put the point at the exact centre of the room; confirm with a compass on site.'):null;out.items.push({k:'room',fal,lv,nbz,title:H(`${T.h}${r.label?' ('+r.label+')':''} — ${ZN[z].h} · ${dir16(R.b).h}`,`${T.e}${r.label?' ('+r.label+')':''} — ${ZN[z].e} · ${dir16(R.b).e}`),txt,rem,pr,s:T.s});pen(lv,T.w)});
+  const nbz=nearB(...P(r.x,r.y))?H(' ⚠ यह बिन्दु दो दिशाओं की सीमा-रेखा के पास है — बिन्दु को कमरे के ठीक मध्य में रखें; स्थल पर कम्पास से पुष्टि करें।',' ⚠ This point is close to the line between two directions — put the point at the exact centre of the room; confirm with a compass on site.'):null;out.items.push({k:'room',w:T.w,fal,lv,nbz,title:H(`${T.h}${r.label?' ('+r.label+')':''} — ${ZN[z].h} · ${dir16(R.b).h}`,`${T.e}${r.label?' ('+r.label+')':''} — ${ZN[z].e} · ${dir16(R.b).e}`),txt,rem,pr,s:T.s});pen(lv,T.w)});
  const heavy=st.rooms.filter(r=>['toilet','kitchen','stairs','wug','woh','store'].includes(r.t)&&zone(...P(r.x,r.y))==='C').map(r=>RT[r.t]);
  if(GR().MM)out.items.push(heavy.length?{k:'brahma',lv:'bad',title:H('ब्रह्मस्थान (भवन का मध्य)','Brahmasthan (centre)'),txt:H(`मध्य में ${heavy.map(x=>x.h).join(', ')} — ब्रह्मस्थान खुला, हल्का व स्वच्छ रहना चाहिए।`,`${heavy.map(x=>x.e).join(', ')} in the centre — the Brahmasthan should be open, light and clean.`),rem:H('मध्य भाग खाली रखें — भारी फ़र्नीचर, खम्भा, जल नहीं; स्वस्तिक/रंगोली; वास्तु शान्ति में ब्रह्म-पद का विशेष पूजन।','Keep the centre empty — no heavy furniture, pillar or water; swastika / rangoli; special worship of the Brahma pada in Vastu shanti.'),pr:{src:H('मयमतम् / मानसार — वास्तुपुरुष मण्डल का ब्रह्म-पद (मर्म-स्थान)','Mayamata / Manasara — the Brahma pada of the Vastu-purusha mandala (vital centre)'),ok:false,m:H('मण्डल का मध्य ब्रह्मा का पद है — इसे भार व अशुद्धि से मुक्त रखना कहा गया है।','The centre of the mandala is Brahma\'s pada — it is to be kept free of weight and impurity.')}}
   :{k:'brahma',lv:'best',title:H('ब्रह्मस्थान (भवन का मध्य)','Brahmasthan (centre)'),txt:H('मध्य में शौचालय, रसोई, सीढ़ी या जल नहीं — शुभ।','No toilet, kitchen, stairs or water in the centre — good.'),pr:{src:H('मयमतम् / मानसार — वास्तुपुरुष मण्डल का ब्रह्म-पद','Mayamata / Manasara — Brahma pada of the Vastu-purusha mandala'),ok:true,m:H('मण्डल का मध्य ब्रह्मा का पद — भार-रहित रखना प्रशस्त।','The centre is Brahma\'s pada — keeping it free is praised.')}});
@@ -739,7 +767,7 @@ function idealMap(pdf){const G=[['NW','N','NE'],['W','C','E'],['SW','S','SE']],M
  return `<h2 style="margin-top:16px${pdf?';background:#1f7a45':''}">🏠 ${t('आदर्श वास्तु नक्शा — कौन-सा कक्ष कहाँ हो','Ideal Vastu map — which room where')}</h2>${grid}${door}${sug.length?`<p style="margin:8px 0 2px"><b>${t('आपके घर के लिए सुझाव — क्या कहाँ ले जाएँ','Suggestions for your home — what to move where')}</b></p><ul class="lst" style="margin-top:4px">${sug.join('')}</ul>`:`<p class="note">✓ ${t('सभी कक्ष आदर्श या स्वीकार्य दिशा में हैं।','All rooms are in an ideal or acceptable direction.')}</p>`}`}
 function report(){const R=$('#report');if(!R)return;const head=`<h2 class="rh">${t('वास्तु रिपोर्ट','Vastu report')}</h2>`;
  if(!st.img||!st.W||!st.plot){R.innerHTML=head+`<p class="note">${t('नक्शा चुनकर कमरे लगाएँ — रिपोर्ट यहाँ अपने-आप बनेगी।','Choose a plan and mark rooms — the report appears here.')}</p>`;return}
- const a=analyze(),[vt,vc]=verdict(a.score),g=groups(a);const canPdf=!ART||DL;const vok=a.items.filter(i=>i.pr&&i.pr.ok).length,vno=a.items.filter(i=>i.pr&&!i.pr.ok).length;const tl=$('#gtally');if(tl)tl.innerHTML=`<b>${t('इस नक्शे में','In this plan')}:</b> <span class="ok">✓ ${vok} ${t('ग्रंथ-सम्मत','agree')}</span> · <span class="no">✗ ${vno} ${t('ग्रंथ-विरुद्ध','against')}</span>`;
+ const a=analyzeAll(),[vt,vc]=verdict(a.score),g=groups(a);const canPdf=!ART||DL;const vok=a.items.filter(i=>i.pr&&i.pr.ok).length,vno=a.items.filter(i=>i.pr&&!i.pr.ok).length;const tl=$('#gtally');if(tl)tl.innerHTML=`<b>${t('इस नक्शे में','In this plan')}:</b> <span class="ok">✓ ${vok} ${t('ग्रंथ-सम्मत','agree')}</span> · <span class="no">✗ ${vno} ${t('ग्रंथ-विरुद्ध','against')}</span>`;
  R.innerHTML=head+`<div class="sum"><div class="dial" data-s="${a.score}" data-c="${vc}" style="background:conic-gradient(${vc} ${a.score*3.6}deg,var(--line) 0)"><div class="dial" style="width:88px;height:88px;background:var(--card)"><span class="num">${a.score}</span><small>/ 100</small></div></div>
  <div><p class="verd" style="color:${vc}">${tb(vt)}</p><p class="note">${g.bad.length} ${t('दोष','faults')} · ${g.mild.length} ${t('अल्प दोष','minor')} · ${g.good.length} ${t('शुभ','good')}${st.demo?' · '+t('नमूना','sample'):''}</p>
  <p class="basis">📜 ${t('प्रमाण','Sources')}: ${basisChips()} <button class="lnk" type="button" onclick="document.getElementById('pram').click()">${t('देखें','view')}</button></p><div class="row">${canPdf?`<button class="btn pri" id="pdf" type="button">📄 ${t('PDF रिपोर्ट','PDF report')}</button>`:''}<button class="btn" id="cp" type="button">📋 ${t('रिपोर्ट कॉपी करें','Copy report')}</button></div><p id="pmsg"></p></div></div>
@@ -747,7 +775,7 @@ function report(){const R=$('#report');if(!R)return;const head=`<h2 class="rh">$
  ${g.bad.length?`<h2 style="margin-top:16px;color:var(--bad)">${t('दोष','Faults')}</h2><ul class="lst">${g.bad.map(card).join('')}</ul>`:''}
  ${g.mild.length?`<h2 style="margin-top:16px;color:var(--mid)">${t('अल्प दोष / ध्यान दें','Minor faults / note')}</h2><ul class="lst">${g.mild.map(card).join('')}</ul>`:''}
  ${g.good.length?`<h2 style="margin-top:16px;color:var(--good)">${t('अच्छाइयाँ (शुभ)','Good points')}</h2><ul class="lst">${g.good.map(card).join('')}</ul>`:''}
- ${idealMap()}${dishaFal()}
+ ${withFloor(0,()=>idealMap())}${dishaFal()}
  <h2 style="margin-top:16px">${t('सामान्य शास्त्रीय उपाय','General remedies')}</h2>${general(a)}
  <p class="note">${tb(H('दिशाएँ नक्शे के उत्तर-चिह्न / चुने गए मुख से ली गई हैं। यह नक्शे पर आधारित प्रारम्भिक विचार है — अन्तिम निर्णय आचार्य स्थल-निरीक्षण, कम्पास और कुल-परम्परा देखकर करें।','Directions are taken from the plan\'s north mark / the chosen facing. This is a preliminary reading from the plan — the final decision rests with the acharya after a site visit with a compass.'))}</p>`+addrHTML();
  $('#cp').onclick=e=>{navigator.clipboard.writeText(plain(a)).then(()=>{e.target.textContent='✓ '+t('कॉपी हो गई','Copied')},()=>{e.target.textContent=t('कॉपी नहीं हो सकी','Copy failed')})};
@@ -765,7 +793,7 @@ async function makePdf(a){if(busy)return;busy=true;const m=$('#pmsg'),host=$('#p
  try{const base=ART?'https://cdnjs.cloudflare.com/ajax/libs/':'/kundli/js/vendor/';
   if(!window.html2canvas)await ls(ART?base+'html2canvas/1.4.1/html2canvas.min.js':base+'html2canvas.min.js');if(!window.jspdf)await ls(ART?base+'jspdf/2.5.1/jspdf.umd.min.js':base+'jspdf.umd.min.js');
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-  const g=groups(a),[vt,vc]=verdict(a.score),plan=await planImage(),today=new Date();const dt=`${today.getDate()}-${today.getMonth()+1}-${today.getFullYear()}`;
+  const g=groups(a),[vt,vc]=verdict(a.score),plan=await withFloorA(0,planImage),today=new Date();syncF();const fp=[];for(let k=1;k<nFloors();k++){const f=st.floors[k];if(f&&f.img&&f.W)fp.push([k,await withFloorA(k,planImage),f.W,f.H])}const dt=`${today.getDate()}-${today.getMonth()+1}-${today.getFullYear()}`;
   const ACH=ART?'':'/images/acharya-portal.webp';
   const IC={ig:'<svg class="ic" viewBox="0 0 24 24"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a825"/><stop offset=".5" stop-color="#e91e63"/><stop offset="1" stop-color="#6a1b9a"/></linearGradient></defs><rect width="24" height="24" rx="12" fill="url(#igg)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg>',
    yt:'<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#e53935"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>',
@@ -782,10 +810,12 @@ async function makePdf(a){if(busy)return;busy=true;const m=$('#pmsg'),host=$('#p
   const fc=a.items.find(i=>i.k==='face');
   blocks.push(`<table class="meta"><tr><td>${t('ग्राहक','Client')}</td><td>${E(st.cn||'—')}</td><td>${t('दिनांक','Date')}</td><td>${dt}</td></tr><tr><td>${t('पता','Address')}</td><td colspan="3">${E(st.ca||'—')}</td></tr><tr><td>${t('घर का मुख','Facing')}</td><td colspan="3">${fc?E(tt(fc.title).replace(/^.*— /,'')):'—'}</td></tr></table>`);
   blocks.push(`<div class="plan"><img src="${plan}" alt="" style="aspect-ratio:${st.W}/${st.H}"><div><div class="score" style="background:${vc}"><b>${a.score}</b><small>/ 100</small><p>${tb(vt)}</p></div><div class="cnt"><div style="background:#fde8e6;color:#c62828"><span>${t('दोष','Faults')}</span><span>${g.bad.length}</span></div><div style="background:#fff3d6;color:#8a5200"><span>${t('अल्प दोष','Minor')}</span><span>${g.mild.length}</span></div><div style="background:#e5f4ea;color:#1f7a45"><span>${t('शुभ','Good')}</span><span>${g.good.length}</span></div></div></div></div>`);
+  if(nFloors()>1)blocks.push(`<p style="margin:6px 0 0;font-weight:700;color:#7a1520">🏠 ${t('ऊपर: भूतल का नक्शा','Above: ground floor plan')}</p>`);
+  fp.forEach(([k,im,w,h])=>blocks.push(`<div style="margin-top:10px"><h2 style="background:#5c0f12">🏠 ${tb(FN[k])} — ${t('नक्शा','plan')}</h2><img src="${im}" alt="" width="${Math.round(Math.min(700,520*w/h))}" height="${Math.round(Math.min(700,520*w/h)*h/w)}" style="display:block;width:${Math.round(Math.min(700,520*w/h))}px;height:${Math.round(Math.min(700,520*w/h)*h/w)}px;margin:6px auto;border:2px solid #d9ad3c;border-radius:8px"></div>`));
   if(st.door&&st.door.img)blocks.push(`<div class="pi" style="--lc:#7a1520;display:flex;gap:14px;align-items:center;margin-top:12px"><img src="${st.door.img}" alt="" style="height:120px;width:auto;border-radius:8px"><div><b style="font-size:17px">${t('मुख्य द्वार','Main door')}</b><p>${st.door.h!=null?t('कम्पास','Compass')+': '+Math.round(st.door.h)+'° → '+E(tt(ZN[dir8(st.door.h+180)]))+' '+t('मुखी','facing'):''}</p></div></div>`);
   [[H('दोष — सुधार आवश्यक','Faults — correction needed'),g.bad,'#c62828'],[H('अल्प दोष','Minor faults'),g.mild,'#b26a00'],[H('शुभ — वास्तु के अनुसार सही','Good — as per Vastu'),g.good,'#1f7a45']].forEach(([h,l,c])=>{if(!l.length)return;blocks.push(`<h2 style="background:${c}">${tb(h)}</h2>`);l.forEach(i=>blocks.push(pcard(i)))});
   const dz=dzList(a);
-  {const w=document.createElement('div');w.innerHTML=idealMap(true);[...w.children].forEach(x=>{if(x.tagName==='UL')[...x.children].forEach((li,i)=>blocks.push(`<ul class="lst" style="margin:${i?6:4}px 0 0">${li.outerHTML}</ul>`));else blocks.push(x.outerHTML)})}
+  {const w=document.createElement('div');w.innerHTML=withFloor(0,()=>idealMap(true));[...w.children].forEach(x=>{if(x.tagName==='UL')[...x.children].forEach((li,i)=>blocks.push(`<ul class="lst" style="margin:${i?6:4}px 0 0">${li.outerHTML}</ul>`));else blocks.push(x.outerHTML)})}
   {const w=document.createElement('div');w.innerHTML=dishaFal(true);const tbl=w.querySelector('table'),cg=tbl.querySelector('colgroup').outerHTML,TB=x=>`<table style="width:100%;border-collapse:collapse;table-layout:fixed">${cg}${x}</table>`,rows=[...tbl.rows];blocks.push(w.querySelector('h2').outerHTML+TB(rows[0].outerHTML));rows.slice(1).forEach(r=>blocks.push(TB(r.outerHTML)));blocks.push(w.querySelector('p').outerHTML)}
   blocks.push(`<h2 style="background:#7a1520">${t('शास्त्रीय उपाय','Shastric remedies')}</h2>`);
   blocks.push(`<div class="pi" style="--lc:#d9ad3c"><p style="margin:0">${tb(H('दोष होने पर वास्तु शान्ति पूजन (वास्तु पुरुष, ४५ पद-देवता, नवग्रह पूजन व वास्तु होम) सर्वोत्तम उपाय है।','For faults, Vastu shanti puja (Vastu-purusha, the 45 pada deities, Navagraha puja and Vastu homa) is the best remedy.'))}</p>${dz.length?`<p>${t('दोष वाली दिशाओं के दिक्पाल मन्त्र (108 जप)','Dikpala mantras for the faulty directions (108 times)')}: ${dz.map(z=>`<b>${E(tt(ZS[z]))}</b> “${ZL[z][2]}”`).join(' · ')}</p>`:''}</div>`);
@@ -956,7 +986,7 @@ async function hAll(){const db=await HDB;if(!db)return [];return new Promise(r=>
 async function hTx(fn){const db=await HDB;if(!db)return;await new Promise(r=>{try{const tx=db.transaction('h','readwrite');fn(tx.objectStore('h'));tx.oncomplete=r;tx.onerror=r;tx.onabort=r}catch(e){r()}})}
 let hT=null;
 function hOk(){return st.img&&!st.demo&&st.id&&st.W&&st.rooms.length}
-function hEntry(){if(!hOk())return null;let sc=null;try{sc=analyze().score}catch(e){}
+function hEntry(){if(!hOk())return null;let sc=null;try{sc=analyzeAll().score}catch(e){}
  let th='';try{const k=180/Math.max(st.W,st.H),c=document.createElement('canvas');c.width=Math.round(st.W*k);c.height=Math.round(st.H*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);th=c.toDataURL('image/jpeg',.7)}catch(e){}
  const e={id:st.id,t:Date.now(),cn:st.cn||'',ca:st.ca||(st.addr&&(st.addr.name||st.addr.q))||'',sc,n:st.rooms.length,thumb:th,s:JSON.parse(JSON.stringify(st))};
  return e}
