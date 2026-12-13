@@ -1,0 +1,39 @@
+# bhajan/ फ़ोल्डर (EHMCC भजन टीम ऐप का इंस्टॉल पेज) को gh-pages branch के bhajan/ में कॉपी करता है।
+# वेबसाइट की अन्य किसी फ़ाइल को नहीं छूता।
+name: Sync Bhajan app page to website (/bhajan/)
+
+on:
+  push:
+    branches: [main]
+    paths: ["bhajan/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-bhajan
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: Copy bhajan/ only
+        run: |
+          rm -rf site/bhajan
+          cp -r src/bhajan site/bhajan
+          cd site
+          git add -A bhajan
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync Bhajan app page from main (${GITHUB_SHA::7})"
+          git push origin gh-pages
