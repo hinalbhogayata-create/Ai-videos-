@@ -554,7 +554,7 @@ async function makePdf(btn){var items=sel();if(!items.length||!CTX)return;var ms
    if(i)pdf.addPage('a4','portrait');pdf.addImage(cv.toDataURL('image/jpeg',0.86),'JPEG',0,0,210,297,undefined,'FAST');cv.width=cv.height=0;await new Promise(function(r){setTimeout(r,0)})}
   var blob=pdf.output('blob'),fname='Muhurat-'+N.en.split(' ')[0]+'-'+new Date(items[0].ms).toISOString().slice(0,10)+'.pdf',url=URL.createObjectURL(blob);
   var a=document.createElement('a');a.href=url;a.download=fname;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
-  show('✓ PDF तैयार — <b>'+fname+'</b> ('+items.length+' मुहूर्त, '+n+' पृष्ठ) · <a href="'+url+'" target="_blank" rel="noopener">PDF खोलें · Open</a>'+(/iPhone|iPad/.test(navigator.userAgent)?'<br><small>iPhone पर “फ़ाइलें (Files)” → डाउनलोड्स में भी मिलेगी।</small>':''));
+  show('✓ PDF तैयार — <b>'+fname+'</b> ('+items.length+' मुहूर्त, '+n+' पृष्ठ) · <a href="'+url+'" target="_blank" rel="noopener">PDF खोलें · Open</a>'+(/iPhone|iPad/.test(navigator.userAgent)?'<br><small>iPhone पर “फ़ाइलें (Files)” → डाउनलोड्स में भी मिलेगी।</small>':''));if(window.NPDF&&NPDF.wa)NPDF.wa(blob,fname,box);
  }catch(e){console.error(e);show('⚠️ PDF नहीं बन सकी — पृष्ठ ताज़ा करके फिर प्रयास करें।')}
  finally{if(R0)R0.host.remove();pcount()}}
 // ---------- जातक-बल (चन्द्र-बल, तारा-बल) व प्रमाण ----------

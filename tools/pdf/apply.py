@@ -148,3 +148,12 @@ open(p, 'w', encoding='utf-8').write(s)
 for p in (f'{G}/muhurat/index.html', f'{G}/kundli/index.html', f'{G}/granthalaya/sanskar-paddhati/index.html'):
     if os.path.exists(p):
         t = open(p, encoding='utf-8').read(); t = re.sub(r'muhurta\.js\?v=[0-9a-z]+', 'muhurta.js?v=' + VV, t); open(p, 'w', encoding='utf-8').write(t)
+
+# WhatsApp button in the kundli book PDF message (idempotent)
+p = f'{G}/kundli/js/book.js'; t = open(p, encoding='utf-8').read()
+t = re.sub(r'\n?\s*/\*wa-k\*/.*?/\*/wa-k\*/', '', t, flags=re.S)
+A = '    if (sb) sb.onclick = () => navigator.share({ files: [file], title: fname }).catch(() => {});\n'
+assert t.count(A) == 1
+t = t.replace(A, A + '    /*wa-k*/ if (window.NPDF && NPDF.wa) NPDF.wa(blob, fname, box.querySelector(".bkv-msg-acts") || box, tt("h", "e") === "e"); /*/wa-k*/\n')
+open(p, 'w', encoding='utf-8').write(t)
+print('wa: kundli book')

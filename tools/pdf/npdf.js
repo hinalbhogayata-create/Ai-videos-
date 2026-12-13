@@ -46,7 +46,7 @@
     ig: '<svg class="ic" viewBox="0 0 24 24"><defs><linearGradient id="nigg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a825"/><stop offset=".5" stop-color="#e91e63"/><stop offset="1" stop-color="#6a1b9a"/></linearGradient></defs><rect width="24" height="24" rx="12" fill="url(#nigg)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg>',
     yt: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#e53935"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>',
     fb: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#1877f2"/><path d="M13.3 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7h-2V13h2v6z" fill="#fff"/></svg>',
-    wa: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#25d366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.9 10.2L5.2 18.8l3.5-.9A6.8 6.8 0 1 0 12 5.2z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9.6 8.9c.2-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .1.1.3 0 .4l-.3.5c-.1.1-.2.3 0 .5.5.9 1.3 1.6 2.2 2 .2.1.4.1.5-.1l.5-.6c.1-.2.3-.2.5-.1l1.3.6c.2.1.3.2.3.3 0 .5-.2 1-.6 1.2-.5.3-1.3.4-2.6-.1a7 7 0 0 1-3.6-3.4c-.5-1-.5-1.9-.2-2.5z" fill="#fff"/></svg>',
+    wa: '<svg class="ic" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25d366"/><path d="M12 4.9a6.9 6.9 0 0 0-5.95 10.4L5 19.1l3.9-1.05A6.9 6.9 0 1 0 12 4.9z" fill="#fff"/><path d="M9.6 8.9c.2-.4.4-.4.6-.4h.4c.1 0 .3 0 .4.3l.6 1.4c0 .1.1.3 0 .4l-.3.5c-.1.1-.2.3 0 .5.5.9 1.3 1.6 2.2 2 .2.1.4.1.5-.1l.5-.6c.1-.2.3-.2.5-.1l1.3.6c.2.1.3.2.3.3 0 .5-.2 1-.6 1.2-.5.3-1.3.4-2.6-.1a7 7 0 0 1-3.6-3.4c-.5-1-.5-1.9-.2-2.5z" fill="#25d366"/></svg>',
     web: '<svg class="ic" viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#c43e00"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5.5 12h13M12 5.5c2.2 2.2 2.2 10.8 0 13M12 5.5c-2.2 2.2-2.2 10.8 0 13" fill="none" stroke="#fff" stroke-width="1.4"/></svg>'
   };
   var ACH = '/images/acharya-portal.webp', BRAND = '/images/niyati-brand.webp';
@@ -102,10 +102,24 @@
       var blob = pdf.output('blob'), fn = o.filename || 'Niyati.pdf', url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
       if (msg.innerHTML !== undefined) msg.innerHTML = L('✓ PDF तैयार — ', '✓ PDF ready — ') + '<a href="' + url + '" target="_blank" rel="noopener">' + esc(fn) + '</a>' + (/iPhone|iPad/.test(navigator.userAgent) ? '<br><small>' + L('iPhone: PDF खुलने पर Share ⬆️ से WhatsApp / Files में भेजें।', 'iPhone: open the PDF, then use Share ⬆️ to send it to WhatsApp / Files.') + '</small>' : '');
+      if (msg.appendChild) wa(blob, fn, msg, en);
       return { pages: pages.length, blob: blob };
     } catch (e) { console.error(e); say(L('⚠️ PDF नहीं बन सकी — फिर प्रयास करें।', '⚠️ Could not make the PDF — please try again.')); throw e; }
     finally { host.innerHTML = ''; }
   }
+  /* WhatsApp पर सीधे भेजें — iPhone/Android पर share-sheet (फ़ाइल सहित), अन्यथा wa.me */
+  function wa(blob, fn, el, en, text) {
+    if (!el || !blob) return; var L = function (h, e) { return en ? e : h; };
+    [].slice.call(el.querySelectorAll('.npdf-wa')).forEach(function (x) { x.remove(); });
+    var file = null, can = false; try { file = new File([blob], fn, { type: 'application/pdf' }); can = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { }
+    var msg = text || L('नियति — हिन्दू धार्मिक कार्य सेवा · niyatiweddings.co.uk · WhatsApp 07459088180', 'Niyati Hindu Religious Work Services · niyatiweddings.co.uk · WhatsApp 07459088180');
+    var w = document.createElement('div'); w.className = 'npdf-wa'; w.style.cssText = 'margin:10px 0 4px';
+    var b = document.createElement('button'); b.type = 'button';
+    b.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:0;border-radius:999px;background:#25d366;color:#fff;font:700 16px/1.2 Mukta,"Noto Sans Devanagari",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);touch-action:manipulation';
+    b.innerHTML = '<span style="display:inline-flex;width:24px;height:24px">' + IC.wa.replace('class="ic" width="22" height="22"', 'width="24" height="24"') + '</span>' + L('WhatsApp पर भेजें', 'Send on WhatsApp');
+    b.onclick = function () { if (can) navigator.share({ files: [file], title: fn, text: msg }).catch(function () { }); else window.open('https://wa.me/?text=' + encodeURIComponent(msg + ' — ' + L('PDF (डाउनलोड से) संलग्न करें', 'attach the PDF (from Downloads)')), '_blank'); };
+    w.appendChild(b); el.appendChild(w);
+  }
   try { css(); } catch (e) { }
-  window.NPDF = { make: make, h: H, head: head, foot: foot, sig: sig, sbar: sbar, css: css, IC: IC };
+  window.NPDF = { make: make, wa: wa, h: H, head: head, foot: foot, sig: sig, sbar: sbar, css: css, IC: IC };
 })();
