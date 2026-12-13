@@ -506,6 +506,7 @@
     box.querySelector(".bkv-okx").onclick = () => { box.hidden = true; };
     const sb = box.querySelector(".bkv-share");
     if (sb) sb.onclick = () => navigator.share({ files: [file], title: fname }).catch(() => {});
+    /*wa-k*/ if (window.NPDF && NPDF.wa) NPDF.wa(blob, fname, box.querySelector(".bkv-msg-acts") || box, tt("h", "e") === "e"); /*/wa-k*/
   }
   async function downloadPdf() {
     const msg = viewer && viewer.querySelector(".bkv-msg");

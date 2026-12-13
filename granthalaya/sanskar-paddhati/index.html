@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261213d";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--intro--><script>/* नियति इंट्रो: ऐप खुलते ही */(function(){try{
+<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261213e";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--intro--><script>/* नियति इंट्रो: ऐप खुलते ही */(function(){try{
 var P=location.pathname,K="nIntro:"+P,ss=window.sessionStorage;
 if(ss&&ss.getItem(K))return;
 var first=!(ss&&ss.getItem("nIntro:any"));
@@ -684,7 +684,7 @@ addEventListener('pageshow',function(e){if(e.persisted)all()});
 </main>
 <script src="../../namkaran/lib/astro.js?v=20261212a"></script>
 <script src="../../namkaran/lib/muhurta.js?v=1797119206"></script>
-<script src="../../kundli/js/npdf.js?v=1797114601"></script>
+<script src="../../kundli/js/npdf.js?v=1797166403"></script>
 <script src="../../kundli/js/cities.js?v=81b6153"></script>
 <script src="world-cities.js?v=20261212a"></script>
 <script src="../../kundli/js/places-in.js?v=81b6153"></script>
@@ -905,7 +905,7 @@ async function makePdf(btn){var items=sel();if(!items.length||!CTX)return;var ms
    if(i)pdf.addPage('a4','portrait');pdf.addImage(cv.toDataURL('image/jpeg',0.86),'JPEG',0,0,210,297,undefined,'FAST');cv.width=cv.height=0;await new Promise(function(r){setTimeout(r,0)})}
   var blob=pdf.output('blob'),fname='Muhurat-'+N.en.split(' ')[0]+'-'+new Date(items[0].ms).toISOString().slice(0,10)+'.pdf',url=URL.createObjectURL(blob);
   var a=document.createElement('a');a.href=url;a.download=fname;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
-  show('✓ PDF तैयार — <b>'+fname+'</b> ('+items.length+' मुहूर्त, '+n+' पृष्ठ) · <a href="'+url+'" target="_blank" rel="noopener">PDF खोलें · Open</a>'+(/iPhone|iPad/.test(navigator.userAgent)?'<br><small>iPhone पर “फ़ाइलें (Files)” → डाउनलोड्स में भी मिलेगी।</small>':''));
+  show('✓ PDF तैयार — <b>'+fname+'</b> ('+items.length+' मुहूर्त, '+n+' पृष्ठ) · <a href="'+url+'" target="_blank" rel="noopener">PDF खोलें · Open</a>'+(/iPhone|iPad/.test(navigator.userAgent)?'<br><small>iPhone पर “फ़ाइलें (Files)” → डाउनलोड्स में भी मिलेगी।</small>':''));if(window.NPDF&&NPDF.wa)NPDF.wa(blob,fname,box);
  }catch(e){console.error(e);show('⚠️ PDF नहीं बन सकी — पृष्ठ ताज़ा करके फिर प्रयास करें।')}
  finally{if(R0)R0.host.remove();pcount()}}
 // ---------- जातक-बल (चन्द्र-बल, तारा-बल) व प्रमाण ----------
