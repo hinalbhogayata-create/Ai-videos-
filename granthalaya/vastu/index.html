@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261213c";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--intro--><script>/* नियति इंट्रो: ऐप खुलते ही */(function(){try{
+<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261213d";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--intro--><script>/* नियति इंट्रो: ऐप खुलते ही */(function(){try{
 var P=location.pathname,K="nIntro:"+P,ss=window.sessionStorage;
 if(ss&&ss.getItem(K))return;
 var first=!(ss&&ss.getItem("nIntro:any"));
@@ -485,7 +485,7 @@ button,a,.ho{touch-action:manipulation}
 </div>
 <div class="sp" data-p="3" id="ctl3">
 <details class="nd"><summary data-t="+ अन्य कमरा / वस्तु जोड़ें||+ Add another room / item"></summary><div class="pal" id="pal" role="toolbar"></div></details>
-<div class="row"><button class="btn ai" id="ai" type="button" hidden data-t="✨ AI से कमरे पहचानें||✨ Read rooms with AI"></button><button class="btn" id="clr" type="button" data-t="कमरे हटाएँ||Clear rooms"></button></div>
+<div class="row"><button class="btn ai" id="ai" type="button" hidden data-t="✨ AI से कमरे पहचानें||✨ Read rooms with AI"></button><button class="lnk" id="aire" type="button" hidden data-t="🔁 AI से दोबारा पढ़ें||🔁 Re-read with AI"></button><button class="btn" id="clr" type="button" data-t="कमरे हटाएँ||Clear rooms"></button></div>
 </div>
 
 <div class="sp" data-p="4">
@@ -650,6 +650,7 @@ const dir8=b=>D8[Math.round(nrm(b)/45)%8];
 const dir16=b=>{const d=D16[Math.round(nrm(b)/22.5)%16];return H(d[0],d[1])};
 const adiff=(a,b)=>Math.abs(nrm(a-b+180)-180);
 function zone(px,py){const x=ext(),[e,n]=en(px,py),ce=(x.e1-x.e0)/3,cn=(x.n1-x.n0)/3;const c=e<x.e0+ce?0:e>x.e1-ce?2:1,r=n<x.n0+cn?0:n>x.n1-cn?2:1;return [['SW','S','SE'],['W','C','E'],['NW','N','NE']][r][c]}
+function nearB(px,py){const x=ext(),[e,n]=en(px,py),fe=(e-x.e0)/(x.e1-x.e0),fn=(n-x.n0)/(x.n1-x.n0),T=.035;return [1/3,2/3].some(q=>Math.abs(fe-q)<T||Math.abs(fn-q)<T)}
 function pada(px,py){const x=ext(),[e,n]=en(px,py);const d={E:(x.e1-e)/(x.e1-x.e0),W:(e-x.e0)/(x.e1-x.e0),N:(x.n1-n)/(x.n1-x.n0),S:(n-x.n0)/(x.n1-x.n0)};const s=Object.keys(d).reduce((a,b)=>d[a]<d[b]?a:b);
  let q=s==='E'?(x.n1-n)/(x.n1-x.n0):s==='S'?(x.e1-e)/(x.e1-x.e0):s==='W'?(n-x.n0)/(x.n1-x.n0):(e-x.e0)/(x.e1-x.e0);q=Math.min(.999,Math.max(0,q));return {s,i:Math.floor(q*8)}}
 
@@ -663,7 +664,8 @@ function overlay(f){const W=st.W,H2=st.H,p=st.plot,[x0,y0]=P(p.x0,p.y0),[x1,y1]=
  const zs=[['SW','S','SE'],['W','C','E'],['NW','N','NE']];for(let r=0;r<3;r++)for(let c=0;c<3;c++){const [zx,zy]=fromEn(x.e0+(x.e1-x.e0)*(c+.5)/3,x.n0+(x.n1-x.n0)*(r+.5)/3);zl+=`<text x="${zx}" y="${zy}" font-size="${f*.9}" text-anchor="middle" fill="#8a1a2c" fill-opacity=".35" font-weight="700" font-family="Mukta,sans-serif">${E(LG==='en'?ZS[zs[r][c]].e:ZS[zs[r][c]].h)}</text>`}
  let RL0;st.rooms.forEach((r,i)=>{const [cx,cy]=P(r.x,r.y),T=RT[r.t]||H(r.t,r.t);const lab=LG==='en'?T.e:T.h,RL0=r.t==='entrance'?null:roomLevel(r),lv=RL0&&(RL0.skip?'skip':RL0.lv);const col=r.t==='entrance'?'#5c0f12':lv==='skip'?'#78716c':lv==='bad'?'#b3261e':lv==='mild'?'#a36b00':'#1f7a45';
   if(r.w&&r.h){const [rx,ry]=P(r.x-r.w/2,r.y-r.h/2);rs+=`<rect x="${rx}" y="${ry}" width="${r.w*W}" height="${r.h*H2}" fill="${col}" fill-opacity=".08" stroke="${col}" stroke-opacity=".5" stroke-width="${f*.08}"/>`}
-  const tw=f*.4*Math.max(4,lab.length)+f;rs+=`<g class="rm" data-i="${i}" style="cursor:grab"><rect x="${cx-tw/2}" y="${cy-f*.7}" width="${tw}" height="${f*1.4}" rx="${f*.7}" fill="${col}"/><text x="${cx}" y="${cy+f*.32}" font-size="${f*.82}" text-anchor="middle" fill="#fff" font-weight="700" font-family="Mukta,sans-serif">${E(lab)}</text></g>`});
+  const zz=r.t==='entrance'?'':(LG==='en'?ZS[zone(cx,cy)].e:ZS[zone(cx,cy)].h),nb=r.t!=='entrance'&&nearB(cx,cy),lab2=lab+(zz?' · '+zz:'')+(nb?' ⚠':''),tw=f*.42*Math.max(4,lab2.length)+f,ly=cy-f*1.9;
+  rs+=`<g class="rm" data-i="${i}" style="cursor:grab"><circle cx="${cx}" cy="${cy}" r="${f*1.6}" fill="transparent"/><line x1="${cx}" y1="${ly+f*.6}" x2="${cx}" y2="${cy}" stroke="${col}" stroke-width="${f*.12}"/><rect x="${cx-tw/2}" y="${ly-f*.65}" width="${tw}" height="${f*1.3}" rx="${f*.65}" fill="${col}" stroke="#fff" stroke-width="${f*.06}"/><text x="${cx}" y="${ly+f*.3}" font-size="${f*.78}" text-anchor="middle" fill="#fff" font-weight="700" font-family="Mukta,sans-serif">${E(lab2)}</text><circle cx="${cx}" cy="${cy}" r="${f*.36}" fill="${col}" stroke="#fff" stroke-width="${f*.14}"/><circle cx="${cx}" cy="${cy}" r="${f*.08}" fill="#fff"/></g>`});
  return `<defs><clipPath id="cp"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath></defs><g clip-path="url(#cp)" stroke="#8a1a2c" stroke-opacity=".45" stroke-width="${f*.07}" stroke-dasharray="${f*.4} ${f*.3}">${g}</g><g clip-path="url(#cp)">${zl}</g>`+
   `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="none" stroke="#c2570c" stroke-width="${f*.12}" stroke-dasharray="${f*.6} ${f*.4}"/>${rs}`}
 function draw(){if(!st.W||!st.plot)return;const f=Math.max(st.W,st.H)/42;ov.setAttribute('viewBox',`0 0 ${st.W} ${st.H}`);
@@ -690,7 +692,7 @@ $('#nr').addEventListener('input',e=>{st.th=+e.target.value;st.face='';st.tn=tru
 $$('[data-n]').forEach(b=>b.addEventListener('click',()=>{st.th=+b.dataset.n;st.face='';st.tn=true;roseUI();wizUI();draw();report();save()}));
 $('#clr').addEventListener('click',()=>{st.rooms=[];st.cuts=[];st.ext=[];save();draw();report()});
 function mainDoor(){return st.rooms.find(r=>r.t==='entrance'&&r.main)||st.rooms.find(r=>r.t==='entrance')}
-function autoNorth(force){const d=mainDoor();if(st.tn&&st.th!=null&&st.addr&&st.addr.plan)return;if(st.face===''||!d||!st.W)return;st.tn=false;const sb=Math.round(imgBearing(...P(d.x,d.y))/90)*90;st.th=nrm(sb-(+st.face));}
+function autoNorth(force){const d=mainDoor();if(st.tn&&st.th!=null&&st.addr&&st.addr.plan)return;if(st.face===''||!d||!st.W)return;st.tn=false;const pl=st.plot,dd={0:Math.abs(d.y-pl.y0)*st.H,90:Math.abs(pl.x1-d.x)*st.W,180:Math.abs(pl.y1-d.y)*st.H,270:Math.abs(d.x-pl.x0)*st.W};const sb=+Object.keys(dd).reduce((p2,q)=>dd[p2]<=dd[q]?p2:q);st.th=nrm(sb-(+st.face));}
 
 // ---------------- image input ----------------
 function loadFile(f){if(!f)return;const rd=new FileReader();rd.onload=()=>processImage(rd.result);rd.readAsDataURL(f)}
@@ -706,7 +708,7 @@ $('#demo').addEventListener('click',()=>{const c=document.createElement('canvas'
 
 // ---------------- AI (Claude, where available) ----------------
 let S=null,DL=null;const ART=!!(window.claude&&window.claude.use);
-if(ART){window.claude.use('sample').then(async s=>{if(!s)return;try{const l=await s.limits();if(!l||!l.images)return}catch(e){return}S=s;$('#ai').hidden=false}).catch(()=>{});
+if(ART){window.claude.use('sample').then(async s=>{if(!s)return;try{const l=await s.limits();if(!l||!l.images)return}catch(e){return}S=s;$('#ai').hidden=false;$('#aire').hidden=false}).catch(()=>{});
  window.claude.use('downloads').then(d=>{DL=d;report()}).catch(()=>{});$('#c-addr').hidden=true}
 const KEYS=Object.keys(RT).filter(k=>k!=='entrance');
 const PROMPT=`You are reading a house floor plan, a photo of a plan, or a hand sketch, for a Vastu Shastra analysis.
@@ -722,8 +724,9 @@ Rules:
   A combined "kitchen/diner" is kitchen. A bathroom that has a WC drawn is toilet.
 - entrances: doors in the outer walls; main=true only for the main front door (usually near the street, porch or hall).
 - If more than one floor is shown, use only the ground floor and say so in notes.`;
-const AIC='vastu-ai-cache-v1';
-async function imgKey(){try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(st.img));return [...new Uint8Array(h)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return null}}
+const AIC='vastu-ai-cache-v2';
+async function imgKey(){try{const im=new Image();im.src=st.img;await im.decode();const c=document.createElement('canvas');c.width=33;c.height=32;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,33,32);x.drawImage(im,0,0,33,32);const d=x.getImageData(0,0,33,32).data,g=i=>d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;let b='';for(let r=0;r<32;r++)for(let k=0;k<32;k++)b+=g(r*33+k)>g(r*33+k+1)+2?'1':'0';return 'p'+(im.naturalWidth/im.naturalHeight).toFixed(2)+':'+b}catch(e){return null}}
+function cacheFind(C,key){if(!key)return null;if(C[key])return key;const [ar,b]=key.split(':');let best=null,bd=31;Object.keys(C).forEach(k=>{const [a2,b2]=k.split(':');if(!b2||a2!==ar)return;let h=0;for(let i=0;i<1024;i++)if(b[i]!==b2[i])h++;if(h<bd){bd=h;best=k}});return best}
 function aiCache(){try{return JSON.parse(localStorage.getItem(AIC)||'{}')}catch(e){return {}}}
 // तीन बार पढ़कर बहुमत से एक ही परिणाम — हर बार अलग भाव न आए
 function consensus(rs){const n=rs.length,need=n>=2?2:1,med=a=>{const b=a.slice().sort((x,y)=>x-y);return b[Math.floor((b.length-1)/2)]};
@@ -739,7 +742,7 @@ function consensus(rs){const n=rs.length,need=n>=2?2:1,med=a=>{const b=a.slice()
  return {north_deg:north,plot,rooms,entrances,missing_corners:maj('missing_corners'),extended_corners:maj('extended_corners'),floor:rs[0].floor,notes:rs[0].notes,reads:n}}
 async function runAI(force){if(!S||!st.img)return;const b=$('#ai');b.disabled=true;
  const key=await imgKey(),C=aiCache();
- if(!force&&key&&C[key]){applyAI(C[key]);$('#aist').textContent+=t(' (यह नक्शा पहले पढ़ा जा चुका है — वही परिणाम।)',' (This plan was read before — same result.)');b.disabled=false;return}
+ const hit=cacheFind(C,key);if(!force&&hit){applyAI(C[hit]);$('#aist').textContent+=t(' (यह नक्शा पहले पढ़ा जा चुका है — वही परिणाम।)',' (This plan was read before — same result.)');b.disabled=false;return}
  $('#aist').textContent=t('✨ AI नक्शा तीन बार पढ़कर मिलान कर रहा है…','✨ AI is reading the plan three times and matching…');
  try{const blob=await (await fetch(st.img)).blob();const one=()=>S(PROMPT,{images:[blob],modelTier:'complex',cache:false}).then(res=>{const s2=res.text||'';return JSON.parse(s2.slice(s2.indexOf('{'),s2.lastIndexOf('}')+1))});
   const all=await Promise.allSettled([one(),one(),one()]),rs=all.filter(x=>x.status==='fulfilled').map(x=>x.value);
@@ -757,7 +760,7 @@ function applyAI(j){st.ai=j;if(j.plot)st.plot={x0:cl(j.plot.x0),y0:cl(j.plot.y0)
  if(!hasN&&st.face)autoNorth();
  $('#aist').textContent=t(`✨ AI ने ${st.rooms.length} स्थान पहचाने। `,`✨ AI found ${st.rooms.length} spaces. `)+(hasN?t('उत्तर-चिह्न से दिशा ली गई। ','North taken from the plan\'s arrow. '):t('⚠️ उत्तर-चिह्न नहीं मिला — “घर का मुख” चुनें या लाल तीर घुमाएँ। ','⚠️ No north arrow — choose the facing below or turn the red arrow. '))+(j.notes?String(j.notes).slice(0,200):'');
  st.qi=99;save();draw();report();goStep(mainDoor()&&(hasN||st.face!=='')?4:2)}
-$('#ai').addEventListener('click',()=>runAI(true));
+$('#ai').addEventListener('click',()=>runAI(false));$('#aire').addEventListener('click',()=>runAI(true));
 
 // ---------------- analysis ----------------
 function baseLevel(t2,z){const r=RT[t2];if(!r||!r.b)return 'ok';return r.b.includes(z)?'best':r.o.includes(z)?'ok':r.x.includes(z)?'bad':'mild'}
@@ -790,7 +793,7 @@ function analyze(){const out={items:[],score:100,skip:[]};if(!st.img||!st.W||!st
   const txt=lv==='best'?T.g:lv==='ok'?H(`${ZN[z].h} में ${T.h} स्वीकार्य। श्रेष्ठ: ${best.h}।`,`${T.e} in the ${ZN[z].e} is acceptable. Best: ${best.e}.`):J(SP[r.t+'-'+z]||H(`${ZN[z].h} में ${T.h} शास्त्र-सम्मत नहीं।`,`${T.e} in the ${ZN[z].e} is not as per shastra.`),H(` श्रेष्ठ: ${best.h}।`,` Best: ${best.e}.`));
   const rem=lv==='best'||lv==='ok'?null:remBlock(T,z,lv==='bad');const F=RF[r.t];const fal=F?(lv==='best'||lv==='ok'?{k:'g',v:F[0]}:{k:'d',v:J(F[1],H(` · ${ZS[z].h} दिशा के दोष से: ${ZF[z].d.h}`,` · from a faulty ${ZS[z].e}: ${ZF[z].d.e}`))}):null;
   const pr=R.v?{src:R.v.src,ok:R.v.ok,n:R.v.n,m:R.v.m}:null;
-  out.items.push({k:'room',fal,lv,title:H(`${T.h}${r.label?' ('+r.label+')':''} — ${ZN[z].h} · ${dir16(R.b).h}`,`${T.e}${r.label?' ('+r.label+')':''} — ${ZN[z].e} · ${dir16(R.b).e}`),txt,rem,pr,s:T.s});pen(lv,T.w)});
+  const nbz=nearB(...P(r.x,r.y))?H(' ⚠ यह बिन्दु दो दिशाओं की सीमा-रेखा के पास है — बिन्दु को कमरे के ठीक मध्य में रखें; स्थल पर कम्पास से पुष्टि करें।',' ⚠ This point is close to the line between two directions — put the point at the exact centre of the room; confirm with a compass on site.'):null;out.items.push({k:'room',fal,lv,nbz,title:H(`${T.h}${r.label?' ('+r.label+')':''} — ${ZN[z].h} · ${dir16(R.b).h}`,`${T.e}${r.label?' ('+r.label+')':''} — ${ZN[z].e} · ${dir16(R.b).e}`),txt,rem,pr,s:T.s});pen(lv,T.w)});
  const heavy=st.rooms.filter(r=>['toilet','kitchen','stairs','wug','woh','store'].includes(r.t)&&zone(...P(r.x,r.y))==='C').map(r=>RT[r.t]);
  if(GR().MM)out.items.push(heavy.length?{k:'brahma',lv:'bad',title:H('ब्रह्मस्थान (भवन का मध्य)','Brahmasthan (centre)'),txt:H(`मध्य में ${heavy.map(x=>x.h).join(', ')} — ब्रह्मस्थान खुला, हल्का व स्वच्छ रहना चाहिए।`,`${heavy.map(x=>x.e).join(', ')} in the centre — the Brahmasthan should be open, light and clean.`),rem:H('मध्य भाग खाली रखें — भारी फ़र्नीचर, खम्भा, जल नहीं; स्वस्तिक/रंगोली; वास्तु शान्ति में ब्रह्म-पद का विशेष पूजन।','Keep the centre empty — no heavy furniture, pillar or water; swastika / rangoli; special worship of the Brahma pada in Vastu shanti.'),pr:{src:H('मयमतम् / मानसार — वास्तुपुरुष मण्डल का ब्रह्म-पद (मर्म-स्थान)','Mayamata / Manasara — the Brahma pada of the Vastu-purusha mandala (vital centre)'),ok:false,m:H('मण्डल का मध्य ब्रह्मा का पद है — इसे भार व अशुद्धि से मुक्त रखना कहा गया है।','The centre of the mandala is Brahma\'s pada — it is to be kept free of weight and impurity.')}}
   :{k:'brahma',lv:'best',title:H('ब्रह्मस्थान (भवन का मध्य)','Brahmasthan (centre)'),txt:H('मध्य में शौचालय, रसोई, सीढ़ी या जल नहीं — शुभ।','No toilet, kitchen, stairs or water in the centre — good.'),pr:{src:H('मयमतम् / मानसार — वास्तुपुरुष मण्डल का ब्रह्म-पद','Mayamata / Manasara — Brahma pada of the Vastu-purusha mandala'),ok:true,m:H('मण्डल का मध्य ब्रह्मा का पद — भार-रहित रखना प्रशस्त।','The centre is Brahma\'s pada — keeping it free is praised.')}});
@@ -801,7 +804,7 @@ function analyze(){const out={items:[],score:100,skip:[]};if(!st.img||!st.W||!st
 // ---------------- report ----------------
 function verdict(s){return s>=80?[H('उत्तम — वास्तु के अनुकूल','Excellent — in harmony with Vastu'),'#1f7a45']:s>=60?[H('अच्छा — कुछ सुधार उपयोगी','Good — a few improvements help'),'#3d8a55']:s>=40?[H('मध्यम — सुधार आवश्यक','Average — corrections needed'),'#a36b00']:[H('गम्भीर दोष — उपाय आवश्यक','Serious faults — remedies needed'),'#b3261e']}
 function prHTML(p){if(!p)return '';const sl=p.n!=null?SL[p.n]:null;return `<div class="pr"><b>📜 ${t('शास्त्र-प्रमाण','Scriptural reference')}:</b> ${p.ok?`<span class="ok">✓ ${t('ग्रंथ-सम्मत (सही)','agrees with the text (correct)')}</span>`:`<span class="no">✗ ${t('ग्रंथ के विपरीत (इस स्थान पर नहीं)','against the text (not here)')}</span>`}`+(sl?`<div class="sl">${E(sl[0])}<br>${E(sl[1])}</div>`:'')+`<div>${tb(p.m)}</div><div class="src">— ${tb(p.src)}</div></div>`}
-function card(i){return `<li class="it ${LC[i.lv]}"><h3>${tb(i.title)} <span>${E(tt(LV[i.lv]))}</span></h3><p>${tb(i.txt)}</p>${i.fal?`<p class="fal ${i.fal.k}"><b>${i.fal.k==='g'?'✓ '+t('लाभ','Benefit'):'⚠️ '+t('हानि','Harm')}:</b> ${tb(i.fal.v)} <small>(${t('परम्परागत फल','traditional result')})</small></p>`:''}${prHTML(i.pr)}${i.rem?`<p class="rm"><b>${t('उपाय','Remedy')}:</b> ${tb(i.rem)}</p>`:''}${i.pr?`<span class="bdg g">📜 ${t('ग्रंथ-आधारित','Text-based')}</span>`:i.s?`<span class="bdg ${i.s===MO?'p':'g'}">${i.s===MO?t('परम्परा (आधुनिक वास्तु-आचार्य)','Tradition (modern Vastu masters)'):t('शास्त्रीय','Classical')}</span>`:''}${i.s?`<p class="src">${t('आधार','Basis')}: ${tb(i.s)}</p>`:''}</li>`}
+function card(i){return `<li class="it ${LC[i.lv]}"><h3>${tb(i.title)} <span>${E(tt(LV[i.lv]))}</span></h3><p>${tb(i.txt)}</p>${i.nbz?`<p class="note" style="color:#8a5200">${tb(i.nbz)}</p>`:''}${i.fal?`<p class="fal ${i.fal.k}"><b>${i.fal.k==='g'?'✓ '+t('लाभ','Benefit'):'⚠️ '+t('हानि','Harm')}:</b> ${tb(i.fal.v)} <small>(${t('परम्परागत फल','traditional result')})</small></p>`:''}${prHTML(i.pr)}${i.rem?`<p class="rm"><b>${t('उपाय','Remedy')}:</b> ${tb(i.rem)}</p>`:''}${i.pr?`<span class="bdg g">📜 ${t('ग्रंथ-आधारित','Text-based')}</span>`:i.s?`<span class="bdg ${i.s===MO?'p':'g'}">${i.s===MO?t('परम्परा (आधुनिक वास्तु-आचार्य)','Tradition (modern Vastu masters)'):t('शास्त्रीय','Classical')}</span>`:''}${i.s?`<p class="src">${t('आधार','Basis')}: ${tb(i.s)}</p>`:''}</li>`}
 function groups(a){return {bad:a.items.filter(i=>i.lv==='bad'),mild:a.items.filter(i=>i.lv==='mild'),good:a.items.filter(i=>i.lv==='best'||(i.lv==='ok'&&i.k!=='miss'))}}
 function dzList(a){const s=new Set();a.items.forEach(i=>{if((i.lv==='bad'||i.lv==='mild')&&i.k==='room'){const r=i.title.h.match(/— (ईशान|पूर्व|आग्नेय|दक्षिण|नैऋत्य|पश्चिम|वायव्य|उत्तर)/);if(r)s.add(Object.keys(ZS).find(z=>ZS[z].h===r[1]))}});return [...s]}
 function general(a){const dz=dzList(a);return `<p>${tb(H('दोष होने पर वास्तु शान्ति पूजन — वास्तु पुरुष एवं ४५ पद-देवताओं का पूजन, नवग्रह पूजन और वास्तु होम — सर्वोत्तम उपाय है।','For faults, Vastu shanti puja — worship of the Vastu-purusha and the 45 pada deities, Navagraha puja and Vastu homa — is the best remedy.'))}</p>
@@ -969,7 +972,7 @@ function wizUI(){const n=st.step||1;$('#wback').hidden=n===1;const nx=$('#wnext'
    $('#qnext').textContent=c?t('आगे ›','Next ›'):t('नहीं है · आगे ›','None · next ›');$('#qmore').hidden=true;$('#q3').hidden=false}
   else{$('#ask3').innerHTML=`<span class="ok">✓</span> ${E(t('मुख्य कमरे हो गए। कोई और कमरा हो तो नीचे “अन्य कमरा” से जोड़ें, नहीं तो रिपोर्ट देखें।','Main rooms done. Add any other room below, or see the report.'))}`;$('#q3').hidden=true}
   $('#qback').hidden=st.qi===0;nx.textContent=t('रिपोर्ट देखें ›','See report ›');nx.disabled=false}
- $('#hint').textContent=n>1&&st.img?t('लेबल खींचकर सरकाएँ · लेबल पर टैप करके बदलें/हटाएँ · नारंगी कोने खींचकर घर की बाहरी दीवार पर बैठाएँ।','Drag labels to move · tap a label to change/delete · drag the orange corners onto the outer walls.'):''}
+ $('#hint').textContent=n>1&&st.img?t('📍 गोल बिन्दु ही असली स्थान है — उसे कमरे के ठीक बीच में रखें (द्वार के लिए: दरवाज़े पर)। खींचकर सरकाएँ · टैप करके बदलें/हटाएँ · ⚠ = दो दिशाओं की सीमा पर · नारंगी कोने बाहरी दीवार पर।','📍 The round dot is the exact spot — put it at the centre of the room (for the door: on the door). Drag to move · tap to change/delete · ⚠ = on the line between two directions · orange corners on the outer walls.'):''}
 function placed(u,v){const k=sel;st.rooms.push({t:k,x:u,y:v,main:k==='entrance'&&!mainDoor()});
  if(k==='entrance'){sel='';autoNorth()}
  else if(st.step===3&&Q[st.qi]&&Q[st.qi][0]===k&&!Q[st.qi][1]){st.qi++;sel=st.qi<Q.length?Q[st.qi][0]:''}
