@@ -596,8 +596,30 @@ Rules:
   A combined "kitchen/diner" is kitchen. A bathroom that has a WC drawn is toilet.
 - entrances: doors in the outer walls; main=true only for the main front door (usually near the street, porch or hall).
 - If more than one floor is shown, use only the ground floor and say so in notes.`;
-async function runAI(){if(!S||!st.img)return;const b=$('#ai');b.disabled=true;$('#aist').textContent=t('✨ AI नक्शा पढ़ रहा है…','✨ AI is reading the plan…');
- try{const blob=await (await fetch(st.img)).blob();const res=await S(PROMPT,{images:[blob],modelTier:'complex'});const s2=res.text||'';applyAI(JSON.parse(s2.slice(s2.indexOf('{'),s2.lastIndexOf('}')+1)))}
+const AIC='vastu-ai-cache-v1';
+async function imgKey(){try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(st.img));return [...new Uint8Array(h)].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return null}}
+function aiCache(){try{return JSON.parse(localStorage.getItem(AIC)||'{}')}catch(e){return {}}}
+// तीन बार पढ़कर बहुमत से एक ही परिणाम — हर बार अलग भाव न आए
+function consensus(rs){const n=rs.length,need=n>=2?2:1,med=a=>{const b=a.slice().sort((x,y)=>x-y);return b[Math.floor((b.length-1)/2)]};
+ const ns=rs.map(r=>r.north_deg).filter(v=>typeof v==='number').map(v=>((v%360)+360)%360);let north=null;
+ if(ns.length>=need){let best=null,bc=0;ns.forEach(v=>{const c=ns.filter(w=>Math.min(Math.abs(v-w),360-Math.abs(v-w))<=20);if(c.length>bc){bc=c.length;best=c}});if(bc>=need){const sx=best.reduce((q,v)=>q+Math.sin(v*Math.PI/180),0),cx=best.reduce((q,v)=>q+Math.cos(v*Math.PI/180),0);north=Math.round(((Math.atan2(sx,cx)*180/Math.PI)+360)%360)}}
+ const pl=rs.map(r=>r.plot).filter(Boolean);const plot=pl.length?{x0:med(pl.map(q=>+q.x0)),y0:med(pl.map(q=>+q.y0)),x1:med(pl.map(q=>+q.x1)),y1:med(pl.map(q=>+q.y1))}:null;
+ const cls=[];rs.forEach((r,i)=>(r.rooms||[]).forEach(o=>{const x=(+o.x0+ +o.x1)/2,y=(+o.y0+ +o.y1)/2;let c=cls.find(c=>!c.src.has(i)&&Math.hypot(c.x-x,c.y-y)<.09);if(!c){c={x,y,src:new Set(),m:[]};cls.push(c)}c.src.add(i);c.m.push(o);c.x=c.m.reduce((q,v)=>q+(+v.x0+ +v.x1)/2,0)/c.m.length;c.y=c.m.reduce((q,v)=>q+(+v.y0+ +v.y1)/2,0)/c.m.length}));
+ const vote=a=>{const k={};a.forEach(v=>{k[v]=(k[v]||0)+1});return Object.keys(k).sort((p,q)=>k[q]-k[p])[0]};
+ const rooms=cls.filter(c=>c.src.size>=need).map(c=>({type:vote(c.m.map(o=>o.type)),label:vote(c.m.map(o=>String(o.label||''))),x0:med(c.m.map(o=>+o.x0)),y0:med(c.m.map(o=>+o.y0)),x1:med(c.m.map(o=>+o.x1)),y1:med(c.m.map(o=>+o.y1))}));
+ const es=rs.map(r=>{const e=r.entrances||[];return e.find(q=>q.main)||e[0]}).filter(Boolean);
+ const entrances=es.length>=need?[{x:med(es.map(e=>+e.x)),y:med(es.map(e=>+e.y)),main:true}]:[];
+ const maj=k=>['top-left','top-right','bottom-left','bottom-right'].filter(c=>rs.filter(r=>(r[k]||[]).includes(c)).length>=need);
+ return {north_deg:north,plot,rooms,entrances,missing_corners:maj('missing_corners'),extended_corners:maj('extended_corners'),floor:rs[0].floor,notes:rs[0].notes,reads:n}}
+async function runAI(force){if(!S||!st.img)return;const b=$('#ai');b.disabled=true;
+ const key=await imgKey(),C=aiCache();
+ if(!force&&key&&C[key]){applyAI(C[key]);$('#aist').textContent+=t(' (यह नक्शा पहले पढ़ा जा चुका है — वही परिणाम।)',' (This plan was read before — same result.)');b.disabled=false;return}
+ $('#aist').textContent=t('✨ AI नक्शा तीन बार पढ़कर मिलान कर रहा है…','✨ AI is reading the plan three times and matching…');
+ try{const blob=await (await fetch(st.img)).blob();const one=()=>S(PROMPT,{images:[blob],modelTier:'complex',cache:false}).then(res=>{const s2=res.text||'';return JSON.parse(s2.slice(s2.indexOf('{'),s2.lastIndexOf('}')+1))});
+  const all=await Promise.allSettled([one(),one(),one()]),rs=all.filter(x=>x.status==='fulfilled').map(x=>x.value);
+  if(!rs.length)throw all[0].reason;
+  const j=consensus(rs);if(key){C[key]=j;const ks=Object.keys(C);while(ks.length>20)delete C[ks.shift()];try{localStorage.setItem(AIC,JSON.stringify(C))}catch(e){}}
+  applyAI(j)}
  catch(e){$('#aist').textContent=e&&e.code==='rate_limited'?t('AI अभी व्यस्त है — थोड़ी देर बाद फिर दबाएँ, या कमरे स्वयं लगाएँ।','AI is busy — try again shortly, or mark rooms yourself.'):e&&e.code==='not_granted'?t('AI की अनुमति नहीं मिली — कमरे स्वयं लगाएँ।','AI permission not given — mark rooms yourself.'):t('AI नक्शा नहीं पढ़ पाया — कमरे स्वयं लगाएँ या स्पष्ट फ़ोटो दें।','AI could not read the plan — mark rooms yourself or use a clearer photo.');if(e&&e.code==='not_granted')b.hidden=true}
  b.disabled=false}
 const cl=v=>Math.min(1,Math.max(0,+v||0));
@@ -609,7 +631,7 @@ function applyAI(j){st.ai=j;if(j.plot)st.plot={x0:cl(j.plot.x0),y0:cl(j.plot.y0)
  if(!hasN&&st.face)autoNorth();
  $('#aist').textContent=t(`✨ AI ने ${st.rooms.length} स्थान पहचाने। `,`✨ AI found ${st.rooms.length} spaces. `)+(hasN?t('उत्तर-चिह्न से दिशा ली गई। ','North taken from the plan\'s arrow. '):t('⚠️ उत्तर-चिह्न नहीं मिला — “घर का मुख” चुनें या लाल तीर घुमाएँ। ','⚠️ No north arrow — choose the facing below or turn the red arrow. '))+(j.notes?String(j.notes).slice(0,200):'');
  st.qi=99;save();draw();report();goStep(mainDoor()&&(hasN||st.face!=='')?4:2)}
-$('#ai').addEventListener('click',runAI);
+$('#ai').addEventListener('click',()=>runAI(true));
 
 // ---------------- analysis ----------------
 function baseLevel(t2,z){const r=RT[t2];if(!r||!r.b)return 'ok';return r.b.includes(z)?'best':r.o.includes(z)?'ok':r.x.includes(z)?'bad':'mild'}
@@ -661,6 +683,19 @@ function general(a){const dz=dzList(a);return `<p>${tb(H('दोष होने
  ${dz.length?`<p>${t('दोष वाली दिशाओं हेतु','For the faulty directions')}: ${dz.map(z=>`<b>${E(tt(ZS[z]))}</b> — ${E(tt(ZL[z][1]))} “${ZL[z][2]}”`).join(' · ')} ${t('(108 जप)','(108 times)')}</p>`:''}
  <p class="note">${tb(H('ईशान सदा स्वच्छ, हल्का व खुला; नैऋत्य भारी व ऊँचा; ब्रह्मस्थान खाली; मुख्य द्वार स्वच्छ व प्रकाशयुक्त।','Keep the north-east clean, light and open; the south-west heavy and high; the centre empty; the main door clean and well lit.'))}</p>`}
 let busy=false;
+
+// ---------------- आदर्श वास्तु नक्शा ----------------
+function idealMap(pdf){const G=[['NW','N','NE'],['W','C','E'],['SW','S','SE']],MAIN=['pooja','kitchen','master','bed','kids','guest','living','dining','study','toilet','bath','store','stairs'],keys=MAIN.filter(k=>RT[k]&&RT[k].b);
+ const cur={};st.rooms.filter(r=>r.t!=='entrance').forEach(r=>{const [px,py]=P(r.x,r.y),z=zone(px,py);(cur[z]=cur[z]||[]).push({r,lv:baseLevel(r.t,z)})});
+ const COL={NE:'#e3f2fd',E:'#fff8e1',SE:'#ffebee',S:'#fce4ec',SW:'#efebe9',W:'#e8eaf6',NW:'#e0f7fa',N:'#e8f5e9',C:'#fffde7'};
+ const cell=z=>{const ideal=keys.filter(k=>RT[k].b.includes(z)).map(k=>E(t(RT[k].h,RT[k].e)));const extra=z==='C'?[t('खुला व हल्का रखें','keep open and light')]:[];
+  const now=(cur[z]||[]).map(o=>`<span style="color:${o.lv==='bad'?'#c62828':o.lv==='mild'?'#b26a00':'#1f7a45'}">${o.lv==='bad'?'✗':o.lv==='mild'?'!':'✓'} ${E(t(RT[o.r.t].h,RT[o.r.t].e))}</span>`);
+  return `<td style="background:${COL[z]};vertical-align:top;padding:8px;border:2px solid #b8862b;width:33%"><b style="color:#7a1520">${tb(ZS[z])}</b><div style="font-size:${pdf?13:13.5}px;margin-top:3px">${ideal.concat(extra).join(' · ')}</div>${now.length?`<div style="font-size:12.5px;margin-top:5px;border-top:1px dashed #c9a96a;padding-top:4px">${t('अभी','Now')}: ${now.join(', ')}</div>`:''}</td>`};
+ const grid=`<table style="width:100%;border-collapse:collapse;table-layout:fixed;margin:6px 0">${G.map(r=>`<tr>${r.map(cell).join('')}</tr>`).join('')}</table><p style="text-align:center;margin:2px 0 8px;font-size:13px">⬆ ${t('ऊपर उत्तर','North at the top')} · ${t('दिशाएँ आपके नक्शे के उत्तर-चिह्न से','directions from your plan\'s north')}</p>`;
+ const sug=st.rooms.filter(r=>r.t!=='entrance'&&RT[r.t]&&RT[r.t].b).map(r=>{const [px,py]=P(r.x,r.y),z=zone(px,py),lv=baseLevel(r.t,z);if(lv==='best'||lv==='ok')return '';const R0=RT[r.t];
+  return `<li><b>${E(t(R0.h,R0.e))}${r.label?' ('+E(r.label)+')':''}</b> — ${t('अभी','now')} ${tb(ZN[z])} ${lv==='bad'?'✗':'!'} → ${t('आदर्श','ideal')}: <b>${R0.b.map(q=>tb(ZN[q])).join(', ')}</b>${R0.o&&R0.o.length?` <small>(${t('विकल्प','alternative')}: ${R0.o.map(q=>tb(ZS[q])).join(', ')})</small>`:''}</li>`}).filter(Boolean);
+ const door=`<p style="margin:6px 0"><b>${t('मुख्य द्वार','Main door')}:</b> ${t('उत्तर, पूर्व या ईशान की ओर का द्वार श्रेष्ठ; सटीक शुभ स्थान ३२ पद-विचार में देखें।','a door facing north, east or north-east is best; see the 32-pada check for the exact spot.')}</p>`;
+ return `<h2 style="margin-top:16px${pdf?';background:#1f7a45':''}">🏠 ${t('आदर्श वास्तु नक्शा — कौन-सा कक्ष कहाँ हो','Ideal Vastu map — which room where')}</h2>${grid}${door}${sug.length?`<p style="margin:8px 0 2px"><b>${t('आपके घर के लिए सुझाव — क्या कहाँ ले जाएँ','Suggestions for your home — what to move where')}</b></p><ul class="lst" style="margin-top:4px">${sug.join('')}</ul>`:`<p class="note">✓ ${t('सभी कक्ष आदर्श या स्वीकार्य दिशा में हैं।','All rooms are in an ideal or acceptable direction.')}</p>`}`}
 function report(){const R=$('#report');if(!R)return;const head=`<h2 class="rh">${t('वास्तु रिपोर्ट','Vastu report')}</h2>`;
  if(!st.img||!st.W||!st.plot){R.innerHTML=head+`<p class="note">${t('नक्शा चुनकर कमरे लगाएँ — रिपोर्ट यहाँ अपने-आप बनेगी।','Choose a plan and mark rooms — the report appears here.')}</p>`;return}
  const a=analyze(),[vt,vc]=verdict(a.score),g=groups(a);const canPdf=!ART||DL;const vok=a.items.filter(i=>i.pr&&i.pr.ok).length,vno=a.items.filter(i=>i.pr&&!i.pr.ok).length;const tl=$('#gtally');if(tl)tl.innerHTML=`<b>${t('इस नक्शे में','In this plan')}:</b> <span class="ok">✓ ${vok} ${t('ग्रंथ-सम्मत','agree')}</span> · <span class="no">✗ ${vno} ${t('ग्रंथ-विरुद्ध','against')}</span>`;
@@ -671,6 +706,7 @@ function report(){const R=$('#report');if(!R)return;const head=`<h2 class="rh">$
  ${g.bad.length?`<h2 style="margin-top:16px;color:var(--bad)">${t('दोष','Faults')}</h2><ul class="lst">${g.bad.map(card).join('')}</ul>`:''}
  ${g.mild.length?`<h2 style="margin-top:16px;color:var(--mid)">${t('अल्प दोष / ध्यान दें','Minor faults / note')}</h2><ul class="lst">${g.mild.map(card).join('')}</ul>`:''}
  ${g.good.length?`<h2 style="margin-top:16px;color:var(--good)">${t('अच्छाइयाँ (शुभ)','Good points')}</h2><ul class="lst">${g.good.map(card).join('')}</ul>`:''}
+ ${idealMap()}
  <h2 style="margin-top:16px">${t('सामान्य शास्त्रीय उपाय','General remedies')}</h2>${general(a)}
  <p class="note">${tb(H('दिशाएँ नक्शे के उत्तर-चिह्न / चुने गए मुख से ली गई हैं। यह नक्शे पर आधारित प्रारम्भिक विचार है — अन्तिम निर्णय आचार्य स्थल-निरीक्षण, कम्पास और कुल-परम्परा देखकर करें।','Directions are taken from the plan\'s north mark / the chosen facing. This is a preliminary reading from the plan — the final decision rests with the acharya after a site visit with a compass.'))}</p>`+addrHTML();
  $('#cp').onclick=e=>{navigator.clipboard.writeText(plain(a)).then(()=>{e.target.textContent='✓ '+t('कॉपी हो गई','Copied')},()=>{e.target.textContent=t('कॉपी नहीं हो सकी','Copy failed')})};
@@ -708,6 +744,7 @@ async function makePdf(a){if(busy)return;busy=true;const m=$('#pmsg'),host=$('#p
   if(st.door&&st.door.img)blocks.push(`<div class="pi" style="--lc:#7a1520;display:flex;gap:14px;align-items:center;margin-top:12px"><img src="${st.door.img}" alt="" style="height:120px;width:auto;border-radius:8px"><div><b style="font-size:17px">${t('मुख्य द्वार','Main door')}</b><p>${st.door.h!=null?t('कम्पास','Compass')+': '+Math.round(st.door.h)+'° → '+E(tt(ZN[dir8(st.door.h+180)]))+' '+t('मुखी','facing'):''}</p></div></div>`);
   [[H('दोष — सुधार आवश्यक','Faults — correction needed'),g.bad,'#c62828'],[H('अल्प दोष','Minor faults'),g.mild,'#b26a00'],[H('शुभ — वास्तु के अनुसार सही','Good — as per Vastu'),g.good,'#1f7a45']].forEach(([h,l,c])=>{if(!l.length)return;blocks.push(`<h2 style="background:${c}">${tb(h)}</h2>`);l.forEach(i=>blocks.push(pcard(i)))});
   const dz=dzList(a);
+  blocks.push(`<div>${idealMap(true)}</div>`);
   blocks.push(`<h2 style="background:#7a1520">${t('शास्त्रीय उपाय','Shastric remedies')}</h2>`);
   blocks.push(`<div class="pi" style="--lc:#d9ad3c"><p style="margin:0">${tb(H('दोष होने पर वास्तु शान्ति पूजन (वास्तु पुरुष, ४५ पद-देवता, नवग्रह पूजन व वास्तु होम) सर्वोत्तम उपाय है।','For faults, Vastu shanti puja (Vastu-purusha, the 45 pada deities, Navagraha puja and Vastu homa) is the best remedy.'))}</p>${dz.length?`<p>${t('दोष वाली दिशाओं के दिक्पाल मन्त्र (108 जप)','Dikpala mantras for the faulty directions (108 times)')}: ${dz.map(z=>`<b>${E(tt(ZS[z]))}</b> “${ZL[z][2]}”`).join(' · ')}</p>`:''}</div>`);
   blocks.push(`<div class="mantra">ॐ वास्तोष्पते प्रति जानीह्यस्मान्त्स्वावेशो अनमीवो भवा नः।<br>यत्त्वेमहे प्रति तन्नो जुषस्व शं नो भव द्विपदे शं चतुष्पदे॥<div style="font:13.5px Mukta,sans-serif;color:#6b5a48">${tb(H('ऋग्वेद ७.५४.१ — नित्य 11 बार','Rig Veda 7.54.1 — 11 times daily'))}</div></div>`);

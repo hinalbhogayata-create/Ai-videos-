@@ -131,3 +131,20 @@ if '/*vt*/' not in s:
     s = s.replace('  // ---------- tabs ----------\n', '  // ---------- tabs ----------\n  /*mh*/ window.__MH = { placeBox, placeOf };\n', 1)
 assert '/*vt*/' in s and '/*mh*/' in s, 'vivah js'
 open(p, 'w', encoding='utf-8').write(s)
+# 💍 विवाह: वर-कन्या का बल — आचार्य जी की विधि (दोनों का चन्द्र, वर का सूर्य, कन्या का गुरु — केवल 4, 8, 12 वर्ज्य; तारा नहीं)
+V48 = ('    /*v48*/ if (role === "var" || role === "kanya") { const c4 = house(mid.moonSign), o = { chandra: [4, 8, 12].includes(c4) ? "bad" : "ok", chH: c4 };'
+       ' const g = house(role === "kanya" ? res.di.flags.jupSign : res.di.flags.sunSignNow); if (role === "kanya") { o.guru = [4, 8, 12].includes(g) ? "bad" : "ok"; o.guruH = g; } else { o.surya = [4, 8, 12].includes(g) ? "bad" : "ok"; o.suryaH = g; } return o; }\n')
+HL = '    const house = (sign) => ((sign - person.rashi + 12) % 12) + 1;\n'
+for p in (f'{G}/namkaran/lib/muhurta.js', f'{G}/kundli/js/muhurta.js'):
+    t = open(p, encoding='utf-8').read()
+    t = re.sub(r'    /\*v48\*/.*\n', '', t)
+    assert t.count(HL) == 1, 'personBala ' + p
+    t = t.replace(HL, HL + V48, 1)
+    open(p, 'w', encoding='utf-8').write(t)
+p = f'{G}/muhurat/muhurat.js'; s = open(p, encoding='utf-8').read()
+s = s.replace('vivah: "मुहूर्त चिन्तामणि — विवाह प्रकरण (वर का सूर्य-बल, कन्या का गुरु-बल, दोनों का चन्द्र-बल व तारा-बल)"',
+              'vivah: "मुहूर्त चिन्तामणि — विवाह प्रकरण; वर-कन्या का बल: दोनों की राशि से चन्द्र, वर की राशि से सूर्य, कन्या की राशि से गुरु — 4, 8, 12वें स्थान में न हो"')
+open(p, 'w', encoding='utf-8').write(s)
+for p in (f'{G}/muhurat/index.html', f'{G}/kundli/index.html', f'{G}/granthalaya/sanskar-paddhati/index.html'):
+    if os.path.exists(p):
+        t = open(p, encoding='utf-8').read(); t = re.sub(r'muhurta\.js\?v=[0-9a-z]+', 'muhurta.js?v=' + VV, t); open(p, 'w', encoding='utf-8').write(t)
