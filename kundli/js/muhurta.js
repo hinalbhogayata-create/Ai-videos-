@@ -213,6 +213,7 @@
     const w = res.wins[0];
     const mid = res.di.samples.find((s) => s.jd >= w.start) || res.di.samples[0];
     const house = (sign) => ((sign - person.rashi + 12) % 12) + 1;
+    /*v48*/ if (role === "var" || role === "kanya") { const c4 = house(mid.moonSign), o = { chandra: [4, 8, 12].includes(c4) ? "bad" : "ok", chH: c4 }; const g = house(role === "kanya" ? res.di.flags.jupSign : res.di.flags.sunSignNow); if (role === "kanya") { o.guru = [4, 8, 12].includes(g) ? "bad" : "ok"; o.guruH = g; } else { o.surya = [4, 8, 12].includes(g) ? "bad" : "ok"; o.suryaH = g; } return o; }
     const ch = house(mid.moonSign), shukla = mid.t <= 15;
     const out = { chandra: [1, 3, 6, 7, 10, 11].includes(ch) || (shukla && [2, 5, 9].includes(ch)) ? "ok" : "bad", chH: ch };
     if (person.nk != null) { const tara = ((mid.nk - person.nk + 27) % 27) % 9 + 1; out.tara = [3, 5, 7].includes(tara) ? "bad" : "ok"; out.taraN = tara; }
