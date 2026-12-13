@@ -49,7 +49,15 @@ textarea{line-height:1.7}
 .item b{display:block;font-size:18px}.item small{color:var(--mut)}
 .no{flex:none;min-width:64px;text-align:center;border-radius:12px;color:#fff;padding:6px 6px;font:700 14px/1.15 Mukta,sans-serif}
 .no span{display:block;font-size:22px}
-.lyr{touch-action:pan-x pan-y;font:500 var(--fs,22px)/1.9 "Noto Serif Devanagari","Noto Sans Gujarati",serif;white-space:pre-wrap;text-align:center;overflow-wrap:anywhere}
+.lyr{touch-action:pan-x pan-y;font:500 var(--fs,22px)/1.75 "Noto Serif Devanagari","Noto Sans Gujarati",serif;white-space:pre-wrap;text-align:center;overflow-wrap:anywhere}
+.lyr{text-align:center}
+.verse{margin:12px 0;padding:12px 14px 10px;border-radius:14px;border-inline-start:5px solid color-mix(in srgb,var(--k) 45%,transparent);background:color-mix(in srgb,var(--k) 5%,var(--card))}
+.verse.tek{border-inline-start-color:var(--k);background:color-mix(in srgb,var(--k) 13%,var(--card))}
+.vl{display:inline-block;font:700 12.5px/1.4 Mukta,sans-serif;color:#fff;background:var(--k);border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.ln{padding:1px 0}.ln.first{font-weight:700;color:color-mix(in srgb,var(--k) 72%,var(--ink))}
+.tek .ln{font-weight:700;color:color-mix(in srgb,var(--k) 72%,var(--ink))}
+.ln.rep{font-style:italic;color:var(--acc)}
+.dd{color:var(--acc);font-weight:700;padding-inline-start:2px}
 .lyr.gu{font-family:"Noto Sans Gujarati",sans-serif}.lyr.ro{font-family:Mukta,sans-serif}
 .ttl{font:700 25px/1.5 "Noto Serif Devanagari","Noto Sans Gujarati",serif;text-align:center;color:var(--acc);margin:4px 0 10px}
 .badge{display:inline-block;color:#fff;border-radius:999px;padding:3px 14px;font:700 16px Mukta,sans-serif}
@@ -111,6 +119,14 @@ const tag=b=>cat(b.cat).s+" #"+(b.no||"?");
 
 let db=null,sample=null,uid=null,admin=false,members=[],bhajans=[],live=null,prog=[],view={p:"home"},fs=22,loaded=0,lang="hi";try{lang=localStorage.getItem("ehmccLang")||"hi";if(!["hi","ro","en"].includes(lang))lang="hi"}catch(e){}
 const trMem={};
+const normT=t=>String(t||"").replace(/\r\n?|[\u2028\u2029\u0085\v\f]/g,"\n").replace(/[\u00a0\t]/g," ").split("\n").map(l=>l.replace(/ {2,}/g," ").trim()).join("\n").replace(/\n{3,}/g,"\n\n").trim();
+const cleanTitle=(t,x)=>{let s=normT(t).split("\n")[0]||normT(x).split("\n")[0]||"भजन";s=s.replace(/[।॥|,.\s]+$/,"");return s.length>60?s.slice(0,58)+"…":s};
+const normB=b=>({...b,title:cleanTitle(b.title,b.text),text:normT(b.text)});
+function paintLyr(node,text,k){const vs=normT(text).split(/\n\n+/).filter(Boolean),mk=new Set((vs[0]||"").split("\n").map(x=>x.replace(/[।॥\s]+$/,"")));
+ node.style.setProperty("--k",k||"var(--acc)");
+ node.replaceChildren(...vs.map((v,i)=>el("div",{class:"verse"+(i===0?" tek":"")},vs.length>1?el("span",{class:"vl"},i===0?"मुखड़ा / टेक":"अंतरा "+i):null,
+  ...v.split("\n").map((ln,j)=>{const d=el("div",{class:"ln"+(j===0?" first":"")+(i>0&&mk.has(ln.replace(/[।॥\s]+$/,""))?" rep":"")});
+   ln.split(/([।॥|]+)/).forEach(p=>{if(!p)return;d.append(/^[।॥|]+$/.test(p)?el("span",{class:"dd"},p):p)});return d}))))}
 try{fs=+localStorage.getItem("ehmccFs")||22}catch(e){}
 const setFs=v=>{fs=Math.max(14,Math.min(64,Math.round(v)));document.documentElement.style.setProperty("--fs",fs+"px");try{localStorage.setItem("ehmccFs",fs)}catch(e){}};
 setFs(fs);
@@ -129,10 +145,10 @@ function pinch(node){let d0=0,f0=fs;const dist=t=>Math.hypot(t[0].clientX-t[1].c
  node.addEventListener("touchstart",e=>{if(e.touches.length===2){d0=dist(e.touches);f0=fs}},{passive:true});
  node.addEventListener("touchmove",e=>{if(e.touches.length===2&&d0){e.preventDefault();setFs(f0*dist(e.touches)/d0)}},{passive:false});
  node.addEventListener("touchend",()=>{d0=0},{passive:true});return node}
-function reader(t,x){const ov=el("div",{class:"reader",role:"dialog","aria-label":"पूरी स्क्रीन भजन"});
+function reader(t,x,k,ro){const ov=el("div",{class:"reader",role:"dialog","aria-label":"पूरी स्क्रीन भजन"});
  const close=()=>{ov.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
  ov.append(el("div",{class:"rbar"},el("button",{class:"btn sm",onclick:close},"✕ बंद करें"),el("span",{style:"flex:1"}),el("button",{class:"btn o sm","aria-label":"अक्षर छोटे",onclick:()=>setFs(fs-3)},"अ−"),el("button",{class:"btn o sm","aria-label":"अक्षर बड़े",onclick:()=>setFs(fs+3)},"अ+")),
-  pinch(el("div",{class:"rbody"},el("div",{class:"ttl"},t),el("div",{class:"lyr"+(lang==="hi"?"":" ro")},x))));
+  pinch(el("div",{class:"rbody"},el("div",{class:"ttl"},t),(()=>{const n=el("div",{class:"lyr"+(ro?" ro":"")});paintLyr(n,x,k);return n})())));
  document.body.append(ov);ov.onkeydown=e=>{if(e.key==="Escape")close()};
  try{ov.requestFullscreen&&ov.requestFullscreen().catch(()=>{})}catch(e){}}
 const uidNew=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -147,7 +163,7 @@ const isTeam=()=>admin||role==="team";
 const byId=(a,id)=>a.find(x=>x.id===id);
 const nextNo=k=>bhajans.filter(b=>b.cat===k).reduce((a,b)=>Math.max(a,b.no||0),0)+1;
 
-async function save(col,id,data){if(db){await db.doc(col+"/"+id).set(data)}else{const a=col==="members"?members:bhajans;const i=a.findIndex(x=>x.id===id);const v={id,...data};i<0?a.push(v):a[i]=v;render(true)}}
+async function save(col,id,data){if(col==="bhajans"&&data.text!=null)data={...data,title:cleanTitle(data.title,data.text),text:normT(data.text)};if(db){await db.doc(col+"/"+id).set(data)}else{const a=col==="members"?members:bhajans;const i=a.findIndex(x=>x.id===id);const v=col==="bhajans"?normB({id,...data}):{id,...data};i<0?a.push(v):a[i]=v;render(true)}}
 async function remove(col,id){if(db)await db.doc(col+"/"+id).delete();else{if(col==="members")members=members.filter(x=>x.id!==id);else bhajans=bhajans.filter(x=>x.id!==id);render(true)}}
 async function setLive(id){try{if(db)await db.doc("live/now").set({bhajanId:id||""});else{live=id;render(true)}}catch(e){alertBox("यह बदलने की अनुमति नहीं है।")}}
 async function setProg(ids){try{if(db)await db.doc("program/today").set({ids,at:Date.now()});else{prog=ids;render(true)}}catch(e){alertBox("सूची बदलने की अनुमति नहीं है।")}}
@@ -311,15 +327,15 @@ const pages={
    box.replaceChildren(...(groups.length?groups.flatMap(([c,l])=>[el("h3",{style:"color:"+c.c},c.n+" ("+l.length+")"),...l.map(b=>bhajanRow(b))]):[el("p",{class:"note"},"कोई भजन नहीं मिला।")]))};
   q.oninput=fill;drawChips();fill();return [el("h2",null,"सभी भजन"),q,chips,box]},
  bhajan(){const b=byId(bhajans,view.id);if(!b)return [el("p",{class:"note"},"यह भजन उपलब्ध नहीं है।")];const m=byId(members,b.memberId),c=cat(b.cat);
-  const title=el("div",{class:"ttl"},b.title),lyr=el("div",{class:"lyr"},b.text),msg=el("div",{role:"status"});
+  const title=el("div",{class:"ttl"},b.title),lyr=el("div",{class:"lyr"}),msg=el("div",{role:"status"});let cur=b.text;paintLyr(lyr,cur,c.c);
   const body=el("div",{class:"card"},el("div",{class:"center"},el("span",{class:"badge",style:"background:"+c.c},c.n+" · भजन क्र. "+b.no)),title,lyr);pinch(body);
   const size=d=>setFs(fs+d);
   const seg=el("div",{class:"seg",role:"group","aria-label":"भाषा"});
   const sub=el("div",{class:"seg",role:"group","aria-label":"English"});
   const show=async l=>{lang=l;try{localStorage.setItem("ehmccLang",l)}catch(e){}seg.querySelectorAll("button").forEach(x=>x.className="chip"+((x.dataset.l==="hi")===(l==="hi")?" sel":""));sub.hidden=l==="hi";sub.querySelectorAll("button").forEach(x=>x.className="chip sm"+(x.dataset.l===l?" sel":""));lyr.className="lyr "+l;title.className="ttl";
-   if(l==="hi"){title.textContent=b.title;lyr.textContent=b.text;msg.replaceChildren();return}
+   if(l==="hi"){title.textContent=b.title;cur=b.text;paintLyr(lyr,cur,c.c);msg.replaceChildren();return}
    msg.replaceChildren(el("p",{class:"note"},"भाषा बदल रहे हैं…"));
-   try{const r=await translated(b,l);if(lang!==l)return;title.textContent=r.title;lyr.textContent=r.text;msg.replaceChildren(el("p",{class:"sample"},"अपने आप बदला गया — गलती हो सकती है"))}
+   try{const r=await translated(b,l);if(lang!==l)return;title.textContent=r.title;cur=r.text;paintLyr(lyr,cur,c.c);msg.replaceChildren(el("p",{class:"sample"},"अपने आप बदला गया — गलती हो सकती है"))}
    catch(e){msg.replaceChildren(el("p",{class:"note"},e.user||(e.code==="not_granted"?"अनुमति नहीं दी गई।":e.code==="rate_limited"?"अभी सीमा पूरी हो गई है, थोड़ी देर बाद कोशिश करें।":"भाषा नहीं बदल सकी, फिर कोशिश करें।")))}};
   seg.append(...LANGS.map(([k,t])=>el("button",{class:"chip","data-l":k,onclick:()=>show(k==="ro"&&lang!=="hi"?lang:k)},t)));sub.append(...SUBL.map(([k,t])=>el("button",{class:"chip","data-l":k,onclick:()=>show(k)},t)));
   const inProg=prog.includes(b.id);
@@ -328,7 +344,7 @@ const pages={
   if(view.edit){const t=el("input",{type:"text",value:b.title}),x=el("textarea",{rows:"14"},b.text);
    editBox=el("div",{class:"card"},el("h3",{style:"margin-top:0"},"भजन सुधारें"),t,x,el("button",{class:"btn",onclick:async()=>{try{await save("bhajans",b.id,{...strip(b),tr:null,title:t.value.trim()||b.title,text:x.value.trim()||b.text,at:Date.now()});go("bhajan",{id:b.id})}catch(e){alertBox("सेव नहीं हुआ।")}}},"सेव करें"),el("button",{class:"btn o",onclick:()=>go("bhajan",{id:b.id})},"रद्द करें"))}
   setTimeout(()=>show(lang),0);
-  return [el("div",{class:"row",style:"justify-content:space-between;flex-wrap:wrap"},el("button",{class:"btn o sm",onclick:()=>c.f===2?go("guest"):c.f?go("fest",{cat:c.k}):go("cat",{id:b.memberId,cat:c.k})},"← "+(c.f?c.n:m?m.name:"वापस")),el("div",null,el("button",{class:"btn o sm","aria-label":"अक्षर छोटे",onclick:()=>size(-3)},"अ−"),el("button",{class:"btn o sm","aria-label":"अक्षर बड़े",onclick:()=>size(3)},"अ+"),el("button",{class:"btn sm",onclick:()=>reader(title.textContent,lyr.textContent)},"⛶ पूरी स्क्रीन"))),
+  return [el("div",{class:"row",style:"justify-content:space-between;flex-wrap:wrap"},el("button",{class:"btn o sm",onclick:()=>c.f===2?go("guest"):c.f?go("fest",{cat:c.k}):go("cat",{id:b.memberId,cat:c.k})},"← "+(c.f?c.n:m?m.name:"वापस")),el("div",null,el("button",{class:"btn o sm","aria-label":"अक्षर छोटे",onclick:()=>size(-3)},"अ−"),el("button",{class:"btn o sm","aria-label":"अक्षर बड़े",onclick:()=>size(3)},"अ+"),el("button",{class:"btn sm",onclick:()=>reader(title.textContent,cur,c.c,lang!=="hi")},"⛶ पूरी स्क्रीन"))),
    m&&el("div",{class:"row",style:"justify-content:center"},avatar(m),el("b",null,m.name)),seg,sub,msg,editBox||body,
    isTeam()?el("div",null,live===b.id?el("button",{class:"btn o",onclick:()=>setLive("")},"गाना पूरा हुआ"):el("button",{class:"btn",onclick:()=>setLive(b.id)},...ico("mic","अभी यह गा रहे हैं")),
     inProg?el("button",{class:"btn o",onclick:()=>setProg(prog.filter(x=>x!==b.id))},"आज की सूची से हटाएँ"):el("button",{class:"btn o",onclick:()=>setProg([...prog,b.id])},...ico("list","आज की सूची में जोड़ें")),cp):el("div",null,cp),
@@ -389,7 +405,7 @@ render(true);
  db=d;sample=s;if(u){try{uid=await u.id();admin=await u.canEdit();canWrite=admin?true:await u.can("data.write")}catch(e){}}
  loaded=1;
  if(db){const sub=(c,f)=>db.collection(c).onSnapshot(q=>{f(q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(a.at||0)-(b.at||0)));render()},()=>alertBox("डेटा नहीं खुल पाया।"));
-  sub("members",v=>members=v);sub("bhajans",v=>bhajans=v);
+  sub("members",v=>members=v);sub("bhajans",v=>bhajans=v.map(normB));
   db.doc("live/now").onSnapshot(x=>{live=x.exists?x.data().bhajanId:null;render()},()=>{});
   db.doc("program/today").onSnapshot(x=>{prog=x.exists?[...(x.data().ids||[])]:[];render()},()=>{});
   db.doc("config/banner").onSnapshot(x=>{if(x.exists)setBanner(x.data().img)},()=>{});
