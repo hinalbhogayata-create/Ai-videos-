@@ -405,7 +405,7 @@ render(true);
  db=d;sample=s;if(u){try{uid=await u.id();admin=await u.canEdit();canWrite=admin?true:await u.can("data.write")}catch(e){}}
  loaded=1;
  if(db){const sub=(c,f)=>db.collection(c).onSnapshot(q=>{f(q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(a.at||0)-(b.at||0)));render()},()=>alertBox("डेटा नहीं खुल पाया।"));
-  sub("members",v=>members=v);sub("bhajans",v=>bhajans=v.map(normB));
+  sub("members",v=>members=v.filter(m=>!m.sample));sub("bhajans",v=>bhajans=v.filter(b=>!b.sample).map(normB));
   db.doc("live/now").onSnapshot(x=>{live=x.exists?x.data().bhajanId:null;render()},()=>{});
   db.doc("program/today").onSnapshot(x=>{prog=x.exists?[...(x.data().ids||[])]:[];render()},()=>{});
   db.doc("config/banner").onSnapshot(x=>{if(x.exists)setBanner(x.data().img)},()=>{});
