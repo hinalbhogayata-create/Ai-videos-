@@ -66,6 +66,8 @@ label.pick input{width:20px;height:20px;accent-color:var(--acc)}
 .mv button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:40px;height:32px;cursor:pointer}
 .qr,#qr{background:#fff;padding:14px;border-radius:12px;width:230px;max-width:100%;margin:8px auto}#qr svg{width:100%;height:auto;display:block}
 .center{text-align:center}
+.warn{background:#fff1e6;border:2px solid var(--acc);color:#5a1a08}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:15px;color:var(--mut)}.stats b{display:block;font:400 30px/1.1 "Yatra One",serif;color:var(--acc)}
 .reader{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:0 14px 40px}
 .rbar{position:sticky;top:0;display:flex;gap:6px;align-items:center;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
 .rbody{max-width:1100px;margin:0 auto;padding-top:10px;touch-action:pan-x pan-y}
@@ -164,7 +166,12 @@ async function shrink(f,max,square){const bm=await createImageBitmap(f);const c=
  else{const k=Math.min(1,max/Math.max(bm.width,bm.height));c.width=bm.width*k;c.height=bm.height*k;c.getContext("2d").drawImage(bm,0,0,c.width,c.height)}return c}
 const toBlob=c=>new Promise(r=>c.toBlob(r,"image/jpeg",.85));
 
-function joinForm(edit,guest){
+let canWrite=null;
+function roNote(){if(!loaded)return el("p",{class:"note"},"खुल रहा है…");
+ if(!db)return el("div",{class:"card warn"},el("b",null,"आप Claude में लॉग-इन नहीं हैं"),el("p",{style:"margin:4px 0 0"},"इसलिए यहाँ प्रोफ़ाइल या भजन सेव नहीं होंगे और दूसरों को नहीं दिखेंगे। फ़ोन के ब्राउज़र (Chrome / Safari) में claude.ai पर लॉग-इन करें, फिर यह लिंक दोबारा खोलें।"));
+ if(canWrite===false)return el("div",{class:"card warn"},el("b",null,"आप भजन पढ़ सकते हैं, पर अभी जोड़ नहीं सकते"),el("p",{style:"margin:4px 0 0"},"प्रोफ़ाइल बनाने और भजन डालने की अनुमति आयोजक देते हैं — उनसे कहें कि आपको इस ऐप में जोड़ें।"));
+ return null}
+function joinForm(edit,guest){const ro=roNote();if(ro)return ro;
  let photo=edit?edit.photo||"":"";const name=el("input",{type:"text",placeholder:"आपका नाम",maxlength:"40",id:"jname"});if(edit)name.value=edit.name;
  const prev=el("div",{class:"center"},edit?avatar(edit):el("span",{class:"av",style:"background:var(--soft);color:var(--mut)"},svgI(IC.cam)));
  const take=el("input",{type:"file",accept:"image/*",capture:"user",hidden:""}),pick=el("input",{type:"file",accept:"image/*",hidden:""});
@@ -195,7 +202,7 @@ Reply with only a JSON array, one object per bhajan found: [{"title":"short Hind
 function catPicker(cur,onPick){const w=el("div",{class:"chips",role:"radiogroup","aria-label":"भजन किसका है"});
  const draw=()=>w.replaceChildren(...TCATS.map(c=>el("button",{class:"chip"+(c.k===cur?" sel":""),style:"--k:"+c.c,role:"radio","aria-checked":String(c.k===cur),onclick:()=>{cur=c.k;onPick(cur);draw()}},c.n)));draw();return w}
 
-function addPanel(member,startCat,fixed){
+function addPanel(member,startCat,fixed){const ro=roNote();if(ro)return ro;
  const box=el("div",{class:"card"});let mode="sing",ck=startCat||"krishna";
  const radio=(v,t,on)=>el("label",{class:"pick"},el("input",{type:"radio",name:"md",...(on?{checked:""}:{}),onchange:()=>mode=v}),t);
  const ta=el("textarea",{rows:"6",placeholder:"भजन के बोल यहाँ पेस्ट करें — गुजराती, हिंदी, इंग्लिश, किसी भी भाषा में"});
@@ -279,6 +286,7 @@ const pages={
  home(){const me=myMember();let tip=true;try{tip=!localStorage.getItem("hsTip")}catch(e){}
   const tipEl=tip&&hsCard(()=>{try{localStorage.setItem("hsTip","1")}catch(e){}tipEl.remove()});
   return [liveCard(),tipEl,el("h2",null,"उत्सव भजन"),el("div",{class:"cats"},[...FESTS,cat("guest")].map(festTile)),!me&&joinForm(),me&&el("button",{class:"card row item",onclick:()=>go("folder",{id:me.id})},avatar(me),el("div",{style:"flex:1"},el("small",null,"मेरा फ़ोल्डर"),el("b",null,me.name)),el("span",{class:"btn sm"},"खोलें")),
+   el("div",{class:"stats"},[["सदस्य",team().length],["भजन",bhajans.length],["अतिथि",members.filter(m=>m.guest).length]].map(([t,n])=>el("div",null,el("b",null,String(n)),t))),
    el("h2",null,"गायक सदस्य ("+team().length+")"),
    team().length?el("div",{class:"grid"},team().map(m=>el("button",{class:"mem",onclick:()=>go("folder",{id:m.id})},avatar(m),el("div",null,m.name),el("small",null,bhajans.filter(b=>b.memberId===m.id).length+" भजन")))):el("p",{class:"note"},"अभी कोई सदस्य नहीं है। ऊपर अपना नाम और फ़ोटो डालकर पहले सदस्य बनें।"),
    members.some(m=>m.sample)&&el("p",{class:"sample"},"नमूना सदस्य और भजन, डेमो दिखाने के लिए"),
@@ -370,7 +378,7 @@ function render(force){
  shown=key;
  a.replaceChildren(...pages[p]().flat().filter(Boolean));
  awake(p==="bhajan");
- if(!db&&loaded)a.prepend(el("p",{class:"note"},"केवल डेमो: यहाँ डाली गई चीज़ें सेव नहीं होंगी। सेव करने के लिए Claude में साइन इन करके खोलें।"));
+ if(!db&&loaded&&p!=="gate")a.prepend(el("p",{class:"note warn"},"आप लॉग-इन नहीं हैं — यहाँ कुछ भी सेव नहीं होगा। Claude में लॉग-इन करके खोलें।"));
 }
 
 {const h=location.hash.slice(1);if(h==="guest"&&role!=="team"){setRole("guest");view={p:"guest"}}else if(h==="team"&&role!=="team")view={p:"gate",focus:1}}
@@ -378,7 +386,7 @@ render(true);
 (async()=>{
  const use=async n=>{try{return await window.claude.use(n)}catch(e){return null}};
  const [d,s,u]=await Promise.all([use("db"),use("sample"),use("user")]);
- db=d;sample=s;if(u){try{uid=await u.id();admin=await u.canEdit()}catch(e){}}
+ db=d;sample=s;if(u){try{uid=await u.id();admin=await u.canEdit();canWrite=admin?true:await u.can("data.write")}catch(e){}}
  loaded=1;
  if(db){const sub=(c,f)=>db.collection(c).onSnapshot(q=>{f(q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(a.at||0)-(b.at||0)));render()},()=>alertBox("डेटा नहीं खुल पाया।"));
   sub("members",v=>members=v);sub("bhajans",v=>bhajans=v);
