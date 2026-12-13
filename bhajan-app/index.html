@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EHMCC भजन टीम 2026</title>
+<title>EHMCC भजन टीम</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="Bhajan group songbook app in Hindi for a Hindu temple and cultural centre. Each singer joins with a name and photo and keeps bhajans in deity folders (Ganesh, Krishna, Ram, Hanuman, Shiv, Mata, Saraswati, general), each numbered. Lyrics come from pasted text, photos or PDFs, are converted to Devanagari, and can be read in Hindi, Roman, English meaning or Gujarati. Team members enter with a password, guests add bhajans in a guest section, and two QR codes open each way in. Opens like a phone app with its own top bar and logo, and explains how to add it to the home screen. Has festival sections for Janmashtami and Maha Shivratri where every singer adds bhajans with their photo, a today's programme list and a now-singing banner.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Yatra+One&family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Sans+Gujarati:wght@500;700&display=swap">
@@ -214,7 +214,7 @@ async function translated(b,l){const key=b.id+l+(b.at||"");if(trMem[key])return 
 const strip=b=>{const o={...b};delete o.id;return o};
 
 function shareText(b){const m=byId(members,b.memberId),c=cat(b.cat);return "🙏 "+c.n+" — भजन क्र. "+b.no+"\n"+b.title+(m?"\nगायक: "+m.name:"")+"\n\n"+b.text+(LINK?"\n\n"+LINK:"")}
-function progText(){return "🙏 आज के भजन — EHMCC भजन टीम 2026\n\n"+prog.map((id,i)=>{const b=byId(bhajans,id);if(!b)return"";const m=byId(members,b.memberId);return (i+1)+". "+(m?m.name+" — ":"")+tag(b)+" · "+b.title}).filter(Boolean).join("\n")+(LINK?"\n\n"+LINK:"")}
+function progText(){return "🙏 आज के भजन — EHMCC भजन टीम\n\n"+prog.map((id,i)=>{const b=byId(bhajans,id);if(!b)return"";const m=byId(members,b.memberId);return (i+1)+". "+(m?m.name+" — ":"")+tag(b)+" · "+b.title}).filter(Boolean).join("\n")+(LINK?"\n\n"+LINK:"")}
 
 function liveCard(){const lb=live&&byId(bhajans,live),lm=lb&&byId(members,lb.memberId);if(!lb)return null;
  return el("button",{class:"card row live item",onclick:()=>go("bhajan",{id:lb.id})},avatar(lm),el("div",{style:"flex:1"},el("small",null,"अभी गाया जा रहा है"),el("b",null,(lm?lm.name+" — ":"")+tag(lb)),el("div",null,lb.title)),noBox(lb))}
@@ -323,7 +323,7 @@ function hsCard(close){return el("div",{class:"card hs"},el("h3",{style:"margin-
  el("ul",null,el("li",null,el("b",null,"Android (Chrome): "),"ऊपर ⋮ मेनू → \"होम स्क्रीन पर जोड़ें\" / \"Add to Home screen\""),el("li",null,el("b",null,"iPhone (Safari): "),"नीचे शेयर बटन → \"Add to Home Screen\"")),
  el("p",{style:"margin:0"},"इसके बाद होम स्क्रीन से एक टैप में ऐप खुलेगा।"),close&&el("button",{class:"btn o sm",onclick:close},"समझ गए"))}
 function setLogo(img){if(img&&/^data:image\/jpeg;base64,/.test(img))$("#logo").replaceChildren(el("img",{src:img,alt:"EHMCC लोगो"}))}
-function setBanner(img){const b=$("#banner");if(img&&/^data:image\/jpeg;base64,/.test(img)){b.replaceChildren(el("img",{src:img,alt:"EHMCC भजन टीम 2026"}))}}
+function setBanner(img){const b=$("#banner");if(img&&/^data:image\/jpeg;base64,/.test(img)){b.replaceChildren(el("img",{src:img,alt:"EHMCC भजन टीम"}))}}
 
 let shown="",lastMe="";
 const NAV=[["home","ppl","सदस्य"],["all","book","सभी भजन"],["prog","list","आज की सूची"],["invite","add","QR / जोड़ें"]];
