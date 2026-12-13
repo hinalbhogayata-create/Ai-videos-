@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EHMCC भजन टीम</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Bhajan group songbook app in Hindi for a Hindu temple and cultural centre. Each singer joins with a name and photo and keeps bhajans in deity folders (Ganesh, Krishna, Ram, Hanuman, Shiv, Mata, Saraswati, general), each numbered. Lyrics come from pasted text, photos or PDFs in any language and are converted to Hindi (Devanagari); each reader can switch to English letters or English meaning. Team members enter with a password, guests add bhajans in a guest section, and two QR codes open each way in. Opens like a phone app with its own top bar and logo, and explains how to add it to the home screen. Has festival sections for Janmashtami and Maha Shivratri where every singer adds bhajans with their photo, a today's programme list and a now-singing banner.">
+<meta name="claude:search" content="Bhajan group songbook app in Hindi for a Hindu temple and cultural centre. Each singer joins with a name and photo and keeps bhajans in deity folders (Ganesh, Krishna, Ram, Hanuman, Shiv, Mata, Saraswati, general), each numbered. Lyrics come from pasted text, photos or PDFs in any language and are converted to Hindi (Devanagari); each reader can switch to English letters or English meaning. Team members enter with a password, guests add bhajans in a guest section, and two QR codes open each way in. Keeps the phone screen on while a bhajan is open, turns with the phone, and the lyrics zoom with buttons, a pinch or a full-screen reading view. Opens like a phone app with its own top bar and logo, and explains how to add it to the home screen. Has festival sections for Janmashtami and Maha Shivratri where every singer adds bhajans with their photo, a today's programme list and a now-singing banner.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Yatra+One&family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Sans+Gujarati:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fffaf3,#170b0a);--card:light-dark(#fff,#24120f);--ink:light-dark(#2a0f0b,#fcefe2);--mut:light-dark(#7d5c50,#c7a898);--line:light-dark(#f1dcc4,#4a2a22);--acc:light-dark(#c2410c,#ff9a4d);--on:light-dark(#fff,#1a0a06);--soft:light-dark(#fdeedb,#351c15);--mar:#6e1423;--gold:#f6b93b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
 claude-header{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:56px;background:#4a0d17;color:#fff;font:700 19px/1.2 Mukta,sans-serif;--claude-color:#fff;--claude-background:rgba(255,255,255,.14);--claude-font-family:Mukta,sans-serif}
 claude-header b{flex:1}
@@ -49,7 +49,7 @@ textarea{line-height:1.7}
 .item b{display:block;font-size:18px}.item small{color:var(--mut)}
 .no{flex:none;min-width:64px;text-align:center;border-radius:12px;color:#fff;padding:6px 6px;font:700 14px/1.15 Mukta,sans-serif}
 .no span{display:block;font-size:22px}
-.lyr{font:500 var(--fs,21px)/1.95 "Noto Serif Devanagari","Noto Sans Gujarati",serif;white-space:pre-wrap;text-align:center;overflow-wrap:anywhere}
+.lyr{touch-action:pan-x pan-y;font:500 var(--fs,22px)/1.9 "Noto Serif Devanagari","Noto Sans Gujarati",serif;white-space:pre-wrap;text-align:center;overflow-wrap:anywhere}
 .lyr.gu{font-family:"Noto Sans Gujarati",sans-serif}.lyr.ro{font-family:Mukta,sans-serif}
 .ttl{font:700 25px/1.5 "Noto Serif Devanagari","Noto Sans Gujarati",serif;text-align:center;color:var(--acc);margin:4px 0 10px}
 .badge{display:inline-block;color:#fff;border-radius:999px;padding:3px 14px;font:700 16px Mukta,sans-serif}
@@ -66,6 +66,10 @@ label.pick input{width:20px;height:20px;accent-color:var(--acc)}
 .mv button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:40px;height:32px;cursor:pointer}
 .qr,#qr{background:#fff;padding:14px;border-radius:12px;width:230px;max-width:100%;margin:8px auto}#qr svg{width:100%;height:auto;display:block}
 .center{text-align:center}
+.reader{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:0 14px 40px}
+.rbar{position:sticky;top:0;display:flex;gap:6px;align-items:center;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.rbody{max-width:1100px;margin:0 auto;padding-top:10px;touch-action:pan-x pan-y}
+@media (orientation:landscape) and (max-height:540px){#banner{display:none}claude-header{min-height:44px;padding:4px 14px}nav button{min-height:44px;padding:4px 2px}nav button svg{display:none}main{max-width:1000px}}
 .sample{font-size:13px;color:var(--mut);text-align:center;margin:4px 0}
 @media(prefers-reduced-motion:no-preference){.cat,.mem{transition:transform .15s}.cat:hover,.mem:hover{transform:translateY(-2px)}}
 </style>
@@ -103,8 +107,32 @@ const FESTS=CATS.filter(c=>c.f===1),TCATS=CATS.filter(c=>c.f!==2);
 const cat=k=>CATS.find(c=>c.k===k)||CATS[7];
 const tag=b=>cat(b.cat).s+" #"+(b.no||"?");
 
-let db=null,sample=null,uid=null,admin=false,members=[],bhajans=[],live=null,prog=[],view={p:"home"},fs=21,loaded=0,lang="hi";try{lang=localStorage.getItem("ehmccLang")||"hi";if(!["hi","ro","en"].includes(lang))lang="hi"}catch(e){}
+let db=null,sample=null,uid=null,admin=false,members=[],bhajans=[],live=null,prog=[],view={p:"home"},fs=22,loaded=0,lang="hi";try{lang=localStorage.getItem("ehmccLang")||"hi";if(!["hi","ro","en"].includes(lang))lang="hi"}catch(e){}
 const trMem={};
+try{fs=+localStorage.getItem("ehmccFs")||22}catch(e){}
+const setFs=v=>{fs=Math.max(14,Math.min(64,Math.round(v)));document.documentElement.style.setProperty("--fs",fs+"px");try{localStorage.setItem("ehmccFs",fs)}catch(e){}};
+setFs(fs);
+// keep the screen on while a bhajan is open
+let wl=null,vid=null,awakeOn=false;
+async function awake(on){awakeOn=on;
+ if(!on){if(wl){try{wl.release()}catch(e){}wl=null}if(vid)vid.pause();return}
+ if(wl)return;
+ try{if(navigator.wakeLock){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null});return}}catch(e){}
+ if(!vid){vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;vid.setAttribute("playsinline","");vid.setAttribute("muted","");vid.setAttribute("aria-hidden","true");vid.style.cssText="position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none";vid.src="data:video/mp4;base64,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";document.body.append(vid)}
+ try{await vid.play()}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&awakeOn){wl=null;awake(true)}});
+document.addEventListener("pointerdown",()=>{if(awakeOn&&!wl&&vid&&vid.paused)awake(true)},{passive:true});
+// pinch with two fingers to resize lyrics
+function pinch(node){let d0=0,f0=fs;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ node.addEventListener("touchstart",e=>{if(e.touches.length===2){d0=dist(e.touches);f0=fs}},{passive:true});
+ node.addEventListener("touchmove",e=>{if(e.touches.length===2&&d0){e.preventDefault();setFs(f0*dist(e.touches)/d0)}},{passive:false});
+ node.addEventListener("touchend",()=>{d0=0},{passive:true});return node}
+function reader(t,x){const ov=el("div",{class:"reader",role:"dialog","aria-label":"पूरी स्क्रीन भजन"});
+ const close=()=>{ov.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+ ov.append(el("div",{class:"rbar"},el("button",{class:"btn sm",onclick:close},"✕ बंद करें"),el("span",{style:"flex:1"}),el("button",{class:"btn o sm","aria-label":"अक्षर छोटे",onclick:()=>setFs(fs-3)},"अ−"),el("button",{class:"btn o sm","aria-label":"अक्षर बड़े",onclick:()=>setFs(fs+3)},"अ+")),
+  pinch(el("div",{class:"rbody"},el("div",{class:"ttl"},t),el("div",{class:"lyr"+(lang==="hi"?"":" ro")},x))));
+ document.body.append(ov);ov.onkeydown=e=>{if(e.key==="Escape")close()};
+ try{ov.requestFullscreen&&ov.requestFullscreen().catch(()=>{})}catch(e){}}
 const uidNew=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const mine=m=>!db||(m&&m.uid&&m.uid===uid);
 const canManage=m=>mine(m)||admin;
@@ -276,8 +304,8 @@ const pages={
   q.oninput=fill;drawChips();fill();return [el("h2",null,"सभी भजन"),q,chips,box]},
  bhajan(){const b=byId(bhajans,view.id);if(!b)return [el("p",{class:"note"},"यह भजन उपलब्ध नहीं है।")];const m=byId(members,b.memberId),c=cat(b.cat);
   const title=el("div",{class:"ttl"},b.title),lyr=el("div",{class:"lyr"},b.text),msg=el("div",{role:"status"});
-  const body=el("div",{class:"card"},el("div",{class:"center"},el("span",{class:"badge",style:"background:"+c.c},c.n+" · भजन क्र. "+b.no)),title,lyr);body.style.setProperty("--fs",fs+"px");
-  const size=d=>{fs=Math.max(16,Math.min(36,fs+d));body.style.setProperty("--fs",fs+"px")};
+  const body=el("div",{class:"card"},el("div",{class:"center"},el("span",{class:"badge",style:"background:"+c.c},c.n+" · भजन क्र. "+b.no)),title,lyr);pinch(body);
+  const size=d=>setFs(fs+d);
   const seg=el("div",{class:"seg",role:"group","aria-label":"भाषा"});
   const sub=el("div",{class:"seg",role:"group","aria-label":"English"});
   const show=async l=>{lang=l;try{localStorage.setItem("ehmccLang",l)}catch(e){}seg.querySelectorAll("button").forEach(x=>x.className="chip"+((x.dataset.l==="hi")===(l==="hi")?" sel":""));sub.hidden=l==="hi";sub.querySelectorAll("button").forEach(x=>x.className="chip sm"+(x.dataset.l===l?" sel":""));lyr.className="lyr "+l;title.className="ttl";
@@ -292,7 +320,7 @@ const pages={
   if(view.edit){const t=el("input",{type:"text",value:b.title}),x=el("textarea",{rows:"14"},b.text);
    editBox=el("div",{class:"card"},el("h3",{style:"margin-top:0"},"भजन सुधारें"),t,x,el("button",{class:"btn",onclick:async()=>{try{await save("bhajans",b.id,{...strip(b),tr:null,title:t.value.trim()||b.title,text:x.value.trim()||b.text,at:Date.now()});go("bhajan",{id:b.id})}catch(e){alertBox("सेव नहीं हुआ।")}}},"सेव करें"),el("button",{class:"btn o",onclick:()=>go("bhajan",{id:b.id})},"रद्द करें"))}
   setTimeout(()=>show(lang),0);
-  return [el("div",{class:"row",style:"justify-content:space-between;flex-wrap:wrap"},el("button",{class:"btn o sm",onclick:()=>c.f===2?go("guest"):c.f?go("fest",{cat:c.k}):go("cat",{id:b.memberId,cat:c.k})},"← "+(c.f?c.n:m?m.name:"वापस")),el("div",null,el("button",{class:"btn o sm","aria-label":"अक्षर छोटे",onclick:()=>size(-2)},"अ−"),el("button",{class:"btn o sm","aria-label":"अक्षर बड़े",onclick:()=>size(2)},"अ+"))),
+  return [el("div",{class:"row",style:"justify-content:space-between;flex-wrap:wrap"},el("button",{class:"btn o sm",onclick:()=>c.f===2?go("guest"):c.f?go("fest",{cat:c.k}):go("cat",{id:b.memberId,cat:c.k})},"← "+(c.f?c.n:m?m.name:"वापस")),el("div",null,el("button",{class:"btn o sm","aria-label":"अक्षर छोटे",onclick:()=>size(-3)},"अ−"),el("button",{class:"btn o sm","aria-label":"अक्षर बड़े",onclick:()=>size(3)},"अ+"),el("button",{class:"btn sm",onclick:()=>reader(title.textContent,lyr.textContent)},"⛶ पूरी स्क्रीन"))),
    m&&el("div",{class:"row",style:"justify-content:center"},avatar(m),el("b",null,m.name)),seg,sub,msg,editBox||body,
    isTeam()?el("div",null,live===b.id?el("button",{class:"btn o",onclick:()=>setLive("")},"गाना पूरा हुआ"):el("button",{class:"btn",onclick:()=>setLive(b.id)},...ico("mic","अभी यह गा रहे हैं")),
     inProg?el("button",{class:"btn o",onclick:()=>setProg(prog.filter(x=>x!==b.id))},"आज की सूची से हटाएँ"):el("button",{class:"btn o",onclick:()=>setProg([...prog,b.id])},...ico("list","आज की सूची में जोड़ें")),cp):el("div",null,cp),
@@ -341,6 +369,7 @@ function render(force){
  if(!force&&key===shown&&(dirty||a.querySelector("img[alt='आपकी फ़ोटो']")))return;
  shown=key;
  a.replaceChildren(...pages[p]().flat().filter(Boolean));
+ awake(p==="bhajan");
  if(!db&&loaded)a.prepend(el("p",{class:"note"},"केवल डेमो: यहाँ डाली गई चीज़ें सेव नहीं होंगी। सेव करने के लिए Claude में साइन इन करके खोलें।"));
 }
 
