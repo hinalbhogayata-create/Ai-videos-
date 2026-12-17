@@ -48,6 +48,36 @@ assert m, 'empty branch'
 s = s[:m.start()] + m.group(1) + ' /*pd-e*/ if (window.__PD) window.__PD.after(T, out, [], [], plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]));' + m.group(3) + s[m.end():]
 open(p, 'w', encoding='utf-8').write(s)
 
+# ---------- मुहूर्त का समय नहीं दिखाना (केवल तारीख, तिथि, नक्षत्र, मास) — आचार्य जी का निर्देश ----------
+p = f'{G}/muhurat/muhurat.js'; s = open(p, encoding='utf-8').read()
+def sub(pat, rep, tag, flags=0):
+    global s
+    n = len(re.findall(pat, s, flags))
+    if n == 0: assert tag in s, ('notime', tag); return
+    s = re.sub(pat, rep, s, count=1, flags=flags)
+sub(r'\n        <p class="mc-best">⭐ सर्वोत्तम समय: \$\{bestLine\(x\)\}</p>\n        <p class="mc-all">[^\n]*\n        \$\{timeline\(T, x, x\.b, z\)\}', '${/*nt-c*/""}', '/*nt-c*/')
+sub(r'<details class="mc-det"><summary>[^<]*</summary>\n\s*\$\{x\.r\.wins\.map\(\(w\) => winHtml\(T, w, z, x\.r\.di\.rise, x\.r\.di\)\)\.join\(""\)\}\n',
+    '<details class="mc-det"><summary>शास्त्रीय जाँच देखें</summary>${/*nt-d*/""}\n', '/*nt-d*/')
+sub(r'<td>⭐ \$\{bestLine\(x\)\}<br><small>पूर्ण: [^<]*</small></td>', '${/*nt-r*/""}', '/*nt-r*/')
+sub(r'<th>सर्वोत्तम समय</th>', '<!--nt-h-->', '<!--nt-h-->')
+sub(r'\n      <p class="legend">[^\n]*</p>', ' <!--nt-l-->', '<!--nt-l-->')
+sub(r'\\n⭐ \$\{tm\(x\.b\.s, z\)\} – \$\{tm\(x\.b\.e, z\)\}\$\{x\.b\.sign != null \? " · " \+ RASHI\[x\.b\.sign\] \+ " लग्न" : ""\}\$\{x\.b\.ch \? " · " \+ CH_HI\[x\.b\.ch\] \+ " चौघड़िया" : ""\}', '${/*nt-w*/""}', '/*nt-w*/')
+open(p, 'w', encoding='utf-8').write(s)
+
+# कुंडली मुहूर्त: समय नहीं, केवल दिन (स्क्रीन व कॉपी)
+p = f'{G}/kundli/js/muhurta-ui.js'; s = open(p, encoding='utf-8').read()
+A1 = '    const wins = r.wins.map((w) => `<li><b>${fmtT(w.start, di)} – ${fmtT(w.end, di)}</b> · ${J.NAKSHATRA[w.nk]} · ${tName(w.t)}\n      <div class="mu-lag">${w.lag.filter((l) => (l.end - l.start) * 1440 >= 10).map((l) => `<span class="${T.lg && T.lg.includes(l.sign) ? "g" : T.lm && T.lm.includes(l.sign) ? "m" : ""}">${J.RASHI[l.sign]} ${fmtT(l.start, di)}–${fmtT(l.end, di)}</span>`).join("")}</div></li>`).join("");'
+B1 = '    const wins = /*nt-k*/ r.wins.slice(0, 1).map((w) => `<li>${J.NAKSHATRA[w.nk]} · ${tName(w.t)}</li>`).join("");'
+if '/*nt-k*/' not in s:
+    assert s.count(A1) == 1, 'kundli dayCard'; s = s.replace(A1, B1, 1)
+A2 = '      const w = r.wins.map((x) => `${strip(fmtT(x.start, r.di))}–${strip(fmtT(x.end, r.di))}`).join(", ");\n      lines.push(`${r.grade === "uttam" ? "⭐" : "•"} ${r.di.d} ${L2(GM[m - 1])} (${L2(VAAR[r.di.wd])}) — ${w} · '
+B2 = '      /*nt-kc*/ lines.push(`${r.grade === "uttam" ? "⭐" : "•"} ${r.di.d} ${L2(GM[m - 1])} (${L2(VAAR[r.di.wd])}) — '
+if '/*nt-kc*/' not in s:
+    assert s.count(A2) == 1, 'kundli copy'; s = s.replace(A2, B2, 1)
+s = s.replace('नीचे तिथि, समय व लग्न खुलेंगे।', 'नीचे शुभ तिथियाँ खुलेंगी।')
+s = s.replace('click a number to open the dates, times and Lagna below.', 'click a number to open the auspicious dates below.')
+open(p, 'w', encoding='utf-8').write(s)
+
 # ---------- कुंडली: PDF की भाषा चुनें ----------
 p = f'{G}/kundli/js/app.js'; s = open(p, encoding='utf-8').read()
 s = re.sub(r'\s*/\*plang\*/.*?/\*/plang\*/', '', s, flags=re.S)

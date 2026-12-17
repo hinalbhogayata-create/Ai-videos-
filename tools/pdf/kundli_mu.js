@@ -18,7 +18,7 @@
           blocks.push(`<div class="pi" style="--lc:${col}"><div class="dt"><div class="dn"><b>${di.d}</b><span>${EN ? GM[di.m - 1][1].slice(0, 3) : GM[di.m - 1][0]} ${di.y}</span><span>${L2(VAAR[di.wd])}</span></div><div>` +
             `<div class="nph"><b>${tFull(w0.t)} · ${J.NAKSHATRA[w0.nk]} ${tt("नक्षत्र", "nakshatra")}</b><span class="npb">${r.grade === "uttam" ? tt("उत्तम", "Best") : tt("मध्यम", "Medium")}</span></div>` +
             `<p>📅 <b>${L2(MASA[ms.idx])}${ms.adhika ? tt(" (अधिक)", " (adhika)") : ""} ${tt("मास (अमान्त)", "(amanta)")} / ${L2(MASA[pu])} ${tt("मास (पूर्णिमान्त)", "(purnimanta)")}</b></p>` +
-            `<p class="best">⭐ ${tt("शुभ समय", "Auspicious time")}: ${r.wins.map((w) => strip(fmtT(w.start, di)) + " – " + strip(fmtT(w.end, di))).join(", ")}</p></div></div></div>`);
+            `</div></div></div>`);
         }
         blocks.push(H.note(tt("<b>आधार:</b> मुहूर्त चिन्तामणि आदि ग्रंथ। समय स्थान के स्थानीय समय में (+1 = अगले दिन)। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।", "<b>Basis:</b> Muhurta Chintamani and other texts. Times are local (+1 = next day). Final decision by the Acharya.")));
         const title = tt(T.hi, T.en) + (/मुहूर्त|uhurt/.test(tt(T.hi, T.en)) ? "" : tt(" मुहूर्त", " Muhurta"));
