@@ -25,9 +25,9 @@
   .pd-m{margin:14px 0 6px;color:#7a1520;font-size:17px}`;
   document.head.appendChild(css);
 
-  const noteHtml = (r) => `<p class="pd-note">📖 <b>${esc(SRC)} में भी छपा:</b> वि.सं. ${r.vs} · ${esc(r.m)} ${esc(r.t)} · ${esc(r.nk)} · <b>${esc(r.w)}</b> <small>(गुजरात समय)</small>${r.g ? ` · <b>${esc(r.g)}</b>` : ""}${r.x ? `<br><small>ℹ️ ${esc(r.x)}</small>` : ""}</p>`;
-  const rowCells = (r, set, withG) => [`<b>${dLong(r.d)}</b>`, `वि.सं. ${r.vs} · ${esc(r.m)} ${esc(r.t)}<br><small>${esc(r.nk)} नक्षत्र${withG && r.g ? " · " + esc(r.g) : ""}</small>${r.x ? `<br><small>ℹ️ ${esc(r.x)}</small>` : ""}`, esc(r.w)].concat(set ? [set.has(r.d) ? `<span class="pd-ok">✅ नियति गणना में भी</span>` : `<span class="pd-no">केवल पंचांग में</span>`] : []);
-  const tableHtml = (rows, set, withG) => `<table class="pd-t"><thead><tr><th>दिनांक</th><th>पंचांग विवरण</th><th>समय (गुजरात)</th>${set ? "<th>नियति</th>" : ""}</tr></thead><tbody>${rows.map((r) => `<tr>${rowCells(r, set, withG).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const noteHtml = (r) => `<p class="pd-note">📖 <b>${esc(SRC)} में भी छपा:</b> वि.सं. ${r.vs} · ${esc(r.m)} ${esc(r.t)} · ${esc(r.nk)}${r.g ? ` · <b>${esc(r.g)}</b>` : ""}${r.x ? `<br><small>ℹ️ ${esc(r.x)}</small>` : ""}</p>`;
+  const rowCells = (r, set, withG) => [`<b>${dLong(r.d)}</b>`, `वि.सं. ${r.vs} · ${esc(r.m)} ${esc(r.t)}<br><small>${esc(r.nk)} नक्षत्र${withG && r.g ? " · " + esc(r.g) : ""}</small>${r.x ? `<br><small>ℹ️ ${esc(r.x)}</small>` : ""}`].concat(set ? [set.has(r.d) ? `<span class="pd-ok">✅ नियति गणना में भी</span>` : `<span class="pd-no">केवल पंचांग में</span>`] : []);
+  const tableHtml = (rows, set, withG) => `<table class="pd-t"><thead><tr><th>दिनांक</th><th>पंचांग विवरण</th>${set ? "<th>नियति</th>" : ""}</tr></thead><tbody>${rows.map((r) => `<tr>${rowCells(r, set, withG).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const inRange = (id, ranges) => { const t = D.types[id]; return t ? t.rows.filter((r) => ranges.some(([a, b]) => r.d >= a && r.d <= b)) : []; };
   const span = (t) => `${dLong(t.rows[0].d).split(",")[0]} से ${dLong(t.rows[t.rows.length - 1].d).split(",")[0]}`;
 
@@ -40,7 +40,7 @@
     const body = rs.length ? tableHtml(rs, set, false) : `<p class="pd-src">इस अवधि में ${esc(SRC)} की कोई ${esc(t.hi)} तारीख नहीं। पंचांग में ${span(t)} तक की तारीखें हैं — "तारीख़ से तारीख़ तक" से वह अवधि चुनें।</p>`;
     const html = `<details class="pd-sec"><summary>📖 ${esc(SRC)} — ${esc(t.hi)} की तारीखें इस अवधि में (${rs.length})</summary>${body}
       <ul class="pd-gap">${t.gaps.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
-      <p class="pd-src">समय गुजरात (भारत) के सूर्योदय अनुसार। "✅ नियति गणना में भी" = वही दिन नियति की गणना में भी शुभ आया। नियति की गणना ऊपर वैसी ही है।</p></details>`;
+      <p class="pd-src">"✅ नियति गणना में भी" = वही दिन नियति की गणना में भी शुभ आया। नियति की गणना ऊपर वैसी ही है।</p></details>`;
     const card = out.querySelector(".card") || out, anchor = card.querySelector("details.padd") || card.querySelector("p.note");
     if (anchor) anchor.insertAdjacentHTML("beforebegin", html); else card.insertAdjacentHTML("beforeend", html);
   }
@@ -49,7 +49,7 @@
     const t = D.types[id]; if (!t) return [];
     const rs = inRange(id, ranges); if (!rs.length) return [];
     const set = new Set(resIsos || []), out = [H.h2("📖 " + SRC + " — " + t.hi, "#7a1520")];
-    for (let i = 0; i < rs.length; i += 8) out.push(H.table(["दिनांक", "पंचांग विवरण", "समय (गुजरात)", "नियति"], rs.slice(i, i + 8).map((r) => rowCells(r, set, false))));
+    for (let i = 0; i < rs.length; i += 8) out.push(H.table(["दिनांक", "पंचांग विवरण", "नियति"], rs.slice(i, i + 8).map((r) => rowCells(r, set, false))));
     out.push(H.note(t.gaps.map(esc).join(" · ")));
     return out;
   }
@@ -71,8 +71,8 @@
     let h = "", key = "";
     for (const r of rows) {
       const k = `वि.सं. ${r.vs} · ${r.m} मास · ${r.g}`;
-      if (k !== key) { if (key) h += "</tbody></table>"; key = k; h += `<h3 class="pd-m">${esc(k)}</h3><table class="pd-t"><thead><tr><th>दिनांक</th><th>तिथि · नक्षत्र</th><th>समय (गुजरात)</th></tr></thead><tbody>`; }
-      h += `<tr><td><b>${dLong(r.d)}</b></td><td>${esc(r.t)}<br><small>${esc(r.nk)} नक्षत्र</small>${r.x ? `<br><small>ℹ️ ${esc(r.x)}</small>` : ""}</td><td>${esc(r.w)}</td></tr>`;
+      if (k !== key) { if (key) h += "</tbody></table>"; key = k; h += `<h3 class="pd-m">${esc(k)}</h3><table class="pd-t"><thead><tr><th>दिनांक</th><th>तिथि · नक्षत्र</th></tr></thead><tbody>`; }
+      h += `<tr><td><b>${dLong(r.d)}</b></td><td>${esc(r.t)}<br><small>${esc(r.nk)} नक्षत्र</small>${r.x ? `<br><small>ℹ️ ${esc(r.x)}</small>` : ""}</td></tr>`;
     }
     return h ? h + "</tbody></table>" : `<p class="pd-src">कोई आने वाली तारीख नहीं।</p>`;
   }
@@ -85,12 +85,12 @@
       <div class="pdfrow res-act"><button type="button" class="btn sm pdfb" id="pdPdf">📄 PDF</button></div><p class="pmsg" id="pdPm"></p>
       <p><b>${rows.length}</b> तारीखें</p>${groupsHtml(rows)}
       <ul class="pd-gap">${P.gaps.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
-      <p class="pd-src">समय गुजरात (भारत) के सूर्योदय अनुसार। प्रतिष्ठा के दिन यजमान का चन्द्र-बल व स्थान अनुसार लग्न आचार्य अलग से देखें।</p></section>`;
+      <p class="pd-src">प्रतिष्ठा के दिन यजमान का चन्द्र-बल आचार्य अलग से देखें।</p></section>`;
     box.querySelectorAll(".pd-chips button").forEach((b) => b.addEventListener("click", () => { gSel = b.dataset.g; draw(); }));
     $("pdOld").addEventListener("change", (e) => { showOld = e.target.checked; draw(); });
     $("pdPdf").addEventListener("click", async () => {
       const b = $("pdPdf"); if (!window.NPDF || b.disabled) return; b.disabled = true;
-      const H = NPDF.h, bl = [H.note(esc(SRC) + " — पंचांग में छपी देव प्रतिष्ठा की तारीखें" + (gSel !== "सभी" ? " (" + esc(gSel) + ")" : "") + "। समय गुजरात (भारत) के अनुसार।")];
+      const H = NPDF.h, bl = [H.note(esc(SRC) + " — पंचांग में छपी देव प्रतिष्ठा की तारीखें" + (gSel !== "सभी" ? " (" + esc(gSel) + ")" : "") + "।")];
       const w = document.createElement("div"); w.innerHTML = groupsHtml(rows); const ch = [...w.children];
       for (let i = 0; i < ch.length; i += 2) bl.push("<div>" + ch[i].outerHTML.replace('class="pd-m"', 'style="margin:10px 0 4px;color:#7a1520;font-size:18px"').replace(/class="pd-t"/, 'class="tb"') + (ch[i + 1] ? ch[i + 1].outerHTML.replace('class="pd-t"', 'class="tb"') : "") + "</div>");
       bl.push(H.note(P.gaps.map(esc).join(" · ")));

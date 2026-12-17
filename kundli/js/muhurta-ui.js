@@ -152,7 +152,7 @@
     const p1 = person("m_n1", "m_r1", "m_nk1"), p2 = T0 && T0.id === "vivah" ? person("m_n2", "m_r2") : null;
     // वर्ष-सारणी
     let h = `<section class="card mu-year"><h2>📅 ${tt(`मुहूर्त वर्ष-सारणी ${year}`, `Muhurta year table ${year}`)}</h2>
-      <p class="hint">📍 ${esc(last.placeName)} · ${tt("हर खाने में उस मास के शुभ दिनों की संख्या है — संख्या पर क्लिक करें, नीचे तिथि, समय व लग्न खुलेंगे।", "Each cell shows the number of auspicious days in that month — click a number to open the dates, times and Lagna below.")}</p>
+      <p class="hint">📍 ${esc(last.placeName)} · ${tt("हर खाने में उस मास के शुभ दिनों की संख्या है — संख्या पर क्लिक करें, नीचे शुभ तिथियाँ खुलेंगी।", "Each cell shows the number of auspicious days in that month — click a number to open the auspicious dates below.")}</p>
       <div class="mu-scroll"><table class="mu-tab"><thead><tr><th>${tt("कार्य", "Work")}</th>${GM.map((m, i) => `<th>${tt(GMS[i][0], GMS[i][1])}<span class="mu-mn">${i + 1}</span></th>`).join("")}<th>${tt("कुल", "Total")}</th></tr></thead><tbody>`;
     for (const T of rows) {
       let tot = 0;
@@ -211,7 +211,7 @@
           blocks.push(`<div class="pi" style="--lc:${col}"><div class="dt"><div class="dn"><b>${di.d}</b><span>${EN ? GM[di.m - 1][1].slice(0, 3) : GM[di.m - 1][0]} ${di.y}</span><span>${L2(VAAR[di.wd])}</span></div><div>` +
             `<div class="nph"><b>${tFull(w0.t)} · ${J.NAKSHATRA[w0.nk]} ${tt("नक्षत्र", "nakshatra")}</b><span class="npb">${r.grade === "uttam" ? tt("उत्तम", "Best") : tt("मध्यम", "Medium")}</span></div>` +
             `<p>📅 <b>${L2(MASA[ms.idx])}${ms.adhika ? tt(" (अधिक)", " (adhika)") : ""} ${tt("मास (अमान्त)", "(amanta)")} / ${L2(MASA[pu])} ${tt("मास (पूर्णिमान्त)", "(purnimanta)")}</b></p>` +
-            `<p class="best">⭐ ${tt("शुभ समय", "Auspicious time")}: ${r.wins.map((w) => strip(fmtT(w.start, di)) + " – " + strip(fmtT(w.end, di))).join(", ")}</p></div></div></div>`);
+            `</div></div></div>`);
         }
         blocks.push(H.note(tt("<b>आधार:</b> मुहूर्त चिन्तामणि आदि ग्रंथ। समय स्थान के स्थानीय समय में (+1 = अगले दिन)। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।", "<b>Basis:</b> Muhurta Chintamani and other texts. Times are local (+1 = next day). Final decision by the Acharya.")));
         const title = tt(T.hi, T.en) + (/मुहूर्त|uhurt/.test(tt(T.hi, T.en)) ? "" : tt(" मुहूर्त", " Muhurta"));
@@ -369,8 +369,7 @@
     const di = r.di, w0 = r.wins[0];
     const b1 = p1 ? (p1.rashi != null ? M.personBala(r, p1, T.id === "vivah" ? "var" : null) : null) : null;
     const b2 = p2 ? (p2.rashi != null ? M.personBala(r, p2, "kanya") : null) : null;
-    const wins = r.wins.map((w) => `<li><b>${fmtT(w.start, di)} – ${fmtT(w.end, di)}</b> · ${J.NAKSHATRA[w.nk]} · ${tName(w.t)}
-      <div class="mu-lag">${w.lag.filter((l) => (l.end - l.start) * 1440 >= 10).map((l) => `<span class="${T.lg && T.lg.includes(l.sign) ? "g" : T.lm && T.lm.includes(l.sign) ? "m" : ""}">${J.RASHI[l.sign]} ${fmtT(l.start, di)}–${fmtT(l.end, di)}</span>`).join("")}</div></li>`).join("");
+    const wins = /*nt-k*/ r.wins.slice(0, 1).map((w) => `<li>${J.NAKSHATRA[w.nk]} · ${tName(w.t)}</li>`).join("");
     const masa = M.lunarMonth(di.rise);
     return `<article class="mu-day ${r.grade}"><div class="mu-date"><span class="d">${di.d}</span><span class="w">${L2(VAAR[di.wd])}</span></div>
       <div class="mu-body"><div class="mu-top"><span class="mu-grade">${r.grade === "uttam" ? tt("⭐ उत्तम", "⭐ Best") : tt("मध्यम", "Medium")}</span> <span class="note">${tName(w0.t)} · ${L2(MASA[masa.idx])}${masa.adhika ? tt(" (अधिक)", " (adhika)") : ""} ${tt("मास (अमान्त)", "(amanta)")} / ${L2(MASA[w0.t > 15 ? (masa.idx + 1) % 12 : masa.idx])} ${tt("मास (पूर्णिमान्त)", "(purnimanta)")}</span></div>
@@ -382,8 +381,7 @@
     const strip = (s) => s.replace(/<sup>\+1<\/sup>/g, "(+1)");
     const lines = [`🕉️ ${tt(T.hi, T.en)} ${tt("मुहूर्त", "muhurta")} — ${L2(GM[m - 1])} ${last.year} (📍 ${last.placeName})`, ""];
     for (const r of list) {
-      const w = r.wins.map((x) => `${strip(fmtT(x.start, r.di))}–${strip(fmtT(x.end, r.di))}`).join(", ");
-      lines.push(`${r.grade === "uttam" ? "⭐" : "•"} ${r.di.d} ${L2(GM[m - 1])} (${L2(VAAR[r.di.wd])}) — ${w} · ${J.NAKSHATRA[r.wins[0].nk]}, ${tName(r.wins[0].t)}`);
+      /*nt-kc*/ lines.push(`${r.grade === "uttam" ? "⭐" : "•"} ${r.di.d} ${L2(GM[m - 1])} (${L2(VAAR[r.di.wd])}) — ${J.NAKSHATRA[r.wins[0].nk]}, ${tName(r.wins[0].t)}`);
     }
     lines.push("", "नियति ज्योतिष कार्यालय · Niyati Jyotish Karyalaya");
     return lines.join("\n");

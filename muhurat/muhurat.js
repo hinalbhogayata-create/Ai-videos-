@@ -649,26 +649,21 @@
     const card = (x, i) => `<article class="mc ${x.r.grade}${x.out ? " out" : ""}">
       <div class="mc-date"><small>${i + 1}</small><b>${x.d}</b><span>${MONTH[x.m - 1]} ${x.y}</span><em>${VAAR[x.r.di.wd]}</em></div>
       <div class="mc-body">
-        <div class="mc-top"><span class="tag ${x.out ? "t-out" : x.pref ? "t-pref" : x.r.grade}">${x.out ? "कुल-परम्परा (शास्त्रीय काल से पूर्व)" : x.pref ? "शास्त्रोक्त दिन" : x.r.grade === "uttam" ? "उत्तम मुहूर्त" : "मध्यम मुहूर्त"}</span><span class="hd">${hinduDate(x)}</span></div>
-        <p class="mc-best">⭐ सर्वोत्तम समय: ${bestLine(x)}</p>
-        <p class="mc-all">सम्पूर्ण शुभ अवधि: ${x.r.wins.map((w) => `<b>${tm(w.start, z)}–${tmD(w.end, z, x.r.di.rise)}</b>`).join(", ")}</p>
-        ${timeline(T, x, x.b, z)}
+        <div class="mc-top"><span class="tag ${x.out ? "t-out" : x.pref ? "t-pref" : x.r.grade}">${x.out ? "कुल-परम्परा (शास्त्रीय काल से पूर्व)" : x.pref ? "शास्त्रोक्त दिन" : x.r.grade === "uttam" ? "उत्तम मुहूर्त" : "मध्यम मुहूर्त"}</span><span class="hd">${hinduDate(x)}</span></div>${/*nt-c*/""}
         ${x.bal.length ? `<div class="mc-bala">${x.bal.map((b) => balaText(b.b, b.who)).join("")}</div>` : ""}
-        <details class="mc-det"><summary>लग्न, चौघड़िया व शास्त्रीय जाँच देखें</summary>
-          ${x.r.wins.map((w) => winHtml(T, w, z, x.r.di.rise, x.r.di)).join("")}
+        <details class="mc-det"><summary>शास्त्रीय जाँच देखें</summary>${/*nt-d*/""}
           ${reasons(T, x)}
         </details>
       </div></article>`;
-    const row = (x) => `<tr class="${x.r.grade}"><td><b>${x.d} ${MONTH[x.m - 1]} ${x.y}</b><br><small>${VAAR[x.r.di.wd]}</small></td><td><small>${hinduDate(x)}</small></td><td>⭐ ${bestLine(x)}<br><small>पूर्ण: ${x.r.wins.map((w) => tm(w.start, z) + "–" + tm(w.end, z)).join(", ")}</small></td><td>${x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</td>${nP ? `<td>${x.bal.map((b) => balaText(b.b, nP > 1 ? b.who : "")).join("")}</td>` : ""}</tr>`;
-    const table = (list) => `<table><thead><tr><th>दिनांक</th><th>तिथि · नक्षत्र</th><th>सर्वोत्तम समय</th><th>श्रेणी</th>${nP ? "<th>व्यक्तिगत बल</th>" : ""}</tr></thead><tbody>${list.map(row).join("")}</tbody></table>`;
+    const row = (x) => `<tr class="${x.r.grade}"><td><b>${x.d} ${MONTH[x.m - 1]} ${x.y}</b><br><small>${VAAR[x.r.di.wd]}</small></td><td><small>${hinduDate(x)}</small></td>${/*nt-r*/""}<td>${x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</td>${nP ? `<td>${x.bal.map((b) => balaText(b.b, nP > 1 ? b.who : "")).join("")}</td>` : ""}</tr>`;
+    const table = (list) => `<table><thead><tr><th>दिनांक</th><th>तिथि · नक्षत्र</th><!--nt-h--><th>श्रेणी</th>${nP ? "<th>व्यक्तिगत बल</th>" : ""}</tr></thead><tbody>${list.map(row).join("")}</tbody></table>`;
     const others = pool.filter((x) => !bestSet.has(x));
     out.innerHTML = `<div class="card">${head}
       <div class="sumbox"><div><b>${res.length}</b><small>पंचांग-शुद्ध दिन</small></div>${nP ? `<div><b>${good.length}</b><small>${esc(names)} के लिए भी अनुकूल</small></div>` : ""}<div><b>${best.length}</b><small>सर्वश्रेष्ठ चुने गए</small></div></div>
       ${nP ? "" : `<p class="alert">ℹ️ जन्म विवरण नहीं भरा, इसलिए व्यक्तिगत चन्द्र-बल / तारा-बल नहीं जाँचा गया।</p>`}
       ${nP && !good.length ? `<p class="alert">⚠️ इस अवधि में किसी दिन व्यक्तिगत बल पूर्ण अनुकूल नहीं — नीचे पंचांग-शुद्ध दिन दिखाए हैं; ग्रह-शान्ति / पूजा के साथ आचार्य से निर्णय लें।</p>` : ""}
       <h3 class="sec">⭐ सर्वश्रेष्ठ मुहूर्त <small>Recommended dates, in date order</small></h3>
-      <div class="mcs">${best.map(card).join("")}</div>
-      <p class="legend"><i class="lw"></i> शुभ अवधि &nbsp; <i class="lb"></i> सर्वोत्तम समय &nbsp; <i class="lr"></i> राहुकाल &nbsp;·&nbsp; सर्वोत्तम समय = ग्रंथोक्त उत्तम लग्न + शुभ / अमृत / लाभ चौघड़िया</p>
+      <div class="mcs">${best.map(card).join("")}</div> <!--nt-l-->
       ${others.length ? `<details class="all"><summary>अन्य शुभ दिन (${others.length})</summary>${table(others)}</details>` : ""}
       ${good.length && weak.length ? `<details class="all"><summary>पंचांग-शुद्ध, पर व्यक्तिगत बल प्रतिकूल (${weak.length}) — सामान्यतः न लें</summary>${table(weak)}</details>` : ""}
       ${paddhati(T, false)}
@@ -682,27 +677,27 @@
         if (b.disabled || !window.NPDF) return; b.disabled = true;
         const H = NPDF.h, strip = (s) => String(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), td = new Date();
         const EN = window.NPDF && NPDF.isEn && NPDF.isEn(), nmT = EN ? T.en : tileName(T), title = EN ? T.en + " Muhurat" : /मुहूर्त/.test(nmT) ? nmT : nmT + " मुहूर्त";
-        const blocks = [H.meta([["कार्य", nmT], ["व्यक्ति", names], ["स्थान", loc.name], ["समय-क्षेत्र", z], ["अवधि", strip(plan.txt)], ["गणना तिथि", td.getDate() + "-" + (td.getMonth() + 1) + "-" + td.getFullYear()]]),
+        const blocks = [H.meta([["कार्य", nmT], ["व्यक्ति", names], ["स्थान", loc.name], ["अवधि", strip(plan.txt)], ["गणना तिथि", td.getDate() + "-" + (td.getMonth() + 1) + "-" + td.getFullYear()]]),
           H.sum([[res.length, "पंचांग-शुद्ध दिन"]].concat(nP ? [[good.length, "व्यक्तिगत बल भी अनुकूल"]] : [], [[best.length, "सर्वश्रेष्ठ मुहूर्त"]])),
           H.h2("⭐ सर्वश्रेष्ठ मुहूर्त", "#b8862b")];
         best.forEach((x) => {
           const col = x.out ? "#6a1b9a" : x.r.grade === "uttam" ? "#1f7a45" : "#b26a00";
           blocks.push(`<div class="pi" style="--lc:${col}"><div class="dt"><div class="dn"><b>${x.d}</b><span>${MONTH[x.m - 1]} ${x.y}</span><span>${VAAR[x.r.di.wd]}</span></div><div>` +
             `<div class="nph"><b>${hinduDate(x)}</b><span class="npb">${x.out ? "कुल-परम्परा" : x.pref ? "शास्त्रोक्त दिन" : x.r.grade === "uttam" ? "उत्तम" : "मध्यम"}</span></div>` +
-            `<p class="best">⭐ सर्वोत्तम समय: ${bestLine(x)}</p><p>सम्पूर्ण शुभ अवधि: ${x.r.wins.map((w) => tm(w.start, z) + "–" + tmD(w.end, z, x.r.di.rise)).join(", ")}</p>` +
+            
             (x.bal.length ? `<p><small>${x.bal.map((q) => strip(balaText(q.b, q.who))).join(" | ")}</small></p>` : "") + `</div></div></div>`);
         });
-        const rowsOf = (list) => list.map((x) => [`<b>${x.d} ${MONTH[x.m - 1]} ${x.y}</b><br><small>${VAAR[x.r.di.wd]}</small>`, `<small>${hinduDate(x)}</small>`, `${tm(x.b.s, z)} – ${tmD(x.b.e, z, x.r.di.rise)}`, x.r.grade === "uttam" ? "उत्तम" : "मध्यम"]);
-        if (others.length) { blocks.push(H.h2("अन्य शुभ दिन", "#7a1520")); const r = rowsOf(others); for (let i = 0; i < r.length; i += 8) blocks.push(H.table(["दिनांक", "तिथि · नक्षत्र", "सर्वोत्तम समय", "श्रेणी"], r.slice(i, i + 8))); }
+        const rowsOf = (list) => list.map((x) => [`<b>${x.d} ${MONTH[x.m - 1]} ${x.y}</b><br><small>${VAAR[x.r.di.wd]}</small>`, `<small>${hinduDate(x)}</small>`, x.r.grade === "uttam" ? "उत्तम" : "मध्यम"]);
+        if (others.length) { blocks.push(H.h2("अन्य शुभ दिन", "#7a1520")); const r = rowsOf(others); for (let i = 0; i < r.length; i += 8) blocks.push(H.table(["दिनांक", "तिथि · नक्षत्र", "श्रेणी"], r.slice(i, i + 8))); }
         if (window.__PD) blocks.push(...window.__PD.blocks(T.id, plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]), res.map((x) => iso([x.y, x.m, x.d])), H));
-        blocks.push(H.note("<b>आधार:</b> " + H.esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि") + "। गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। सर्वोत्तम समय = ग्रंथोक्त उत्तम लग्न + शुभ / अमृत / लाभ चौघड़िया। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।"));
+        blocks.push(H.note("<b>आधार:</b> " + H.esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि") + "। गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।"));
         const fnm = (nmT + " " + (names || "")).trim().replace(/[^\wऀ-ॿ]+/g, "-").slice(0, 50), ds = td.getFullYear() + String(td.getMonth() + 1).padStart(2, "0") + String(td.getDate()).padStart(2, "0");
         try { await NPDF.make({ title, sub: (EN ? "Auspicious Muhurat Sheet" : "शुभ मुहूर्त पत्रक · Auspicious Muhurat") + (names ? " · " + names : ""), blocks, filename: `Muhurat-${fnm}-${ds}.pdf`, msg: pm }); } catch (e) { /* message shown */ } finally { b.disabled = false; }
       });
     })();/*/npdf-r*/
     /*pd-h*/ if (window.__PD) window.__PD.after(T, out, res.map((x) => iso([x.y, x.m, x.d])), best.map((x) => iso([x.y, x.m, x.d])), plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]));
     $("waBtn").addEventListener("click", () => {
-      const txt = `🕉️ ${tileName(T)} — शुभ मुहूर्त${names ? " (" + names + ")" : ""}\n📍 ${loc.name}\n\n` + best.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]}\n🪔 ${hinduDate(x)}\n⭐ ${tm(x.b.s, z)} – ${tm(x.b.e, z)}${x.b.sign != null ? " · " + RASHI[x.b.sign] + " लग्न" : ""}${x.b.ch ? " · " + CH_HI[x.b.ch] + " चौघड़िया" : ""}`).join("\n\n") +
+      const txt = `🕉️ ${tileName(T)} — शुभ मुहूर्त${names ? " (" + names + ")" : ""}\n📍 ${loc.name}\n\n` + best.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]}\n🪔 ${hinduDate(x)}${/*nt-w*/""}`).join("\n\n") +
         `\n\n— Niyati Hindu Religious Work Services\nAcharya Shree Hinalbhai Bhogayata · +44 7741 922710`;
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
     });
