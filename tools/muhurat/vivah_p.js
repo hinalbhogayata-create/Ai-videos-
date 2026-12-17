@@ -3,6 +3,7 @@
    कन्या की राशि से गुरु 4, 8, 12वें न हो। गणना: निरयण (लाहिड़ी), विवाह-स्थल के सूर्योदय से अगले सूर्योदय तक। */
 (function () {
   "use strict";
+  const piHtml = (x) => (x.pi || []).map((q) => `<p class="vp-pi" style="margin:4px 0;padding:5px 9px;border-radius:8px;background:#fff6dc;border:1px solid #ecd28f;font-size:13.5px">📖 <b>${q.n.replace(/ \(.*\)$/, "")} में छपा:</b> वि.सं. ${q.vs} · ${q.m} ${q.t} · ${q.nk} · <b>${q.w}</b> <small>(गुजरात समय)</small>${q.bb ? ` <span style="display:inline-block;margin-left:4px;padding:0 7px;border-radius:10px;background:#7a1520;color:#fff;font-size:11.5px">बुधवार / बारस मुहूर्त</span>` : ""}</p>`).join("");
   const M = window.Muhurta, A = window.Astro, MH = window.__MH || {};
   const box = document.getElementById("tabVivah"); if (!M || !A || !box) return;
   const $ = (id) => document.getElementById(id);
@@ -210,7 +211,7 @@
     const from = isoOf(fy, fm, 1), toD = new Date(Date.UTC(ty, tmn, 0)), to = isoOf(toD.getUTCFullYear(), toD.getUTCMonth() + 1, toD.getUTCDate());
     if (to < from) { out.innerHTML = `<div class="card warn">⚠️ “किस मास तक” बाद का मास चुनें।</div>`; return; }
     const S = sources().filter((p) => sel.includes(p.id)), map = {};
-    for (const p of S) for (const d of p.dates) if (d >= from && d <= to) (map[d] = map[d] || { src: [] }).src.push(p.name);
+    for (const p of S) for (const d of p.dates) if (d >= from && d <= to) { (map[d] = map[d] || { src: [] }).src.push(p.name); const pi = p.info && p.info[d]; if (pi) (map[d].pi = map[d].pi || []).push({ n: p.name, ...pi }); }
     out.innerHTML = `<div class="card"><p>🔎 गणना हो रही है…</p></div>`;
     await new Promise((r) => setTimeout(r, 30));
     // नियति गणना (मुहूर्त चिन्तामणि) — दिन-दिन
@@ -250,13 +251,13 @@
         <p><small>${masaTxt(x.r)}</small></p>
         ${x.dual ? `<p>⏰ ${dualTxt(x, "<br>⏰ ")}</p>` : wn && wn.length ? `<p>⏰ शुभ समय: ${wn.map((w) => tm(w.start, z) + " – " + tm(w.end, z)).join(", ")}</p>` : ""}
         <p><small>${rs.moon.join("<br>")}<br>${rs.sun}<br>${rs.guru}${x.r.noWin ? "<br>❌ चन्द्र जिस भाग में शुभ है, उसमें शास्त्रीय शुभ समय नहीं" : ""}</small></p>
-        <p>${x.src.map((s) => `<span class="vp-tag">📜 ${esc(s)}</span>`).join("")}</p></div></div>`;
+        ${piHtml(x)}<p>${x.src.map((s) => `<span class="vp-tag">📜 ${esc(s)}</span>`).join("")}</p></div></div>`;
     }
     h += `<p class="muted"><small>गणना: निरयण (लाहिड़ी अयनांश), विवाह-स्थल के सूर्योदय से अगले सूर्योदय तक। चन्द्र राशि दिन में बदले तो जिस भाग में चन्द्र शुभ है, वही समय लें। पंचांग की तारीख का लग्न/समय उसी पंचांग से देखें।</small></p></section>`;
     $("vpOut").innerHTML = h;
     $("vpPdf").addEventListener("click", () => pdf(list, nA, nB));
     $("vpWa").addEventListener("click", () => {
-      const txt = `💍 विवाह मुहूर्त — ${nA} व ${nB}\n📍 ${loc.name}\n\n` + good.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]} — ${tname(x.r.t)}${x.r.part ? " (केवल " + partTxt(x.r, z) + ")" : ""}${x.dual ? "\n⏰ " + dualTxt(x, "\n⏰ ").replace(/<\/?b>/g, "") : ""}\n📜 ${x.src.join(", ")}`).join("\n\n") + `\n\n— Niyati Hindu Religious Work Services · WhatsApp 07459088180`;
+      const txt = `💍 विवाह मुहूर्त — ${nA} व ${nB}\n📍 ${loc.name}\n\n` + good.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]} — ${tname(x.r.t)}${x.r.part ? " (केवल " + partTxt(x.r, z) + ")" : ""}${x.dual ? "\n⏰ " + dualTxt(x, "\n⏰ ").replace(/<\/?b>/g, "") : ""}${(x.pi || []).map((q) => "\n📖 पंचांग: " + q.t + " · " + q.nk + " · " + q.w + (q.bb ? " (बुधवार/बारस)" : "")).join("")}\n📜 ${x.src.join(", ")}`).join("\n\n") + `\n\n— Niyati Hindu Religious Work Services · WhatsApp 07459088180`;
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
     });
     $("vpOut").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -276,7 +277,7 @@
       blocks.push(`<div class="pi" style="--lc:${col}"><div class="dt"><div class="dn"><b>${x.d}</b><span>${MONTH[x.m - 1]} ${x.y}</span><span>${VAAR[x.r.di.wd]}</span></div><div>` +
         `<div class="nph"><b>${tname(x.r.t)} · ${NAK[x.r.nk]} नक्षत्र</b><span class="npb">${x.r.ok ? (x.r.part ? "शुभ · " + partTxt(x.r, z) : "शुभ") : "अनुकूल नहीं"}</span></div><p><small>${masaTxt(x.r)}</small></p>` +
         (x.dual ? `<p class="best">⏰ ${dualTxt(x, "<br>⏰ ")}</p>` : wn && wn.length ? `<p class="best">⏰ शुभ समय: ${wn.map((w) => tm(w.start, z) + " – " + tm(w.end, z)).join(", ")}</p>` : "") +
-        `<p><small>${rs.moon.join("<br>")}<br>${rs.sun}<br>${rs.guru}</small></p><p><small>📜 ${x.src.map(H.esc).join(" · ")}</small></p></div></div></div>`);
+        `<p><small>${rs.moon.join("<br>")}<br>${rs.sun}<br>${rs.guru}</small></p>${piHtml(x)}<p><small>📜 ${x.src.map(H.esc).join(" · ")}</small></p></div></div></div>`);
     }
     blocks.push(H.note("<b>नियम:</b> वर व कन्या दोनों की राशि से चन्द्र 4, 8, 12वें न हो; वर की राशि से सूर्य 4, 8, 12वें न हो; कन्या की राशि से गुरु 4, 8, 12वें न हो। गणना निरयण (लाहिड़ी अयनांश), विवाह-स्थल के सूर्योदय से। तारीखें ऊपर लिखे पंचांग से ली गई हैं।"));
     const fn = ("Vivah-Muhurat-" + nA + "-" + nB).replace(/[^\wऀ-ॿ]+/g, "-").slice(0, 60) + ".pdf";
