@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
 """One PDF standard (tools/pdf/npdf.js, same look as the Vastu PDF) for the muhurat portal. Idempotent.
 Usage: apply.py <gh-pages worktree>"""
-import sys, os, re, shutil
+import json, sys, os, re, shutil
 G = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__))
+# English PDF dictionary (en_dict.txt) → embedded in npdf.js
+_d = {}
+for _l in open(f'{HERE}/en_dict.txt', encoding='utf-8'):
+    for _kv in _l.strip().split('|'):
+        if '=' in _kv: _k, _v = _kv.split('=', 1); _d[_k.strip()] = _v.strip()
+_n = open(f'{HERE}/npdf.js', encoding='utf-8').read()
+_n2 = re.sub(r'var EN_D = ".*?", EN_M', lambda m: 'var EN_D = ' + json.dumps('|'.join(k + '=' + v for k, v in _d.items()), ensure_ascii=False) + ', EN_M', _n, count=1)
+assert 'var EN_D = ' in _n2
+if _n2 != _n: open(f'{HERE}/npdf.js', 'w', encoding='utf-8').write(_n2)
 shutil.copyfile(f'{HERE}/npdf.js', f'{G}/kundli/js/npdf.js')
 V = str(int(os.path.getmtime(f'{HERE}/npdf.js')))
 # muhurat page: load the library

@@ -1,5 +1,5 @@
     /*npdf-p*/(function () {
-      const bar = document.createElement("div"); bar.className = "pdfrow"; bar.innerHTML = `<button class="btn sm pdfb" type="button">📄 PDF</button><span class="pmsg"></span>`; box.prepend(bar);
+      const bar = document.createElement("div"); bar.className = "pdfrow"; bar.innerHTML = `<button class="btn sm pdfb" type="button">📄 PDF</button><span class="pmsg"></span>`; box.prepend(bar); if (window.NPDF && NPDF.dual) NPDF.dual(bar.querySelector("button"));
       const b = bar.querySelector("button"), pm = bar.querySelector(".pmsg");
       b.addEventListener("click", async () => {
         if (b.disabled || !window.NPDF) return; b.disabled = true;

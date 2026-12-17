@@ -439,7 +439,7 @@ function jRows(pdf){if(typeof JANOI_P==='undefined')return '';var td=new Date();
 function ppJ(k){var b=$('mPP');if(!b)return;if(k!=='upanayan'||typeof JANOI_P==='undefined'){b.hidden=true;b.innerHTML='';return}
  var cnt=0;JANOI_P.groups.forEach(function(g){cnt+=g[1].length});b.hidden=false;b.open=false;b.innerHTML='<summary>📖 <b>पंचांग अनुसार जनोई (यज्ञोपवीत) मुहूर्त</b> — '+cnt+' तिथियाँ <small>('+JANOI_P.src+', वि.सं. 2083–2084) · खोलने हेतु दबाएँ</small></summary><p class="ppn">पंचांग में दी गई तिथियाँ ज्यों-की-त्यों। हर तारीख का वार, तिथि व मास नियति की गणना से मिलाया गया है। समय गुजरात (भारत) के सूर्योदय अनुसार है — UK या अन्य स्थान के लिए नीचे “शुभ मुहूर्त दिखाएँ” से स्थानीय समय देखें। जातक का चन्द्र-बल / गुरु-बल अलग से देखें।</p>'+jRows(false)+'<p><button type="button" class="mgo" id="ppPdf">📄 यह सूची PDF में (WhatsApp पर भेजें)</button></p><p class="ppmsg" id="ppMsg"></p>';
  $('ppPdf').onclick=function(){if(!window.NPDF)return;var bl=[];var w=document.createElement('div');w.innerHTML=jRows(true);var ch=[].slice.call(w.children);for(var i=0;i<ch.length;i+=2)bl.push('<div>'+ch[i].outerHTML+(ch[i+1]?ch[i+1].outerHTML:'')+'</div>');bl.unshift('<p style="margin:0 0 6px">'+JANOI_P.src+' — पंचांग में दी गई तिथियाँ। समय गुजरात (भारत) के सूर्योदय अनुसार; जातक का चन्द्र-बल / गुरु-बल अलग से देखें।</p>');
-  NPDF.make({title:'जनोई (यज्ञोपवीत) मुहूर्त',sub:'पंचांग अनुसार · वि.सं. 2083–2084',blocks:bl,filename:'Janoi-Muhurat-Panchang-2027-2028.pdf',msg:$('ppMsg')}).catch(function(){})}}
+  NPDF.make({title:'जनोई (यज्ञोपवीत) मुहूर्त',sub:'पंचांग अनुसार · वि.सं. 2083–2084',blocks:bl,filename:'Janoi-Muhurat-Panchang-2027-2028.pdf',msg:$('ppMsg')}).catch(function(){})};if(window.NPDF&&NPDF.dual)NPDF.dual($('ppPdf'))}
 function setup(id){var k=CFG[id],b=bkind();ppJ(k);
  $('lD').hidden=b==='none';$('lDt').textContent=BL[b]||'';$('mD').value=ST[b]||'';
  $('lTm').hidden=b!=='birth'||k==='shashthi';$('lBP').hidden=b!=='birth';$('lEPt').innerHTML=b==='birth'?'संस्कार का स्थान <small>(खाली = जन्म स्थान)</small>':'संस्कार का स्थान <small>(विश्व का कोई भी शहर / गाँव)</small>';
@@ -493,7 +493,7 @@ var YOGA_EN=["Vishkambha","Priti","Ayushman","Saubhagya","Shobhana","Atiganda","
 var VAAR_EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function tnameEn(t){return t===30?'Amavasya':(t>15?'Krishna ':'Shukla ')+TN_EN[(t-1)%15]}
 function enD(ms){return new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(ms))}
-var PBAR='<div class="pbar"><span class="pc"></span><button type="button" class="pa">सभी चुनें</button><button type="button" class="pn0">कोई नहीं</button><button type="button" class="pgo">📄 PDF डाउनलोड · हिन्दी + English</button><div class="pmsg" hidden></div></div>';
+var PBAR='<div class="pbar"><span class="pc"></span><button type="button" class="pa">सभी चुनें</button><button type="button" class="pn0">कोई नहीं</button><button type="button" class="pgo">📄 PDF · हिंदी</button><button type="button" class="pgo pen" lang="en">📄 PDF · English</button><div class="pmsg" hidden></div></div>';
 function sel(){return [].slice.call(document.querySelectorAll('#mR .ck input')).filter(function(c){return c.checked}).map(function(c){return RES[+c.getAttribute('data-i')]})}
 function pcount(){var n=sel().length,t=document.querySelectorAll('#mR .ck input').length;document.querySelectorAll('#mR .pc').forEach(function(e){e.textContent='चुने गए: '+n+' / '+t});document.querySelectorAll('#mR .pgo').forEach(function(b){b.disabled=!n})}
 $('mR').addEventListener('change',function(e){if(e.target.closest('.ck'))pcount()});
@@ -504,16 +504,17 @@ function ls(src){return new Promise(function(ok,no){if(document.querySelector('s
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmtBirth(){var dv=$('mD').value;if(!dv)return null;var p=dv.split('-').map(Number),ms=Date.UTC(p[0],p[1]-1,p[2]);return {hi:hiD(ms),en:enD(ms)}}
 function pdfPages(items){var r=pdfBuild(items,0);for(var lv=1;lv<=2&&r.pages.length>1;lv++){var c=pdfBuild(items,lv);if(c.pages.length<r.pages.length){r.host.remove();r=c}else c.host.remove()}return r}
+var PEN=false;
 function pdfBuild(items,cmp){
  var C=CTX,k=C.k,N=NAMES[cur]||NAMES[CTX.k]||{hi:'',en:''},L=C.L,pages=[],now=new Date();
  var todayMs=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
  var NP=window.NPDF;if(NP)NP.css();
- function head(first){if(NP)return NP.head(N.hi+' संस्कार मुहूर्त','शुभ मुहूर्त पत्रक · '+N.en+' Sanskar Muhurat'+(first?'':' · (क्रमशः)'));return '<div class="ph"><div class="pt"><div class="pk">शुभ मुहूर्त पत्रक · Auspicious Muhurat</div><h1>'+esc(N.hi)+' संस्कार मुहूर्त</h1><h2>'+esc(N.en)+' Sanskar Muhurat</h2>'+(first?'<div class="pprep">गणना तिथि · Prepared on: '+hiD(todayMs)+' · '+enD(todayMs)+'</div>':'<div class="pcont">(क्रमशः · continued)</div>')+'</div><img class="plogo" src="../../kundli/img/logo-round.webp" alt=""></div>'}
- function foot(i){if(NP)return NP.foot();return '<div class="pf"><img src="../../kundli/img/logo-wide.webp" alt=""><div><b>Niyati Hindu Religious Work Services</b> · हिंदू धार्मिक कार्य सेवाएँ<br>niyatiweddings.co.uk · 07459088180</div><span class="pno">'+i+'</span></div>'}
+ function head(first){if(NP)return PEN?NP.head(N.en+' Muhurat','Auspicious Muhurat Sheet · '+N.en+(first?'':' · (continued)'),true):NP.head(N.hi+' संस्कार मुहूर्त','शुभ मुहूर्त पत्रक · '+N.en+' Sanskar Muhurat'+(first?'':' · (क्रमशः)'));return '<div class="ph"><div class="pt"><div class="pk">शुभ मुहूर्त पत्रक · Auspicious Muhurat</div><h1>'+esc(N.hi)+' संस्कार मुहूर्त</h1><h2>'+esc(N.en)+' Sanskar Muhurat</h2>'+(first?'<div class="pprep">गणना तिथि · Prepared on: '+hiD(todayMs)+' · '+enD(todayMs)+'</div>':'<div class="pcont">(क्रमशः · continued)</div>')+'</div><img class="plogo" src="../../kundli/img/logo-round.webp" alt=""></div>'}
+ function foot(i){if(NP)return NP.foot(PEN);return '<div class="pf"><img src="../../kundli/img/logo-wide.webp" alt=""><div><b>Niyati Hindu Religious Work Services</b> · हिंदू धार्मिक कार्य सेवाएँ<br>niyatiweddings.co.uk · 07459088180</div><span class="pno">'+i+'</span></div>'}
  var host=document.createElement('div');host.className='pdfhost'+(cmp?' pcmp':'')+(cmp>1?' pcmp2':'');document.body.appendChild(host);
  var page,body;
  function newPage(){page=document.createElement('div');page.className='ppg'+(NP?' npg':'');page.innerHTML=head(!pages.length)+'<div class="pb"></div>'+foot(pages.length+1);host.appendChild(page);body=page.querySelector('.pb');pages.push(page)}
- function add(html){var el=document.createElement('div');el.innerHTML=html;el=el.firstChild;body.appendChild(el);if(body.scrollHeight>body.clientHeight+1&&body.children.length>1){body.removeChild(el);newPage();body.appendChild(el)}}
+ function add(html){if(PEN&&NP&&NP.enHtml)html=NP.enHtml(html);var el=document.createElement('div');el.innerHTML=html;el=el.firstChild;body.appendChild(el);if(body.scrollHeight>body.clientHeight+1&&body.children.length>1){body.removeChild(el);newPage();body.appendChild(el)}}
  newPage();
  // विवरण — संक्षिप्त, दो स्तम्भ
  var rows=[],bd=fmtBirth(),tv=$('mTm').value,BLEN={birth:'Birth',garbh:'Conception (approx.)',raj:'Onset of menses'},BLS={birth:'जन्म',garbh:'गर्भधारण',raj:'रजोदर्शन'};
@@ -525,7 +526,7 @@ function pdfBuild(items,cmp){
  if(k==='namkaran'){var jd=birthJd();if(jd!=null){var mb=moonAt(jd);rows.push(['नामाक्षर · Name syllable',PADA[mb.nk][mb.pada],NAK_EN[mb.nk]+' pada '+(mb.pada+1)])}}
  if(k==='upanayan'||k==='keshant'){var vv=$('mV');rows.push(['वर्ण · Varna',vv.options[vv.selectedIndex].text,{b:'Brahmin',k:'Kshatriya',v:'Vaishya'}[vv.value]])}
  if(NP){var H=NP.h,HM=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'],HW=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
-  var mr=[['संस्कार',N.hi+' · '+N.en]];rows.forEach(function(r){if(r)mr.push([r[0].split(' · ')[0],r[1]+(r[2]?' ('+r[2]+')':'')])});mr.push(['गणना तिथि',hiD(todayMs)]);
+  var mr=[PEN?['Sanskar',N.en]:['संस्कार',N.hi+' · '+N.en]];rows.forEach(function(r){if(r)mr.push([PEN?(r[0].split(' · ')[1]||r[0]):r[0].split(' · ')[0],r[1]+(r[2]?' ('+r[2]+')':'')])});mr.push(['गणना तिथि',hiD(todayMs)]);
   add(H.meta(mr));if(C.txt)add(H.note('<b>शास्त्रीय काल:</b> '+esc(C.txt)));
   var nu=items.filter(function(x){return x.uttam}).length;add(H.sum([[items.length,'चयनित शुभ मुहूर्त']].concat(nu?[[nu,'उत्तम मुहूर्त']]:[])));
   add(H.h2('⭐ शुभ मुहूर्त','#b8862b'));
@@ -537,7 +538,7 @@ function pdfBuild(items,cmp){
    add('<div class="pi" style="--lc:'+col+'"><div class="dt"><div class="dn"><b>'+dt.getUTCDate()+'</b><span>'+HM[dt.getUTCMonth()]+' '+dt.getUTCFullYear()+'</span><span>'+HW[dt.getUTCDay()]+'</span></div><div>'+
     '<div class="nph"><b>'+ln+'</b><span class="npb">'+(it.uttam?'उत्तम':'शुभ')+'</span></div>'+ex0+'<p class="best">'+bs+'</p>'+ex+'</div></div></div>')});
   add(H.note('<b>आधार:</b> मुहूर्त चिन्तामणि · गृह्यसूत्र। गणना निरयण (लाहिड़ी अयनांश), संस्कार-स्थल के सूर्योदय से। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।'));
-  add(NP.sig());return {host:host,pages:pages}}
+  add(NP.sig(PEN));return {host:host,pages:pages}}
  if(rows.length%2)rows.push(null);
  add('<div class="pdet"><h3>विवरण · Details</h3><div class="pdg">'+rows.map(function(r){return r?'<div class="dc"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></div>':'<div class="dc"></div>'}).join('')+'</div>'+(C.txt?'<div class="pkal"><b>शास्त्रीय काल:</b> '+esc(C.txt)+'</div>':'')+'</div>');
  add('<h3 class="psec">शुभ मुहूर्त · Auspicious Muhurat'+(items.length>1?'s':'')+' <small>('+items.length+')</small></h3>');
@@ -554,7 +555,7 @@ function pdfBuild(items,cmp){
  add('<div class="pend"><div class="pach"><img src="../../kundli/img/acharya.webp" alt=""><div><div class="pan1">आचार्य श्री हिनलभाई भोगायता</div><div class="pan2">Acharya Shri Hinalbhai Bhogayata</div><div class="pdeg">M.A., B.Ed.</div><div class="porg">Niyati Hindu Religious Work Services · हिंदू धार्मिक कार्य सेवाएँ</div></div></div></div>');
  return {host:host,pages:pages};
 }
-async function makePdf(btn){var items=sel();if(!items.length||!CTX)return;var msgs=document.querySelectorAll('#mR .pmsg'),box=btn.parentNode.querySelector('.pmsg');
+async function makePdf(btn){PEN=btn.classList.contains('pen');var items=sel();if(!items.length||!CTX)return;var msgs=document.querySelectorAll('#mR .pmsg'),box=btn.parentNode.querySelector('.pmsg');
  function show(h){box.hidden=false;box.innerHTML=h}
  document.querySelectorAll('#mR .pgo').forEach(function(b){b.disabled=true});var R0=null;
  try{show('PDF बन रही है…');await ls('../../kundli/js/vendor/html2canvas.min.js');await ls('../../kundli/js/vendor/jspdf.umd.min.js');if(document.fonts&&document.fonts.ready)await document.fonts.ready;
@@ -566,7 +567,7 @@ async function makePdf(btn){var items=sel();if(!items.length||!CTX)return;var ms
    if(i)pdf.addPage('a4','portrait');pdf.addImage(cv.toDataURL('image/jpeg',0.86),'JPEG',0,0,210,297,undefined,'FAST');cv.width=cv.height=0;await new Promise(function(r){setTimeout(r,0)})}
   var blob=pdf.output('blob'),fname='Muhurat-'+N.en.split(' ')[0]+'-'+new Date(items[0].ms).toISOString().slice(0,10)+'.pdf',url=URL.createObjectURL(blob);
   var a=document.createElement('a');a.href=url;a.download=fname;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
-  show('✓ PDF तैयार — <b>'+fname+'</b> ('+items.length+' मुहूर्त, '+n+' पृष्ठ) · <a href="'+url+'" target="_blank" rel="noopener">PDF खोलें · Open</a>'+(/iPhone|iPad/.test(navigator.userAgent)?'<br><small>iPhone पर “फ़ाइलें (Files)” → डाउनलोड्स में भी मिलेगी।</small>':''));if(window.NPDF&&NPDF.wa)NPDF.wa(blob,fname,box);
+  show('✓ PDF तैयार — <b>'+fname+'</b> ('+items.length+' मुहूर्त, '+n+' पृष्ठ) · <a href="'+url+'" target="_blank" rel="noopener">PDF खोलें · Open</a>'+(/iPhone|iPad/.test(navigator.userAgent)?'<br><small>iPhone पर “फ़ाइलें (Files)” → डाउनलोड्स में भी मिलेगी।</small>':''));if(window.NPDF&&NPDF.wa)NPDF.wa(blob,fname,box,PEN);
  }catch(e){console.error(e);show('⚠️ PDF नहीं बन सकी — पृष्ठ ताज़ा करके फिर प्रयास करें।')}
  finally{if(R0)R0.host.remove();pcount()}}
 // ---------- जातक-बल (चन्द्र-बल, तारा-बल) व प्रमाण ----------
