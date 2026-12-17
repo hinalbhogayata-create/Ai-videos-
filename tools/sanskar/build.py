@@ -126,7 +126,8 @@ home.append(f'''<h3 class="gh">सामान्य प्रयोग-क्�
 <h3 class="gh">आज का सङ्कल्प पञ्चाङ्ग</h3><div class="skslot" id="skHome">{skp.block()}</div>
 </section>''')
 
-MU = '''<div class="mbox" id="mform">
+MU = '''<details class="card ppj" id="mPP" hidden></details>
+<div class="mbox" id="mform">
 <div class="mf">
 <label id="lD"><span id="lDt">जन्म तारीख</span><input type="date" id="mD"></label>
 <label id="lTm"><span>जन्म समय <small>(नामाक्षर, चन्द्र-बल हेतु)</small></span><input type="time" id="mTm"></label>
@@ -224,6 +225,7 @@ a.go{display:block;text-align:center;margin:14px 0;padding:11px;border-radius:12
 .mgo{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:block;text-align:center;margin-top:12px;padding:11px;border-radius:12px;background:var(--mar);color:#fff3dc;font:700 16px/1.3 Mukta,sans-serif}
 @media (prefers-color-scheme:dark){.mgo{color:#2c0705}}
 .mr{margin-top:12px}
+.ppj{margin:0 0 14px;border:1.5px solid #d9ad3c;background:linear-gradient(110deg,#fff8e7,#fdeec8)}.ppj summary{cursor:pointer;padding:4px 0}.ppj .ppn{font-size:.88em;color:#6a4a32}.ppj .ppm{margin:14px 0 4px;color:#7a1520;font-size:1.02em}.ppt{width:100%;border-collapse:collapse;font-size:.9em}.ppt th{background:#7a1520;color:#fff;padding:6px 5px;text-align:left;font-weight:600}.ppt td{border-bottom:1px solid #e6d3a8;padding:6px 5px;vertical-align:top}.ppt small{color:#8a6a4a}
 .mr .kal{font-size:.86em;color:var(--ink);background:var(--bg);border-radius:10px;padding:8px 12px;margin-bottom:6px}
 .mr .d{border-top:1px solid var(--line);padding:9px 2px}
 .mr .d b{color:var(--mar)}.mr .d .w{display:block;font:600 14.5px/1.6 Mukta,sans-serif;color:var(--saf)}
@@ -338,6 +340,7 @@ table.tb th{font:600 13.5px/1.5 Mukta,sans-serif;color:var(--mute)}
 '''
 
 nkdata = open(f'{DEV}/tools/sanskar/nkdata.js', encoding='utf-8').read()
+janoi = open(f'{DEV}/tools/sanskar/janoi_panchang.js', encoding='utf-8').read()
 
 APP = r'''<script src="../../namkaran/lib/astro.js?v=20261212a"></script>
 <script src="../../namkaran/lib/muhurta.js?v=20261212a"></script>
@@ -353,6 +356,7 @@ APP = r'''<script src="../../namkaran/lib/astro.js?v=20261212a"></script>
 var M=window.Muhurta,A=window.Astro,$=function(i){return document.getElementById(i)},DAY=864e5;
 var CFG=__CFG__;
 __NK__
+__JANOI__
 var TN=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पूर्णिमा"];
 var MASA=["चैत्र","वैशाख","ज्येष्ठ","आषाढ़","श्रावण","भाद्रपद","आश्विन","कार्तिक","मार्गशीर्ष","पौष","माघ","फाल्गुन"];
 var VAAR=["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"];
@@ -428,7 +432,15 @@ if(ST.tm)$('mTm').value=ST.tm;if(ST.wd)$('mWD').value=ST.wd;if(ST.wt)$('mWT').va
 var BL={birth:'जन्म तारीख',garbh:'गर्भधारण की (अनुमानित) तारीख',raj:'रजोदर्शन (मासिक धर्म आरम्भ) की तारीख'};
 function bkind(){var k=CFG[cur];return k==='dugdhapan'||k==='vardhapan'||k==='shashthi'?'birth':(R[k]||{}).base}
 function save(){var k=bkind();if(k&&k!=='none')ST[k]=$('mD').value;ST.tm=$('mTm').value;ST.bp=PL.bp;ST.ep=PL.ep;ST.wnk=$('mNk').value;ST.wd=$('mWD').value;ST.wt=$('mWT').value;ST.wp=PL.wp;ST.wra=$('mRa').value;ST.g=$('mG').value;ST.v=$('mV').value;try{localStorage.setItem('sanskar_mu',JSON.stringify(ST))}catch(e){}}
-function setup(id){var k=CFG[id],b=bkind();
+var JWD=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],JMN=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
+function jTithi(p,t){var N=['','प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा'];return (p==='s'?'शुक्ल ':'कृष्ण ')+N[t]}
+function jRows(pdf){if(typeof JANOI_P==='undefined')return '';var td=new Date();td.setHours(0,0,0,0);var h='';JANOI_P.groups.forEach(function(g){var rs=g[1].filter(function(r){return pdf||new Date(r[0]+'T12:00:00')>=td});if(!rs.length)return;
+  h+='<h3 class="ppm"'+(pdf?' style="margin:12px 0 4px;color:#7a1520;font-size:17px"':'')+'>'+g[0]+'</h3><table class="ppt"'+(pdf?' style="width:100%;border-collapse:collapse;font-size:13.5px"':'')+'><tr><th>तारीख · वार</th><th>तिथि</th><th>नक्षत्र</th><th>चन्द्र / सूर्य राशि</th><th>समय</th></tr>'+rs.map(function(r){var d=new Date(r[0]+'T12:00:00'),c=pdf?' style="border:1px solid #d9c08a;padding:5px 6px"':'';return '<tr><td'+c+'><b>'+d.getDate()+' '+JMN[d.getMonth()]+' '+d.getFullYear()+'</b><br><small>'+JWD[d.getDay()]+'</small></td><td'+c+'>'+jTithi(r[1],r[2])+'</td><td'+c+'>'+r[3]+'</td><td'+c+'>'+r[4]+' / '+r[5]+'</td><td'+c+'>'+(r[6]||'—')+'</td></tr>'}).join('')+'</table>'});return h}
+function ppJ(k){var b=$('mPP');if(!b)return;if(k!=='upanayan'||typeof JANOI_P==='undefined'){b.hidden=true;b.innerHTML='';return}
+ var cnt=0;JANOI_P.groups.forEach(function(g){cnt+=g[1].length});b.hidden=false;b.open=false;b.innerHTML='<summary>📖 <b>पंचांग अनुसार जनोई (यज्ञोपवीत) मुहूर्त</b> — '+cnt+' तिथियाँ <small>('+JANOI_P.src+', वि.सं. 2083–2084) · खोलने हेतु दबाएँ</small></summary><p class="ppn">पंचांग में दी गई तिथियाँ ज्यों-की-त्यों। हर तारीख का वार, तिथि व मास नियति की गणना से मिलाया गया है। समय गुजरात (भारत) के सूर्योदय अनुसार है — UK या अन्य स्थान के लिए नीचे “शुभ मुहूर्त दिखाएँ” से स्थानीय समय देखें। जातक का चन्द्र-बल / गुरु-बल अलग से देखें।</p>'+jRows(false)+'<p><button type="button" class="mgo" id="ppPdf">📄 यह सूची PDF में (WhatsApp पर भेजें)</button></p><p class="ppmsg" id="ppMsg"></p>';
+ $('ppPdf').onclick=function(){if(!window.NPDF)return;var bl=[];var w=document.createElement('div');w.innerHTML=jRows(true);var ch=[].slice.call(w.children);for(var i=0;i<ch.length;i+=2)bl.push('<div>'+ch[i].outerHTML+(ch[i+1]?ch[i+1].outerHTML:'')+'</div>');bl.unshift('<p style="margin:0 0 6px">'+JANOI_P.src+' — पंचांग में दी गई तिथियाँ। समय गुजरात (भारत) के सूर्योदय अनुसार; जातक का चन्द्र-बल / गुरु-बल अलग से देखें।</p>');
+  NPDF.make({title:'जनोई (यज्ञोपवीत) मुहूर्त',sub:'पंचांग अनुसार · वि.सं. 2083–2084',blocks:bl,filename:'Janoi-Muhurat-Panchang-2027-2028.pdf',msg:$('ppMsg')}).catch(function(){})}}
+function setup(id){var k=CFG[id],b=bkind();ppJ(k);
  $('lD').hidden=b==='none';$('lDt').textContent=BL[b]||'';$('mD').value=ST[b]||'';
  $('lTm').hidden=b!=='birth'||k==='shashthi';$('lBP').hidden=b!=='birth';$('lEPt').innerHTML=b==='birth'?'संस्कार का स्थान <small>(खाली = जन्म स्थान)</small>':'संस्कार का स्थान <small>(विश्व का कोई भी शहर / गाँव)</small>';
  $('lNk').hidden=$('lRa').hidden=$('lW').hidden=MOTHER.indexOf(k)<0;$('lG').hidden=['namkaran','dolarohan','annaprashan'].indexOf(k)<0;$('lV').hidden=k!=='upanayan'&&k!=='keshant';
@@ -652,7 +664,7 @@ route();
 cfg = json.dumps(CFGJS, ensure_ascii=False)
 EN = {'garbhadhan':'Garbhadhana','pumsavan':'Pumsavana','simant':'Simantonnayana (Shrimant)','sutika':'Sutika Snana','namkaran':'Namakarana (Naming Ceremony)','dolarohan':'Dolarohana (Cradle Ceremony)','dugdhapan':'Dugdhapana','shashthi':'Shashthi Pujan (Chhathi)','nishkraman':'Nishkramana (First Outing)','annaprashan':'Annaprashana (First Feeding)','mundan':'Chudakarma (Mundan)','karnavedh':'Karnavedha (Ear Piercing)','vidyarambh':'Vidyarambha (Akshararambha)','upanayan':'Upanayana (Yajnopavita)','keshant':'Keshanta (Godana)','vivah':'Vivaha (Marriage)','vardhapan':'Vardhapana (Birthday)','markandeya':'Varshavriddhi · Markandeya Pujan (Birthday)'}
 NAMES = {x['id']: {'hi': x['name'], 'en': EN.get(x['id'], x['id'])} for x in C.SANS if x['mu']}
-APP = APP.replace('__NAMES__', json.dumps(NAMES, ensure_ascii=False)).replace('__CFG__', cfg).replace('__NK__', nkdata)
+APP = APP.replace('__NAMES__', json.dumps(NAMES, ensure_ascii=False)).replace('__CFG__', cfg).replace('__NK__', nkdata).replace('__JANOI__', janoi)
 BODY = '\n<main class="wrap">\n' + '\n'.join(home) + '\n'.join(views) + MU + '\n</main>\n'
 page = head_top + CSS + gvcss + nb_to_head + '</head>\n' + body_lock + BODY + APP + tail
 page = page.replace('<h1>ग्रंथालय · Granthalaya</h1>', '<h1>संस्कार प्रयोग पद्धति</h1>', 1)
