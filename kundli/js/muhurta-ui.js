@@ -221,7 +221,7 @@
       // 1) PDF of the month list
       const cp = $("muCopy"), ml = (last.data[T.id] || {})[sel.month] || [];
       if (cp && ml.length) {
-        const b = document.createElement("button"); b.type = "button"; b.className = cp.className; b.textContent = "📄 PDF"; b.style.marginLeft = "6px"; cp.after(b);
+        const b = document.createElement("button"); b.type = "button"; b.className = cp.className; b.textContent = "📄 PDF"; b.style.marginLeft = "6px"; cp.after(b); if (window.NPDF && NPDF.dual && !(window.I18N && window.I18N.lang === "en")) NPDF.dual(b);
         const pm = document.createElement("p"); pm.className = "note"; b.parentNode.after(pm);
         b.addEventListener("click", () => mkPdf(ml, L2(GM[sel.month - 1]) + " " + last.year, pm, b));
       }
@@ -261,7 +261,7 @@
         const p1 = person("m_n1", "m_r1", "m_nk1"), p2 = T.id === "vivah" ? person("m_n2", "m_r2") : null, label = dLbl(f) + " – " + dLbl(t);
         out.innerHTML = `<div class="mu-rbar"><b>${tt(`${list.length} शुभ दिन`, `${list.length} auspicious day(s)`)}</b> <span class="note">${label}</span>${list.length ? ` <button type="button" class="primary" id="kPdf">📄 PDF</button>` : ""}</div><p class="note" id="kMsg"></p>` +
           (list.length ? `<div class="mu-days">${list.map((r) => dayCard(T, r, p1, p2).replace('<span class="w">', `<span class="w">${tt(GMS[r.di.m - 1][0], GMS[r.di.m - 1][1])}</span><span class="w">`)).join("")}</div>` : `<p>${tt("इन तारीख़ों के बीच ग्रंथोक्त नियमों से कोई शुद्ध मुहूर्त नहीं मिला।", "No pure muhurta between these dates by the rules of the texts.")}</p>`);
-        const kp = $("kPdf"); if (kp) kp.addEventListener("click", () => mkPdf(list, label, $("kMsg"), kp));
+        const kp = $("kPdf"); if (kp) kp.addEventListener("click", () => mkPdf(list, label, $("kMsg"), kp)); if (kp) if (window.NPDF && NPDF.dual && !(window.I18N && window.I18N.lang === "en")) NPDF.dual(kp);
       });
     })();/*/npdf-k*/
     const cp = $("muCopy");

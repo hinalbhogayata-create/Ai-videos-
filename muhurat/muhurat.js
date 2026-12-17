@@ -242,7 +242,7 @@
         <p class="note">किसी कार्य पर टैप करें — उसका मुहूर्त निकालने का फ़ॉर्म खुल जाएगा।</p>` : `<p class="note">इस दिन मुहूर्त चिन्तामणि अनुसार किसी प्रमुख संस्कार का शुभ समय नहीं मिला।</p>`}`;
     box.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { showTab("tabMuhurat"); choose(b.dataset.t); }));
     /*npdf-p*/(function () {
-      const bar = document.createElement("div"); bar.className = "pdfrow"; bar.innerHTML = `<button class="btn sm pdfb" type="button">📄 PDF</button><span class="pmsg"></span>`; box.prepend(bar);
+      const bar = document.createElement("div"); bar.className = "pdfrow"; bar.innerHTML = `<button class="btn sm pdfb" type="button">📄 PDF</button><span class="pmsg"></span>`; box.prepend(bar); if (window.NPDF && NPDF.dual) NPDF.dual(bar.querySelector("button"));
       const b = bar.querySelector("button"), pm = bar.querySelector(".pmsg");
       b.addEventListener("click", async () => {
         if (b.disabled || !window.NPDF) return; b.disabled = true;
@@ -441,7 +441,8 @@
       setFlow(1); $("s2").scrollIntoView({ behavior: "smooth", block: "start" }); return;
     }
     buildPersons(T);
-    $("howBox").innerHTML = paddhati(T, true);
+    /*optp*/ if (T.grp === "o") { const pb = $("personsBox"), dt = document.createElement("details"); dt.className = "optp"; dt.innerHTML = "<summary>👤 जिनका कार्य है, उनका जन्म विवरण <small>वैकल्पिक — भरेंगे तो चन्द्र-बल व तारा-बल भी जाँचा जाएगा</small></summary>"; while (pb.firstChild) dt.appendChild(pb.firstChild); pb.appendChild(dt); }
+    $("howBox").innerHTML = paddhati(T, false);
     $("s2").hidden = false; $("s3").hidden = false;
     $("tradBox").hidden = T.id !== "vivah";
     setFlow(2); refresh();
@@ -636,7 +637,7 @@
     const head = `<div class="res-head"><h2>${T.ic} ${esc(tileName(T))} — शुभ मुहूर्त <small>${names ? esc(names) + " · " : ""}📍 ${esc(loc.name)} · समय ${esc(z)} अनुसार</small></h2>
       <div class="res-act"><button class="btn sm ghost" type="button" onclick="window.print()">🖨️ Print</button><button class="btn sm wa" type="button" id="waBtn">WhatsApp</button></div></div>
       <p class="range small">${plan.txt}</p>`;
-    if (!res.length) { out.innerHTML = `<div class="card">${head}<p class="warn">इस अवधि में शास्त्र अनुसार कोई शुद्ध मुहूर्त नहीं मिला। "अपनी अवधि स्वयं चुनें" से अवधि बढ़ाकर देखें, या आचार्य से परामर्श करें।</p></div>`; return; }
+    if (!res.length) { out.innerHTML = `<div class="card">${head}<p class="warn">इस अवधि में शास्त्र अनुसार कोई शुद्ध मुहूर्त नहीं मिला। "अपनी अवधि स्वयं चुनें" से अवधि बढ़ाकर देखें, या आचार्य से परामर्श करें।</p></div>`; /*pd-e*/ if (window.__PD) window.__PD.after(T, out, [], [], plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))])); return; }
     res.forEach((x) => { x.b = bestSlot(T, x); });
     const good = res.filter((x) => x.ok), weak = res.filter((x) => !x.ok);
     const pool = good.length ? good : res;
@@ -668,19 +669,19 @@
       <h3 class="sec">⭐ सर्वश्रेष्ठ मुहूर्त <small>Recommended dates, in date order</small></h3>
       <div class="mcs">${best.map(card).join("")}</div>
       <p class="legend"><i class="lw"></i> शुभ अवधि &nbsp; <i class="lb"></i> सर्वोत्तम समय &nbsp; <i class="lr"></i> राहुकाल &nbsp;·&nbsp; सर्वोत्तम समय = ग्रंथोक्त उत्तम लग्न + शुभ / अमृत / लाभ चौघड़िया</p>
-      ${others.length ? `<details class="all" open><summary>अन्य शुभ दिन (${others.length})</summary>${table(others)}</details>` : ""}
+      ${others.length ? `<details class="all"><summary>अन्य शुभ दिन (${others.length})</summary>${table(others)}</details>` : ""}
       ${good.length && weak.length ? `<details class="all"><summary>पंचांग-शुद्ध, पर व्यक्तिगत बल प्रतिकूल (${weak.length}) — सामान्यतः न लें</summary>${table(weak)}</details>` : ""}
       ${paddhati(T, false)}
       <p class="note"><b>आधार:</b> ${esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि")}. गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। हर 10 मिनट पर तिथि, नक्षत्र, वार, योग, करण (भद्रा), राहुकाल, गण्डान्त व लग्न जाँचे गए; दिन-स्तर पर मास, खरमास, चातुर्मास, अधिक मास, होलाष्टक व गुरु-शुक्र अस्त। <span class="lg-u">हरा</span> = उत्तम, <span class="lg-m">पीला</span> = मध्यम। अन्तिम निर्णय आचार्य स्वयं करें।</p>
     </div>`;
     /*npdf-r*/(function () {
       const act = out.querySelector(".res-act"); if (!act) return;
-      const b = document.createElement("button"); b.className = "btn sm pdfb"; b.type = "button"; b.textContent = "📄 PDF"; act.prepend(b);
+      const b = document.createElement("button"); b.className = "btn sm pdfb"; b.type = "button"; b.textContent = "📄 PDF"; act.prepend(b); if (window.NPDF && NPDF.dual) NPDF.dual(b);
       const pm = document.createElement("p"); pm.className = "pmsg"; out.querySelector(".res-head").after(pm);
       b.addEventListener("click", async () => {
         if (b.disabled || !window.NPDF) return; b.disabled = true;
         const H = NPDF.h, strip = (s) => String(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), td = new Date();
-        const nmT = tileName(T), title = /मुहूर्त/.test(nmT) ? nmT : nmT + " मुहूर्त";
+        const EN = window.NPDF && NPDF.isEn && NPDF.isEn(), nmT = EN ? T.en : tileName(T), title = EN ? T.en + " Muhurat" : /मुहूर्त/.test(nmT) ? nmT : nmT + " मुहूर्त";
         const blocks = [H.meta([["कार्य", nmT], ["व्यक्ति", names], ["स्थान", loc.name], ["समय-क्षेत्र", z], ["अवधि", strip(plan.txt)], ["गणना तिथि", td.getDate() + "-" + (td.getMonth() + 1) + "-" + td.getFullYear()]]),
           H.sum([[res.length, "पंचांग-शुद्ध दिन"]].concat(nP ? [[good.length, "व्यक्तिगत बल भी अनुकूल"]] : [], [[best.length, "सर्वश्रेष्ठ मुहूर्त"]])),
           H.h2("⭐ सर्वश्रेष्ठ मुहूर्त", "#b8862b")];
@@ -693,11 +694,13 @@
         });
         const rowsOf = (list) => list.map((x) => [`<b>${x.d} ${MONTH[x.m - 1]} ${x.y}</b><br><small>${VAAR[x.r.di.wd]}</small>`, `<small>${hinduDate(x)}</small>`, `${tm(x.b.s, z)} – ${tmD(x.b.e, z, x.r.di.rise)}`, x.r.grade === "uttam" ? "उत्तम" : "मध्यम"]);
         if (others.length) { blocks.push(H.h2("अन्य शुभ दिन", "#7a1520")); const r = rowsOf(others); for (let i = 0; i < r.length; i += 8) blocks.push(H.table(["दिनांक", "तिथि · नक्षत्र", "सर्वोत्तम समय", "श्रेणी"], r.slice(i, i + 8))); }
+        if (window.__PD) blocks.push(...window.__PD.blocks(T.id, plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]), res.map((x) => iso([x.y, x.m, x.d])), H));
         blocks.push(H.note("<b>आधार:</b> " + H.esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि") + "। गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। सर्वोत्तम समय = ग्रंथोक्त उत्तम लग्न + शुभ / अमृत / लाभ चौघड़िया। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।"));
         const fnm = (nmT + " " + (names || "")).trim().replace(/[^\wऀ-ॿ]+/g, "-").slice(0, 50), ds = td.getFullYear() + String(td.getMonth() + 1).padStart(2, "0") + String(td.getDate()).padStart(2, "0");
-        try { await NPDF.make({ title, sub: "शुभ मुहूर्त पत्रक · Auspicious Muhurat" + (names ? " · " + names : ""), blocks, filename: `Muhurat-${fnm}-${ds}.pdf`, msg: pm }); } catch (e) { /* message shown */ } finally { b.disabled = false; }
+        try { await NPDF.make({ title, sub: (EN ? "Auspicious Muhurat Sheet" : "शुभ मुहूर्त पत्रक · Auspicious Muhurat") + (names ? " · " + names : ""), blocks, filename: `Muhurat-${fnm}-${ds}.pdf`, msg: pm }); } catch (e) { /* message shown */ } finally { b.disabled = false; }
       });
     })();/*/npdf-r*/
+    /*pd-h*/ if (window.__PD) window.__PD.after(T, out, res.map((x) => iso([x.y, x.m, x.d])), best.map((x) => iso([x.y, x.m, x.d])), plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]));
     $("waBtn").addEventListener("click", () => {
       const txt = `🕉️ ${tileName(T)} — शुभ मुहूर्त${names ? " (" + names + ")" : ""}\n📍 ${loc.name}\n\n` + best.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]}\n🪔 ${hinduDate(x)}\n⭐ ${tm(x.b.s, z)} – ${tm(x.b.e, z)}${x.b.sign != null ? " · " + RASHI[x.b.sign] + " लग्न" : ""}${x.b.ch ? " · " + CH_HI[x.b.ch] + " चौघड़िया" : ""}`).join("\n\n") +
         `\n\n— Niyati Hindu Religious Work Services\nAcharya Shree Hinalbhai Bhogayata · +44 7741 922710`;

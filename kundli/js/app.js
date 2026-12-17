@@ -725,6 +725,11 @@
     document.body.appendChild(m);
     const close = () => m.remove();
     m.querySelector(".pm-x").onclick = close;
+    /*plang*/ { const cur = window.I18N && window.I18N.lang === "en" ? "en" : "hi", row = document.createElement("div"); row.className = "pm-lang"; row.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-weight:600";
+      row.innerHTML = `<span>${tt("PDF की भाषा:", "PDF language:")}</span><button type="button" data-l="hi" style="padding:7px 16px;border-radius:999px;border:1.5px solid #7a1520;cursor:pointer;font-weight:700">हिंदी</button><button type="button" data-l="en" style="padding:7px 16px;border-radius:999px;border:1.5px solid #1f4e79;cursor:pointer;font-weight:700">English</button>`;
+      row.querySelectorAll("button").forEach((b) => { const on = b.dataset.l === cur; b.style.background = on ? (b.dataset.l === "en" ? "#1f4e79" : "#7a1520") : "#fff"; b.style.color = on ? "#fff" : (b.dataset.l === "en" ? "#1f4e79" : "#7a1520");
+        b.onclick = () => { if (b.dataset.l === cur) return; const sw = document.querySelector(`[data-setlang="${b.dataset.l}"]`); close(); if (sw) sw.click(); setTimeout(printMenu, 400); }; });
+      const h3 = m.querySelector(".pm-box h3"); if (h3) h3.after(row); } /*/plang*/
     m.addEventListener("click", (e) => { if (e.target === m) close(); });
     for (const b of m.querySelectorAll(".pm-opt")) b.onclick = () => { close(); if (window.KundliBook) window.KundliBook.download(b.dataset.k); };
   }

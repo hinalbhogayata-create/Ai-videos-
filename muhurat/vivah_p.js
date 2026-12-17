@@ -255,7 +255,7 @@
     }
     h += `<p class="muted"><small>गणना: निरयण (लाहिड़ी अयनांश), विवाह-स्थल के सूर्योदय से अगले सूर्योदय तक। चन्द्र राशि दिन में बदले तो जिस भाग में चन्द्र शुभ है, वही समय लें। पंचांग की तारीख का लग्न/समय उसी पंचांग से देखें।</small></p></section>`;
     $("vpOut").innerHTML = h;
-    $("vpPdf").addEventListener("click", () => pdf(list, nA, nB));
+    $("vpPdf").addEventListener("click", () => pdf(list, nA, nB)); if (window.NPDF && NPDF.dual) NPDF.dual($("vpPdf"));
     $("vpWa").addEventListener("click", () => {
       const txt = `💍 विवाह मुहूर्त — ${nA} व ${nB}\n📍 ${loc.name}\n\n` + good.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]} — ${tname(x.r.t)}${x.r.part ? " (केवल " + partTxt(x.r, z) + ")" : ""}${x.dual ? "\n⏰ " + dualTxt(x, "\n⏰ ").replace(/<\/?b>/g, "") : ""}${(x.pi || []).map((q) => "\n📖 पंचांग: " + q.t + " · " + q.nk + " · " + q.w + (q.bb ? " (बुधवार/बारस)" : "")).join("")}\n📜 ${x.src.join(", ")}`).join("\n\n") + `\n\n— Niyati Hindu Religious Work Services · WhatsApp 07459088180`;
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
@@ -280,6 +280,7 @@
         `<p><small>${rs.moon.join("<br>")}<br>${rs.sun}<br>${rs.guru}</small></p>${piHtml(x)}<p><small>📜 ${x.src.map(H.esc).join(" · ")}</small></p></div></div></div>`);
     }
     blocks.push(H.note("<b>नियम:</b> वर व कन्या दोनों की राशि से चन्द्र 4, 8, 12वें न हो; वर की राशि से सूर्य 4, 8, 12वें न हो; कन्या की राशि से गुरु 4, 8, 12वें न हो। गणना निरयण (लाहिड़ी अयनांश), विवाह-स्थल के सूर्योदय से। तारीखें ऊपर लिखे पंचांग से ली गई हैं।"));
+    if (NPDF.isEn && NPDF.isEn()) for (let i = 0; i < blocks.length; i++) blocks[i] = blocks[i].replace(/वर-कन्या/g, "वर-वधू").replace(/वर व कन्या/g, "वर व वधू").replace(/कन्या(?= की| का| के| से| ·|<|:|,)/g, "वधू").replace(/<td>कन्या<\/td>/g, "<td>वधू</td>");
     const fn = ("Vivah-Muhurat-" + nA + "-" + nB).replace(/[^\wऀ-ॿ]+/g, "-").slice(0, 60) + ".pdf";
     try { await NPDF.make({ title: "विवाह मुहूर्त", sub: "पंचांग अनुसार शुभ विवाह तिथियाँ · " + nA + " व " + nB, blocks, filename: fn, msg: pm }); } catch (e) { /* message shown */ } finally { b.disabled = false; }
   }
