@@ -25,10 +25,13 @@
 
   var KD = [["kundli", "🕉️", "जन्म कुंडली · फलादेश · भविष्य"], ["bhut", "◷", "भूतकाल विचार"], ["milan", "💞", "गुण मिलान"], ["prashna", "❓", "प्रश्न कुंडली"]];
   var MT = [["m-grihapravesh", "🏠", "गृहप्रवेश"], ["m-bhoomipujan", "⛏️", "भूमिपूजन / शिलान्यास"], ["m-vyapar", "🏪", "व्यापार / दुकान आरम्भ"], ["m-vahan", "🚗", "वाहन क्रय / पूजा"], ["m-pratishtha", "🛕", "देव प्रतिष्ठा"], ["m-vivah", "💍", "विवाह मुहूर्त"]];
-  var SKN = { garbhadhan: "गर्भाधान", pumsavan: "पुंसवन", simant: "सीमन्तोन्नयन (श्रीमंत)", shashthi: "षष्ठी पूजन", sutika: "सूतिका-स्नान", namkaran: "नामकरण", dolarohan: "दोलारोहण (पालना)", dugdhapan: "दुग्धपान", nishkraman: "निष्क्रमण", annaprashan: "अन्नप्राशन", mundan: "चूडाकर्म (मुण्डन)", karnavedh: "कर्णवेध", vidyarambh: "विद्यारम्भ", upanayan: "उपनयन (जनोई)", keshant: "केशान्त", vardhapan: "वर्धापन (जन्मदिन)", markandeya: "मार्कण्डेय पूजन" };
+  var SKN = { garbhadhan: "१. गर्भाधान", pumsavan: "२. पुंसवन", simant: "३. सीमन्तोन्नयन (श्रीमंत)", jatakarma: "४. जातकर्म", namkaran: "५. नामकरण", nishkraman: "६. निष्क्रमण", annaprashan: "७. अन्नप्राशन", mundan: "८. चूडाकर्म (मुण्डन)", karnavedh: "९. कर्णवेध", vidyarambh: "१०. विद्यारम्भ", upanayan: "११. उपनयन (जनोई)", vedarambh: "१२. वेदारम्भ", keshant: "१३. केशान्त", samavartan: "१४. समावर्तन" };
+  var UPN = { shashthi: "षष्ठी पूजन (छठ्ठी)", sutika: "सूतिका-स्नान", dolarohan: "दोलारोहण (पालना)", dugdhapan: "दुग्धपान", vardhapan: "वर्धापन (जन्मदिन)", markandeya: "मार्कण्डेय पूजन" };
+  Object.keys(UPN).forEach(function (k) { SKN[k] = UPN[k]; });
   var EN = { kundli: "birth chart (kundli) and predictions", bhut: "past-events reading", milan: "kundli matching (for marriage)", prashna: "Prashna kundli (your question)", "m-grihapravesh": "Griha Pravesh muhurat", "m-bhoomipujan": "Bhoomi Pujan muhurat", "m-vyapar": "Business opening muhurat", "m-vahan": "Vehicle muhurat", "m-pratishtha": "Deity installation muhurat", "m-vivah": "Wedding muhurat",
-    "s-garbhadhan": "Garbhadhana muhurat", "s-pumsavan": "Pumsavana muhurat", "s-simant": "Simantonnayana (Shrimant) muhurat", "s-shashthi": "Shashthi Pujan muhurat", "s-sutika": "Sutika Snan muhurat", "s-namkaran": "Namkaran (naming) muhurat", "s-dolarohan": "Dolarohan (cradle) muhurat", "s-dugdhapan": "Dugdhapan muhurat", "s-nishkraman": "Nishkraman muhurat", "s-annaprashan": "Annaprashan muhurat", "s-mundan": "Mundan muhurat", "s-karnavedh": "Karnavedh (ear piercing) muhurat", "s-vidyarambh": "Vidyarambh muhurat", "s-upanayan": "Upanayan (Janoi) muhurat", "s-keshant": "Keshant muhurat", "s-vardhapan": "Vardhapan (birthday) muhurat", "s-markandeya": "Markandeya Pujan muhurat" };
-  var ST = Object.keys(SKN).map(function (k) { return ["s-" + k, "🪔", SKN[k]]; });
+    "s-jatakarma": "Jatakarma muhurat", "s-vedarambh": "Vedarambh muhurat", "s-samavartan": "Samavartan muhurat", "s-garbhadhan": "Garbhadhana muhurat", "s-pumsavan": "Pumsavana muhurat", "s-simant": "Simantonnayana (Shrimant) muhurat", "s-shashthi": "Shashthi Pujan muhurat", "s-sutika": "Sutika Snan muhurat", "s-namkaran": "Namkaran (naming) muhurat", "s-dolarohan": "Dolarohan (cradle) muhurat", "s-dugdhapan": "Dugdhapan muhurat", "s-nishkraman": "Nishkraman muhurat", "s-annaprashan": "Annaprashan muhurat", "s-mundan": "Mundan muhurat", "s-karnavedh": "Karnavedh (ear piercing) muhurat", "s-vidyarambh": "Vidyarambh muhurat", "s-upanayan": "Upanayan (Janoi) muhurat", "s-keshant": "Keshant muhurat", "s-vardhapan": "Vardhapan (birthday) muhurat", "s-markandeya": "Markandeya Pujan muhurat" };
+  var ST = Object.keys(SKN).filter(function (k) { return !UPN[k]; }).map(function (k) { return ["s-" + k, "🪔", SKN[k]]; }).concat([["m-vivah", "💍", "१५. विवाह"]]);
+  var SU = Object.keys(UPN).map(function (k) { return ["s-" + k, "🪔", UPN[k]]; });
 
   function unlocked() {
     var h = document.documentElement;
@@ -86,9 +89,10 @@
   }
   function openSend() {
     var cur = current(), h = "<h3>📲 यजमान को फ़ॉर्म भेजें</h3><p>जिस कार्य का विवरण चाहिए वह चुनें — WhatsApp खुलेगा (संदेश English में जाएगा), यजमान चुनकर भेज दें। यजमान फ़ॉर्म भरकर आपको WhatsApp पर लौटाएँगे; उस संदेश के लिंक से सब अपने-आप भर जाएगा।</p>";
-    var all = PAGE === "k" ? [["ज्योतिष", KD], ["मुहूर्त", MT]] : PAGE === "m" ? [["मुहूर्त", MT], ["ज्योतिष", KD]] : [["संस्कार मुहूर्त", ST], ["मुहूर्त", MT]];
-    if (cur) { var f = [].concat(KD, MT, ST).filter(function (x) { return x[0] === cur; })[0]; if (f) h += "<h4>अभी खुला कार्य</h4>" + opts([f], cur); }
-    all.forEach(function (g) { h += "<h4>" + g[0] + "</h4>" + opts(g[1].filter(function (x) { return x[0] !== cur; }), cur); });
+    var G = { jy: ["ज्योतिष", KD], mu: ["मुहूर्त", MT], sk: ["षोडश संस्कार मुहूर्त", ST], up: ["उप-संस्कार मुहूर्त", SU] };
+    var all = (PAGE === "k" ? ["jy", "mu", "sk", "up"] : PAGE === "m" ? ["mu", "sk", "up", "jy"] : ["sk", "up", "mu", "jy"]).map(function (k) { return G[k]; });
+    if (cur) { var f = [].concat(KD, MT, ST, SU).filter(function (x) { return x[0] === cur; })[0]; if (f) h += "<h4>अभी खुला कार्य</h4>" + opts([f], cur); }
+    all.forEach(function (g) { var li = g[1].filter(function (x) { return x[0] !== cur && !(g === G.mu && x[0] === "m-vivah"); }); if (li.length) h += "<h4>" + g[0] + "</h4>" + opts(li, cur); });
     var s = sheet(h);
     s.querySelectorAll(".yf-o").forEach(function (b) { b.addEventListener("click", function () { sendTo(b.dataset.f, b.dataset.n, b.dataset.e); s.remove(); }); });
   }
@@ -185,8 +189,16 @@
     if (location.hash.slice(1).split("/")[0] !== t) location.hash = "#" + t + "/mu";
     setTimeout(function () {
       var b = document.querySelector('#v-' + t + ' .tabs button[data-p="mu"]'); if (b) b.click();
-      if (window.__SKF) window.__SKF(d);
-      focus($("mform"));
+      var v = $("v-" + t);
+      if (v && v.querySelector(".mslot")) { if (window.__SKF) window.__SKF(d); focus($("mform")); return; }
+      // इस संस्कार की मुहूर्त-गणना पेज में नहीं — विवरण दिखा दें
+      var p1 = d.p1 || {}, p2 = d.p2 || {}, r = [];
+      var row = function (k, val) { if (val) r.push("<tr><th>" + k + "</th><td>" + String(val).replace(/</g, "&lt;") + "</td></tr>"); };
+      row("नाम", p1.n); row("लिंग", p1.g ? (p1.g === "F" ? "बालिका / स्त्री" : "बालक / पुरुष") : ""); row("जन्म तारीख", dmy(p1.d)); row("जन्म समय", p1.t); row("जन्म स्थान", p1.pl && p1.pl.n);
+      row("माता — जन्म तारीख", dmy(p2.d)); row("माता — जन्म समय", p2.t); row("माता — जन्म स्थान", p2.pl && p2.pl.n);
+      row("वर्ण", d.vr ? { b: "ब्राह्मण", k: "क्षत्रिय", v: "वैश्य" }[d.vr] : ""); row("संस्कार का स्थान", d.cp && d.cp.n);
+      row("अवधि", d.fr || d.to ? dmy(d.fr) + " से " + dmy(d.to) : ""); row("यजमान", d.yn); row("पिता", d.fa); row("गोत्र", d.go); row("संदेश", d.nt);
+      sheet("<h3>📥 " + (SKN[t] || t) + " — यजमान का विवरण</h3><p>इस संस्कार का मुहूर्त इस पेज पर अलग से नहीं निकलता — विवरण नीचे है; " + (t === "vedarambh" ? "वेदारम्भ प्रायः उपनयन के साथ होता है, उपनयन का मुहूर्त देखें।" : "पंचांग / नियम अनुसार दिन देखें।") + "</p><table style='width:100%;border-collapse:collapse'>" + r.join("").replace(/<th>/g, "<th style='text-align:left;padding:6px;border-bottom:1px solid #eadcc4;color:#7a1520;width:40%'>").replace(/<td>/g, "<td style='padding:6px;border-bottom:1px solid #eadcc4'>") + "</table>");
     }, 120);
   }
 
