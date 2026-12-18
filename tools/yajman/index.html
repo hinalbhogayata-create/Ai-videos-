@@ -51,18 +51,25 @@ details.opt summary{cursor:pointer;font-weight:600;color:#7a1520;padding:4px 0}
 .choose h3{margin:16px 0 4px;color:#7a1520;font-size:17px}
 .priv{color:#8a7464;font-size:13.5px;text-align:center;margin-top:16px}
 footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
+.lg{display:inline-flex;margin-top:12px;background:rgba(255,255,255,.12);border:1px solid rgba(244,210,122,.5);border-radius:999px;padding:3px}.lg button{all:unset;cursor:pointer;padding:7px 18px;border-radius:999px;color:#f3dfc0;font-weight:600;font-size:15px}.lg button.on{background:#f4d27a;color:#5a0d1a}
 </style>
 </head>
 <body>
 <header>
   <div class="om">॥ श्री गणेशाय नमः ॥</div>
   <img src="/images/niyati-brand.webp" alt="">
-  <h1>नियति ज्योतिष कार्यालय</h1>
-  <p>विवरण फ़ॉर्म · Details form</p>
+  <h1 id="h1">नियति ज्योतिष कार्यालय</h1>
+  <p id="hp">विवरण फ़ॉर्म</p>
+  <div class="lg" role="group" aria-label="Language"><button type="button" data-l="hi">हिंदी</button><button type="button" data-l="en">English</button></div>
 </header>
 <main id="m"></main>
-<footer>आचार्य श्री हिनलभाई भोगायता · नियति ज्योतिष कार्यालय</footer>
+<footer id="ft">आचार्य श्री हिनलभाई भोगायता · नियति ज्योतिष कार्यालय</footer>
 
+<script>
+/* भाषा: ?l=en या पहले चुनी गई; स्थान-खोज भी उसी भाषा में */
+(function () { var q = new URLSearchParams(location.search).get("l"), s = null; try { s = localStorage.getItem("yf_lang"); } catch (e) { /* */ }
+  window.I18N = { lang: q === "en" || q === "hi" ? q : s === "en" ? "en" : "hi" }; document.documentElement.lang = window.I18N.lang; })();
+</script>
 <script src="/kundli/js/cities.js"></script>
 <script src="/granthalaya/sanskar-paddhati/world-cities.js"></script>
 <script src="/kundli/js/places-in.js"></script>
@@ -72,26 +79,41 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
 (function () {
   "use strict";
   var WA = "447459088180"; // आचार्य श्री का WhatsApp
+  var EN = window.I18N.lang === "en";
+  var T = function (hi, en) { return EN ? en : hi; };
   var $ = function (i) { return document.getElementById(i); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
+  // ---------- शीर्षक व भाषा-बटन ----------
+  document.title = T("विवरण फ़ॉर्म · नियति ज्योतिष कार्यालय", "Details form · Niyati Jyotish Karyalaya");
+  $("h1").textContent = T("नियति ज्योतिष कार्यालय", "Niyati Jyotish Karyalaya");
+  $("hp").textContent = T("विवरण फ़ॉर्म", "Details form");
+  $("ft").textContent = T("आचार्य श्री हिनलभाई भोगायता · नियति ज्योतिष कार्यालय", "Acharya Shri Hinalbhai Bhogayata · Niyati Jyotish Karyalaya");
+  document.querySelectorAll(".lg button").forEach(function (b) {
+    b.classList.toggle("on", b.dataset.l === window.I18N.lang);
+    b.addEventListener("click", function () {
+      try { localStorage.setItem("yf_lang", b.dataset.l); } catch (e) { /* */ }
+      var u = new URL(location.href); u.searchParams.set("l", b.dataset.l); location.replace(u.toString());
+    });
+  });
+
   // ---------- कौन-सा फ़ॉर्म ----------
   var SK = {
-    garbhadhan: ["गर्भाधान", "raj"], pumsavan: ["पुंसवन", "garbh"], simant: ["सीमन्तोन्नयन (श्रीमंत)", "garbh"],
-    shashthi: ["षष्ठी पूजन (छठ्ठी)", "child"], sutika: ["सूतिका-स्नान", "sut"], namkaran: ["नामकरण", "child"],
-    dolarohan: ["दोलारोहण (पालना)", "child"], dugdhapan: ["दुग्धपान", "child"], nishkraman: ["निष्क्रमण", "child"],
-    annaprashan: ["अन्नप्राशन", "child"], mundan: ["चूडाकर्म (मुण्डन / चौल)", "child"], karnavedh: ["कर्णवेध", "child"],
-    vidyarambh: ["विद्यारम्भ (अक्षरारम्भ)", "child"], upanayan: ["उपनयन (यज्ञोपवीत / जनोई)", "child"], keshant: ["केशान्त (गोदान)", "child"],
-    vardhapan: ["वर्धापन (जन्मदिन)", "child"], markandeya: ["वर्षवृद्धि · मार्कण्डेय पूजन", "child"]
+    garbhadhan: ["गर्भाधान", "Garbhadhana", "raj"], pumsavan: ["पुंसवन", "Pumsavana", "garbh"], simant: ["सीमन्तोन्नयन (श्रीमंत)", "Simantonnayana (Shrimant)", "garbh"],
+    shashthi: ["षष्ठी पूजन (छठ्ठी)", "Shashthi Pujan (Chhathi)", "child"], sutika: ["सूतिका-स्नान", "Sutika Snan", "sut"], namkaran: ["नामकरण", "Namkaran (naming)", "child"],
+    dolarohan: ["दोलारोहण (पालना)", "Dolarohan (cradle)", "child"], dugdhapan: ["दुग्धपान", "Dugdhapan", "child"], nishkraman: ["निष्क्रमण", "Nishkraman (first outing)", "child"],
+    annaprashan: ["अन्नप्राशन", "Annaprashan (first rice)", "child"], mundan: ["चूडाकर्म (मुण्डन / चौल)", "Chudakarma (Mundan)", "child"], karnavedh: ["कर्णवेध", "Karnavedh (ear piercing)", "child"],
+    vidyarambh: ["विद्यारम्भ (अक्षरारम्भ)", "Vidyarambh (first letters)", "child"], upanayan: ["उपनयन (यज्ञोपवीत / जनोई)", "Upanayan (Janoi / sacred thread)", "child"], keshant: ["केशान्त (गोदान)", "Keshant (Godan)", "child"],
+    vardhapan: ["वर्धापन (जन्मदिन)", "Vardhapan (birthday)", "child"], markandeya: ["वर्षवृद्धि · मार्कण्डेय पूजन", "Varshavriddhi · Markandeya Pujan", "child"]
   };
   var MT = {
-    vivah: ["💍", "विवाह मुहूर्त", "Wedding muhurat"], grihapravesh: ["🏠", "गृहप्रवेश मुहूर्त", "House-warming muhurat"],
-    bhoomipujan: ["⛏️", "भूमिपूजन / शिलान्यास मुहूर्त", "Bhoomi pujan muhurat"], vyapar: ["🏪", "व्यापार / दुकान आरम्भ मुहूर्त", "Business opening muhurat"],
-    vahan: ["🚗", "वाहन क्रय / वाहन पूजा मुहूर्त", "Vehicle muhurat"], pratishtha: ["🛕", "देव प्रतिष्ठा मुहूर्त", "Deity installation muhurat"]
+    vivah: ["💍", "विवाह मुहूर्त", "Wedding muhurat"], grihapravesh: ["🏠", "गृहप्रवेश मुहूर्त", "Griha Pravesh (house-warming) muhurat"],
+    bhoomipujan: ["⛏️", "भूमिपूजन / शिलान्यास मुहूर्त", "Bhoomi Pujan / foundation muhurat"], vyapar: ["🏪", "व्यापार / दुकान आरम्भ मुहूर्त", "Business / shop opening muhurat"],
+    vahan: ["🚗", "वाहन क्रय / वाहन पूजा मुहूर्त", "Vehicle purchase / puja muhurat"], pratishtha: ["🛕", "देव प्रतिष्ठा मुहूर्त", "Deity installation (Pratishtha) muhurat"]
   };
   var KD = {
-    kundli: ["🕉️", "जन्म कुंडली · फलादेश · भविष्य", "Birth chart & future"], bhut: ["◷", "भूतकाल विचार", "Past events"],
-    milan: ["💞", "गुण मिलान (विवाह हेतु)", "Marriage matching"], prashna: ["❓", "प्रश्न कुंडली", "Prashna (a question)"]
+    kundli: ["🕉️", "जन्म कुंडली · फलादेश · भविष्य", "Birth chart · predictions · future"], bhut: ["◷", "भूतकाल विचार", "Past events"],
+    milan: ["💞", "गुण मिलान (विवाह हेतु)", "Kundli matching (for marriage)"], prashna: ["❓", "प्रश्न कुंडली", "Prashna kundli (a question)"]
   };
   var q = new URLSearchParams(location.search), F = (q.get("f") || "").trim(), kind = null, typ = "";
   if (KD[F]) kind = F;
@@ -101,106 +123,113 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
   if (!kind) { chooser(); return; }
 
   function chooser() {
-    var h = '<div class="card choose"><h2>आपको किस कार्य के लिए विवरण भेजना है? <small>Choose</small></h2><h3>ज्योतिष</h3>';
-    Object.keys(KD).forEach(function (k) { h += '<a href="?f=' + k + '"><span>' + KD[k][0] + "</span>" + KD[k][1] + "</a>"; });
-    h += "<h3>मुहूर्त</h3>";
-    Object.keys(MT).forEach(function (k) { h += '<a href="?f=m-' + k + '"><span>' + MT[k][0] + "</span>" + MT[k][1] + "</a>"; });
-    h += "<h3>संस्कार मुहूर्त</h3>";
-    Object.keys(SK).forEach(function (k) { h += '<a href="?f=s-' + k + '"><span>🪔</span>' + SK[k][0] + "</a>"; });
+    var lp = "&l=" + window.I18N.lang;
+    var h = '<div class="card choose"><h2>' + T("आपको किस कार्य के लिए विवरण भेजना है?", "What would you like to send details for?") + "</h2><h3>" + T("ज्योतिष", "Astrology") + "</h3>";
+    Object.keys(KD).forEach(function (k) { h += '<a href="?f=' + k + lp + '"><span>' + KD[k][0] + "</span>" + T(KD[k][1], KD[k][2]) + "</a>"; });
+    h += "<h3>" + T("मुहूर्त", "Muhurat") + "</h3>";
+    Object.keys(MT).forEach(function (k) { h += '<a href="?f=m-' + k + lp + '"><span>' + MT[k][0] + "</span>" + T(MT[k][1], MT[k][2]) + "</a>"; });
+    h += "<h3>" + T("संस्कार मुहूर्त", "Samskara muhurat") + "</h3>";
+    Object.keys(SK).forEach(function (k) { h += '<a href="?f=s-' + k + lp + '"><span>🪔</span>' + T(SK[k][0], SK[k][1]) + "</a>"; });
     $("m").innerHTML = h + "</div>";
   }
 
   // ---------- फ़ॉर्म के भाग ----------
   var PL = {}, CTL = {}, H = [];
-  var title = kind === "m" ? MT[typ] : kind === "s" ? ["🪔", SK[typ][0] + " मुहूर्त", "Samskara muhurat"] : KD[kind];
+  var title = kind === "m" ? [MT[typ][0], T(MT[typ][1], MT[typ][2])] : kind === "s" ? ["🪔", T(SK[typ][0] + " मुहूर्त", SK[typ][1] + " muhurat")] : [KD[kind][0], T(KD[kind][1], KD[kind][2])];
+  var OPT = T("वैकल्पिक", "optional");
   function placeF(id, lab, req, hint) {
     return '<label class="' + (req ? "req" : "") + '">' + lab + (hint ? " <small>" + hint + "</small>" : "") +
-      '<input id="' + id + '" placeholder="गाँव / शहर लिखें और सूची से चुनें · Type & pick" autocomplete="off"><span class="pin" id="' + id + '_i"></span></label>';
+      '<input id="' + id + '" placeholder="' + T("गाँव / शहर लिखें और सूची से चुनें", "Type town / village, then pick") + '" autocomplete="off"><span class="pin" id="' + id + '_i"></span></label>';
   }
   function person(p, head, o) {
     o = o || {};
     var h = '<div class="card"><h2>' + head + "</h2>";
-    h += '<label class="' + (o.nameReq ? "req" : "") + '">नाम <small>Name' + (o.nameHint ? " · " + o.nameHint : "") + '</small><input id="' + p + '_n" autocomplete="off"></label>';
-    if (o.gender) h += '<label>' + (o.child ? "बालक / बालिका" : "लिंग") + ' <small>' + (o.child ? "Boy / girl" : "Gender") + '</small><select id="' + p + '_g"><option value="M">' + (o.child ? "बालक (पुत्र)" : "पुरुष") + '</option><option value="F">' + (o.child ? "बालिका (पुत्री)" : "स्त्री") + "</option></select></label>";
-    h += '<div class="row"><label class="' + (o.opt ? "" : "req") + '">जन्म तारीख <small>Date of birth</small><input type="date" id="' + p + '_d"></label>';
-    h += '<label class="' + (o.timeReq ? "req" : "") + '">जन्म समय <small>Time of birth</small><input type="time" id="' + p + '_t"></label></div>';
-    if (!o.timeReq) h += '<p class="hint">जन्म समय पता न हो तो खाली छोड़ दें।</p>';
-    else h += '<p class="hint">जितना हो सके सही समय लिखें (जन्म-पत्रिका / अस्पताल के अनुसार)।</p>';
-    h += placeF(p + "_pl", "जन्म स्थान", !o.opt, "Place of birth");
+    h += '<label class="' + (o.nameReq ? "req" : "") + '">' + T("नाम", "Name") + (o.nameHint ? " <small>" + o.nameHint + "</small>" : "") + '<input id="' + p + '_n" autocomplete="off"></label>';
+    if (o.gender) h += "<label>" + (o.child ? T("बालक / बालिका", "Boy / girl") : T("लिंग", "Gender")) + '<select id="' + p + '_g"><option value="M">' + (o.child ? T("बालक (पुत्र)", "Boy (son)") : T("पुरुष", "Male")) + '</option><option value="F">' + (o.child ? T("बालिका (पुत्री)", "Girl (daughter)") : T("स्त्री", "Female")) + "</option></select></label>";
+    h += '<div class="row"><label class="' + (o.opt ? "" : "req") + '">' + T("जन्म तारीख", "Date of birth") + '<input type="date" id="' + p + '_d"></label>';
+    h += '<label class="' + (o.timeReq ? "req" : "") + '">' + T("जन्म समय", "Time of birth") + '<input type="time" id="' + p + '_t"></label></div>';
+    h += '<p class="hint">' + (o.timeReq ? T("जितना हो सके सही समय लिखें (जन्म-पत्रिका / अस्पताल के अनुसार)।", "Please give the time as exactly as you can (from the birth record / hospital).") : T("जन्म समय पता न हो तो खाली छोड़ दें।", "If you don't know the time of birth, leave it blank.")) + "</p>";
+    h += placeF(p + "_pl", T("जन्म स्थान", "Place of birth"), !o.opt);
     return h + "</div>";
   }
   function rangeF() {
-    return '<div class="card"><h2>📅 कब के आसपास मुहूर्त चाहिए? <small>वैकल्पिक · Optional</small></h2><div class="row">' +
-      '<label>कब से <small>From</small><input type="date" id="fr"></label><label>कब तक <small>To</small><input type="date" id="to"></label></div>' +
-      '<p class="hint">खाली छोड़ें तो आचार्य श्री आगे के शुभ दिन देखेंगे।</p></div>';
+    return '<div class="card"><h2>📅 ' + T("कब के आसपास मुहूर्त चाहिए?", "Around when do you need the muhurat?") + " <small>" + OPT + '</small></h2><div class="row">' +
+      "<label>" + T("कब से", "From") + '<input type="date" id="fr"></label><label>' + T("कब तक", "To") + '<input type="date" id="to"></label></div>' +
+      '<p class="hint">' + T("खाली छोड़ें तो आचार्य श्री आगे के शुभ दिन देखेंगे।", "Leave blank and Acharya Shri will look at the coming auspicious days.") + "</p></div>";
   }
   function sankalp(withName) {
-    return '<div class="card"><h2>🙏 संकल्प हेतु <small>वैकल्पिक · For the sankalp</small></h2>' +
-      (withName ? '<label>यजमान का नाम <small>Your name</small><input id="yn" autocomplete="name"></label>' : "") +
-      '<div class="row"><label>पिता का नाम <small>Father\'s name</small><input id="fa"></label><label>गोत्र <small>Gotra</small><input id="go"></label></div></div>';
+    return '<div class="card"><h2>🙏 ' + T("संकल्प हेतु", "For the sankalp") + " <small>" + OPT + "</small></h2>" +
+      (withName ? "<label>" + T("यजमान का नाम", "Your name") + '<input id="yn" autocomplete="name"></label>' : "") +
+      '<div class="row"><label>' + T("पिता का नाम", "Father's name") + '<input id="fa"></label><label>' + T("गोत्र", "Gotra") + '<input id="go"></label></div></div>';
   }
   function noteF(lab) {
-    return '<div class="card"><label>' + (lab || "कोई और बात / प्रश्न <small>वैकल्पिक · Anything else</small>") + '<textarea id="nt" rows="3"></textarea></label></div>';
+    return '<div class="card"><label>' + (lab || T("कोई और बात / प्रश्न", "Anything else / a question") + " <small>" + OPT + "</small>") + '<textarea id="nt" rows="3"></textarea></label></div>';
   }
 
-  H.push('<div class="kind"><span class="ic">' + title[0] + '</span><div><b>' + esc(title[1]) + "</b><span>" + esc(title[2]) + " · नीचे विवरण भरकर हरे बटन से WhatsApp पर भेजें</span></div></div>");
+  H.push('<div class="kind"><span class="ic">' + title[0] + '</span><div><b>' + esc(title[1]) + "</b><span>" + T("नीचे विवरण भरकर हरे बटन से WhatsApp पर भेजें", "Fill in the details below and send them on WhatsApp with the green button") + "</span></div></div>");
 
   if (kind === "kundli" || kind === "bhut") {
-    H.push(person("a", "👤 जन्म विवरण <small>Birth details</small>", { gender: 1, nameReq: 1, timeReq: 1 }));
-    H.push(noteF(kind === "kundli" ? "किस विषय में जानना है? <small>वैकल्पिक — जैसे नौकरी, विवाह, स्वास्थ्य, संतान</small>" : null));
+    H.push(person("a", "👤 " + T("जन्म विवरण", "Birth details"), { gender: 1, nameReq: 1, timeReq: 1 }));
+    H.push(noteF(kind === "kundli" ? T("किस विषय में जानना है?", "What would you like to know about?") + " <small>" + T("वैकल्पिक — जैसे नौकरी, विवाह, स्वास्थ्य, संतान", "optional — e.g. job, marriage, health, children") + "</small>" : null));
   } else if (kind === "milan") {
-    H.push(person("a", "🤵 वर (लड़का) <small>Groom</small>", { nameReq: 1, timeReq: 1 }));
-    H.push(person("b", "👰 कन्या (लड़की) <small>Bride</small>", { nameReq: 1, timeReq: 1 }));
+    H.push(person("a", "🤵 " + T("वर (लड़का)", "Groom (boy)"), { nameReq: 1, timeReq: 1 }));
+    H.push(person("b", "👰 " + T("कन्या (लड़की)", "Bride (girl)"), { nameReq: 1, timeReq: 1 }));
     H.push(noteF());
   } else if (kind === "prashna") {
-    H.push('<div class="card"><h2>❓ आपका प्रश्न <small>Your question</small></h2>' +
-      '<label class="req">प्रश्न <small>एक ही प्रश्न, साफ़ शब्दों में</small><textarea id="qq" rows="3" placeholder="जैसे: क्या इस वर्ष नौकरी लगेगी?"></textarea></label>' +
-      '<label>आपका नाम <small>Name</small><input id="yn" autocomplete="name"></label>' +
-      placeF("qp", "आप अभी कहाँ हैं?", 1, "Where are you now") +
-      '<p class="hint">🕐 जिस समय आप यह फ़ॉर्म भेजेंगे, वही प्रश्न का समय माना जाएगा — इसलिए प्रश्न मन में आते ही भेजें।</p></div>');
+    H.push('<div class="card"><h2>❓ ' + T("आपका प्रश्न", "Your question") + "</h2>" +
+      '<label class="req">' + T("प्रश्न", "Question") + " <small>" + T("एक ही प्रश्न, साफ़ शब्दों में", "one question, in clear words") + '</small><textarea id="qq" rows="3" placeholder="' + T("जैसे: क्या इस वर्ष नौकरी लगेगी?", "e.g. Will I get a job this year?") + '"></textarea></label>' +
+      "<label>" + T("आपका नाम", "Your name") + '<input id="yn" autocomplete="name"></label>' +
+      placeF("qp", T("आप अभी कहाँ हैं?", "Where are you right now?"), 1) +
+      '<p class="hint">🕐 ' + T("जिस समय आप यह फ़ॉर्म भेजेंगे, वही प्रश्न का समय माना जाएगा — इसलिए प्रश्न मन में आते ही भेजें।", "The moment you send this form is taken as the time of the question — so send it as soon as the question arises in your mind.") + "</p></div>");
   } else if (kind === "m") {
     if (typ === "vivah") {
-      H.push(person("a", "🤵 वर (दूल्हा) <small>Groom</small>", { nameReq: 1 }));
-      H.push(person("b", "👰 कन्या (दुल्हन) <small>Bride</small>", { nameReq: 1 }));
-      H.push('<div class="card"><h2>📍 विवाह कहाँ होगा? <small>Wedding place</small></h2>' + placeF("cp", "विवाह का शहर / गाँव", 1) +
-        '<label>परम्परा <small>Tradition</small><select id="tr"><option value="north">उत्तर भारत · गुजरात</option><option value="south">महाराष्ट्र · दक्षिण भारत</option></select></label></div>');
+      H.push(person("a", "🤵 " + T("वर (दूल्हा)", "Groom"), { nameReq: 1 }));
+      H.push(person("b", "👰 " + T("कन्या (दुल्हन)", "Bride"), { nameReq: 1 }));
+      H.push('<div class="card"><h2>📍 ' + T("विवाह कहाँ होगा?", "Where will the wedding be?") + "</h2>" + placeF("cp", T("विवाह का शहर / गाँव", "Town / village of the wedding"), 1) +
+        "<label>" + T("परम्परा", "Tradition") + '<select id="tr"><option value="north">' + T("उत्तर भारत · गुजरात", "North India · Gujarat") + '</option><option value="south">' + T("महाराष्ट्र · दक्षिण भारत", "Maharashtra · South India") + "</option></select></label></div>");
       H.push(rangeF());
       H.push(sankalp(false));
     } else {
-      var where = { grihapravesh: "नया घर कहाँ है?", bhoomipujan: "भूमि / प्लॉट कहाँ है?", vyapar: "दुकान / व्यापार कहाँ है?", vahan: "वाहन पूजा कहाँ होगी?", pratishtha: "मंदिर / प्रतिष्ठा कहाँ होगी?" }[typ];
-      var c = '<div class="card"><h2>📍 ' + where + ' <small>Place</small></h2>' + placeF("cp", "शहर / गाँव", 1);
-      if (typ === "pratishtha") c += '<label class="req">किस देवता की प्रतिष्ठा? <small>Deity</small><select id="dv"><option value="">— चुनें —</option><option>श्री गणेश</option><option>श्री शिव (महादेव)</option><option>श्री विष्णु / श्री कृष्ण / श्री राम</option><option>माताजी (देवी)</option><option>श्री हनुमान</option><option>अन्य / एक से अधिक</option></select></label>';
-      if (typ === "vahan") c += '<label>कौन-सा वाहन? <small>Vehicle</small><input id="vh" placeholder="जैसे: कार, स्कूटर"></label>';
+      var where = {
+        grihapravesh: T("नया घर कहाँ है?", "Where is the new home?"), bhoomipujan: T("भूमि / प्लॉट कहाँ है?", "Where is the land / plot?"),
+        vyapar: T("दुकान / व्यापार कहाँ है?", "Where is the shop / business?"), vahan: T("वाहन पूजा कहाँ होगी?", "Where will the vehicle puja be?"),
+        pratishtha: T("मंदिर / प्रतिष्ठा कहाँ होगी?", "Where is the temple / installation?")
+      }[typ];
+      var c = '<div class="card"><h2>📍 ' + where + "</h2>" + placeF("cp", T("शहर / गाँव", "Town / village"), 1);
+      if (typ === "pratishtha") c += '<label class="req">' + T("किस देवता की प्रतिष्ठा?", "Which deity?") + '<select id="dv"><option value="">' + T("— चुनें —", "— choose —") + "</option>" +
+        [["श्री गणेश", "Shri Ganesh"], ["श्री शिव (महादेव)", "Shri Shiva (Mahadev)"], ["श्री विष्णु / श्री कृष्ण / श्री राम", "Shri Vishnu / Krishna / Ram"], ["माताजी (देवी)", "Mataji (Devi)"], ["श्री हनुमान", "Shri Hanuman"], ["अन्य / एक से अधिक", "Other / more than one"]]
+          .map(function (o) { return '<option value="' + o[0] + '">' + T(o[0], o[1]) + "</option>"; }).join("") + "</select></label>";
+      if (typ === "vahan") c += "<label>" + T("कौन-सा वाहन?", "Which vehicle?") + '<input id="vh" placeholder="' + T("जैसे: कार, स्कूटर", "e.g. car, scooter") + '"></label>';
       H.push(c + "</div>");
       H.push(rangeF());
       if (typ !== "pratishtha") {
-        H.push(person("a", "🙏 जिनके नाम से कार्य है <small>वैकल्पिक — भरेंगे तो चन्द्र-बल व तारा-बल भी देखा जाएगा</small>", { opt: 1 }));
-        H.push('<details class="opt"><summary>➕ पति / पत्नी / सह-कर्ता का विवरण भी जोड़ें <small>वैकल्पिक</small></summary>' + person("b", "🙏 पति / पत्नी / सह-कर्ता", { opt: 1 }) + "</details>");
+        H.push(person("a", "🙏 " + T("जिनके नाम से कार्य है", "Person in whose name the work is") + " <small>" + T("वैकल्पिक — भरेंगे तो चन्द्र-बल व तारा-बल भी देखा जाएगा", "optional — if given, their Chandra-bala and Tara-bala are also checked") + "</small>", { opt: 1 }));
+        H.push('<details class="opt"><summary>➕ ' + T("पति / पत्नी / सह-कर्ता का विवरण भी जोड़ें", "Also add husband / wife / co-owner") + " <small>" + OPT + "</small></summary>" + person("b", "🙏 " + T("पति / पत्नी / सह-कर्ता", "Husband / wife / co-owner"), { opt: 1 }) + "</details>");
       }
       H.push(sankalp(typ === "pratishtha"));
     }
     H.push(noteF());
   } else if (kind === "s") {
-    var base = SK[typ][1];
+    var base = SK[typ][2];
     if (base === "raj" || base === "garbh") {
-      H.push('<div class="card"><h2>🤰 ' + (base === "raj" ? "रजोदर्शन" : "गर्भ") + ' <small>Date</small></h2><label class="req">' +
-        (base === "raj" ? "रजोदर्शन (मासिक धर्म आरम्भ) की तारीख" : "गर्भधारण की (अनुमानित) तारीख") + '<input type="date" id="rd"></label>' +
-        (base === "garbh" ? '<p class="hint">पता न हो तो अन्तिम मासिक धर्म की तारीख + 14 दिन लिखें।</p>' : "") + "</div>");
-      H.push(person("b", "👩 पत्नी (माता) का जन्म विवरण <small>Mother's birth details</small>", { nameReq: 0 }));
+      H.push('<div class="card"><h2>🤰 ' + (base === "raj" ? T("रजोदर्शन", "Menstruation") : T("गर्भ", "Pregnancy")) + '</h2><label class="req">' +
+        (base === "raj" ? T("रजोदर्शन (मासिक धर्म आरम्भ) की तारीख", "Date the period started") : T("गर्भधारण की (अनुमानित) तारीख", "(Approximate) date of conception")) + '<input type="date" id="rd"></label>' +
+        (base === "garbh" ? '<p class="hint">' + T("पता न हो तो अन्तिम मासिक धर्म की तारीख + 14 दिन लिखें।", "If not known, give the date of the last period + 14 days.") + "</p>" : "") + "</div>");
+      H.push(person("b", "👩 " + T("पत्नी (माता) का जन्म विवरण", "Mother's birth details"), {}));
     } else if (base === "sut") {
-      H.push(person("a", "👶 शिशु का जन्म विवरण <small>Baby's birth</small>", { gender: 1, child: 1, nameHint: "अभी नाम न हो तो खाली छोड़ें", timeReq: 1 }));
-      H.push(person("b", "👩 माता का जन्म विवरण <small>Mother's birth details</small>", { opt: 1 }));
+      H.push(person("a", "👶 " + T("शिशु का जन्म विवरण", "Baby's birth details"), { gender: 1, child: 1, nameHint: T("अभी नाम न हो तो खाली छोड़ें", "leave blank if not named yet"), timeReq: 1 }));
+      H.push(person("b", "👩 " + T("माता का जन्म विवरण", "Mother's birth details"), { opt: 1 }));
     } else {
-      H.push(person("a", "👶 बालक / बालिका का जन्म विवरण <small>Child's birth</small>", { gender: 1, child: 1, nameHint: typ === "namkaran" ? "अभी नाम नहीं रखा है तो खाली छोड़ें" : "", timeReq: 1 }));
-      if (typ === "upanayan" || typ === "keshant") H.push('<div class="card"><label>वर्ण / कुल-परम्परा <small>Varna</small><select id="vr"><option value="b">ब्राह्मण</option><option value="k">क्षत्रिय</option><option value="v">वैश्य</option></select></label></div>');
+      H.push(person("a", "👶 " + T("बालक / बालिका का जन्म विवरण", "Child's birth details"), { gender: 1, child: 1, nameHint: typ === "namkaran" ? T("अभी नाम नहीं रखा है तो खाली छोड़ें", "leave blank if not named yet") : "", timeReq: 1 }));
+      if (typ === "upanayan" || typ === "keshant") H.push('<div class="card"><label>' + T("वर्ण / कुल-परम्परा", "Varna / family tradition") + '<select id="vr"><option value="b">' + T("ब्राह्मण", "Brahmin") + '</option><option value="k">' + T("क्षत्रिय", "Kshatriya") + '</option><option value="v">' + T("वैश्य", "Vaishya") + "</option></select></label></div>");
     }
-    H.push('<div class="card"><h2>📍 संस्कार कहाँ होगा? <small>Place of ceremony</small></h2>' + placeF("cp", "शहर / गाँव", 0, base === "child" || base === "sut" ? "जन्म स्थान ही हो तो खाली छोड़ें" : "") + "</div>");
+    H.push('<div class="card"><h2>📍 ' + T("संस्कार कहाँ होगा?", "Where will the ceremony be?") + "</h2>" + placeF("cp", T("शहर / गाँव", "Town / village"), 0, base === "child" || base === "sut" ? T("जन्म स्थान ही हो तो खाली छोड़ें", "leave blank if same as place of birth") : "") + "</div>");
     H.push(rangeF());
     H.push(sankalp(base !== "child" && base !== "sut"));
     H.push(noteF());
   }
-  H.push('<p class="err" id="er"></p><button type="button" class="send" id="go1">📲 WhatsApp पर आचार्य श्री को भेजें</button>' +
-    '<p class="priv">🔒 आपका विवरण केवल आपके WhatsApp से सीधे आचार्य श्री को जाता है — यह वेबसाइट कुछ भी सहेजती नहीं।</p>');
+  H.push('<p class="err" id="er"></p><button type="button" class="send" id="go1">📲 ' + T("WhatsApp पर आचार्य श्री को भेजें", "Send to Acharya Shri on WhatsApp") + "</button>" +
+    '<p class="priv">🔒 ' + T("आपका विवरण केवल आपके WhatsApp से सीधे आचार्य श्री को जाता है — यह वेबसाइट कुछ भी सहेजती नहीं।", "Your details go straight from your WhatsApp to Acharya Shri — this website does not store anything.") + "</p>");
   $("m").innerHTML = H.join("");
 
   // ---------- स्थान-खोज ----------
@@ -218,17 +247,18 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
   // ---------- भेजें ----------
   var v = function (id) { var e = $(id); return e ? String(e.value || "").trim() : ""; };
   var dmy = function (s) { return s ? s.split("-").reverse().join("-") : ""; };
+  var isReq = function (id) { var e = $(id); return !!(e && e.closest("label").classList.contains("req")); };
+  function place(id) {
+    var inp = $(id); if (!inp || !inp.value.trim()) return null;
+    if (!PL[id] && CTL[id] && CTL[id].ensure) { try { CTL[id].ensure(); } catch (e) { /* */ } }
+    return PL[id] || { n: inp.value.trim() };
+  }
   function pget(p) {
     if (!$(p + "_d")) return null;
     var o = { n: v(p + "_n"), d: v(p + "_d"), t: v(p + "_t") };
     if ($(p + "_g")) o.g = v(p + "_g");
     var pl = place(p + "_pl"); if (pl) o.pl = pl;
     return o.n || o.d || o.t || o.pl ? o : null;
-  }
-  function place(id) {
-    var inp = $(id); if (!inp || !inp.value.trim()) return null;
-    if (!PL[id] && CTL[id] && CTL[id].ensure) { try { CTL[id].ensure(); } catch (e) { /* */ } }
-    return PL[id] || { n: inp.value.trim() };
   }
   function b64(s) { var u = new TextEncoder().encode(s), b = ""; for (var i = 0; i < u.length; i++) b += String.fromCharCode(u[i]); return btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function need(cond, msg, id) { if (cond) return false; $("er").textContent = "⚠️ " + msg; var e = id && $(id); if (e) { e.focus(); e.scrollIntoView({ block: "center", behavior: "smooth" }); } return true; }
@@ -237,28 +267,25 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
     $("er").textContent = "";
     var d = { v: 1, k: kind === "m" ? "m" : kind === "s" ? "s" : kind };
     if (typ) d.t = typ;
-    var a = pget("a"), b = pget("b");
-    // अनिवार्य जाँच
-    var aReqName = $("a_n") && $("a_n").closest("label").classList.contains("req");
-    if (aReqName && need(a && a.n, "नाम लिखें।", "a_n")) return;
-    if ($("a_d") && $("a_d").closest("label").classList.contains("req") && need(a && a.d, "जन्म तारीख भरें।", "a_d")) return;
-    if ($("a_t") && $("a_t").closest("label").classList.contains("req") && need(a && a.t, "जन्म समय भरें।", "a_t")) return;
-    if ($("a_pl") && $("a_pl").closest("label").classList.contains("req") && need(a && a.pl, "जन्म स्थान लिखें।", "a_pl")) return;
-    var bReq = $("b_n") && $("b_n").closest("label").classList.contains("req");
-    if (bReq && need(b && b.n, "दूसरे व्यक्ति का नाम लिखें।", "b_n")) return;
-    if ($("b_d") && $("b_d").closest("label").classList.contains("req") && need(b && b.d, "जन्म तारीख भरें।", "b_d")) return;
-    if ($("b_t") && $("b_t").closest("label").classList.contains("req") && need(b && b.t, "जन्म समय भरें।", "b_t")) return;
-    if ($("b_pl") && $("b_pl").closest("label").classList.contains("req") && need(b && b.pl, "जन्म स्थान लिखें।", "b_pl")) return;
-    if ($("rd") && need(v("rd"), "तारीख भरें।", "rd")) return;
-    if ($("qq") && need(v("qq"), "अपना प्रश्न लिखें।", "qq")) return;
-    if ($("qp") && need(v("qp"), "आप अभी जहाँ हैं, वह शहर / गाँव लिखें।", "qp")) return;
-    if ($("cp") && $("cp").closest("label").classList.contains("req") && need(v("cp"), "स्थान (शहर / गाँव) लिखें।", "cp")) return;
-    if ($("dv") && need(v("dv"), "देवता चुनें।", "dv")) return;
-    if (v("fr") && v("to") && v("fr") > v("to")) { need(false, "'कब तक' की तारीख 'कब से' के बाद होनी चाहिए।", "to"); return; }
+    var a = pget("a"), b = pget("b"), i;
+    var chk = [
+      ["a_n", a && a.n, T("नाम लिखें।", "Please enter the name.")], ["a_d", a && a.d, T("जन्म तारीख भरें।", "Please enter the date of birth.")],
+      ["a_t", a && a.t, T("जन्म समय भरें।", "Please enter the time of birth.")], ["a_pl", a && a.pl, T("जन्म स्थान लिखें।", "Please enter the place of birth.")],
+      ["b_n", b && b.n, T("दूसरे व्यक्ति का नाम लिखें।", "Please enter the second person's name.")], ["b_d", b && b.d, T("जन्म तारीख भरें।", "Please enter the date of birth.")],
+      ["b_t", b && b.t, T("जन्म समय भरें।", "Please enter the time of birth.")], ["b_pl", b && b.pl, T("जन्म स्थान लिखें।", "Please enter the place of birth.")]
+    ];
+    for (i = 0; i < chk.length; i++) if (isReq(chk[i][0]) && need(chk[i][1], chk[i][2], chk[i][0])) return;
+    if ($("rd") && need(v("rd"), T("तारीख भरें।", "Please enter the date."), "rd")) return;
+    if ($("qq") && need(v("qq"), T("अपना प्रश्न लिखें।", "Please write your question."), "qq")) return;
+    if ($("qp") && need(v("qp"), T("आप अभी जहाँ हैं, वह शहर / गाँव लिखें।", "Please enter the town / village where you are now."), "qp")) return;
+    if (isReq("cp") && need(v("cp"), T("स्थान (शहर / गाँव) लिखें।", "Please enter the place (town / village)."), "cp")) return;
+    if ($("dv") && need(v("dv"), T("देवता चुनें।", "Please choose the deity."), "dv")) return;
+    if (v("fr") && v("to") && v("fr") > v("to")) { need(false, T("'कब तक' की तारीख 'कब से' के बाद होनी चाहिए।", "The 'To' date must be after the 'From' date."), "to"); return; }
 
     if (a) d.p1 = a; if (b) d.p2 = b;
     var cp = place("cp"); if (cp) d.cp = cp;
     ["fr", "to", "rd", "vr", "tr", "dv", "vh", "yn", "fa", "go", "nt", "qq"].forEach(function (k) { if (v(k)) d[k] = v(k); });
+    if (EN) d.l = "en";
     if (kind === "prashna") {
       var now = new Date(), qp = place("qp"); if (qp) d.qp = qp;
       var tz = (qp && qp.tz) || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC", o = {};
@@ -267,46 +294,45 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
       d.qd = o.year + "-" + o.month + "-" + o.day; d.qt = o.hour + ":" + o.minute; d.qz = tz;
     }
 
-    // संदेश
-    var L = ["🙏 *" + title[1] + "* — विवरण", ""];
+    // संदेश (चुनी भाषा में)
+    var L = ["🙏 *" + title[1] + "* — " + T("विवरण", "details"), ""];
     var pl = function (p, head) {
       if (!p) return;
       L.push("*" + head + "*");
-      if (p.n) L.push("नाम: " + p.n);
-      if (p.g) L.push((kind === "s" ? "बालक/बालिका: " + (p.g === "F" ? "बालिका" : "बालक") : "लिंग: " + (p.g === "F" ? "स्त्री" : "पुरुष")));
-      if (p.d) L.push("जन्म तारीख: " + dmy(p.d));
-      if (p.t) L.push("जन्म समय: " + p.t);
-      if (p.pl) L.push("जन्म स्थान: " + p.pl.n);
+      if (p.n) L.push(T("नाम: ", "Name: ") + p.n);
+      if (p.g) L.push(kind === "s" ? T("बालक/बालिका: ", "Boy/girl: ") + (p.g === "F" ? T("बालिका", "Girl") : T("बालक", "Boy")) : T("लिंग: ", "Gender: ") + (p.g === "F" ? T("स्त्री", "Female") : T("पुरुष", "Male")));
+      if (p.d) L.push(T("जन्म तारीख: ", "Date of birth: ") + dmy(p.d));
+      if (p.t) L.push(T("जन्म समय: ", "Time of birth: ") + p.t);
+      if (p.pl) L.push(T("जन्म स्थान: ", "Place of birth: ") + p.pl.n);
       L.push("");
     };
-    var hA = { kundli: "जन्म विवरण", bhut: "जन्म विवरण", milan: "वर (लड़का)", m: typ === "vivah" ? "वर (दूल्हा)" : "जिनके नाम से कार्य", s: "बालक / बालिका" }[kind];
-    var hB = { milan: "कन्या (लड़की)", m: typ === "vivah" ? "कन्या (दुल्हन)" : "पति / पत्नी / सह-कर्ता", s: "माता" }[kind];
-    if (kind === "prashna") { L.push("प्रश्न: " + d.qq); if (d.yn) L.push("नाम: " + d.yn); if (d.qp) L.push("स्थान: " + d.qp.n); L.push("प्रश्न का समय: " + dmy(d.qd) + ", " + d.qt + " (" + d.qz + ")", ""); }
-    if (d.rd) L.push((SK[typ] && SK[typ][1] === "raj" ? "रजोदर्शन की तारीख: " : "गर्भधारण की अनुमानित तारीख: ") + dmy(d.rd), "");
+    var hA = { kundli: T("जन्म विवरण", "Birth details"), bhut: T("जन्म विवरण", "Birth details"), milan: T("वर (लड़का)", "Groom"), m: typ === "vivah" ? T("वर (दूल्हा)", "Groom") : T("जिनके नाम से कार्य", "Person (in whose name)"), s: SK[typ] && SK[typ][2] === "sut" ? T("शिशु", "Baby") : T("बालक / बालिका", "Child") }[kind];
+    var hB = { milan: T("कन्या (लड़की)", "Bride"), m: typ === "vivah" ? T("कन्या (दुल्हन)", "Bride") : T("पति / पत्नी / सह-कर्ता", "Husband / wife / co-owner"), s: T("माता", "Mother") }[kind];
+    if (kind === "prashna") { L.push(T("प्रश्न: ", "Question: ") + d.qq); if (d.yn) L.push(T("नाम: ", "Name: ") + d.yn); if (d.qp) L.push(T("स्थान: ", "Place: ") + d.qp.n); L.push(T("प्रश्न का समय: ", "Time of question: ") + dmy(d.qd) + ", " + d.qt + " (" + d.qz + ")", ""); }
+    if (d.rd) L.push((SK[typ] && SK[typ][2] === "raj" ? T("रजोदर्शन की तारीख: ", "Date the period started: ") : T("गर्भधारण की अनुमानित तारीख: ", "Approx. date of conception: ")) + dmy(d.rd), "");
     pl(a, hA); pl(b, hB);
-    if (d.vr) L.push("वर्ण: " + { b: "ब्राह्मण", k: "क्षत्रिय", v: "वैश्य" }[d.vr]);
-    if (d.dv) L.push("देवता: " + d.dv);
-    if (d.vh) L.push("वाहन: " + d.vh);
-    if (d.cp) L.push("कार्य / संस्कार का स्थान: " + d.cp.n);
-    if (d.tr) L.push("परम्परा: " + (d.tr === "south" ? "महाराष्ट्र · दक्षिण भारत" : "उत्तर भारत · गुजरात"));
-    if (d.fr || d.to) L.push("अवधि: " + (d.fr ? dmy(d.fr) : "…") + " से " + (d.to ? dmy(d.to) : "…") + " तक");
-    if (kind !== "prashna" && d.yn) L.push("यजमान: " + d.yn);
-    if (d.fa) L.push("पिता: " + d.fa);
-    if (d.go) L.push("गोत्र: " + d.go);
-    if (d.nt) L.push("", "संदेश: " + d.nt);
+    if (d.vr) L.push(T("वर्ण: ", "Varna: ") + { b: T("ब्राह्मण", "Brahmin"), k: T("क्षत्रिय", "Kshatriya"), v: T("वैश्य", "Vaishya") }[d.vr]);
+    if (d.dv) L.push(T("देवता: ", "Deity: ") + d.dv);
+    if (d.vh) L.push(T("वाहन: ", "Vehicle: ") + d.vh);
+    if (d.cp) L.push(T("कार्य / संस्कार का स्थान: ", "Place of the ceremony: ") + d.cp.n);
+    if (d.tr) L.push(T("परम्परा: ", "Tradition: ") + (d.tr === "south" ? T("महाराष्ट्र · दक्षिण भारत", "Maharashtra · South India") : T("उत्तर भारत · गुजरात", "North India · Gujarat")));
+    if (d.fr || d.to) L.push(T("अवधि: ", "Period: ") + (d.fr ? dmy(d.fr) : "…") + T(" से ", " to ") + (d.to ? dmy(d.to) : "…") + T(" तक", ""));
+    if (kind !== "prashna" && d.yn) L.push(T("यजमान: ", "Yajman: ") + d.yn);
+    if (d.fa) L.push(T("पिता: ", "Father: ") + d.fa);
+    if (d.go) L.push(T("गोत्र: ", "Gotra: ") + d.go);
+    if (d.nt) L.push("", T("संदेश: ", "Message: ") + d.nt);
     while (L[L.length - 1] === "") L.pop();
     var path = kind === "m" ? "/muhurat/" : kind === "s" ? "/granthalaya/sanskar-paddhati/" : "/kundli/";
-    L.push("", "— आचार्य श्री के लिए (इस लिंक से विवरण अपने-आप भर जाएगा):", location.origin + path + "#yf=" + b64(JSON.stringify(d)));
+    L.push("", T("— आचार्य श्री के लिए (इस लिंक से विवरण अपने-आप भर जाएगा):", "— For Acharya Shri (this link fills in the details automatically):"), location.origin + path + "#yf=" + b64(JSON.stringify(d)));
     var txt = L.join("\n");
-    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
-    $("m").insertAdjacentHTML("beforeend", "");
-    window.location.href = url;
+    window.location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
     setTimeout(function () {
       var box = document.createElement("div"); box.className = "card done";
-      box.innerHTML = '<div class="big">🙏</div><h2>धन्यवाद!</h2><p>WhatsApp खुल गया हो तो वहाँ <b>भेजें (Send)</b> दबाएँ।</p><p class="hint">WhatsApp न खुले तो नीचे से संदेश कॉपी करके आचार्य श्री को 07459088180 पर भेजें।</p><button type="button" class="ghost" id="cpy">📋 संदेश कॉपी करें</button>';
+      box.innerHTML = '<div class="big">🙏</div><h2>' + T("धन्यवाद!", "Thank you!") + "</h2><p>" + T("WhatsApp खुल गया हो तो वहाँ <b>भेजें (Send)</b> दबाएँ।", "If WhatsApp has opened, press <b>Send</b> there.") + '</p><p class="hint">' +
+        T("WhatsApp न खुले तो नीचे से संदेश कॉपी करके आचार्य श्री को 07459088180 पर भेजें।", "If WhatsApp does not open, copy the message below and send it to Acharya Shri on 07459088180.") + '</p><button type="button" class="ghost" id="cpy">📋 ' + T("संदेश कॉपी करें", "Copy the message") + "</button>";
       var old = document.querySelector(".done"); if (old) old.remove();
       $("go1").insertAdjacentElement("afterend", box);
-      $("cpy").onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { $("cpy").textContent = "✅ कॉपी हो गया"; }, function () { window.prompt("कॉपी करें:", txt); }); };
+      $("cpy").onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { $("cpy").textContent = "✅ " + T("कॉपी हो गया", "Copied"); }, function () { window.prompt(T("कॉपी करें:", "Copy:"), txt); }); };
     }, 600);
   });
 })();

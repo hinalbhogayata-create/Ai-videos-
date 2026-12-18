@@ -26,6 +26,8 @@
   var KD = [["kundli", "🕉️", "जन्म कुंडली · फलादेश · भविष्य"], ["bhut", "◷", "भूतकाल विचार"], ["milan", "💞", "गुण मिलान"], ["prashna", "❓", "प्रश्न कुंडली"]];
   var MT = [["m-grihapravesh", "🏠", "गृहप्रवेश"], ["m-bhoomipujan", "⛏️", "भूमिपूजन / शिलान्यास"], ["m-vyapar", "🏪", "व्यापार / दुकान आरम्भ"], ["m-vahan", "🚗", "वाहन क्रय / पूजा"], ["m-pratishtha", "🛕", "देव प्रतिष्ठा"], ["m-vivah", "💍", "विवाह मुहूर्त"]];
   var SKN = { garbhadhan: "गर्भाधान", pumsavan: "पुंसवन", simant: "सीमन्तोन्नयन (श्रीमंत)", shashthi: "षष्ठी पूजन", sutika: "सूतिका-स्नान", namkaran: "नामकरण", dolarohan: "दोलारोहण (पालना)", dugdhapan: "दुग्धपान", nishkraman: "निष्क्रमण", annaprashan: "अन्नप्राशन", mundan: "चूडाकर्म (मुण्डन)", karnavedh: "कर्णवेध", vidyarambh: "विद्यारम्भ", upanayan: "उपनयन (जनोई)", keshant: "केशान्त", vardhapan: "वर्धापन (जन्मदिन)", markandeya: "मार्कण्डेय पूजन" };
+  var EN = { kundli: "Birth chart · predictions · future", bhut: "Past events", milan: "Kundli matching", prashna: "Prashna kundli (a question)", "m-grihapravesh": "Griha Pravesh muhurat", "m-bhoomipujan": "Bhoomi Pujan muhurat", "m-vyapar": "Business opening muhurat", "m-vahan": "Vehicle muhurat", "m-pratishtha": "Deity installation muhurat", "m-vivah": "Wedding muhurat",
+    "s-garbhadhan": "Garbhadhana muhurat", "s-pumsavan": "Pumsavana muhurat", "s-simant": "Simantonnayana (Shrimant) muhurat", "s-shashthi": "Shashthi Pujan muhurat", "s-sutika": "Sutika Snan muhurat", "s-namkaran": "Namkaran (naming) muhurat", "s-dolarohan": "Dolarohan (cradle) muhurat", "s-dugdhapan": "Dugdhapan muhurat", "s-nishkraman": "Nishkraman muhurat", "s-annaprashan": "Annaprashan muhurat", "s-mundan": "Mundan muhurat", "s-karnavedh": "Karnavedh (ear piercing) muhurat", "s-vidyarambh": "Vidyarambh muhurat", "s-upanayan": "Upanayan (Janoi) muhurat", "s-keshant": "Keshant muhurat", "s-vardhapan": "Vardhapan (birthday) muhurat", "s-markandeya": "Markandeya Pujan muhurat" };
   var ST = Object.keys(SKN).map(function (k) { return ["s-" + k, "🪔", SKN[k]]; });
 
   function unlocked() {
@@ -47,6 +49,7 @@
     ".yf-in .yf-o{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:11px 12px;margin:6px 0;border-radius:12px;background:#fff;border:1.5px solid #ecd9b4;font-weight:600}" +
     ".yf-in .yf-o.cur{border-color:#25d366;background:#effbf3}.yf-in .yf-o span{font-size:22px}" +
     ".yf-in textarea{width:100%;box-sizing:border-box;min-height:110px;padding:10px;border:1.5px solid #e1cdb2;border-radius:12px;font:inherit}" +
+    ".yf-lg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-weight:600;color:#7a1520}.yf-lg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;border:1.5px solid #d9ad3c;color:#7a1520;font-weight:600}.yf-lg button.on{background:#7a1520;border-color:#7a1520;color:#fff}" +
     ".yf-x{all:unset;cursor:pointer;float:right;font-size:26px;line-height:1;color:#7a1520;padding:2px 6px}" +
     ".yf-t{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147482500;background:#1f5130;color:#fff;padding:12px 18px;border-radius:14px;font:600 15px/1.4 Mukta,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}" +
     ".yf-hl{animation:yfHl 2.4s ease}@keyframes yfHl{0%,60%{box-shadow:0 0 0 4px rgba(37,211,102,.55)}100%{box-shadow:none}}";
@@ -66,20 +69,26 @@
     if (PAGE === "m") { var t = document.querySelector("#typeGrid .tile.sel"); if (!t) return ""; var id = t.dataset.t || t.dataset.pd; return id ? "m-" + id : ""; }
     var h = decodeURIComponent(location.hash.slice(1)).split("/")[0]; return SKN[h] ? "s-" + h : "";
   }
-  function sendTo(f, name) {
-    var txt = "🙏 नमस्ते 🙏\nनियति ज्योतिष कार्यालय — *" + name + "* के लिए कृपया यह छोटा फ़ॉर्म भरें और अन्त में हरा बटन दबाकर WhatsApp पर भेज दें:\n" + FORM + f + "\n\nPlease fill in this short form and send it back on WhatsApp.";
+  var LANG = "hi"; try { LANG = localStorage.getItem("yf_send_lang") === "en" ? "en" : "hi"; } catch (e) { /* */ }
+  function sendTo(f, name, en) {
+    var u = FORM + f + (LANG === "en" ? "&l=en" : "");
+    var txt = LANG === "en"
+      ? "🙏 Namaste 🙏\nNiyati Jyotish Karyalaya — for *" + en + "*, please fill in this short form and send it back on WhatsApp with the green button at the end:\n" + u
+      : "🙏 नमस्ते 🙏\nनियति ज्योतिष कार्यालय — *" + name + "* के लिए कृपया यह छोटा फ़ॉर्म भरें और अन्त में हरा बटन दबाकर WhatsApp पर भेज दें:\n" + u;
     window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
   }
   function opts(list, cur) {
-    return list.map(function (x) { return '<button type="button" class="yf-o' + (x[0] === cur ? " cur" : "") + '" data-f="' + x[0] + '" data-n="' + x[2] + '"><span>' + x[1] + "</span>" + x[2] + (x[0] === cur ? " <small>· अभी खुला</small>" : "") + "</button>"; }).join("");
+    return list.map(function (x) { return '<button type="button" class="yf-o' + (x[0] === cur ? " cur" : "") + '" data-f="' + x[0] + '" data-n="' + x[2] + '" data-e="' + (EN[x[0]] || x[2]) + '"><span>' + x[1] + "</span>" + x[2] + (x[0] === cur ? " <small>· अभी खुला</small>" : "") + "</button>"; }).join("");
   }
   function openSend() {
-    var cur = current(), h = "<h3>📲 यजमान को फ़ॉर्म भेजें</h3><p>जिस कार्य का विवरण चाहिए वह चुनें — WhatsApp खुलेगा, यजमान चुनकर भेज दें। यजमान फ़ॉर्म भरकर आपको WhatsApp पर लौटाएँगे; उस संदेश के लिंक से सब अपने-आप भर जाएगा।</p>";
+    var cur = current(), h = "<h3>📲 यजमान को फ़ॉर्म भेजें</h3><div class='yf-lg'>फ़ॉर्म की भाषा · Form language: <button type='button' data-l='hi'>हिंदी</button><button type='button' data-l='en'>English</button></div><p>जिस कार्य का विवरण चाहिए वह चुनें — WhatsApp खुलेगा, यजमान चुनकर भेज दें। यजमान फ़ॉर्म भरकर आपको WhatsApp पर लौटाएँगे; उस संदेश के लिंक से सब अपने-आप भर जाएगा।</p>";
     var all = PAGE === "k" ? [["ज्योतिष", KD], ["मुहूर्त", MT]] : PAGE === "m" ? [["मुहूर्त", MT], ["ज्योतिष", KD]] : [["संस्कार मुहूर्त", ST], ["मुहूर्त", MT]];
     if (cur) { var f = [].concat(KD, MT, ST).filter(function (x) { return x[0] === cur; })[0]; if (f) h += "<h4>अभी खुला कार्य</h4>" + opts([f], cur); }
     all.forEach(function (g) { h += "<h4>" + g[0] + "</h4>" + opts(g[1].filter(function (x) { return x[0] !== cur; }), cur); });
     var s = sheet(h);
-    s.querySelectorAll(".yf-o").forEach(function (b) { b.addEventListener("click", function () { sendTo(b.dataset.f, b.dataset.n); s.remove(); }); });
+    var lg = function () { s.querySelectorAll(".yf-lg button").forEach(function (b) { b.classList.toggle("on", b.dataset.l === LANG); }); };
+    s.querySelectorAll(".yf-lg button").forEach(function (b) { b.addEventListener("click", function () { LANG = b.dataset.l; try { localStorage.setItem("yf_send_lang", LANG); } catch (e) { /* */ } lg(); }); }); lg();
+    s.querySelectorAll(".yf-o").forEach(function (b) { b.addEventListener("click", function () { sendTo(b.dataset.f, b.dataset.n, b.dataset.e); s.remove(); }); });
   }
 
   // ---- ३. आया हुआ विवरण भरें ----
