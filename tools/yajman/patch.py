@@ -6,6 +6,7 @@ G = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(f'{G}/yajman', exist_ok=True)
 shutil.copyfile(f'{HERE}/index.html', f'{G}/yajman/index.html')
 shutil.copyfile(f'{HERE}/yf.js', f'{G}/kundli/js/yf.js')
+for f in ('acharya.webp', 'acharya-og.jpg'): shutil.copyfile(f'{HERE}/{f}', f'{G}/yajman/{f}')
 V = hashlib.sha1(open(f'{HERE}/yf.js', 'rb').read()).hexdigest()[:8]
 RX = re.compile(r'<script src="[^"]*kundli/js/yf\.js[^"]*"></script>\n?|<script src="js/yf\.js[^"]*"></script>\n?')
 

@@ -73,8 +73,8 @@
   function sendTo(f, name, en) {
     var u = FORM + f + (LANG === "en" ? "&l=en" : "");
     var txt = LANG === "en"
-      ? "🙏 Namaste 🙏\nNiyati Jyotish Karyalaya — for *" + en + "*, please fill in this short form and send it back on WhatsApp with the green button at the end:\n" + u
-      : "🙏 नमस्ते 🙏\nनियति ज्योतिष कार्यालय — *" + name + "* के लिए कृपया यह छोटा फ़ॉर्म भरें और अन्त में हरा बटन दबाकर WhatsApp पर भेज दें:\n" + u;
+      ? "🙏 Namaste 🙏\nAcharya Shri Hinalbhai Bhogayata — for *" + en + "*, please fill in this short form and send it back on WhatsApp with the green button at the end:\n" + u
+      : "🙏 नमस्ते 🙏\nआचार्य श्री हिनलभाई भोगायता — *" + name + "* के लिए कृपया यह छोटा फ़ॉर्म भरें और अन्त में हरा बटन दबाकर WhatsApp पर भेज दें:\n" + u;
     window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
   }
   function opts(list, cur) {
