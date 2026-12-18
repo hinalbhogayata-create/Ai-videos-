@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261217d";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--intro--><script>/* नियति इंट्रो: ऐप खुलते ही */(function(){try{
+<head><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261218a";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--intro--><script>/* नियति इंट्रो: ऐप खुलते ही */(function(){try{
 var P=location.pathname,K="nIntro:"+P,ss=window.sessionStorage;
 if(ss&&ss.getItem(K))return;
 var first=!(ss&&ss.getItem("nIntro:any"));
@@ -684,6 +684,7 @@ addEventListener('pageshow',function(e){if(e.persisted)all()});
 <details class="note pr-how"><summary>गणना कैसे प्रमाणित है?</summary><p>सूर्य: VSOP87, चन्द्र: ELP-2000/82 (Meeus) — निरयण लाहिरी अयनांश। Swiss Ephemeris से 2020–2035 के 600 क्षणों का मिलान: सूर्य ±0.0002°, चन्द्र ±0.003° (नक्षत्र/तिथि-अन्त का समय ±20 सेकण्ड), सूर्योदय ±1 मिनट। हर मुहूर्त-खण्ड की सीमा द्विभाजन से ±10 सेकण्ड तक निकाली जाती है।</p><p>नियम: श्रीनैमित्तिककर्मप्रकाश व मुहूर्त चिन्तामणि — तिथि, वार, नक्षत्र, मास/अयन, लग्न; वर्ज्य: अशुभ योग, भद्रा, राहुकाल, गण्डान्त, क्षय तिथि, गुरु-शुक्र अस्त, खरमास, अधिक मास, चातुर्मास (जहाँ लागू)। जन्म-विवरण होने पर जातक का चन्द्र-बल व तारा-बल भी। हर परिणाम के नीचे “प्रमाण” खोलकर हर नियम की जाँच देखें। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।</p></details>
 </div>
 </main>
+<script src="../../kundli/js/yf.js?v=992d208d"></script>
 <script src="../../namkaran/lib/astro.js?v=20261212a"></script>
 <script src="../../namkaran/lib/muhurta.js?v=1797527319"></script>
 <script src="../../kundli/js/npdf.js?v=1797527038"></script>
@@ -810,6 +811,12 @@ function show(id,tab){
  v.querySelectorAll('.pn').forEach(function(p){p.hidden=p.getAttribute('data-p')!==t});curTab[id]=t;
 }
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-p');history.replaceState(null,'','#'+cur+(t==='niyam'?'':'/'+t));show(cur,t);var tb=b.parentNode;if(tb.getBoundingClientRect().top<0||window.scrollY>tb.offsetTop)window.scrollTo(0,tb.offsetTop-4)})});
+/*yf*/window.__SKF=function(d){var P=function(p){return p&&p.lat!=null?{n:p.n,lat:+p.lat,lon:+p.lon,tz:p.tz||'UTC'}:null},a=d.p1||{},w=d.p2||{},k=CFG[cur],x;
+ if(d.rd)$('mD').value=d.rd;else if(a.d)$('mD').value=a.d;if(a.t)$('mTm').value=a.t;if(a.g)$('mG').value=a.g==='F'?'f':'b';if(d.vr)$('mV').value=d.vr;
+ if(a.pl){x=P(a.pl);$('mBP').value=a.pl.n;PL.bp=x}if(d.cp){x=P(d.cp);$('mEP').value=d.cp.n;PL.ep=x}
+ if(w.d)$('mWD').value=w.d;if(w.t)$('mWT').value=w.t;if(w.pl){x=P(w.pl);$('mWP').value=w.pl.n;PL.wp=x}
+ if(d.fr&&d.to){$('mOwn').checked=true;$('mOwn').dispatchEvent(new Event('change'));$('mOwnB').hidden=false;$('mF').value=d.fr;$('mT').value=d.to}
+ pinfo();if(MOTHER.indexOf(k)>=0)wcalc();save();$('mR').innerHTML=''};
 function route(){var h=decodeURIComponent(location.hash.slice(1)).split('/');var id=h[0]==='shishu'?'annaprashan':h[0];show(id,h[1]);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
