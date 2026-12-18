@@ -106,13 +106,15 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
   });
 
   // ---------- कौन-सा फ़ॉर्म ----------
+  // षोडश संस्कार (क्रम से; अन्त्येष्टि का मुहूर्त नहीं होता) + उप-संस्कार. [हिंदी, English, प्रकार, क्रमांक]
   var SK = {
-    garbhadhan: ["गर्भाधान", "Garbhadhana", "raj"], pumsavan: ["पुंसवन", "Pumsavana", "garbh"], simant: ["सीमन्तोन्नयन (श्रीमंत)", "Simantonnayana (Shrimant)", "garbh"],
-    shashthi: ["षष्ठी पूजन (छठ्ठी)", "Shashthi Pujan (Chhathi)", "child"], sutika: ["सूतिका-स्नान", "Sutika Snan", "sut"], namkaran: ["नामकरण", "Namkaran (naming)", "child"],
-    dolarohan: ["दोलारोहण (पालना)", "Dolarohan (cradle)", "child"], dugdhapan: ["दुग्धपान", "Dugdhapan", "child"], nishkraman: ["निष्क्रमण", "Nishkraman (first outing)", "child"],
-    annaprashan: ["अन्नप्राशन", "Annaprashan (first rice)", "child"], mundan: ["चूडाकर्म (मुण्डन / चौल)", "Chudakarma (Mundan)", "child"], karnavedh: ["कर्णवेध", "Karnavedh (ear piercing)", "child"],
-    vidyarambh: ["विद्यारम्भ (अक्षरारम्भ)", "Vidyarambh (first letters)", "child"], upanayan: ["उपनयन (यज्ञोपवीत / जनोई)", "Upanayan (Janoi / sacred thread)", "child"], keshant: ["केशान्त (गोदान)", "Keshant (Godan)", "child"],
-    vardhapan: ["वर्धापन (जन्मदिन)", "Vardhapan (birthday)", "child"], markandeya: ["वर्षवृद्धि · मार्कण्डेय पूजन", "Varshavriddhi · Markandeya Pujan", "child"]
+    garbhadhan: ["गर्भाधान", "Garbhadhana", "raj", 1], pumsavan: ["पुंसवन", "Pumsavana", "garbh", 2], simant: ["सीमन्तोन्नयन (श्रीमंत)", "Simantonnayana (Shrimant)", "garbh", 3],
+    jatakarma: ["जातकर्म", "Jatakarma", "sut", 4], namkaran: ["नामकरण", "Namkaran (naming)", "child", 5], nishkraman: ["निष्क्रमण", "Nishkraman (first outing)", "child", 6],
+    annaprashan: ["अन्नप्राशन", "Annaprashan (first rice)", "child", 7], mundan: ["चूडाकर्म (मुण्डन / चौल)", "Chudakarma (Mundan)", "child", 8], karnavedh: ["कर्णवेध", "Karnavedh (ear piercing)", "child", 9],
+    vidyarambh: ["विद्यारम्भ (अक्षरारम्भ)", "Vidyarambh (first letters)", "child", 10], upanayan: ["उपनयन (यज्ञोपवीत / जनोई)", "Upanayan (Janoi / sacred thread)", "child", 11], vedarambh: ["वेदारम्भ", "Vedarambh", "child", 12],
+    keshant: ["केशान्त (गोदान)", "Keshant (Godan)", "child", 13], samavartan: ["समावर्तन", "Samavartan", "self", 14],
+    shashthi: ["षष्ठी पूजन (छठ्ठी)", "Shashthi Pujan (Chhathi)", "child", 0], sutika: ["सूतिका-स्नान", "Sutika Snan", "sut", 0], dolarohan: ["दोलारोहण (पालना)", "Dolarohan (cradle)", "child", 0],
+    dugdhapan: ["दुग्धपान", "Dugdhapan", "child", 0], vardhapan: ["वर्धापन (जन्मदिन)", "Vardhapan (birthday)", "child", 0], markandeya: ["वर्षवृद्धि · मार्कण्डेय पूजन", "Varshavriddhi · Markandeya Pujan", "child", 0]
   };
   var MT = {
     vivah: ["💍", "विवाह मुहूर्त", "Wedding muhurat"], grihapravesh: ["🏠", "गृहप्रवेश मुहूर्त", "Griha Pravesh (house-warming) muhurat"],
@@ -135,9 +137,13 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
     var h = '<div class="card choose"><h2>' + T("आपको किस कार्य के लिए विवरण भेजना है?", "What would you like to send details for?") + "</h2><h3>" + T("ज्योतिष", "Astrology") + "</h3>";
     Object.keys(KD).forEach(function (k) { h += '<a href="?f=' + k + lp + '"><span>' + KD[k][0] + "</span>" + T(KD[k][1], KD[k][2]) + "</a>"; });
     h += "<h3>" + T("मुहूर्त", "Muhurat") + "</h3>";
-    Object.keys(MT).forEach(function (k) { h += '<a href="?f=m-' + k + lp + '"><span>' + MT[k][0] + "</span>" + T(MT[k][1], MT[k][2]) + "</a>"; });
-    h += "<h3>" + T("संस्कार मुहूर्त", "Samskara muhurat") + "</h3>";
-    Object.keys(SK).forEach(function (k) { h += '<a href="?f=s-' + k + lp + '"><span>🪔</span>' + T(SK[k][0], SK[k][1]) + "</a>"; });
+    Object.keys(MT).filter(function (k) { return k !== "vivah"; }).forEach(function (k) { h += '<a href="?f=m-' + k + lp + '"><span>' + MT[k][0] + "</span>" + T(MT[k][1], MT[k][2]) + "</a>"; });
+    var DN = "०१२३४५६७८९", dn = function (n) { return EN ? String(n) : String(n).replace(/\d/g, function (x) { return DN[x]; }); };
+    h += "<h3>" + T("षोडश संस्कार मुहूर्त", "Muhurat for the 16 Samskaras") + "</h3>";
+    Object.keys(SK).filter(function (k) { return SK[k][3]; }).forEach(function (k) { h += '<a href="?f=s-' + k + lp + '"><span>🪔</span>' + dn(SK[k][3]) + ". " + T(SK[k][0], SK[k][1]) + "</a>"; });
+    h += '<a href="?f=m-vivah' + lp + '"><span>💍</span>' + dn(15) + ". " + T("विवाह", "Vivah (marriage)") + "</a>";
+    h += "<h3>" + T("उप-संस्कार मुहूर्त", "Muhurat for the sub-samskaras") + "</h3>";
+    Object.keys(SK).filter(function (k) { return !SK[k][3]; }).forEach(function (k) { h += '<a href="?f=s-' + k + lp + '"><span>🪔</span>' + T(SK[k][0], SK[k][1]) + "</a>"; });
     $("m").innerHTML = h + "</div>";
   }
 
@@ -222,6 +228,7 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
     H.push(noteF());
   } else if (kind === "s") {
     var base = SK[typ][2];
+    if (base === "self") H.push(person("a", "👤 " + T("जिनका संस्कार है उनका जन्म विवरण", "Birth details of the person"), { gender: 1, nameReq: 1, timeReq: 1 }));
     if (base === "raj" || base === "garbh") {
       H.push('<div class="card"><h2>🤰 ' + (base === "raj" ? T("रजोदर्शन", "Menstruation") : T("गर्भ", "Pregnancy")) + '</h2><label class="req">' +
         (base === "raj" ? T("रजोदर्शन (मासिक धर्म आरम्भ) की तारीख", "Date the period started") : T("गर्भधारण की (अनुमानित) तारीख", "(Approximate) date of conception")) + '<input type="date" id="rd"></label>' +
@@ -230,13 +237,13 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
     } else if (base === "sut") {
       H.push(person("a", "👶 " + T("शिशु का जन्म विवरण", "Baby's birth details"), { gender: 1, child: 1, nameHint: T("अभी नाम न हो तो खाली छोड़ें", "leave blank if not named yet"), timeReq: 1 }));
       H.push(person("b", "👩 " + T("माता का जन्म विवरण", "Mother's birth details"), { opt: 1 }));
-    } else {
+    } else if (base === "child") {
       H.push(person("a", "👶 " + T("बालक / बालिका का जन्म विवरण", "Child's birth details"), { gender: 1, child: 1, nameHint: typ === "namkaran" ? T("अभी नाम नहीं रखा है तो खाली छोड़ें", "leave blank if not named yet") : "", timeReq: 1 }));
-      if (typ === "upanayan" || typ === "keshant") H.push('<div class="card"><label>' + T("वर्ण / कुल-परम्परा", "Varna / family tradition") + '<select id="vr"><option value="b">' + T("ब्राह्मण", "Brahmin") + '</option><option value="k">' + T("क्षत्रिय", "Kshatriya") + '</option><option value="v">' + T("वैश्य", "Vaishya") + "</option></select></label></div>");
+      if (typ === "upanayan" || typ === "keshant" || typ === "vedarambh") H.push('<div class="card"><label>' + T("वर्ण / कुल-परम्परा", "Varna / family tradition") + '<select id="vr"><option value="b">' + T("ब्राह्मण", "Brahmin") + '</option><option value="k">' + T("क्षत्रिय", "Kshatriya") + '</option><option value="v">' + T("वैश्य", "Vaishya") + "</option></select></label></div>");
     }
-    H.push('<div class="card"><h2>📍 ' + T("संस्कार कहाँ होगा?", "Where will the ceremony be?") + "</h2>" + placeF("cp", T("शहर / गाँव", "Town / village"), 0, base === "child" || base === "sut" ? T("जन्म स्थान ही हो तो खाली छोड़ें", "leave blank if same as place of birth") : "") + "</div>");
+    H.push('<div class="card"><h2>📍 ' + T("संस्कार कहाँ होगा?", "Where will the ceremony be?") + "</h2>" + placeF("cp", T("शहर / गाँव", "Town / village"), 0, base !== "raj" && base !== "garbh" ? T("जन्म स्थान ही हो तो खाली छोड़ें", "leave blank if same as place of birth") : "") + "</div>");
     H.push(rangeF());
-    H.push(sankalp(base !== "child" && base !== "sut"));
+    H.push(sankalp(base === "raj" || base === "garbh"));
     H.push(noteF());
   }
   H.push('<p class="err" id="er"></p><button type="button" class="send" id="go1">📲 ' + T("WhatsApp पर आचार्य श्री को भेजें", "Send to Acharya Shri on WhatsApp") + "</button>" +
@@ -311,13 +318,13 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
       if (!p) return;
       L.push("*" + head + "*");
       if (p.n) L.push(T("नाम: ", "Name: ") + p.n);
-      if (p.g) L.push(kind === "s" ? T("बालक/बालिका: ", "Boy/girl: ") + (p.g === "F" ? T("बालिका", "Girl") : T("बालक", "Boy")) : T("लिंग: ", "Gender: ") + (p.g === "F" ? T("स्त्री", "Female") : T("पुरुष", "Male")));
+      if (p.g) L.push(kind === "s" && SK[typ][2] !== "self" ? T("बालक/बालिका: ", "Boy/girl: ") + (p.g === "F" ? T("बालिका", "Girl") : T("बालक", "Boy")) : T("लिंग: ", "Gender: ") + (p.g === "F" ? T("स्त्री", "Female") : T("पुरुष", "Male")));
       if (p.d) L.push(T("जन्म तारीख: ", "Date of birth: ") + dmy(p.d));
       if (p.t) L.push(T("जन्म समय: ", "Time of birth: ") + p.t);
       if (p.pl) L.push(T("जन्म स्थान: ", "Place of birth: ") + p.pl.n);
       L.push("");
     };
-    var hA = { kundli: T("जन्म विवरण", "Birth details"), bhut: T("जन्म विवरण", "Birth details"), milan: T("वर (लड़का)", "Groom"), m: typ === "vivah" ? T("वर (दूल्हा)", "Groom") : T("जिनके नाम से कार्य", "Person (in whose name)"), s: SK[typ] && SK[typ][2] === "sut" ? T("शिशु", "Baby") : T("बालक / बालिका", "Child") }[kind];
+    var hA = { kundli: T("जन्म विवरण", "Birth details"), bhut: T("जन्म विवरण", "Birth details"), milan: T("वर (लड़का)", "Groom"), m: typ === "vivah" ? T("वर (दूल्हा)", "Groom") : T("जिनके नाम से कार्य", "Person (in whose name)"), s: SK[typ] && SK[typ][2] === "sut" ? T("शिशु", "Baby") : SK[typ] && SK[typ][2] === "self" ? T("जिनका संस्कार", "Person") : T("बालक / बालिका", "Child") }[kind];
     var hB = { milan: T("कन्या (लड़की)", "Bride"), m: typ === "vivah" ? T("कन्या (दुल्हन)", "Bride") : T("पति / पत्नी / सह-कर्ता", "Husband / wife / co-owner"), s: T("माता", "Mother") }[kind];
     if (kind === "prashna") { L.push(T("प्रश्न: ", "Question: ") + d.qq); if (d.yn) L.push(T("नाम: ", "Name: ") + d.yn); if (d.qp) L.push(T("स्थान: ", "Place: ") + d.qp.n); L.push(T("प्रश्न का समय: ", "Time of question: ") + dmy(d.qd) + ", " + d.qt + " (" + d.qz + ")", ""); }
     if (d.rd) L.push((SK[typ] && SK[typ][2] === "raj" ? T("रजोदर्शन की तारीख: ", "Date the period started: ") : T("गर्भधारण की अनुमानित तारीख: ", "Approx. date of conception: ")) + dmy(d.rd), "");
