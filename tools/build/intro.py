@@ -1,89 +1,44 @@
 # usage: python3 intro.py <ghp>  — नियति 3D इंट्रो: केवल पंडित पोर्टल (portal.html) में प्रवेश होते ही (पासवर्ड से खुलते ही),
 # एक सत्र में एक बार। बाकी सभी पेजों से पुराना इंट्रो हटा दिया जाता है। Idempotent.
-# रूप: गहरा केसरिया-गेरुआ आकाश, सामने की ओर उड़ते तारे (3D), सुनहरा श्रीयन्त्र पहले समतल बनता है, फिर झुककर
-# परत-दर-परत ऊपर उठकर 3D श्रीमेरु बनता है और घूमता है; केवल चार बीज — ॐ ऐं ह्रीं श्रीं — दूर से उड़कर मेरु की
-# परिक्रमा करते हैं, फिर एक पंक्ति में आ जाते हैं; फिर नियति लोगो, "स्वागत है, पंडित जी 🙏" और "नियति पंडित पोर्टल"।
-import glob, json, math, re, sys
+# रूप: केसरिया-गेरुआ आकाश में धीरे बहते तारे; बीच में नियति लोगो एक असली 3D सुनहरे सिक्के की तरह (मोटाई सहित)
+# धीरे-धीरे घूमकर आता है और फिर हल्का-हल्का दाएँ-बाएँ झूलता है (लोगो सदा पढ़ने योग्य); केवल चार बीज — ॐ ऐं ह्रीं श्रीं — दूर से धीरे-धीरे उड़कर आते हैं और लोगो की 3D परिक्रमा करते हैं
+# (पीछे जाने पर लोगो के पीछे छिपते हैं)। फिर "स्वागत है, पंडित जी 🙏", "नियति पंडित पोर्टल"। छूकर आगे बढ़ें।
+import glob, json, re, sys
 S = sys.argv[1]
-
-# ---------- श्रीमेरु की परतें (हर परत अलग SVG; 3D में अलग ऊँचाई पर) ----------
-R = 100
-def petals(n, r0, r1, rot=-math.pi / 2):
-    d = ''
-    for i in range(n):
-        t = 2 * math.pi * i / n + rot
-        t1, t2 = t - math.pi / n, t + math.pi / n
-        c = (r0 + r1) / 2 * 1.06
-        d += (f'M{r0*math.cos(t1):.1f},{r0*math.sin(t1):.1f} '
-              f'Q{c*math.cos(t-math.pi/n*.55):.1f},{c*math.sin(t-math.pi/n*.55):.1f} {r1*math.cos(t):.1f},{r1*math.sin(t):.1f} '
-              f'Q{c*math.cos(t+math.pi/n*.55):.1f},{c*math.sin(t+math.pi/n*.55):.1f} {r0*math.cos(t2):.1f},{r0*math.sin(t2):.1f} ')
-    return d
-def tri(b, ap, r=R * .84):
-    hw = r * math.sqrt(max(0, 1 - b * b))
-    return f'M{-hw:.1f},{b*r:.1f} L{hw:.1f},{b*r:.1f} L0,{ap*r:.1f} Z'
-a, g, w = 150, 22, 16
-BP = f'M{-a},{-a} H{-w} V{-a-g} H{w} V{-a} H{a} V{-w} H{a+g} V{w} H{a} V{a} H{w} V{a+g} H{-w} V{a} H{-a} V{w} H{-a-g} V{-w} H{-a} Z'
-UP = [(.78, -.94), (.56, -.66), (.36, -.40), (.16, -.14)]
-DN = [(-.80, .96), (-.60, .70), (-.42, .50), (-.24, .30), (-.06, .14)]
-LAYERS = [  # (z, svg-भीतरी)
-    (0,  f'<path class="f0" d="{BP}"/><path class="s1" d="{BP}"/>'),
-    (10, ''.join(f'<circle class="s2" r="{r}"/>' for r in (136, 130, 124))),
-    (22, f'<circle class="f1" r="122"/><path class="p" d="{petals(16, 104, 122)}"/><circle class="s2" r="104"/>'),
-    (36, f'<path class="p" d="{petals(8, R*.86, 104)}"/><circle class="s2" r="{R*.86:.1f}"/>'),
-    (52, ''.join(f'<path class="t" d="{tri(b, ap)}"/>' for b, ap in (UP[0], DN[0]))),
-    (68, ''.join(f'<path class="t" d="{tri(b, ap)}"/>' for b, ap in (UP[1], DN[1]))),
-    (84, ''.join(f'<path class="t" d="{tri(b, ap)}"/>' for b, ap in (UP[2], DN[2], DN[3]))),
-    (100, ''.join(f'<path class="t" d="{tri(b, ap)}"/>' for b, ap in (UP[3], DN[4]))),
-    (116, '<circle class="bd" r="5"/>'),
-]
-def meru():
-    return ''.join(f'<svg class="ni-l" data-z="{z}" style="--i:{i}" viewBox="-180 -180 360 360" aria-hidden="true">{body}</svg>'
-                   for i, (z, body) in enumerate(LAYERS))
 
 CSS = r'''
 #nIntro{position:fixed;inset:0;z-index:2147483000;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;
- background:radial-gradient(90% 70% at 50% 42%,#8a3209 0%,#4a1404 45%,#140401 100%);color:#fbe7b5;text-align:center;
- font-family:"Mukta","Tiro Devanagari Hindi","Kohinoor Devanagari",serif;transition:opacity .9s ease,transform .9s ease}
-#nIntro.out{opacity:0;transform:scale(1.08);pointer-events:none}
+ background:radial-gradient(90% 70% at 50% 40%,#7a2c09 0%,#431304 48%,#140401 100%);color:#fbe7b5;text-align:center;
+ font-family:"Mukta","Tiro Devanagari Hindi","Kohinoor Devanagari",serif;opacity:0;animation:niIn 1.2s ease forwards;transition:opacity 1.2s ease}
+#nIntro.out{opacity:0!important;pointer-events:none}
 #nIntro canvas{position:absolute;inset:0;width:100%;height:100%}
-#nIntro .ni-sc{position:absolute;inset:0;z-index:2;perspective:900px;perspective-origin:50% 42%}
-#nIntro .ni-cam{position:absolute;left:50%;top:42%;width:min(300px,74vw);aspect-ratio:1;transform-style:preserve-3d;
- transform:translate(-50%,-50%) rotateX(0deg) rotateZ(0deg);transition:transform 2s cubic-bezier(.5,0,.2,1),opacity 1.2s ease}
-#nIntro .ni-cam.up{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-40deg)}
-#nIntro .ni-cam.dim{opacity:.32;transform:translate(-50%,-50%) rotateX(30deg) rotateZ(-140deg)}
-#nIntro .ni-spin{position:absolute;inset:0;transform-style:preserve-3d;animation:niSpin 16s linear infinite}
-#nIntro .ni-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(0);transition:transform 1.8s cubic-bezier(.3,1.3,.4,1);transition-delay:calc(var(--i)*.09s)}
-#nIntro .ni-l path,#nIntro .ni-l circle{stroke:#f3c25a;stroke-linejoin:round;stroke-dasharray:1300;stroke-dashoffset:1300;animation:niDraw 1.9s cubic-bezier(.4,.1,.2,1) forwards;animation-delay:calc(.1s + var(--i)*.1s)}
-#nIntro .ni-l .f0{fill:rgba(110,32,8,.85);stroke:none;stroke-dasharray:none;opacity:0;animation:niFade 1s .9s forwards}
-#nIntro .ni-l .f1{fill:rgba(255,190,80,.10);stroke:none;stroke-dasharray:none;opacity:0;animation:niFade 1s 1s forwards}
-#nIntro .ni-l .s1{fill:none;stroke-width:3}
-#nIntro .ni-l .s2{fill:none;stroke-width:1.4}
-#nIntro .ni-l .p{fill:rgba(255,170,60,.16);stroke-width:1.5;stroke:#ffcf73}
-#nIntro .ni-l .t{fill:rgba(255,120,40,.14);stroke-width:2;stroke:#ffd98a}
-#nIntro .ni-l .bd{fill:#fff1c2;stroke:none;stroke-dasharray:none;opacity:0;animation:niFade .8s 1.4s forwards}
-#nIntro .ni-glow{position:absolute;left:50%;top:42%;width:min(420px,110vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
- background:radial-gradient(circle,rgba(255,196,90,.34),rgba(255,140,40,.12) 38%,rgba(255,140,40,0) 66%);opacity:0;animation:niFade 1.5s .3s forwards,niBreath 4s 2s ease-in-out infinite}
-#nIntro .ni-bj{position:absolute;left:50%;top:42%;font:700 46px/1 "Tiro Devanagari Hindi","Kohinoor Devanagari",serif;white-space:nowrap;color:#ffe08f;
- text-shadow:0 0 10px rgba(255,200,90,.95),0 0 28px rgba(255,140,40,.7),0 2px 0 #8a4b00;pointer-events:none;will-change:transform,opacity;opacity:0}
-#nIntro .ni-lg{z-index:4;position:absolute;left:50%;top:42%;width:min(132px,34vw);aspect-ratio:1;border-radius:50%;overflow:hidden;opacity:0;
- transform:translate(-50%,-50%) perspective(600px) translateZ(-500px) rotateY(-180deg);transition:transform 1.4s cubic-bezier(.2,1.1,.3,1),opacity .9s ease;
- box-shadow:0 0 50px 8px rgba(255,200,110,.5),0 18px 40px rgba(0,0,0,.55);background:#fff8ea}
-#nIntro.lg .ni-lg{opacity:1;transform:translate(-50%,-50%) perspective(600px) translateZ(0) rotateY(0)}
-#nIntro .ni-lg img{width:100%;height:100%;object-fit:contain;display:block}
-#nIntro .ni-t{z-index:4;position:absolute;left:0;right:0;top:calc(42% + min(150px,37vw) + 18px);display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 14px}
-#nIntro .ni-w{font:700 clamp(22px,6.4vw,30px)/1.3 "Amita","Tiro Devanagari Hindi",serif;color:#fff;text-shadow:0 0 18px rgba(255,200,100,.55);opacity:0;transform:translateY(14px) scale(.96);transition:opacity .9s ease,transform .9s ease}
-#nIntro .ni-app{font:400 clamp(30px,9vw,44px)/1.25 "Yatra One","Tiro Devanagari Hindi",serif;
- background:linear-gradient(180deg,#fff3c4,#ffc54d 55%,#ff8a1f);-webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 3px 0 rgba(90,40,0,.55)) drop-shadow(0 0 16px rgba(255,170,60,.45));opacity:0;transform:translateY(16px) rotateX(70deg);transition:opacity 1s .25s ease,transform 1.1s .25s cubic-bezier(.2,1.2,.3,1)}
-#nIntro .ni-sub{font-size:clamp(14px,3.8vw,17px);letter-spacing:.12em;color:rgba(251,231,181,.9);opacity:0;transition:opacity 1s .7s ease}
-#nIntro.tx .ni-w,#nIntro.tx .ni-app{opacity:1;transform:none}#nIntro.tx .ni-sub{opacity:1}
+#nIntro .ni-sc{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 38%}
+#nIntro .ni-w{position:absolute;left:50%;top:38%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-8deg)}
+#nIntro .ni-coin{position:absolute;left:calc(var(--D)/-2);top:calc(var(--D)/-2);width:var(--D);height:var(--D);transform-style:preserve-3d;
+ opacity:0;transform:translateZ(-900px);transition:transform 3.2s cubic-bezier(.2,.8,.2,1),opacity 2.4s ease}
+#nIntro.on .ni-coin{opacity:1;transform:translateZ(0)}
+#nIntro .ni-rot{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-200deg);transition:transform 4s cubic-bezier(.2,.7,.2,1)}
+#nIntro.on .ni-rot{transform:rotateY(-28deg)}
+#nIntro.sw .ni-rot{animation:niSway 8s ease-in-out infinite alternate}
+#nIntro .ni-e{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a6,#d9982e 55%,#8a5410);backface-visibility:visible}
+#nIntro .ni-f{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff8ea;box-shadow:inset 0 0 0 4px #e6b34f,inset 0 0 0 7px #fff3cf,inset 0 0 18px rgba(150,80,0,.35);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#nIntro .ni-f img{width:100%;height:100%;object-fit:contain;display:block}
+#nIntro .ni-sh{position:absolute;left:50%;top:calc(38% + var(--D)*.62);width:calc(var(--D)*.9);height:calc(var(--D)*.14);transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0));opacity:0;transition:opacity 3s ease}
+#nIntro.on .ni-sh{opacity:1}
+#nIntro .ni-gl{position:absolute;left:50%;top:38%;width:calc(var(--D)*2.6);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,196,100,.22),rgba(255,150,60,.07) 45%,rgba(255,150,60,0) 68%);opacity:0;transition:opacity 3s ease}
+#nIntro.on .ni-gl{opacity:1}
+#nIntro .ni-bj{position:absolute;left:0;top:0;font:400 var(--F)/1 "Tiro Devanagari Hindi","Kohinoor Devanagari",serif;white-space:nowrap;color:#ffe2a0;
+ text-shadow:0 0 8px rgba(255,190,90,.55);pointer-events:none;will-change:transform,opacity;opacity:0}
+#nIntro .ni-t{position:absolute;left:0;right:0;top:calc(38% + var(--D)*.5 + var(--R)*.34 + 34px);display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 14px}
+#nIntro .ni-wl{font:700 clamp(20px,5.8vw,27px)/1.3 "Amita","Tiro Devanagari Hindi",serif;color:#fff3dc;opacity:0;transform:translateY(12px);transition:opacity 1.8s ease,transform 1.8s ease}
+#nIntro .ni-app{font:400 clamp(28px,8.4vw,42px)/1.25 "Yatra One","Tiro Devanagari Hindi",serif;color:#ffcf6e;text-shadow:0 2px 0 rgba(90,35,0,.6),0 0 18px rgba(255,170,60,.35);opacity:0;transform:translateY(12px);transition:opacity 1.8s .5s ease,transform 1.8s .5s ease}
+#nIntro .ni-sub{font-size:clamp(14px,3.8vw,17px);letter-spacing:.12em;color:rgba(251,231,181,.85);opacity:0;transition:opacity 1.8s 1.1s ease}
+#nIntro.tx .ni-wl,#nIntro.tx .ni-app{opacity:1;transform:none}#nIntro.tx .ni-sub{opacity:1}
 #nIntro .ni-skip{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));font-size:12.5px;letter-spacing:.06em;color:rgba(251,231,181,.45)}
-@keyframes niDraw{to{stroke-dashoffset:0}}
-@keyframes niFade{to{opacity:1}}
-@keyframes niSpin{to{transform:rotateZ(360deg)}}
-@keyframes niBreath{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
-@media (max-height:520px) and (orientation:landscape){#nIntro .ni-cam,#nIntro .ni-glow,#nIntro .ni-lg,#nIntro .ni-bj{left:30%;top:50%}#nIntro .ni-sc{perspective-origin:30% 50%}#nIntro .ni-cam{width:min(62vh,260px)}#nIntro .ni-t{left:52%;right:3%;top:50%;transform:translateY(-50%)}}
-@media (prefers-reduced-motion:reduce){#nIntro *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+@keyframes niIn{to{opacity:1}}
+@keyframes niSway{from{transform:rotateY(-28deg)}to{transform:rotateY(28deg)}}
+@media (max-height:520px) and (orientation:landscape){#nIntro .ni-w,#nIntro .ni-gl{left:32%;top:50%}#nIntro .ni-sh{left:32%;top:calc(50% + var(--D)*.62)}#nIntro .ni-sc{perspective-origin:32% 50%}#nIntro .ni-t{left:56%;right:3%;top:50%;transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){#nIntro *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 '''
 
 JS = r'''(function(){
@@ -91,52 +46,44 @@ var BIJ=["ॐ","ऐं","ह्रीं","श्रीं"];
 function play(){try{
  var ss=window.sessionStorage;if(ss&&ss.getItem("nIntro:portal"))return;try{ss.setItem("nIntro:portal","1")}catch(e){}
  var st=document.createElement("style");st.textContent=__CSS__;document.documentElement.appendChild(st);
+ var W=innerWidth,H=innerHeight,land=W>H&&H<=520,D=Math.round(Math.min(land?H*.42:W*.44,180)),T=Math.round(D*.09),R=Math.round(Math.min(land?H*.62:W*.4,200));
  var d=document.createElement("div");d.id="nIntro";d.setAttribute("role","img");d.setAttribute("aria-label","ॐ ऐं ह्रीं श्रीं · स्वागत है, पंडित जी · नियति पंडित पोर्टल");
- d.innerHTML='<canvas></canvas><div class="ni-glow"></div><div class="ni-sc"><div class="ni-cam"><div class="ni-spin">'+__Y__+'</div></div></div>'+
-  BIJ.map(function(x){return '<span class="ni-bj">'+x+'</span>'}).join("")+
-  '<div class="ni-lg"><img src="/images/niyati-brand.webp" alt=""></div>'+
-  '<div class="ni-t"><div class="ni-w">स्वागत है, पंडित जी 🙏</div><div class="ni-app">नियति पंडित पोर्टल</div><div class="ni-sub">॥ श्रीगुरुभ्यो नमः ॥</div></div><div class="ni-skip">छूकर आगे बढ़ें</div>';
+ d.style.setProperty("--D",D+"px");d.style.setProperty("--R",R+"px");d.style.setProperty("--F",Math.round(Math.max(28,D*.22))+"px");
+ // 3D सिक्का: किनारे की परतें + आगे-पीछे लोगो
+ var L="",n=Math.max(8,Math.round(T/1.2));for(var i=0;i<n;i++)L+='<div class="ni-e" style="transform:translateZ('+(-T/2+i*T/(n-1)).toFixed(2)+'px)"></div>';
+ var face='<div class="ni-f" style="transform:translateZ('+(T/2+.6)+'px)"><img src="/images/niyati-brand.webp" alt=""></div><div class="ni-f" style="transform:rotateY(180deg) translateZ('+(T/2+.6)+'px)"><img src="/images/niyati-brand.webp" alt=""></div>';
+ d.innerHTML='<canvas></canvas><div class="ni-gl"></div><div class="ni-sh"></div><div class="ni-sc"><div class="ni-w"><div class="ni-coin"><div class="ni-rot">'+L+face+'</div></div>'+
+  BIJ.map(function(x){return '<span class="ni-bj">'+x+'</span>'}).join("")+'</div></div>'+
+  '<div class="ni-t"><div class="ni-wl">स्वागत है, पंडित जी 🙏</div><div class="ni-app">नियति पंडित पोर्टल</div><div class="ni-sub">॥ श्रीगुरुभ्यो नमः ॥</div></div><div class="ni-skip">छूकर आगे बढ़ें</div>';
  document.documentElement.appendChild(d);
- var gone=false,T=[],t0=performance.now(),raf;
- function at(ms,f){T.push(setTimeout(f,ms))}
- var red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- // ---- 3D तारे: सामने की ओर उड़ते ----
- var cv=d.querySelector("canvas"),cx=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1),W,H;
- function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}rs();
- var N=260,P=[];for(var i=0;i<N;i++)P.push({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random(),g:Math.random()<.35});
- // ---- बीज: दूर से उड़कर परिक्रमा, फिर पंक्ति में ----
- var B=[].slice.call(d.querySelectorAll(".ni-bj")),cam=d.querySelector(".ni-cam");
- var L=[].slice.call(d.querySelectorAll(".ni-l"));
- var st0=B.map(function(_,i){var a=Math.random()*6.28;return{x:Math.cos(a)*900,y:Math.sin(a)*700-200,z:-2600-i*300}});
- function ez(t){return t<0?0:t>1?1:t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
- function lerp(a,b,t){return a+(b-a)*t}
+ var gone=false,T0=[],t0=performance.now(),raf;
+ function at(ms,f){T0.push(setTimeout(f,ms))}
+ // धीरे बहते तारे
+ var cv=d.querySelector("canvas"),cx=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
+ cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ var N=150,P=[];for(var i=0;i<N;i++)P.push({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random(),g:Math.random()<.4,tw:Math.random()*6.28});
+ // बीज: दूर से धीरे-धीरे उड़कर लोगो की 3D परिक्रमा (पीछे जाने पर लोगो के पीछे)
+ var B=[].slice.call(d.querySelectorAll(".ni-bj"));
+ var S0=B.map(function(_,i){var a=(i/4)*6.28+.6;return{x:Math.cos(a)*W*.9,y:Math.sin(a)*H*.5-H*.15,z:-1600}});
+ function ez(t){t=t<0?0:t>1?1:t;return t*t*(3-2*t)}
  function frame(now){
-  var t=(now-t0)/1000;
-  // तारे
-  var sp=t<1.6?.022:t<3?.010:.004;cx.clearRect(0,0,W,H);
-  for(var i=0;i<N;i++){var p=P[i];var oz=p.z;p.z-=sp;if(p.z<=.02){p.z=1;p.x=(Math.random()-.5)*2;p.y=(Math.random()-.5)*2;oz=p.z}
-   var k=.42/p.z,X=W/2+p.x*W*k,Y=H*.42+p.y*H*k,k2=.42/oz,X2=W/2+p.x*W*k2,Y2=H*.42+p.y*H*k2,a=Math.min(1,(1-p.z)*1.4);
-   cx.strokeStyle=p.g?"rgba(255,206,110,"+a+")":"rgba(255,240,220,"+a+")";cx.lineWidth=Math.max(.6,(1-p.z)*2.4);
-   cx.beginPath();cx.moveTo(X2,Y2);cx.lineTo(X+(X-X2)*(sp>.01?3:0)+.1,Y+(Y-Y2)*(sp>.01?3:0)+.1);cx.stroke()}
-  // बीज
-  var r=Math.min(W*.42,190),rowY=-Math.min(W*.37,150)-46,gap=Math.min(W*.2,82);
-  for(var j=0;j<B.length;j++){var e=B[j],s=st0[j],ang=t*1.25+j*Math.PI/2;
-   var ox=Math.sin(ang)*r,oy=Math.cos(ang)*r*.22-10,oz=Math.cos(ang)*r;
-   var fi=ez((t-.3-j*.18)/1.5),x,y,z,o;
-   if(t<4.4){x=lerp(s.x,ox,fi);y=lerp(s.y,oy,fi);z=lerp(s.z,oz,fi);o=Math.min(1,fi*1.6)*(.55+.45*(oz+r)/(2*r))}
-   else{var q=ez((t-4.4)/1.0),ang2=4.4*1.25+j*Math.PI/2;
-    var px=Math.sin(ang2)*r,py=Math.cos(ang2)*r*.22-10,pz=Math.cos(ang2)*r;
-    x=lerp(px,(j-1.5)*gap,q);y=lerp(py,rowY,q);z=lerp(pz,0,q);o=lerp(.55+.45*(pz+r)/(2*r),1,q)}
-   var sc=900/(900-z);e.style.opacity=o.toFixed(3);e.style.zIndex=z>0?3:1;
-   e.style.transform="translate(-50%,-50%) translate("+(x*sc).toFixed(1)+"px,"+(y*sc).toFixed(1)+"px) scale("+sc.toFixed(3)+")"}
+  var t=(now-t0)/1000;cx.clearRect(0,0,W,H);
+  for(var i=0;i<N;i++){var p=P[i];p.z-=.0009;if(p.z<=.05){p.z=1;p.x=(Math.random()-.5)*2;p.y=(Math.random()-.5)*2}
+   var k=.5/p.z,X=W/2+p.x*W*k,Y=H*.38+p.y*H*k;if(X<0||X>W||Y<0||Y>H)continue;
+   var a=Math.min(1,(1-p.z)*1.2)*(.6+.4*Math.sin(t*1.5+p.tw));cx.fillStyle=p.g?"rgba(255,214,140,"+a+")":"rgba(255,244,228,"+a+")";
+   cx.beginPath();cx.arc(X,Y,Math.max(.5,(1-p.z)*1.6),0,6.283);cx.fill()}
+  for(var j=0;j<B.length;j++){var e=B[j],s=S0[j],ang=t*(6.283/18)+j*1.5708,
+   ox=Math.sin(ang)*R,oy=Math.cos(ang)*R*.16+Math.sin(t*.8+j)*8-4,oz=Math.cos(ang)*R,f=ez((t-1.4-j*1.1)/3.6);
+   var x=s.x+(ox-s.x)*f,y=s.y+(oy-s.y)*f,z=s.z+(oz-s.z)*f;
+   e.style.opacity=(Math.min(1,f*1.4)*(.55+.45*(oz+R)/(2*R))).toFixed(3);
+   e.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,"+z.toFixed(1)+"px) translate(-50%,-50%)"}
   if(!gone)raf=requestAnimationFrame(frame)}
  raf=requestAnimationFrame(frame);
- // ---- समय-रेखा ----
- at(red?0:1500,function(){cam.classList.add("up");L.forEach(function(l){l.style.transform="translateZ("+(+l.getAttribute("data-z"))*.8*(Math.min(innerWidth*.74,300)/300)+"px)"})});
- at(5000,function(){cam.classList.add("dim");d.classList.add("lg")});
- at(5600,function(){d.classList.add("tx")});
- function end(){if(gone)return;gone=true;T.forEach(clearTimeout);cancelAnimationFrame(raf);d.classList.add("out");setTimeout(function(){d.remove();st.remove()},950)}
- d.addEventListener("click",end);at(9000,end);
+ at(300,function(){d.classList.add("on")});
+ at(4400,function(){d.classList.add("sw")});
+ at(6200,function(){d.classList.add("tx")});
+ function end(){if(gone)return;gone=true;T0.forEach(clearTimeout);d.classList.add("out");setTimeout(function(){cancelAnimationFrame(raf);d.remove();st.remove()},1250)}
+ d.addEventListener("click",end);at(12500,end);
 }catch(e){var x=document.getElementById("nIntro");if(x)x.remove()}}
 window.nIntroPlay=play;
 // पोर्टल पासवर्ड से खुलते ही (या सहेजे पासवर्ड से अपने-आप खुलते ही) इंट्रो
@@ -144,7 +91,7 @@ if(typeof window.show==="function"){var _s=window.show;window.show=function(){va
 })();'''
 
 snippet = ('<!--intro--><script>/* नियति 3D इंट्रो: केवल पंडित पोर्टल में प्रवेश पर */' +
-           JS.replace('__CSS__', json.dumps(re.sub(r'\n\s*', '', CSS))).replace('__Y__', json.dumps(meru())) + '</script><!--/intro-->')
+           JS.replace('__CSS__', json.dumps(re.sub(r'\n\s*', '', CSS))) + '</script><!--/intro-->')
 
 pages = [S + '/portal.html', S + '/granthalaya/index.html', S + '/kundli/index.html', S + '/muhurat/index.html', S + '/namkaran/index.html'] + glob.glob(S + '/granthalaya/*/index.html')
 n = 0
