@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """श्रीचक्र नित्यार्चन: (१) गुरुपादुका मन्त्र — षोडशी जप, ललितासहस्रनाम व त्रिशती से पहले पूरे लिखे हुए;
-(२) न्यास के चित्र (देहरक्षा, ऋष्यादिन्यास, करन्यास, षडङ्गन्यास) नए रूप में (figs.py); बाकी चित्र जैसे हैं।
+(२) न्यास के सभी चित्र हटाए; द्वार, प्राणायाम, दीप व पुष्पाञ्जलि के चित्र नए सरल रूप में (figs.py)।
 Idempotent. Usage: patch.py <gh-pages worktree>"""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,16 +17,26 @@ def figs(s):
             d += 1 if t.group(0).startswith('<div') else -1
             if d == 0: out.append((i, i + t.end())); break
     return out
-n = 0
+n = d = 0
 for i, j in reversed(figs(s)):
     if '<svg' not in s[i:j]: continue
     h = s.rfind('<h3', 0, i); title = re.sub(r'<[^>]+>', '', s[h:s.find('</h3>', h)])
+    if any(k in title for k in F.DROP):          # न्यास के चित्र: पूरा .fig हटाएँ
+        s = s[:i] + s[j:]; d += 1; continue
     key = next((k for k in F.FIGS if k in title), None)
-    if not key: continue
-    blk = s[i:j]; a = blk.find('<svg'); b = blk.find('</svg>', a) + 6
-    blk = blk[:a] + F.FIGS[key]() + blk[b:]
-    s = s[:i] + blk + s[j:]; n += 1
+    assert key, title
+    blk = s[i:j]
+    lg = re.search(r'<table style="(?:margin:0 auto;)?border-collapse:collapse">.*?</table>', blk, re.S)
+    cap = re.search(r'<p class="cap">.*?</p>', blk, re.S)
+    # एक-स्तम्भ: ऊपर बड़ा चित्र, नीचे क्रम-सूची (यदि हो), फिर विवरण
+    new = ('<div class="fig"><table style="width:100%;border-collapse:collapse"><tr><td style="text-align:center">' + F.FIGS[key]() + '</td></tr>'
+           + ('<tr><td style="text-align:center">' + lg.group(0).replace('<table style="border-collapse:collapse">', '<table style="margin:0 auto;border-collapse:collapse">') + '</td></tr>' if lg else '')
+           + '</table>' + (cap.group(0) if cap else '') + '</div>')
+    s = s[:i] + new + s[j:]; n += 1
 assert n == 4, f'figs {n}'
+s = s.replace(' (अँगुलियों के नाम करन्यास के चित्र में देखें)', '')
+assert not any(k in s for k in ('रेखाचित्र देखें', 'चित्र में देखें')), 'चित्र-संदर्भ'
+
 
 # ---- २. गुरुपादुका मन्त्र ----
 h = s.find('id="saparya-5"'); assert h > 0
@@ -54,4 +64,4 @@ for v, hid in (('sahasranam', 'sahasranam-gp'), ('trishati', 'trishati-gp')):
         f = f'<a class="chip" href="#{v}" data-go="{v}-0">'; assert s.count(f) == 1, f; s = s.replace(f, c + f)
 assert 'गुरुपादुका स्मरण' not in s
 open(P, 'w', encoding='utf-8').write(s)
-print('shrichakra ok, new figs:', n)
+print('shrichakra ok, figs:', n, 'nyasa removed:', d)
