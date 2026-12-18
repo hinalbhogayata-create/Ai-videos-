@@ -1,6 +1,6 @@
 # usage: python3 intro.py <ghp>  — नियति 3D इंट्रो: केवल पंडित पोर्टल (portal.html) में प्रवेश होते ही (पासवर्ड से खुलते ही),
 # एक सत्र में एक बार। बाकी सभी पेजों से पुराना इंट्रो हटा दिया जाता है। Idempotent.
-# रूप: गहरा नीला रात्रि-आकाश, सामने की ओर उड़ते तारे (3D), सुनहरा श्रीयन्त्र पहले समतल बनता है, फिर झुककर
+# रूप: गहरा केसरिया-गेरुआ आकाश, सामने की ओर उड़ते तारे (3D), सुनहरा श्रीयन्त्र पहले समतल बनता है, फिर झुककर
 # परत-दर-परत ऊपर उठकर 3D श्रीमेरु बनता है और घूमता है; केवल चार बीज — ॐ ऐं ह्रीं श्रीं — दूर से उड़कर मेरु की
 # परिक्रमा करते हैं, फिर एक पंक्ति में आ जाते हैं; फिर नियति लोगो, "स्वागत है, पंडित जी 🙏" और "नियति पंडित पोर्टल"।
 import glob, json, math, re, sys
@@ -42,7 +42,7 @@ def meru():
 
 CSS = r'''
 #nIntro{position:fixed;inset:0;z-index:2147483000;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;
- background:radial-gradient(90% 70% at 50% 42%,#1f2f86 0%,#0c1647 45%,#03061a 100%);color:#fbe7b5;text-align:center;
+ background:radial-gradient(90% 70% at 50% 42%,#8a3209 0%,#4a1404 45%,#140401 100%);color:#fbe7b5;text-align:center;
  font-family:"Mukta","Tiro Devanagari Hindi","Kohinoor Devanagari",serif;transition:opacity .9s ease,transform .9s ease}
 #nIntro.out{opacity:0;transform:scale(1.08);pointer-events:none}
 #nIntro canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -54,7 +54,7 @@ CSS = r'''
 #nIntro .ni-spin{position:absolute;inset:0;transform-style:preserve-3d;animation:niSpin 16s linear infinite}
 #nIntro .ni-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(0);transition:transform 1.8s cubic-bezier(.3,1.3,.4,1);transition-delay:calc(var(--i)*.09s)}
 #nIntro .ni-l path,#nIntro .ni-l circle{stroke:#f3c25a;stroke-linejoin:round;stroke-dasharray:1300;stroke-dashoffset:1300;animation:niDraw 1.9s cubic-bezier(.4,.1,.2,1) forwards;animation-delay:calc(.1s + var(--i)*.1s)}
-#nIntro .ni-l .f0{fill:rgba(26,40,120,.85);stroke:none;stroke-dasharray:none;opacity:0;animation:niFade 1s .9s forwards}
+#nIntro .ni-l .f0{fill:rgba(110,32,8,.85);stroke:none;stroke-dasharray:none;opacity:0;animation:niFade 1s .9s forwards}
 #nIntro .ni-l .f1{fill:rgba(255,190,80,.10);stroke:none;stroke-dasharray:none;opacity:0;animation:niFade 1s 1s forwards}
 #nIntro .ni-l .s1{fill:none;stroke-width:3}
 #nIntro .ni-l .s2{fill:none;stroke-width:1.4}
@@ -116,7 +116,7 @@ function play(){try{
   var sp=t<1.6?.022:t<3?.010:.004;cx.clearRect(0,0,W,H);
   for(var i=0;i<N;i++){var p=P[i];var oz=p.z;p.z-=sp;if(p.z<=.02){p.z=1;p.x=(Math.random()-.5)*2;p.y=(Math.random()-.5)*2;oz=p.z}
    var k=.42/p.z,X=W/2+p.x*W*k,Y=H*.42+p.y*H*k,k2=.42/oz,X2=W/2+p.x*W*k2,Y2=H*.42+p.y*H*k2,a=Math.min(1,(1-p.z)*1.4);
-   cx.strokeStyle=p.g?"rgba(255,206,110,"+a+")":"rgba(220,230,255,"+a+")";cx.lineWidth=Math.max(.6,(1-p.z)*2.4);
+   cx.strokeStyle=p.g?"rgba(255,206,110,"+a+")":"rgba(255,240,220,"+a+")";cx.lineWidth=Math.max(.6,(1-p.z)*2.4);
    cx.beginPath();cx.moveTo(X2,Y2);cx.lineTo(X+(X-X2)*(sp>.01?3:0)+.1,Y+(Y-Y2)*(sp>.01?3:0)+.1);cx.stroke()}
   // बीज
   var r=Math.min(W*.42,190),rowY=-Math.min(W*.37,150)-46,gap=Math.min(W*.2,82);

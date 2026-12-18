@@ -37,7 +37,7 @@ t = re.sub(r'<!--pwa-->.*?<!--/pwa-->', '', t, flags=re.S)
 t = re.sub(r'<!--pwahint-->.*?<!--/pwahint-->', '', t, flags=re.S)
 i = t.index('<meta charset="UTF-8" />') + len('<meta charset="UTF-8" />')
 t = t[:i] + PWAHEAD + t[i:]
-t = t.replace('</body>', HINT + '</body>', 1)
+# होम-स्क्रीन वाला सन्देश (pwahint) अब पोर्टल पर नहीं दिखाया जाता — आचार्य जी के निर्देश से हटाया
 open(pp, 'w', encoding='utf-8').write(t)
 
 # ---------- हर ग्रंथ अपने नाम से अलग होम-स्क्रीन ऐप ----------

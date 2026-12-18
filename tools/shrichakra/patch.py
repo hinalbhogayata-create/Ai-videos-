@@ -63,5 +63,19 @@ for v, hid in (('sahasranam', 'sahasranam-gp'), ('trishati', 'trishati-gp')):
     if c not in s:
         f = f'<a class="chip" href="#{v}" data-go="{v}-0">'; assert s.count(f) == 1, f; s = s.replace(f, c + f)
 assert 'गुरुपादुका स्मरण' not in s
+
+# ---- ३. लगातार दोहराए गए अक्षर (जैसे "र र र …") के बाद गिनती ----
+DNUM = lambda n: ''.join('०१२३४५६७८९'[int(c)] for c in str(n))
+s = re.sub(r' <span class="rpt">\([^)]*\)</span>', '', s)
+def _cnt(m):
+    w, n = m.group(1), len(m.group(0).split())
+    return m.group(0) + f' <span class="rpt">({w} — {DNUM(n)} बार)</span>'
+def _mt(m):
+    return re.sub(r'(?<![^\s>])([^\s<>]+)(?:\s+\1){2,}(?![^\s<])', _cnt, m.group(0))
+s = re.sub(r'<p class="(?:mt|sl)">.*?</p>', _mt, s, flags=re.S)
+if '.rpt{' not in s:
+    s = s.replace('</style>', '.rpt{font-size:.72em;color:#a0522d;font-weight:600;white-space:nowrap}</style>', 1)
+# दीप-चित्र का विवरण छोटा
+s = s.replace('दीप-स्थापना (ऊपर से देखा गया चित्र): घी का दीपक देवी के दाहिने यानी आपके बाएँ, और तेल का दीपक देवी के बाएँ यानी आपके दाहिने रखें।', 'घी का दीपक आपके बाएँ, तेल का दीपक आपके दाहिने।')
 open(P, 'w', encoding='utf-8').write(s)
 print('shrichakra ok, figs:', n, 'nyasa removed:', d)
