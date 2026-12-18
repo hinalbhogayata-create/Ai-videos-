@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="/yajman/acharya-og.jpg">
 <meta name="description" content="आचार्य श्री हिनलभाई भोगायता — कृपया अपना विवरण भरकर WhatsApp पर भेजें। Acharya Shri Hinalbhai Bhogayata — please fill in your details.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="आचार्य श्री हिनलभाई भोगायता · विवरण फ़ॉर्म">
-<meta property="og:description" content="Acharya Shri Hinalbhai Bhogayata — कृपया विवरण भरकर WhatsApp पर भेजें · Please fill in your details">
+<meta property="og:title" content="Acharya Shri Hinalbhai Bhogayata · Details form">
+<meta property="og:description" content="Please fill in your details so that your muhurat / kundli can be checked accurately and correctly.">
 <meta property="og:image" content="https://niyatiweddings.co.uk/yajman/acharya-og.jpg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
@@ -174,7 +174,10 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
     return '<div class="card"><label>' + (lab || T("कोई और बात / प्रश्न", "Anything else / a question") + " <small>" + OPT + "</small>") + '<textarea id="nt" rows="3"></textarea></label></div>';
   }
 
-  H.push('<div class="kind"><span class="ic">' + title[0] + '</span><div><b>' + esc(title[1]) + "</b><span>" + T("नीचे विवरण भरकर हरे बटन से WhatsApp पर भेजें", "Fill in the details below and send them on WhatsApp with the green button") + "</span></div></div>");
+  H.push('<div class="kind"><span class="ic">' + title[0] + '</span><div><b>' + esc(title[1]) + "</b><span>" + (kind === "m" || kind === "s" ? T("यह फ़ॉर्म आपके मुहूर्त के लिए है — इन विवरणों से आचार्य श्री आपका मुहूर्त सटीक और सही तरीके से जाँच सकेंगे। ", "This form is for your muhurat — with these details Acharya Shri can check your muhurat accurately and correctly. ")
+      : kind === "milan" ? T("इन विवरणों से आचार्य श्री दोनों कुंडलियों का मिलान सटीक और सही तरीके से कर सकेंगे। ", "With these details Acharya Shri can match both kundlis accurately and correctly. ")
+      : kind === "prashna" ? T("इन विवरणों से आचार्य श्री आपके प्रश्न का सटीक विचार कर सकेंगे। ", "With these details Acharya Shri can study your question accurately. ")
+      : T("इन विवरणों से आचार्य श्री आपकी कुंडली सटीक और सही तरीके से बना सकेंगे। ", "With these details Acharya Shri can prepare your kundli accurately and correctly. ")) + T("नीचे विवरण भरकर हरे बटन से WhatsApp पर भेजें।", "Fill in the details below and send them on WhatsApp with the green button.") + "</span></div></div>");
 
   if (kind === "kundli" || kind === "bhut") {
     H.push(person("a", "👤 " + T("जन्म विवरण", "Birth details"), { gender: 1, nameReq: 1, timeReq: 1 }));
