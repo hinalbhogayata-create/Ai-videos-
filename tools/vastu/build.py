@@ -24,6 +24,8 @@ page = page.replace('<!--guru-->', GURU, 1)
 out = f'{G}/granthalaya/vastu'; os.makedirs(out, exist_ok=True)
 open(f'{out}/index.html', 'w', encoding='utf-8').write(page)
 import shutil; shutil.copyfile(f'{G}/granthalaya/markandeya-pujan/guruji-cutout.webp', f'{out}/guruji-cutout.webp')
+# नक्शे की लिखावट पढ़ने हेतु (OCR, Tesseract.js — Apache-2.0) — फ़ोन में ही, बिना key
+shutil.copytree(os.path.join(here, 'ocr'), f'{out}/ocr', dirs_exist_ok=True)
 # Pandit-ji portal: a tile shown after the portal is unlocked (the link list itself is encrypted)
 pp = f'{G}/portal.html'; pt = open(pp, encoding='utf-8').read()
 TILE = "main.push({ icon: '🧭', title: 'वास्तु विचार', desc: 'Vastu Vichar · नक्शा · PDF', url: 'https://www.niyatiweddings.co.uk/granthalaya/vastu/' });"

@@ -83,7 +83,7 @@ for d, short, full in APPS:
 files = {}
 def add(rel):
     p = os.path.join(S, rel)
-    if not os.path.isfile(p) or rel in SKIP or os.path.splitext(rel)[1] in SKIP_EXT:
+    if not os.path.isfile(p) or rel in SKIP or os.path.splitext(rel)[1] in SKIP_EXT or '/ocr/' in rel:  # OCR (~15MB) ऑफलाइन-संग्रह में नहीं; पहली बार नेट से
         return
     if rel.endswith('/sw.js') or rel == 'sw.js':
         return
