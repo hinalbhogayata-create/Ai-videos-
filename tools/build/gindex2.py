@@ -120,10 +120,10 @@ html{background:#f8eedb}
 @keyframes gflo{50%{transform:translateY(-5px)}}
 @keyframes ghal{50%{box-shadow:0 0 0 3px #d9ad3c,0 0 0 10px rgba(241,207,115,.3)}}
 @media(prefers-reduced-motion:reduce){.bk,.tool{transition:none}}
-.fold .fi.im{width:88px;height:88px;border-radius:50%;margin:0;background:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--oc) 55%,#f1cf73),0 8px 18px color-mix(in srgb,var(--oc) 40%,transparent)}
+.fold .fi.im{width:88px;height:88px;border-radius:50%;margin:0;background:none;box-shadow:0 8px 18px color-mix(in srgb,var(--oc) 40%,transparent)}
 .fold .fi.im:after{display:none}
 .fi.im img,.bk .i.im img{width:100%;height:100%;display:block;border-radius:50%}
-.bk .i.im{width:84px;height:84px;background:none;box-shadow:0 0 0 3px #f1cf73,0 6px 14px rgba(92,15,18,.25)}
+.bk .i.im{width:84px;height:84px;background:none;box-shadow:0 6px 14px rgba(92,15,18,.25)}
 .bk:active .i.im,.fold>summary:active .fi.im{transform:scale(.96)}
 .gban{position:relative;margin:4px 0 16px;padding:7px;border-radius:28px;line-height:normal;overflow:visible;border:0;background:linear-gradient(135deg,#f9e4a0,#c9921f 30%,#fff1c2 50%,#b8801a 70%,#f6d77c);box-shadow:0 0 0 2px #7a1520,0 0 26px rgba(241,190,70,.6),0 14px 30px rgba(92,15,18,.35)}
 .gban img{border-radius:22px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
