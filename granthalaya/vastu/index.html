@@ -66,7 +66,7 @@ function init(){btn();var s=null;try{s=localStorage.getItem(K)}catch(e){}
   // ऐप दोबारा खुलने पर यदि सेंसर बन्द मिले तो बटन पर हल्का संकेत — दबाते ही फिर चालू।
   setTimeout(function(){if(on&&!perm&&needAsk())b.classList.add("need")},1500)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-}catch(e){}})();</script><!--/nrot--><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261219y";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
+}catch(e){}})();</script><!--/nrot--><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261219z";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(localStorage.getItem("niyati-acharya")!=="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97")document.documentElement.classList.add("nlock")}catch(e){document.documentElement.classList.add("nlock")}</script>
 <style>html.nlock body>*:not(#nLock){display:none!important}#nLock{display:none}html.nlock #nLock{display:grid;min-height:100vh;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 70%);font-family:Mukta,sans-serif}
@@ -127,7 +127,7 @@ h2{margin:0 0 8px;font-size:21px;color:var(--acc)}
 .btn:focus-visible,select:focus-visible,input:focus-visible,.lg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn[disabled]{opacity:.5;cursor:wait}
 .st{font-size:14px;color:var(--mute)}
-#stage{position:relative;margin-top:10px;border-radius:12px;overflow:hidden;background:light-dark(#f1e6d2,#2b2018);touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:relative;margin-top:10px;border-radius:12px;overflow:hidden;background:light-dark(#f1e6d2,#2b2018);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 #img{display:block;width:100%;height:auto}
 #ov{position:absolute;inset:0;width:100%;height:100%}
 .flr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.flr:empty{display:none}.flr button{all:unset;cursor:pointer;padding:7px 13px;border-radius:999px;border:1.5px solid #d9ad3c;background:#fff8e7;color:#5c0f12;font-weight:700;font-size:14px;touch-action:manipulation}.flr button.on{background:#7a1520;color:#fff;border-color:#7a1520}.flr button.add{border-style:dashed}.flr button.del{border-color:#c62828;color:#c62828;background:#fff}
@@ -720,11 +720,12 @@ let ovT=0;document.addEventListener('click',e=>{const w=ovT&&Date.now()-ovT<600;
 ov.addEventListener('pointerdown',ev=>{ovT=Date.now();const [u,v]=pt(ev);const hd=ev.target.closest('.hd'),rm=ev.target.closest('.rm');hidePop();
  if(hd){drag={k:hd.dataset.k};ov.setPointerCapture(ev.pointerId);return}
  if(rm){drag={i:+rm.dataset.i,u,v,moved:false};ov.setPointerCapture(ev.pointerId);return}
- if(sel){placed(u,v);drag={i:st.rooms.length-1,u,v,moved:true,nw:1};try{ov.setPointerCapture(ev.pointerId)}catch(e){}loupe(u,v,true)}});
-ov.addEventListener('pointermove',ev=>{if(!drag)return;const [u,v]=pt(ev);if(drag.k){const p=st.plot;if(drag.k==='tl'){p.x0=Math.min(u,p.x1-.05);p.y0=Math.min(v,p.y1-.05)}else{p.x1=Math.max(u,p.x0+.05);p.y1=Math.max(v,p.y0+.05)}draw();loupe(u,v,true);return}
+ if(sel){drag={pend:1,u,v}}});
+ov.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.rm,.hd'))e.preventDefault()},{passive:false});
+ov.addEventListener('pointermove',ev=>{if(!drag||drag.pend)return;const [u,v]=pt(ev);if(drag.k){const p=st.plot;if(drag.k==='tl'){p.x0=Math.min(u,p.x1-.05);p.y0=Math.min(v,p.y1-.05)}else{p.x1=Math.max(u,p.x0+.05);p.y1=Math.max(v,p.y0+.05)}draw();loupe(u,v,true);return}
  const r=st.rooms[drag.i];if(Math.abs(u-drag.u)+Math.abs(v-drag.v)>.01)drag.moved=true;if(drag.moved){r.x=Math.min(1,Math.max(0,u));r.y=Math.min(1,Math.max(0,v));draw();loupe(r.x,r.y,true)}});
-ov.addEventListener('pointercancel',()=>{loupe(0,0,false)});
-ov.addEventListener('pointerup',ev=>{ovT=Date.now();if(!drag)return;loupe(0,0,false);const d=drag;drag=null;if(d.i!=null&&!d.moved)openPop(d.i,ev);else{if(d.i!=null&&st.rooms[d.i].t==='entrance')autoNorth();save();draw();report()}});
+ov.addEventListener('pointercancel',()=>{loupe(0,0,false);drag=null});
+ov.addEventListener('pointerup',ev=>{ovT=Date.now();if(!drag)return;loupe(0,0,false);const d=drag;drag=null;if(d.pend){const [u,v]=pt(ev);if(sel&&Math.abs(u-d.u)+Math.abs(v-d.v)<.06)placed(d.u,d.v);return}if(d.i!=null&&!d.moved)openPop(d.i,ev);else{if(d.i!=null&&st.rooms[d.i].t==='entrance')autoNorth();save();draw();report()}});
 function hidePop(){$('#pop').style.display='none'}
 function openPop(i,ev){const r=st.rooms[i],pop=$('#pop'),sr=$('#stage').getBoundingClientRect();
  pop.innerHTML=`<select id="pt" aria-label="type">${Object.keys(RT).map(k=>`<option value="${k}"${k===r.t?' selected':''}>${E(t(RT[k].h,RT[k].e))}</option>`).join('')}</select><button class="btn" id="pdel" type="button">${t('हटाएँ','Delete')}</button><button class="btn" id="pok" type="button">${t('ठीक','OK')}</button>`+(r.label?`<div class="note" style="width:100%">${t('नक्शे पर लिखा','Written on plan')}: ${E(r.label)}</div>`:'');
@@ -740,7 +741,7 @@ function autoNorth(force){const d=mainDoor();if(st.tn&&st.th!=null&&st.addr&&st.
 // ---------------- image input ----------------
 function loadFile(f){if(!f)return;const rd=new FileReader();rd.onload=()=>processImage(rd.result);rd.readAsDataURL(f)}
 function processImage(src){{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);if(st.cf>0){Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,th:st.floors[0].th});img.removeAttribute('src');$('#aist').textContent='';syncF();save();flrUI();show();goStep(3)}else{Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,demo:false,th:0,face:'',tn:false,addr:null,qi:0,id:Date.now(),floors:null,cf:0});img.removeAttribute('src');$('#aist').textContent='';save();show();goStep(2);flrUI()}runAI()};im.src=src}}
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);if(st.cf>0){Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,th:st.floors[0].th});img.removeAttribute('src');$('#aist').textContent='';syncF();save();flrUI();show();$('#aist').textContent='';goStep(3)}else{Object.assign(st,{img:c.toDataURL('image/jpeg',.85),W:0,H:0,plot:null,rooms:[],cuts:[],ext:[],ai:null,demo:false,th:0,face:'',tn:false,addr:null,qi:0,id:Date.now(),floors:null,cf:0});img.removeAttribute('src');$('#aist').textContent='';save();show();goStep(2);flrUI()}$('#aist').textContent=''};im.src=src}}
 $('#file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});$('#filec').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
 $('#stage').addEventListener('dragover',e=>e.preventDefault());$('#stage').addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
 function demoPlan(){const s=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700"><rect width="900" height="700" fill="#fff"/><g fill="none" stroke="#222" stroke-width="6"><rect x="80" y="80" width="740" height="540"/><path d="M330 80v540M580 80v300M80 300h250M580 380h240M330 430h250M80 470h250"/></g><g font-family="Arial" font-size="24" fill="#222" text-anchor="middle"><text x="205" y="195">BEDROOM 2</text><text x="205" y="390">LIVING ROOM</text><text x="205" y="550">WC</text><text x="455" y="250">HALL</text><text x="455" y="530">BEDROOM 1</text><text x="700" y="230">KITCHEN</text><text x="700" y="500">STORE</text></g><path d="M455 620v-30" stroke="#222" stroke-width="10"/><text x="455" y="660" font-family="Arial" font-size="20" text-anchor="middle">ENTRANCE</text><g transform="translate(830,40)"><path d="M0 30L10 0L20 30Z" fill="#222"/><text x="10" y="50" font-family="Arial" font-size="18" text-anchor="middle">N</text></g></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
@@ -762,16 +763,17 @@ function ocrWorker(prog){if(!OWK)OWK=new Promise((ok,no)=>{if(window.Tesseract)r
 // शब्द → कमरे का प्रकार (क्रम महत्त्वपूर्ण: "KITCHEN/DINER" = किचन, "BATHROOM" = बाथ)
 const OK=[['entrance',/\b(ENTRANCE|ENTRY|PORCH|FOYER|FRONT\s*DOOR|MAIN\s*DOOR)\b/],['pooja',/\b(POOJA|PUJA|MANDIR|PRAYER|TEMPLE|DEVGHAR|DEV\s*GHAR)\b/],['kitchen',/\b(KITCHEN|KIT|COOK|RASOI|KITCHENETTE)\b/],
  ['master',/\b(MASTER|M\.?\s*BED(ROOM)?|BED\s*(ROOM)?\s*(1|ONE|I)|PRINCIPAL)\b/],['kids',/\b(KIDS?|CHILD(REN)?|NURSERY)\b/],['guest',/\bGUEST\b/],
- ['toilet',/\b(TOILET|W\.?\s?C|CLOAK(ROOM)?|EN[\s-]?SUITE|LAV(ATORY)?|POWDER)\b/],['bath',/\b(BATH(ROOM)?|SHOWER)\b/],['utility',/\b(UTILITY|LAUNDRY|WASH(\s*AREA)?)\b/],
+ ['toilet',/\b(TOILET|W\s?\/\s?C|RESTROOM|T\s?&\s?B|W\.?\s?C|CLOAK(ROOM)?|EN[\s-]?SUITE|LAV(ATORY)?|POWDER)\b/],['bath',/\b(BATH(ROOM)?|SHOWER|WASH\s*ROOM|WASHROOM)\b/],['utility',/\b(UTILITY|LAUNDRY|WASH(\s*AREA)?)\b/],
  ['store',/\b(STORE|STORAGE|PANTRY|CUPBOARD|CPD|BOX\s*ROOM|STR)\b/],['stairs',/\b(STAIRS?|STAIRCASE|LANDING)\b/],['garage',/\b(GARAGE|PARKING|CAR\s*PORCH)\b/],
  ['balcony',/\b(BALCONY|TERRACE|PATIO|SIT[\s-]?OUT|VERANDAH?|DECK|OTTA|COURTYARD|CONSERVATORY)\b/],['dining',/\b(DINING|DINER|DINE)\b/],['study',/\b(STUDY|OFFICE|LIBRARY|WORK\s*ROOM)\b/],
  ['living',/\b(LIVING|LOUNGE|HALL|DRAWING|SITTING|RECEPTION|FAMILY|DRAWING\s*ROOM)\b/],['bed',/\b(BED|BEDROOM|BED\s*RM|B\.?\s?R|SLEEPING)\b/]];
 function ocrType(tx){const u=tx.toUpperCase().replace(/[|_]/g,' ');for(const [k,re] of OK)if(re.test(u))return k;return null}
-async function autoOCR(){if(!st.img)return;const b=$('#ai');if(b)b.disabled=true;const A=$('#aist');
+function OS(){let e=$('#ocrs');if(!e){e=document.createElement('p');e.id='ocrs';e.className='st';e.style.cssText='font-size:15px;color:inherit;margin:6px 0';$('#ai').parentElement.after(e)}return e}
+async function autoOCR(){if(!st.img)return;const b=$('#ai');if(b)b.disabled=true;const A=OS();$('#ocrv')&&($('#ocrv').innerHTML='');
  A.textContent=t('📖 नक्शे की लिखावट पढ़ी जा रही है… (पहली बार थोड़ा समय लगेगा)','📖 Reading the words on the plan… (the first time takes a little longer)');
  try{const im=new Image();im.src=st.img;await im.decode();const W=im.naturalWidth,H=im.naturalHeight;
   // पढ़ने हेतु बड़ा व धूसर (छोटे अक्षर भी पढ़ें)
-  const k=Math.min(2.2,Math.max(1,2200/Math.max(W,H))),cv=document.createElement('canvas');cv.width=Math.round(W*k);cv.height=Math.round(H*k);const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.filter='grayscale(1) contrast(1.4)';cx.drawImage(im,0,0,cv.width,cv.height);
+  const k=Math.min(1.8,Math.max(1,1800/Math.max(W,H))),cv=document.createElement('canvas');cv.width=Math.round(W*k);cv.height=Math.round(H*k);const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.filter='grayscale(1) contrast(1.4)';cx.drawImage(im,0,0,cv.width,cv.height);
   const w=await ocrWorker(m=>{if(m.status==='recognizing text')A.textContent=t('📖 नक्शा पढ़ा जा रहा है… ','📖 Reading the plan… ')+Math.round((m.progress||0)*100)+'%'});
   // दो बार पढ़ें: (१) बिखरे लेबल हेतु sparse-text (कमरों के नाम), (२) सामान्य (उत्तर का "N" व छूटे नाम)
   const words=[],RS=[];for(const m of ['11','6']){await w.setParameters({tessedit_pageseg_mode:m});RS.push(await w.recognize(cv,{},{blocks:true}))}
@@ -801,7 +803,7 @@ async function autoOCR(){if(!st.img)return;const b=$('#ai');if(b)b.disabled=true
    if(!inP(fx,fy))return;
    if(found.some(f=>Math.hypot(f.x-fx,f.y-fy)<.05))return;
    const rg=region(fx,fy,lb);const bw=rg?rg:{x0:fx-.06,y0:fy-.05,x1:fx+.06,y1:fy+.05,a:0};
-   found.push({type:ty,label:g.t.slice(0,40),x:rg?(rg.x0+rg.x1)/2:fx,y:rg?(rg.y0+rg.y1)/2:fy,b:bw})});
+   found.push({type:ty,label:g.t.slice(0,40),x:fx,y:fy,b:bw})});
   // "Bedroom 1" न लिखा हो तो सबसे बड़ा शयनकक्ष = मास्टर बेडरूम
   if(!found.some(f=>f.type==='master')){const bd=found.filter(f=>f.type==='bed');if(bd.length){bd.sort((p,q)=>(q.b.a||0)-(p.b.a||0));bd[0].type='master'}}
   // उत्तर-चिह्न: "N" के पास का तीर — तीर की लम्बी धुरी पर जिस सिरे पर अधिक स्याही (नुकीला शीर्ष) वही उत्तर
@@ -816,10 +818,9 @@ async function autoOCR(){if(!st.img)return;const b=$('#ai');if(b)b.disabled=true
   // मुख्य द्वार: "ENTRANCE/PORCH…" के सबसे पास की बाहरी दीवार
   let es=[];if(ent){const d=[['x',P0.x0,Math.abs(ent.x-P0.x0)],['x',P0.x1,Math.abs(ent.x-P0.x1)],['y',P0.y0,Math.abs(ent.y-P0.y0)],['y',P0.y1,Math.abs(ent.y-P0.y1)]].sort((p,q)=>p[2]-q[2])[0];es=[{x:d[0]==='x'?d[1]:ent.x,y:d[0]==='y'?d[1]:ent.y,main:true}]}
   if(!found.length){A.textContent=t('📖 नक्शे पर कमरों के नाम पढ़ नहीं पाए (हाथ से लिखा/धुंधला?) — नीचे से कमरे स्वयं लगाएँ या साफ़ फ़ोटो दें।','📖 Could not read room names on the plan (handwritten/blurry?) — mark the rooms yourself below or use a clearer photo.');if(b)b.disabled=false;return}
-  const j={north_deg:nd,plot,missing_corners:[],extended_corners:[],entrances:es,rooms:found.map(f=>({type:f.type,label:f.label,x0:f.x-(f.b.x1-f.b.x0)/2,y0:f.y-(f.b.y1-f.b.y0)/2,x1:f.x+(f.b.x1-f.b.x0)/2,y1:f.y+(f.b.y1-f.b.y0)/2})),floor:'unknown',notes:''};
-  applyAI(j);
-  A.textContent=t(`📖 नक्शे से ${found.length} कमरे`,`📖 Found ${found.length} rooms`)+(es.length?t(' व मुख्य द्वार',' and the main door'):'')+t(' अपने-आप पहचाने। ',' from the plan. ')+(nd!=null?t('उत्तर-चिह्न भी पढ़ा। ','North arrow read too. '):'')+t('दिशा व द्वार एक बार देख लें, फिर “आगे” — कोई कमरा गलत हो तो उस पर छूकर बदलें।','Check the direction and door once, then “Next” — tap any wrong room to change it.');
-  goStep(2)}
+  const j={north_deg:nd,plot,missing_corners:[],extended_corners:[],entrances:es,rooms:found.map(f=>({type:f.type,label:f.label,x0:f.x,y0:f.y,x1:f.x,y1:f.y})),floor:'unknown',notes:''};
+  ocrReview(j);if(0)A.textContent=t(`📖 नक्शे से ${found.length} कमरे`,`📖 Found ${found.length} rooms`)+(es.length?t(' व मुख्य द्वार',' and the main door'):'')+t(' अपने-आप पहचाने। ',' from the plan. ')+(nd!=null?t('उत्तर-चिह्न भी पढ़ा। ','North arrow read too. '):'')+t('दिशा व द्वार एक बार देख लें, फिर “आगे” — कोई कमरा गलत हो तो उस पर छूकर बदलें।','Check the direction and door once, then “Next” — tap any wrong room to change it.');
+  }
  catch(e){A.textContent=t('📖 नक्शा अपने-आप नहीं पढ़ पाए — कमरे स्वयं लगाएँ।','📖 Could not read the plan automatically — mark the rooms yourself.')}
  if(b)b.disabled=false}
 const KEYS=Object.keys(RT).filter(k=>k!=='entrance');
@@ -854,16 +855,34 @@ function consensus(rs){const n=rs.length,need=n>=2?2:1,med=a=>{const b=a.slice()
  return {north_deg:north,plot,rooms,entrances,missing_corners:maj('missing_corners'),extended_corners:maj('extended_corners'),floor:rs[0].floor,notes:rs[0].notes,reads:n}}
 async function runAI(force){if(!st.img)return;if(!S)return autoOCR();const b=$('#ai');b.disabled=true;
  const key=await imgKey(),C=aiCache();
- const hit=cacheFind(C,key);if(!force&&hit){applyAI(C[hit]);$('#aist').textContent+=t(' (यह नक्शा पहले पढ़ा जा चुका है — वही परिणाम।)',' (This plan was read before — same result.)');b.disabled=false;return}
+ const hit=cacheFind(C,key);if(!force&&hit){ocrReview(C[hit]);$('#aist').textContent+=t(' (यह नक्शा पहले पढ़ा जा चुका है — वही परिणाम।)',' (This plan was read before — same result.)');b.disabled=false;return}
  $('#aist').textContent=t('✨ AI नक्शा तीन बार पढ़कर मिलान कर रहा है…','✨ AI is reading the plan three times and matching…');
  try{const blob=await (await fetch(st.img)).blob();const one=()=>S(PROMPT,{images:[blob],modelTier:'complex',cache:false}).then(res=>{const s2=res.text||'';return JSON.parse(s2.slice(s2.indexOf('{'),s2.lastIndexOf('}')+1))});
   const all=await Promise.allSettled([one(),one(),one()]),rs=all.filter(x=>x.status==='fulfilled').map(x=>x.value);
   if(!rs.length)throw all[0].reason;
   const j=consensus(rs);if(key){C[key]=j;const ks=Object.keys(C);while(ks.length>20)delete C[ks.shift()];try{localStorage.setItem(AIC,JSON.stringify(C))}catch(e){}}
-  applyAI(j)}
+  ocrReview(j)}
  catch(e){$('#aist').textContent=e&&(e.code==='rate_limited'||e.status===429||e.status===529)?t('AI अभी व्यस्त है — थोड़ी देर बाद फिर दबाएँ, या कमरे स्वयं लगाएँ।','AI is busy — try again shortly, or mark rooms yourself.'):e&&e.code==='not_granted'?t('AI की अनुमति नहीं मिली — कमरे स्वयं लगाएँ।','AI permission not given — mark rooms yourself.'):t('AI नक्शा नहीं पढ़ पाया — कमरे स्वयं लगाएँ या स्पष्ट फ़ोटो दें।','AI could not read the plan — mark rooms yourself or use a clearer photo.');if(e&&e.code==='not_granted')b.hidden=true}
  b.disabled=false}
 const cl=v=>Math.min(1,Math.max(0,+v||0));
+function ocrReview(j){const A=OS();let pv=$('#ocrv');if(!pv){pv=document.createElement('div');pv.id='ocrv';A.after(pv)}
+ const rs=(j.rooms||[]).filter(r=>RT[r.type]);if(!rs.length&&!(j.entrances||[]).length){A.textContent=t('📖 नक्शे पर कमरों के नाम पढ़ नहीं पाए — कमरे स्वयं लगाएँ।','📖 Could not read room names — mark the rooms yourself.');pv.innerHTML='';return}
+ const opts=v=>Object.keys(RT).filter(k=>k!=='entrance').map(k=>`<option value="${k}"${k===v?' selected':''}>${E(t(RT[k].h,RT[k].e))}</option>`).join('');
+ A.textContent=t('📖 नक्शे पर ये नाम पढ़े गए। हर नाम जाँच लें — गलत हो तो बदलें, न चाहिए तो ✓ हटा दें — फिर “लगाएँ” दबाएँ।','📖 These names were read from the plan. Check each — change if wrong, untick if not wanted — then press “Add”.');
+ pv.innerHTML=`<div style="border:2px solid var(--gold);border-radius:12px;padding:8px 10px;margin:6px 0;background:var(--card)">${rs.map((r,i)=>`<label style="display:flex;gap:8px;align-items:center;margin:5px 0;font-size:15px"><input type="checkbox" data-ok="${i}" checked style="width:22px;height:22px"><span style="min-width:0;flex:1"><b>“${E(String(r.label||'?').slice(0,24))}”</b> →</span><select data-ty="${i}" style="font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--line);max-width:52%">${opts(r.type)}</select></label>`).join('')}
+ <div class="row" style="margin-top:8px"><button class="btn pri" type="button" id="ocrok">✓ ${t('लगाएँ','Add')}</button><button class="btn" type="button" id="ocrno">✗ ${t('रद्द — स्वयं लगाऊँगा','Cancel — I will mark them')}</button></div></div>`;
+ $('#ocrno').onclick=()=>{pv.innerHTML='';OS().textContent=t('👆 कमरे स्वयं नक्शे पर टैप करके लगाएँ।','👆 Mark the rooms yourself by tapping the plan.')};
+ $('#ocrok').onclick=()=>{const keep=rs.map((r,i)=>pv.querySelector(`[data-ok="${i}"]`).checked?Object.assign({},r,{type:pv.querySelector(`[data-ty="${i}"]`).value}):null).filter(Boolean);pv.innerHTML='';mergeAI(Object.assign({},j,{rooms:keep}))};
+ pv.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+function mergeAI(j){st.ai=j;const mine=st.rooms.length>0;
+ if(!mine&&j.plot){const pl={x0:cl(j.plot.x0),y0:cl(j.plot.y0),x1:cl(j.plot.x1),y1:cl(j.plot.y1)};if(pl.x1-pl.x0>.2&&pl.y1-pl.y0>.2)st.plot=pl}
+ const hasN=typeof j.north_deg==='number'&&!st.tn&&st.face==='';if(hasN){st.th=nrm(j.north_deg);st.tn=true}
+ let add=0;(j.rooms||[]).filter(r=>RT[r.type]).forEach(r=>{const x=(cl(r.x0)+cl(r.x1))/2,y=(cl(r.y0)+cl(r.y1))/2;if(st.rooms.some(o=>Math.hypot(o.x-x,o.y-y)<.05))return;st.rooms.push({t:r.type,label:String(r.label||'').slice(0,40),x,y});add++});
+ const es=j.entrances||[],m=es.find(e=>e.main)||es[0];if(m&&!mainDoor()){st.rooms.push({t:'entrance',x:cl(m.x),y:cl(m.y),main:true});add++}
+ if(!hasN&&st.face)autoNorth();
+ const qi=Q.findIndex(q=>!st.rooms.some(r=>r.t===q[0]));st.qi=qi<0?Q.length:qi;st.lq='';
+ OS().textContent=t(`✓ ${add} स्थान जोड़े। `,`✓ Added ${add} places. `)+(hasN?t('उत्तर-चिह्न से दिशा ली गई। ','North taken from the plan\'s arrow. '):'')+t('कोई गलत हो तो उस पर छूकर बदलें।','Tap any wrong one to change it.');
+ save();draw();report();if(!mainDoor())goStep(2);else if((st.step||1)<3&&(st.face!==''||st.tn))goStep(3);else wizUI()}
 function applyAI(j){st.ai=j;if(j.plot)st.plot={x0:cl(j.plot.x0),y0:cl(j.plot.y0),x1:cl(j.plot.x1),y1:cl(j.plot.y1)};if(!st.plot||st.plot.x1-st.plot.x0<.1||st.plot.y1-st.plot.y0<.1)st.plot={x0:.04,y0:.04,x1:.96,y1:.96};
  const hasN=typeof j.north_deg==='number';if(hasN)st.th=nrm(j.north_deg);
  st.rooms=(j.rooms||[]).filter(r=>RT[r.type]).map(r=>({t:r.type,label:String(r.label||'').slice(0,40),x:(cl(r.x0)+cl(r.x1))/2,y:(cl(r.y0)+cl(r.y1))/2,w:Math.abs(cl(r.x1)-cl(r.x0)),h:Math.abs(cl(r.y1)-cl(r.y0))}));
