@@ -263,6 +263,7 @@ body{padding-bottom:0}
 .ch.on{box-shadow:0 0 0 3px var(--cc)}
 #addr{margin-top:12px;padding:12px;border-radius:14px;background:light-dark(#e6f4f1,#0d2724);border:1px solid #00796b}
 #map{height:240px}
+.aibox{margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1.5px dashed #c9a25a;background:#fffaf0;font-size:14px;line-height:1.55}.aibox.on{border-style:solid;border-color:#3d8b4f;background:#f1faf2}.aibox b{color:#8a1a2c}.aibox.on b{color:#1f6b35}.aibox .row{margin-top:8px}
 .lnk{all:unset;cursor:pointer;color:var(--acc);font-weight:700;text-decoration:underline;min-height:36px}
 .ask{margin:0 0 10px;padding:12px 14px;border-radius:14px;background:light-dark(#fff3c4,#3a2d08);border:1px solid #e0a800;font-size:17px;font-weight:600;line-height:1.45}
 .ask .ok{color:var(--good)}
@@ -369,6 +370,7 @@ button,a,.ho{touch-action:manipulation}
 <div id="map"></div>
 </div>
 <p class="note" style="margin-top:12px"><button class="lnk" id="demo" type="button" data-t="▶ नमूना देखें (उदाहरण घर)||▶ See a sample house"></button></p>
+<div class="aibox" id="aibox" hidden></div>
 <p class="st" id="aist"></p>
 <div class="hist" id="histw" hidden><h3 data-t="📁 पिछले विचार (अन्तिम 10 सहेजे रहते हैं)||📁 Previous checks (last 10 kept)"></h3><div id="hist"></div><button class="lnk" id="hclr" type="button" data-t="सारा इतिहास हटाएँ||Delete all history"></button></div>
 </div>
@@ -543,7 +545,7 @@ LG=st.lang||'hi';
 function save(){if(typeof syncF==='function')syncF();hSave();try{localStorage.setItem(K,JSON.stringify(st))}catch(e){try{localStorage.setItem(K,JSON.stringify(Object.assign({},st,{img:null})))}catch(x){}}}
 
 // ---------------- language ----------------
-function applyLang(){$('#dk').innerHTML=dikSvg();side();document.documentElement.lang=LG==='en'?'en':'hi';$$('[data-t]').forEach(el=>{const [h,e]=el.dataset.t.split('||');el.textContent=t(h,e)});$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LG));
+function applyLang(){try{aiBox()}catch(e){}$('#dk').innerHTML=dikSvg();side();document.documentElement.lang=LG==='en'?'en':'hi';$$('[data-t]').forEach(el=>{const [h,e]=el.dataset.t.split('||');el.textContent=t(h,e)});$$('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LG));
  $('#pal').innerHTML=Object.keys(RT).map(k=>`<button type="button" data-k="${k}" class="${k===sel?'on':''}">${k==='entrance'?'🚪 ':''}${E(t(RT[k].h,RT[k].e))}</button>`).join('');
  $('#aq').placeholder=t('पूरा पता या पोस्टकोड','Full address or postcode');$('#cn').value=st.cn||'';$('#ca').value=st.ca||'';
  $('#gver').innerHTML=granth();roseUI();wizUI();if(st.img)draw();report()}
@@ -650,6 +652,34 @@ $('#demo').addEventListener('click',()=>{const c=document.createElement('canvas'
 let S=null,DL=null;const ART=!!(window.claude&&window.claude.use);
 if(ART){window.claude.use('sample').then(async s=>{if(!s)return;try{const l=await s.limits();if(!l||!l.images)return}catch(e){return}S=s;$('#ai').hidden=false;$('#aire').hidden=false}).catch(()=>{});
  window.claude.use('downloads').then(d=>{DL=d;report()}).catch(()=>{});$('#c-addr').hidden=true}
+// ---------------- वेबसाइट/पोर्टल पर AI: आचार्य जी की अपनी Claude API key (केवल इसी फ़ोन/कंप्यूटर में सहेजी) ----------------
+// key कभी वेबसाइट या GitHub में नहीं जाती; केवल इस उपकरण के localStorage में रहती है और सीधे Anthropic को जाती है।
+const AKEY='vastu-claude-key',AMODEL='claude-opus-5-5';let ANC=null;
+function b64(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)})}
+async function webClient(){const k=localStorage.getItem(AKEY);if(!k)return null;if(ANC&&ANC.k===k)return ANC.c;
+ let m;try{m=await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.23.0/+esm')}catch(e){m=await import('https://esm.sh/@anthropic-ai/sdk@1.23.0')}const A=m.default||m.Anthropic;
+ ANC={k,c:new A({apiKey:k,dangerouslyAllowBrowser:true,maxRetries:2})};return ANC.c}
+// S(prompt,{images}) जैसा ही रूप: Claude को नक्शा पिक्सेल-निर्देशांक में पढ़वाकर 0-1 अनुपात में बदलते हैं
+function webSampler(c){return async(prompt,o)=>{const blob=o.images[0],im=new Image();im.src=st.img;await im.decode();const W=im.naturalWidth,H=im.naturalHeight;
+ const pp=prompt.replace('- All coordinates are fractions of the image width (x, left to right) and height (y, top to bottom).',`- The image is ${W} x ${H} pixels. Give every coordinate as an absolute PIXEL position in this image: x from the left edge (0-${W}), y from the top edge (0-${H}). Wherever the shape below says 0-1, write pixels instead.`);
+ const r=await c.beta.messages.create({model:AMODEL,max_tokens:16000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+  messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:blob.type||'image/jpeg',data:await b64(blob)}},{type:'text',text:pp}]}]});
+ if(r.stop_reason==='refusal')throw {code:'refused'};
+ const tx=(r.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');const j=JSON.parse(tx.slice(tx.indexOf('{'),tx.lastIndexOf('}')+1));
+ const fx=v=>+v/W,fy=v=>+v/H,bx=q=>q&&({x0:fx(q.x0),y0:fy(q.y0),x1:fx(q.x1),y1:fy(q.y1)});
+ if(j.plot)j.plot=bx(j.plot);j.rooms=(j.rooms||[]).map(q=>Object.assign({},q,bx(q)));j.entrances=(j.entrances||[]).map(e=>Object.assign({},e,{x:fx(e.x),y:fy(e.y)}));
+ return {text:JSON.stringify(j)}}}
+function aiBox(){const b=$('#aibox');if(!b||ART)return;const on=!!localStorage.getItem(AKEY);b.hidden=false;b.classList.toggle('on',on);
+ b.innerHTML=on?`<b>${t('✨ AI चालू है','✨ AI is on')}</b> — ${t('नक्शा या फ़ोटो डालते ही AI अपने-आप कमरे (हॉल, किचन, बेडरूम, पूजा, टॉयलेट…), मुख्य द्वार और उत्तर दिशा पहचानकर पूरी वास्तु रिपोर्ट बना देगा। कुछ गलत लगे तो कमरे पर छूकर बदल सकते हैं।','Add a plan or photo and AI finds the rooms (hall, kitchen, bedrooms, pooja, toilets…), main door and north by itself and makes the full report. Tap any room to change it if wrong.')}<div class="row"><button class="lnk" type="button" id="akx">${t('🔑 AI key हटाएँ','🔑 Remove AI key')}</button></div>`
+  :`<b>${t('✨ AI से अपने-आप वास्तु','✨ Automatic Vastu with AI')}</b> — ${t('एक बार अपनी Claude API key डालें; फिर नक्शा डालते ही कमरे, दिशा और रिपोर्ट अपने-आप बनेंगे। key केवल इसी फ़ोन/कंप्यूटर में रहेगी।','Enter your Claude API key once; then rooms, directions and the report come automatically. The key stays only on this device.')}<div class="row"><button class="btn ai" type="button" id="akon">${t('🔑 AI चालू करें','🔑 Turn on AI')}</button></div>`;
+ const x=$('#akx');if(x)x.onclick=()=>{if(confirm(t('इस उपकरण से AI key हटाएँ?','Remove the AI key from this device?'))){localStorage.removeItem(AKEY);ANC=null;S=null;$('#ai').hidden=true;$('#aire').hidden=true;aiBox()}};
+ const y=$('#akon');if(y)y.onclick=async()=>{const k=(prompt(t('अपनी Claude API key डालें (sk-ant-… से शुरू)','Paste your Claude API key (starts with sk-ant-…)'))||'').trim();if(!k)return;
+  if(!/^sk-ant-/.test(k)){alert(t('यह Claude API key नहीं लगती — sk-ant- से शुरू होनी चाहिए।','That does not look like a Claude API key — it starts with sk-ant-.'));return}
+  localStorage.setItem(AKEY,k);await webInit(true)}}
+async function webInit(test){if(ART)return;aiBox();if(!localStorage.getItem(AKEY))return;
+ try{const c=await webClient();if(test){$('#aist').textContent=t('🔑 key जाँची जा रही है…','🔑 Checking the key…');await c.models.retrieve(AMODEL);$('#aist').textContent=t('✅ AI चालू हो गया।','✅ AI is on.')}
+  S=webSampler(c);$('#ai').hidden=false;$('#aire').hidden=false;if(test&&st.img&&!(st.rooms||[]).length)runAI()}
+ catch(e){const st2=e&&e.status;$('#aist').textContent=st2===401?t('❌ key सही नहीं है — दोबारा डालें।','❌ The key is not valid — enter it again.'):t('⚠️ AI से जुड़ नहीं पाए (नेट?) — कमरे स्वयं भी लगा सकते हैं।','⚠️ Could not reach AI (internet?) — you can still mark rooms yourself.');if(st2===401){localStorage.removeItem(AKEY);ANC=null}aiBox()}}
 const KEYS=Object.keys(RT).filter(k=>k!=='entrance');
 const PROMPT=`You are reading a house floor plan, a photo of a plan, or a hand sketch, for a Vastu Shastra analysis.
 Return ONLY one JSON object, no prose, in this shape:
@@ -689,7 +719,7 @@ async function runAI(force){if(!S||!st.img)return;const b=$('#ai');b.disabled=tr
   if(!rs.length)throw all[0].reason;
   const j=consensus(rs);if(key){C[key]=j;const ks=Object.keys(C);while(ks.length>20)delete C[ks.shift()];try{localStorage.setItem(AIC,JSON.stringify(C))}catch(e){}}
   applyAI(j)}
- catch(e){$('#aist').textContent=e&&e.code==='rate_limited'?t('AI अभी व्यस्त है — थोड़ी देर बाद फिर दबाएँ, या कमरे स्वयं लगाएँ।','AI is busy — try again shortly, or mark rooms yourself.'):e&&e.code==='not_granted'?t('AI की अनुमति नहीं मिली — कमरे स्वयं लगाएँ।','AI permission not given — mark rooms yourself.'):t('AI नक्शा नहीं पढ़ पाया — कमरे स्वयं लगाएँ या स्पष्ट फ़ोटो दें।','AI could not read the plan — mark rooms yourself or use a clearer photo.');if(e&&e.code==='not_granted')b.hidden=true}
+ catch(e){$('#aist').textContent=e&&e.status===401?t('❌ AI key सही नहीं है — ऊपर से दोबारा डालें।','❌ The AI key is not valid — enter it again above.'):e&&(e.code==='rate_limited'||e.status===429||e.status===529)?t('AI अभी व्यस्त है — थोड़ी देर बाद फिर दबाएँ, या कमरे स्वयं लगाएँ।','AI is busy — try again shortly, or mark rooms yourself.'):e&&e.code==='not_granted'?t('AI की अनुमति नहीं मिली — कमरे स्वयं लगाएँ।','AI permission not given — mark rooms yourself.'):t('AI नक्शा नहीं पढ़ पाया — कमरे स्वयं लगाएँ या स्पष्ट फ़ोटो दें।','AI could not read the plan — mark rooms yourself or use a clearer photo.');if(e&&e.code==='not_granted')b.hidden=true}
  b.disabled=false}
 const cl=v=>Math.min(1,Math.max(0,+v||0));
 function applyAI(j){st.ai=j;if(j.plot)st.plot={x0:cl(j.plot.x0),y0:cl(j.plot.y0),x1:cl(j.plot.x1),y1:cl(j.plot.y1)};if(!st.plot||st.plot.x1-st.plot.x0<.1||st.plot.y1-st.plot.y0<.1)st.plot={x0:.04,y0:.04,x1:.96,y1:.96};
@@ -701,6 +731,7 @@ function applyAI(j){st.ai=j;if(j.plot)st.plot={x0:cl(j.plot.x0),y0:cl(j.plot.y0)
  $('#aist').textContent=t(`✨ AI ने ${st.rooms.length} स्थान पहचाने। `,`✨ AI found ${st.rooms.length} spaces. `)+(hasN?t('उत्तर-चिह्न से दिशा ली गई। ','North taken from the plan\'s arrow. '):t('⚠️ उत्तर-चिह्न नहीं मिला — “घर का मुख” चुनें या लाल तीर घुमाएँ। ','⚠️ No north arrow — choose the facing below or turn the red arrow. '))+(j.notes?String(j.notes).slice(0,200):'');
  st.qi=99;save();draw();report();goStep(mainDoor()&&(hasN||st.face!=='')?4:2)}
 $('#ai').addEventListener('click',()=>runAI(false));$('#aire').addEventListener('click',()=>runAI(true));
+webInit(false);
 
 // ---------------- analysis ----------------
 function baseLevel(t2,z){const r=RT[t2];if(!r||!r.b)return 'ok';return r.b.includes(z)?'best':r.o.includes(z)?'ok':r.x.includes(z)?'bad':'mild'}
