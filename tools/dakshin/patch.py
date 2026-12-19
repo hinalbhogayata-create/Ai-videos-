@@ -57,6 +57,9 @@ if 'id="vs-lsn"' not in t:
            '<details class="ash vs" id="vs-vsn"><summary><span class="vsn">श्री विष्णु सहस्रनाम स्तोत्रम्</span><small>Vishnu Sahasranama · महाभारत अनुशासन पर्व — विष्णु/वेङ्कटेश्वर अभिषेक</small><button class="mini vsc" type="button">कॉपी</button></summary>\n<p class="sh vsh vs-fill" data-k="vsn"></p></details>\n')
     t = t[:j] + add + t[j:]
 t = t.replace('<a href="#vidhi">पूजा विधान</a><a href="#ayyappa">', '<a href="#vidhi">पूजा विधान</a><a href="#sukta">महाभिषेक</a><a href="#ayyappa">', 1)
+# सीधे शॉर्टकट: अभिषेकम् (चुने देवता का स्नान-अभिषेक अध्याय) और महामन्त्र पुष्पाञ्जलि
+if 'href="#mpush"' not in t:
+    t = t.replace('<a href="#vidhi">पूजा विधान</a>', '<a href="#vidhi">पूजा विधान</a><a href="#ch4">अभिषेकम्</a><a href="#mpush">महामन्त्र पुष्पाञ्जलि</a>', 1)
 t = t.replace('<a href="#lalita">ललिता</a><a href="#sukta">वैदिक सूक्त</a>', '<a href="#lalita">ललिता</a>', 1)
 open(p, 'w', encoding='utf-8').write(t)
 print('dakshin ok', len(t))
