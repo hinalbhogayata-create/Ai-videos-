@@ -388,9 +388,7 @@ addEventListener('pageshow',function(e){if(e.persisted)all()});
 <label class="full">पूजा का स्थान<select id="loc"></select></label>
 <div class="full row"><label style="flex:1">पूजा की तारीख और समय<input type="datetime-local" id="dt"></label><button class="now" id="nowb">अभी</button></div>
 <div class="full seg" role="group" aria-label="मास गणना" id="mseg"><button data-m="a">अमान्त मास (दक्षिण भारत)</button><button data-m="p">पूर्णिमान्त (उत्तर भारत)</button></div>
-<h4 class="fh full">२. संकल्प का प्रकार</h4>
-<div class="full seg" role="group" aria-label="संकल्प का प्रकार" id="kseg"><button data-k="laghu">लघु</button><button data-k="std">संकल्प</button><button data-k="maha">महासंकल्प</button></div>
-<div class="full seg" role="group" aria-label="यजमान" id="yseg"><button data-y="s">स्वयं / परिवार</button><button data-y="c">सामूहिक (मन्दिर)</button></div>
+<h4 class="fh full">२. देवता और पूजा</h4>
 <label class="full">देवता<select id="deity"></select></label>
 <label class="full">पूजा का प्रकार<select id="ptype"></select></label>
 <h4 class="fh full">३. कामना (फल-संकल्प)</h4>
@@ -404,7 +402,7 @@ addEventListener('pageshow',function(e){if(e.persisted)all()});
 <p class="legend"><span><span class="au">पीला</span> = पंचांग और स्थान से अपने-आप</span><span><span class="km">गुलाबी</span> = आपकी चुनी कामनाएँ</span><span><span class="pr">(कोष्ठक)</span> = यहाँ अपना गोत्र और नाम बोलें</span></p>
 <p class="sh" id="sktext"></p>
 <button class="copy" id="skcopy">संकल्प कॉपी करें</button>
-<p class="note">उसी दिन उसी स्थान पर दूसरी पूजा हो तो "लघु" चुनें। मन्दिर में सबकी ओर से पूजा हो तो "सामूहिक" चुनें।</p>
+<p class="note">पंचांग वाला भाग ऊपर के दैनिक पंचांगम् जैसा ही है (उसी गणना से), चुने हुए स्थान और समय के अनुसार अपने-आप बदलता है।</p>
 </div>
 </div>
 </div></section>
@@ -920,7 +918,7 @@ Object.entries(D).forEach(([k,d])=>$('deity').append(opt(k,d.n)));
 let kind='maha',yj='s',kam=['ayu','arogya','mano','ashta'],mm='a',deity='ayyappa',when=null;
 const ids=['loc','deity','ptype'];
 let saved={};try{saved=JSON.parse(localStorage.getItem('pujaForm5')||'{}')}catch(e){}
-if(saved.kind)kind=saved.kind;if(saved.yj)yj=saved.yj;if(Array.isArray(saved.kam))kam=saved.kam;if(saved.mm==='a'||saved.mm==='p')mm=saved.mm;if(saved.deity&&D[saved.deity])deity=saved.deity;
+/*mskp*/kind='maha';yj='s';if(Array.isArray(saved.kam))kam=saved.kam;if(saved.mm==='a'||saved.mm==='p')mm=saved.mm;if(saved.deity&&D[saved.deity])deity=saved.deity;
 if(saved.sz)document.body.style.setProperty('--sz',saved.sz);
 if(saved.loc)$('loc').value=saved.loc;
 if(!LOCS[$('loc').value])$('loc').value='edinburgh';
@@ -973,22 +971,23 @@ function renderPanch(P){
  cells.forEach(([a,b,c])=>{const d=document.createElement('div');const s=document.createElement('small');s.textContent=a;const bb=document.createElement('b');bb.textContent=b;d.append(s,bb);if(c){const i=document.createElement('i');i.textContent=c;d.append(i)}g.append(d)});
 }
 
+function skpTail(P){
+ const l=P.l,K=window.PK;if(!K)return null;const p=parts(P.t,l.tz);const c=K.compute(P.t,{y:p.y,m:p.m,d:p.d},l.lat,l.lon);
+ const pk=c.paksha?'कृष्ण':'शुक्ल',kar=c.kar1+' परं '+c.kar2,m=(c.adhik?'अधिक ':'')+(mm==='p'?c.pmasa:c.masa);
+ const sv=mm==='p'?c.sakaName+'नाम संवत्सरे,':c.sakaName+'नाम संवत्सरे, '+K.vikWords(c.vikG)+' विक्रमाब्धे '+c.vikName+'नाम संवत्सरे,';
+ return {tl:c.tithiLoc,txt:K.sakaWords(c.saka)+' श्री शालिवाहन-शके अस्मिन्वर्तमाने '+sv+' '+c.ayana+' '+c.ritu+'-ऋतौ, '+m+'-मासे, '+pk+'-पक्षे, '+c.tithiLoc+' - तिथौ, '+c.vaar+' -वासरे '+c.naks+' - नक्षत्रे, '+c.yoga+' -योगे, '+kar+' – करणे – सुमुहूर्ते '+c.moonR+' -राशिस्थिते चन्द्रे, '+c.sunR+'–राशिस्थिते सूर्ये, '+c.jupR+'–राशिस्थिते देवगुरौ'};
+}
 function sankalpaSegs(P){
- const dt=D[deity],l=P.l;
- const masa=(P.adhika&&mm==='a'?'अधिक':'')+chandra[P.mi]+'मासे';
- const karta=yj==='c'?[['अस्मिन् देवालये समागतानां सर्वेषां भक्तजनानां सहकुटुम्बानां\n']]:[['(अपना गोत्र)','pr'],[' गोत्रोद्भवस्य '],['(अपना नाम)','pr'],[' नामधेयस्य '],['(सपत्नीकस्य)','pr'],[' मम सहकुटुम्बस्य\n']];
- const kms=KAM.filter(k=>kam.includes(k[0])).map(k=>[k[2]+',\n','km']);
- const phala=[['क्षेम स्थैर्य धैर्य वीर्य विजय आयुरारोग्य ऐश्वर्याणाम् अभिवृद्ध्यर्थं,\nधर्मार्थकाममोक्ष चतुर्विधफल पुरुषार्थ सिद्ध्यर्थं,\n'],...kms,[kind==='maha'?'समस्त दुरितोपशान्त्यर्थं, समस्त मङ्गलावाप्त्यर्थं,\n':'']];
- const end=[[dt.pr+',\n'+$('ptype').value,'us'],[' करिष्ये॥\n'+(kind==='laghu'?'':'आदौ निर्विघ्नपरिसमाप्त्यर्थं श्री महागणपति पूजां करिष्ये।\n')+'तदङ्गत्वेन कलशपूजां शङ्खपूजां घण्टापूजां च करिष्ये॥']];
- if(kind==='laghu')return [['ममोपात्त समस्त दुरितक्षयद्वारा श्रीपरमेश्वरप्रीत्यर्थं,\nपूर्वोक्त एवङ्गुण विशेषण विशिष्टायाम् अस्यां शुभतिथौ,\n'],...karta,...phala,...end];
- const head=kind==='maha'
-  ?'हरिः ॐ तत्सत्। श्रीमन्महागणाधिपतये नमः। श्रीगुरुभ्यो नमः॥\nममोपात्त समस्त दुरितक्षयद्वारा श्रीपरमेश्वरप्रीत्यर्थं,\nशुभे शोभने मुहूर्ते, श्रीमद्भगवतो महापुरुषस्य विष्णोराज्ञया प्रवर्तमानस्य,\nअद्य ब्रह्मणः द्वितीयपरार्धे, पञ्चाशदब्दादौ प्रथमे वर्षे प्रथमे मासे प्रथमे पक्षे प्रथमे दिवसे,\nअह्नि द्वितीये यामे तृतीये मुहूर्ते, श्वेतवराहकल्पे,\nस्वायम्भुवादि मन्वन्तराणां मध्ये सप्तमे वैवस्वतमन्वन्तरे,\nकृत-त्रेता-द्वापर-कलियुगानां मध्ये, अष्टाविंशतितमे कलियुगे प्रथमे पादे,\n'
-  :'ममोपात्त समस्त दुरितक्षयद्वारा श्रीपरमेश्वरप्रीत्यर्थं,\nशुभे शोभने मुहूर्ते, अद्य ब्रह्मणः द्वितीयपरार्धे श्वेतवराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे प्रथमे पादे,\n';
- return [[head],[l.ph,'au'],[',\n'],
-  ...(kind==='maha'?[['शालिवाहनशकाब्दे '],[dn(P.ly-78),'au'],[', विक्रमसंवत्सरे '],[dn(P.ly+57),'au'],[', कलियुगाब्दे '],[dn(P.ly+3101),'au'],[',\nअस्मिन् वर्तमाने व्यावहारिक चान्द्रमानेन प्रभवादीनां षष्ट्याः संवत्सराणां मध्ये,\n']]:[['अस्मिन् वर्तमाने व्यावहारिके प्रभवादीनां षष्ट्याः संवत्सराणां मध्ये,\n']]),
-  [P.sam+' नाम संवत्सरे','au'],[',\n'],[P.utt?'उत्तरायणे':'दक्षिणायने','au'],[', '],[rituL[P.ri],'au'],[', '],[masa,'au'],...(kind==='maha'?[[', सौरमानेन '],[rasis[P.sr]+'मासे','au']]:[]),[', '],[P.pk+'पक्षे','au'],[',\n'],
-  [P.tLoc+' शुभतिथौ','au'],[', '],[varas[P.wd][0]+'युक्तायाम्','au'],[',\n'],[naks[P.nk]+' नक्षत्रयुक्तायाम्','au'],[', '],[yogas[P.yg]+'योग','au'],[' '],[karN(P.kr)+'करणयुक्तायाम्','au'],
-  [',\nएवङ्गुण विशेषण विशिष्टायाम् अस्यां '],[P.tLoc+' शुभतिथौ','au'],[',\n'],...karta,...phala,...end];
+ const dt=D[deity],l=P.l,sk=skpTail(P);
+ const karta=[['(अपना गोत्र)','pr'],[' गोत्रोद्भवस्य '],['(अपना नाम)','pr'],[' नामधेयस्य '],['(सपत्नीकस्य)','pr'],[' मम सहकुटुम्बस्य '],['(परिवार के नाम)','pr'],[', ']];
+ const kms=KAM.filter(k=>kam.includes(k[0])).map(k=>[k[2]+', ','km']);
+ const head='हरिः ॐ तत्सत्। श्रीमन्महागणाधिपतये नमः। श्रीगुरुभ्यो नमः॥ ममोपात्त समस्त दुरितक्षयद्वारा श्रीपरमेश्वरप्रीत्यर्थं, शुभे शोभने मुहूर्ते, श्रीमद्भगवतो महापुरुषस्य विष्णोराज्ञया प्रवर्तमानस्य, अद्य ब्रह्मणः द्वितीयपरार्धे, श्वेतवराहकल्पे, वैवस्वतमन्वन्तरे, अष्टाविंशतितमे कलियुगे प्रथमे पादे, ';
+ const pan=sk?[[sk.txt,'au'],[', एवङ्गुण विशेषण विशिष्टायाम् अस्यां '],[sk.tl+' शुभतिथौ','au'],[', ']]
+  :[[P.sam+' नाम संवत्सरे, '+(P.utt?'उत्तरायणे':'दक्षिणायने')+', '+rituL[P.ri]+', '+(P.adhika&&mm==='a'?'अधिक':'')+chandra[P.mi]+'मासे, '+P.pk+'पक्षे, '+P.tLoc+' शुभतिथौ, '+varas[P.wd][0]+'युक्तायाम्, '+naks[P.nk]+' नक्षत्रयुक्तायाम्','au'],[', एवङ्गुण विशेषण विशिष्टायाम् अस्यां शुभतिथौ, ']];
+ return [[head],[l.ph,'au'],[', '],...pan,...karta,
+  ['क्षेम स्थैर्य धैर्य वीर्य विजय आयुरारोग्य ऐश्वर्याणाम् अभिवृद्ध्यर्थं, धर्मार्थकाममोक्ष चतुर्विधफल पुरुषार्थ सिद्ध्यर्थं, '],...kms,
+  ['समस्त दुरितोपशान्त्यर्थं, समस्त मङ्गलावाप्त्यर्थं, '],[dt.pr+', '+$('ptype').value,'us'],
+  [' करिष्ये॥ आदौ निर्विघ्नपरिसमाप्त्यर्थं श्री महागणपति पूजां करिष्ये। तदङ्गत्वेन कलशपूजां शङ्खपूजां घण्टापूजां च करिष्ये॥']];
 }
 
 const stepHTML=(arr,start=1)=>arr.map((s,i)=>`<li class="step"><b>${i+start}</b><h4>${esc(s[0])}</h4><button class="mini" data-c>कॉपी</button><p class="sh">${esc(s[1]).replace(/〔([^〕]+)〕\n?/g,'<span class="lb">$1</span>')}</p>${s[2]?`<p class="m">${esc(s[2])}</p>`:''}</li>`).join('');
@@ -1179,8 +1178,8 @@ document.querySelectorAll('a[href="#sukta"]').forEach(a=>{a.style.display='none'
 function render(){
  const P=panch();renderPanch(P);
  const out=$('sktext');out.textContent='';
- sankalpaSegs(P).forEach(([t,c])=>{if(!t)return;if(c){const s=document.createElement('span');s.className=c;s.textContent=t;out.append(s)}else out.append(document.createTextNode(t))});
- $('outt').textContent=kind==='maha'?'महासंकल्प':kind==='laghu'?'लघु संकल्प':'संकल्प';
+ sankalpaSegs(P).forEach(([t,c])=>{if(!t)return;t=t.replace(/\s*\n\s*/g,' ');if(c){const s=document.createElement('span');s.className=c;s.textContent=t;out.append(s)}else out.append(document.createTextNode(t))});
+ $('outt').textContent='महासंकल्प';
  document.querySelectorAll('#kseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
  document.querySelectorAll('#yseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===yj));
  document.querySelectorAll('#mseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mm));
