@@ -39,7 +39,7 @@ css = ('<style id="dkNew">.step .sh .lb{display:table;margin:2px 0 3px;padding:0
        'color:var(--red);font:600 14px/1.6 Mukta,sans-serif}details.suk .sh{max-height:none}'
        '.pick{font:700 16px/1.5 Mukta,sans-serif;color:var(--red);margin:4px 0 8px}#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}#tabs button{min-height:58px;font-size:17px;border-radius:14px}'
        '.dtitle{margin:6px 0 14px;padding:16px 18px;border-radius:14px;background:var(--red);color:#fff}.dtitle small{font:600 13px/1.4 Mukta,sans-serif;opacity:.85}.dtitle h2{color:#fff!important;margin:2px 0 4px;font-size:clamp(22px,6vw,30px)}.dtitle p{margin:0;font:500 14.5px/1.55 Mukta,sans-serif;opacity:.95}'
-       '.dend{margin-top:18px;font-weight:600}.mabc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.mabc .mini{position:static}.mabc .rec{font-weight:700}.mabc [aria-pressed=true]{background:var(--red);color:#fff}.mabt{margin-top:6px;position:relative}.mabt .sh{max-height:70vh;overflow:auto;padding-top:28px}.mabt .mabcp{position:absolute;right:0;top:0}</style>')
+       '.dend{margin-top:18px;font-weight:600}.mabc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.mabc .mini{position:static}.mabc .rec{font-weight:700}.mabc [aria-pressed=true]{background:var(--red);color:#fff}.mabt{margin-top:6px;position:relative}.mabt .sh{padding-top:28px}.mabt .mabcp{position:absolute;right:0;top:0}</style>')
 t = re.sub(r'<style id="dkNew">.*?</style>', '', t, flags=re.S)
 t = t.replace('</head>', css + '</head>', 1)
 t = t.replace('हर देवता का अपना ध्यान, अभिषेक, षोडशोपचार, पूरी १०८ नामावली और अलग मन्त्रपुष्पाञ्जलि यहाँ पहले से भरी है।',

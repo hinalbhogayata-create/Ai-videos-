@@ -11,9 +11,10 @@ for(const vw of [390,1280]){const ctx=await b.newContext({viewport:{width:vw,hei
   try{await pg.goto('http://localhost:8765/'+p,{waitUntil:'load',timeout:20000})}catch(e){errs.push('LOAD '+e.message.slice(0,80))}
   await pg.waitForTimeout(700);
   const info=await pg.evaluate(()=>({sw:document.documentElement.scrollWidth,links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(h=>!/^(https?:|mailto:|tel:|#|javascript:|whatsapp:)/.test(h))}));
-  // check internal links exist
-  const base=path.dirname(path.join(R,p.endsWith('/')?p+'index.html':p));
-  const miss=[...new Set(info.links)].filter(h=>{let u=h.split('#')[0].split('?')[0];if(!u)return false;let f=u.startsWith('/')?path.join(R,u):path.join(p.endsWith('/')?path.join(R,p):base,u);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');return !fs.existsSync(f)});
+  // check internal links exist — against the final URL (after any redirect)
+  const fp=decodeURIComponent(new URL(pg.url()).pathname).replace(/^\//,'')||p;const q=fp;
+  const base=path.dirname(path.join(R,q.endsWith('/')?q+'index.html':q));
+  const miss=[...new Set(info.links)].filter(h=>{let u=h.split('#')[0].split('?')[0];if(!u)return false;let f=u.startsWith('/')?path.join(R,u):path.join(q.endsWith('/')?path.join(R,q):base,u);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');return !fs.existsSync(f)});
   if(vw===390) await pg.screenshot({path:'crawl/'+p.replace(/\//g,'_')+'.png'});
   const ov=info.sw>vw?' OVERFLOW '+info.sw:'';
   if(errs.length||bad.length||miss.length||ov) console.log(vw,p,ov,JSON.stringify({errs,bad,miss}));
