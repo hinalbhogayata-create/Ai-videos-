@@ -707,7 +707,7 @@
   /*mh*/ window.__MH = { placeBox, placeOf };
   function showTab(id) {
     document.querySelectorAll(".mtabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === id));
-    $("tabMuhurat").hidden = id !== "tabMuhurat"; $("tabPanchang").hidden = id !== "tabPanchang"; /*vt*/ if ($("tabVivah")) $("tabVivah").hidden = id !== "tabVivah";
+    $("tabMuhurat").hidden = id !== "tabMuhurat"; $("tabPanchang").hidden = id !== "tabPanchang"; /*vt*/ if ($("tabVivah")) $("tabVivah").hidden = id !== "tabVivah"; /*yr*/ if ($("tabYearly")) $("tabYearly").hidden = id !== "tabYearly";
     if (id === "tabPanchang") panchang();
   }
   document.querySelectorAll(".mtabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
