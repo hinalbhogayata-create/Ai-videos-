@@ -170,6 +170,7 @@ a{color:inherit;text-decoration:none}
 
 
 
+
 <!--p2--><style>.greet .pach{align-items:flex-end!important}.greet .pach img{width:min(150px,36vw)!important;height:auto!important;aspect-ratio:420/589;object-fit:contain!important;object-position:center bottom;background:radial-gradient(58% 42% at 50% 30%,rgba(255,206,110,.6),rgba(255,206,110,0) 72%);-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))!important;margin-bottom:-1.4rem}
 #portal[style*="block"]{display:flex!important;flex-direction:column}
 #portal .hero{display:contents}
@@ -354,7 +355,7 @@ function build(w){var k=cur(),L=LOC[k],now=Date.now(),o=civ(now,L.tz),cv={y:+o.y
  var pk=c.paksha?'कृष्ण':'शुक्ल',kar=c.kar1+' परं '+c.kar2,mA=(c.adhik?'अधिक ':'')+c.masa,mP=(c.adhik?'अधिक ':'')+c.pmasa;
  var tail=function(m){return ' '+c.ayana+' '+c.ritu+'-'+bb('ऋतौ')+', '+m+'-'+bb('मासे')+', '+pk+'-'+bb('पक्षे')+', '+c.tithiLoc+' - '+bb('तिथौ')+', '+c.vaar+' -'+bb('वासरे')+' '+c.naks+' - '+bb('नक्षत्रे')+', '+c.yoga+' -'+bb('योगे')+', '+kar+' – '+bb('करणे')+' – <span class="o">सुमुहूर्ते</span> '+c.moonR+' -'+bb('राशिस्थिते चन्द्रे')+', '+c.sunR+'–'+bb('राशिस्थिते सूर्ये')+', '+c.jupR+'–'+bb('राशिस्थिते देवगुरौ')};
  var sw=P.sakaWords(c.saka);
- var hA=sw+' श्री शालिवाहन-शके अस्मिन्वर्तमाने <span class="p">'+c.sakaName+'नाम</span> संवत्सरे, <span class="p">'+P.vikWords(c.vikG)+' विक्रमाब्धे '+c.vikName+'नाम संवत्सरे,</span>'+tail(mA);
+ var hA=sw+' श्री शालिवाहन-शके अस्मिन्वर्तमाने <span class="p">'+c.sakaName+'नाम</span> संवत्सरे, <span class="p">'+P.vikWords(c.vikG)+' विक्रमाब्दे '+c.vikName+'नाम संवत्सरे,</span>'+tail(mA);
  var hP=sw+' श्री शालिवाहन-शके अस्मिन्वर्तमाने <span class="p">'+c.sakaName+'नाम संवत्सरे</span>,'+tail(mP);
  w._t={a:hA.replace(/<[^>]+>/g,''),p:hP.replace(/<[^>]+>/g,'')};
  w.querySelectorAll('.sk-tg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===k)});
@@ -370,6 +371,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)all(
 addEventListener('pageshow',function(e){if(e.persisted)all()});
 })();
 </script><!--/skp--></div><!--/pskp-->
+    
     
     
     
@@ -644,6 +646,8 @@ function init(){btn();var s=null;try{s=localStorage.getItem(K)}catch(e){}
   var once=function(){document.removeEventListener("touchend",once,true);if(!perm)ask(function(){listen()})};document.addEventListener("touchend",once,true)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 }catch(e){}})();</script><!--/nrot-->
+
+
 
 
 
