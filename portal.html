@@ -164,6 +164,9 @@ a{color:inherit;text-decoration:none}
 
 
 
+
+
+
 <!--p2--><style>.greet .pach{align-items:flex-end!important}.greet .pach img{width:min(150px,36vw)!important;height:auto!important;aspect-ratio:420/589;object-fit:contain!important;object-position:center bottom;background:radial-gradient(58% 42% at 50% 30%,rgba(255,206,110,.6),rgba(255,206,110,0) 72%);-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))!important;margin-bottom:-1.4rem}
 #portal[style*="block"]{display:flex!important;flex-direction:column}
 #portal .hero{display:contents}
@@ -459,6 +462,9 @@ addEventListener('pageshow',function(e){if(e.persisted)all()});
     
     
     
+    
+    
+    
     </div>
   </div>
   <label class="glass search">🔍 <input id="q" placeholder="खोजें · Search (Kundli, Namkaran, Google, Instagram…)" autocomplete="off" /></label>
@@ -477,8 +483,10 @@ async function decrypt(pw) {
   return JSON.parse(new TextDecoder().decode(pt));
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const local = u => u.replace(/^https:\/\/www\.niyatiweddings\.co\.uk\//, '');
-const isLocal = u => u.startsWith('https://www.niyatiweddings.co.uk/');
+const CLMAP = {"DyJraZ84HZqQQGaDTxa5C9": "granthalaya/vastu/", "690a5186-1ae9-4f31-9f6f-ca050012bd6e": "granthalaya/vastu/", "TBXcKDFbHiEchsbHdLm82b": "granthalaya/nitya-tarpan-vidhi/", "d405e7ff-69f1-4952-9585-97715126cce8": "granthalaya/nitya-tarpan-vidhi/", "TK87zREjzgkCv4QPNwmUwM": "granthalaya/school-visit-guide/", "d5156195-edf2-435e-b739-10222b18e97c": "granthalaya/school-visit-guide/", "DJrxrkYF3oYbYR8ALSvYLr": "granthalaya/shrimad-bhagavat/", "63ac194d-c138-4c2f-a16c-e1e61672e753": "granthalaya/shrimad-bhagavat/", "TSeU3fW7Ejm5WdPYwcnu5v": "granthalaya/dakshin-puja-paddhati/", "d62249f1-9ecb-4f2e-b7bf-7faedb528d25": "granthalaya/dakshin-puja-paddhati/", "WnW1i4XgFGdE867SQAnaem": "granthalaya/shrimad-bhagavad-gita/", "f1335ec5-38d0-4d42-940b-0155354b346a": "granthalaya/shrimad-bhagavad-gita/", "LkXZvZvpRLw1AMFFFDPyQJ": "granthalaya/gita-pravachan-note/", "9ff17462-c60b-4457-a3d0-ed0829fd9897": "granthalaya/gita-pravachan-note/", "A8mVxLxmqKRG3igysuxzSw": "kundli/", "49f7e0c0-db4f-48af-adb3-6302c536627c": "kundli/", "49nAP6TqtjrSqoJqgBh9n9": "granthalaya/shrichakra-anukramanika/", "198532b3-7d15-4d0f-aeeb-4737ef18f01a": "granthalaya/shrichakra-anukramanika/", "BSCxmyJjC2c9sZXx1XBybi": "granthalaya/shrichakra-nityarchan/", "54805a3b-cd07-44b4-9ee2-269148d4a3ed": "granthalaya/shrichakra-nityarchan/", "1nFfhKuH3GqgVeRvKfs9YV": "granthalaya/flyers/", "06518234-299a-4bfa-99c8-f8ee34cff1f2": "granthalaya/flyers/", "BUUQNAKzmy2VGcRYYRCByd": "granthalaya/flyers/", "54d15b22-3fe8-4316-b285-aad013d72694": "granthalaya/flyers/", "Q9s46GYChVwtc24oADEQ4x": "granthalaya/saptapadi/", "bb7efc5b-cd00-4204-a909-627ac0232c89": "granthalaya/saptapadi/", "U6mQ5FUcXrgvzVTaZmSL1W": "granthalaya/tulsi-vivah-pujan/", "db74d2e4-407b-4d46-a805-27437b83fbb1": "granthalaya/tulsi-vivah-pujan/", "7Kq6VFYZfedS7K3LSNYoFR": "granthalaya/tulsi-vivah-video-script/", "3337dbf2-c7c9-48d3-8431-65354e90a744": "granthalaya/tulsi-vivah-video-script/", "S8e6hvXQ8LwEAr3vQevfZo": "granthalaya/kharmas-video-script/", "cb85891b-5b8e-464f-98cc-ec2531de08fe": "granthalaya/kharmas-video-script/", "4vvLD7nM8BAMQuu7Nh47J7": "granthalaya/gujarati-font-demo/", "1fd2b3ca-1771-4584-8922-a269086d9b50": "granthalaya/gujarati-font-demo/"};
+const unClaude = u => { if (!/claude\.(ai|site)|claudeusercontent/.test(u)) return u; for (const k in CLMAP) if (u.includes(k)) return 'https://www.niyatiweddings.co.uk/' + CLMAP[k]; return u; };
+const local = u => unClaude(u).replace(/^https:\/\/www\.niyatiweddings\.co\.uk\//, '');
+const isLocal = u => unClaude(u).startsWith('https://www.niyatiweddings.co.uk/');
 function show(groups) {
   const main = groups.filter(g => g.main).flatMap(g => g.links);
   const lib = groups.filter(g => g.lib).flatMap(g => g.links);
@@ -630,6 +638,12 @@ function init(){btn();var s=null;try{s=localStorage.getItem(K)}catch(e){}
   var once=function(){document.removeEventListener("touchend",once,true);if(!perm)ask(function(){listen()})};document.addEventListener("touchend",once,true)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 }catch(e){}})();</script><!--/nrot-->
+
+
+
+
+
+
 
 
 
