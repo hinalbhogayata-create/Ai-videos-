@@ -135,8 +135,9 @@ for n, _ in FL:
 import subprocess
 r = subprocess.run(['node', os.path.join(here, 'png.js'), fd] + [f'{n}:{w}:{h}' for n, (w, h) in sizes.items()], capture_output=True, text=True)
 print('png', r.returncode, r.stderr[-300:])
+for n in sizes: os.remove(f'{fd}/{n}.html')  # केवल चित्र रखें (बिना ताले के HTML नहीं)
 cards = ''.join(f'<figure><a href="{n}.png" download><img src="{n}.png" alt="{t}" loading="lazy"></a><figcaption><b>{t}</b> · '
-                f'<a href="{n}.png" download>⬇ PNG</a> · <a href="{n}.html">HTML</a></figcaption></figure>' for n, t in FL)
+                f'<a href="{n}.png" download>⬇ PNG</a></figcaption></figure>' for n, t in FL)
 FPAGE = f'''<!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>फ़्लायर संग्रह · Niyati ग्रंथालय</title>
