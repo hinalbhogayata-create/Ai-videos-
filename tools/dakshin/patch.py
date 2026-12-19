@@ -19,6 +19,9 @@ x = re.sub(r'\s*\n(॥ [०-९]+ ॥)', r' \1', x)          # verse number on t
 x = re.sub(r'(॥ [०-९]+ ॥)\n', r'\1\n\n', x)          # blank line between verses
 assert x.count('॥') > 300, 'LSN too short'
 LSN = 'const LSN=' + json.dumps(x, ensure_ascii=False) + ';\n'
+VSN_T = open(os.path.join(HERE, 'vsn.txt'), encoding='utf-8').read().strip()   # sa.wikisource (sanskritdocuments) पाठ
+assert VSN_T.count('॥१०८॥') == 1, 'VSN incomplete'
+LSN += 'const VSN=' + json.dumps(VSN_T, ensure_ascii=False) + ';\n'
 
 R = open(os.path.join(HERE, 'render.js'), encoding='utf-8').read()
 a = t.index('/*dk-new*/') if '/*dk-new*/' in t else t.index('function renderPuja(){')
@@ -36,7 +39,7 @@ css = ('<style id="dkNew">.step .sh .lb{display:table;margin:2px 0 3px;padding:0
        'color:var(--red);font:600 14px/1.6 Mukta,sans-serif}details.suk .sh{max-height:none}'
        '.pick{font:700 16px/1.5 Mukta,sans-serif;color:var(--red);margin:4px 0 8px}#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}#tabs button{min-height:58px;font-size:17px;border-radius:14px}'
        '.dtitle{margin:6px 0 14px;padding:16px 18px;border-radius:14px;background:var(--red);color:#fff}.dtitle small{font:600 13px/1.4 Mukta,sans-serif;opacity:.85}.dtitle h2{color:#fff!important;margin:2px 0 4px;font-size:clamp(22px,6vw,30px)}.dtitle p{margin:0;font:500 14.5px/1.55 Mukta,sans-serif;opacity:.95}'
-       '.dend{margin-top:18px;font-weight:600}</style>')
+       '.dend{margin-top:18px;font-weight:600}.mabc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.mabc .mini{position:static}.mabc .rec{font-weight:700}.mabc [aria-pressed=true]{background:var(--red);color:#fff}.mabt{margin-top:6px;position:relative}.mabt .sh{max-height:70vh;overflow:auto;padding-top:28px}.mabt .mabcp{position:absolute;right:0;top:0}</style>')
 t = re.sub(r'<style id="dkNew">.*?</style>', '', t, flags=re.S)
 t = t.replace('</head>', css + '</head>', 1)
 t = t.replace('हर देवता का अपना ध्यान, अभिषेक, षोडशोपचार, पूरी १०८ नामावली और अलग मन्त्रपुष्पाञ्जलि यहाँ पहले से भरी है।',
@@ -44,5 +47,16 @@ t = t.replace('हर देवता का अपना ध्यान, अ�
 t = t.replace('देवता चुनें। शास्त्रीय षोडशोपचार', 'शास्त्रीय षोडशोपचार')
 if 'class="pick"' not in t:
     t = t.replace('<div class="tabs" role="tablist" id="tabs"></div>', '<p class="pick">🙏 देवता चुनें — नीचे केवल उसी देवता की सम्पूर्ण पूजा (अभिषेक से महामन्त्र पुष्पाञ्जलि व आशीर्वाद तक) दिखेगी:</p><div class="tabs" role="tablist" id="tabs"></div>', 1)
+# महाभिषेक विभाग (पहले "वैदिक सूक्त"): सभी स्तोत्र एक जगह
+t = t.replace('<h2>वैदिक सूक्त</h2>', '<h2>महाभिषेक</h2>', 1)
+t = re.sub(r'(<section id="sukta"[^>]*><div class="wrap">\n<h2>महाभिषेक</h2>\n<p class="lead">).*?(</p>)',
+           r'\1पुरुषसूक्त, श्रीसूक्त, श्रीरुद्र (नमकम्–चमकम्), श्री ललिता सहस्रनाम और श्री विष्णु सहस्रनाम — सब एक जगह। खोलने के लिए नाम पर दबाएँ। हर पूजा के अभिषेक में भी “📁 अभिषेक मन्त्र” फ़ोल्डर से चुनकर पढ़ सकते हैं।\2', t, 1, flags=re.S)
+if 'id="vs-lsn"' not in t:
+    i = t.index('<section id="sukta"'); j = t.index('</div></section>', i)
+    add = ('<details class="ash vs" id="vs-lsn"><summary><span class="vsn">श्री ललिता सहस्रनाम स्तोत्रम्</span><small>Lalita Sahasranama · ब्रह्माण्ड पुराण — श्रीचक्राभिषेक, देवी पूजा</small><button class="mini vsc" type="button">कॉपी</button></summary>\n<p class="sh vsh vs-fill" data-k="lsn"></p></details>\n'
+           '<details class="ash vs" id="vs-vsn"><summary><span class="vsn">श्री विष्णु सहस्रनाम स्तोत्रम्</span><small>Vishnu Sahasranama · महाभारत अनुशासन पर्व — विष्णु/वेङ्कटेश्वर अभिषेक</small><button class="mini vsc" type="button">कॉपी</button></summary>\n<p class="sh vsh vs-fill" data-k="vsn"></p></details>\n')
+    t = t[:j] + add + t[j:]
+t = t.replace('<a href="#vidhi">पूजा विधान</a><a href="#ayyappa">', '<a href="#vidhi">पूजा विधान</a><a href="#sukta">महाभिषेक</a><a href="#ayyappa">', 1)
+t = t.replace('<a href="#lalita">ललिता</a><a href="#sukta">वैदिक सूक्त</a>', '<a href="#lalita">ललिता</a>', 1)
 open(p, 'w', encoding='utf-8').write(t)
 print('dakshin ok', len(t))

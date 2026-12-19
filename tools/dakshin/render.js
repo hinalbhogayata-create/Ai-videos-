@@ -41,12 +41,18 @@ const ABL={
  lalita:['kshira','dadhi','ghrita','madhu','sharkara','panchamrita','ikshu','narikela','pushpa']
 };
 // देवता-विशेष सूक्त अभिषेक
+// महाभिषेक: सभी स्तोत्र एक जगह (ऊपर "महाभिषेक" विभाग); हर पूजा में फ़ोल्डर से चुनकर पढ़ें
+const MAB={purusha:'पुरुषसूक्त',shri:'श्रीसूक्त',namakam:'श्रीरुद्र — नमकम्',chamakam:'चमकम्',lsn:'ललिता सहस्रनाम',vsn:'विष्णु सहस्रनाम'};
+const mabText=k=>k==='lsn'?LSN:k==='vsn'?VSN:vsText(k);
 const SUK={
- venkatesha:{n:'पुरुषसूक्त और श्रीसूक्त अभिषेक',note:'दूसरे शुद्धोदक स्नान के बाद, तिरुमञ्जनम् की तरह अखण्ड धारा: पहले पुरुषसूक्त, फिर श्रीसूक्त (श्रीदेवी/पद्मावती)। सम्प्रदाय अनुसार इसके बाद भूसूक्त व नीलासूक्त भी।',l:[['पुरुषसूक्त अभिषेक','purusha','धारा: शुद्धोदक या क्षीर — शंख/शृङ्ग से अखण्ड धारा; दक्षिण परम्परा में घनपाठ-स्वर सहित'],['श्रीसूक्त अभिषेक','shri','पुरुषसूक्त के तुरन्त बाद — धारा: शुद्धोदक/हरिद्रोदक']]},
- ayyappa:{n:'पुरुषसूक्त, श्रीसूक्त और श्रीरुद्र (नमकम्–चमकम्) अभिषेक',note:'धर्मशास्ता हरि-हर पुत्र हैं: पुरुषसूक्त, श्रीसूक्त, फिर श्रीरुद्र — नमकम् के बाद चमकम्। यही क्रम।',l:[['पुरुषसूक्त अभिषेक','purusha','धारा: शुद्धोदक या क्षीर — शंख/शृङ्ग से अखण्ड धारा; दक्षिण परम्परा में घनपाठ-स्वर सहित'],['श्रीसूक्त अभिषेक','shri','पुरुषसूक्त के तुरन्त बाद — धारा: शुद्धोदक/हरिद्रोदक'],['श्रीरुद्र — नमकम् अभिषेक','namakam','श्रीसूक्त के बाद — धारा: शुद्धोदक/क्षीर'],['चमकम् अभिषेक','chamakam','नमकम् के तुरन्त बाद, उसी धारा से']]},
- murugan:{n:'पुरुषसूक्त, श्रीसूक्त और श्रीरुद्र (नमकम्–चमकम्) अभिषेक',note:'स्कन्द शिवपुत्र हैं: पुरुषसूक्त, श्रीसूक्त के बाद श्रीरुद्र (नमकम्–चमकम्) का पाठ परम्परागत है।',l:[['पुरुषसूक्त अभिषेक','purusha','धारा: शुद्धोदक या क्षीर — शंख/शृङ्ग से अखण्ड धारा; दक्षिण परम्परा में घनपाठ-स्वर सहित'],['श्रीसूक्त अभिषेक','shri','पुरुषसूक्त के तुरन्त बाद — धारा: शुद्धोदक/हरिद्रोदक'],['श्रीरुद्र — नमकम् अभिषेक','namakam','श्रीसूक्त के बाद — धारा: शुद्धोदक/क्षीर'],['चमकम् अभिषेक','chamakam','नमकम् के तुरन्त बाद, उसी धारा से']]},
- lalita:{n:'पुरुषसूक्त, श्रीसूक्त और श्रीचक्राभिषेक (ललिता सहस्रनाम)',note:'श्रीचक्र को थाली में पीठ पर रखें। पुरुषसूक्त, श्रीसूक्त के बाद सहस्रनाम के हर श्लोक (या नाम) पर क्षीर/कुङ्कुमोदक की धारा।',l:[['पुरुषसूक्त अभिषेक','purusha','धारा: शुद्धोदक या क्षीर — शंख/शृङ्ग से अखण्ड धारा; दक्षिण परम्परा में घनपाठ-स्वर सहित'],['श्रीसूक्त अभिषेक','shri','पुरुषसूक्त के तुरन्त बाद — धारा: शुद्धोदक/हरिद्रोदक'],['श्री ललिता सहस्रनाम अभिषेक','lsn','धारा: क्षीर, फिर कुङ्कुमोदक — हर नाम/श्लोक पर']]}
+ venkatesha:{l:['purusha','shri'],note:'तिरुमञ्जनम् की तरह अखण्ड धारा: पहले पुरुषसूक्त, फिर श्रीसूक्त (श्रीदेवी/पद्मावती)। चाहें तो विष्णु सहस्रनाम भी।'},
+ ayyappa:{l:['purusha','namakam','chamakam'],note:'धर्मशास्ता हरि-हर पुत्र हैं: पुरुषसूक्त (हरि), फिर श्रीरुद्र — नमकम् के बाद चमकम् (हर)।'},
+ murugan:{l:['purusha','shri','namakam','chamakam'],note:'स्कन्द शिवपुत्र हैं: पुरुषसूक्त, श्रीसूक्त के बाद श्रीरुद्र (नमकम्–चमकम्)।'},
+ lalita:{l:['purusha','shri','lsn'],note:'श्रीचक्र को थाली में पीठ पर रखें। पुरुषसूक्त, श्रीसूक्त के बाद सहस्रनाम के हर श्लोक (या नाम) पर क्षीर/कुङ्कुमोदक की धारा।'}
 };
+const sukSeq=d=>SUK[d].l.map(k=>MAB[k]).join(' → ');
+const mabFolder=(l,open)=>`<details class="ash suk mabf"${open?' open':''}><summary>📁 अभिषेक मन्त्र — स्तोत्र चुनकर पढ़ें</summary><div class="mabc">${Object.entries(MAB).map(([k,v])=>`<button type="button" class="mini${l.includes(k)?' rec':''}" data-mab="${k}" aria-pressed="false">${l.includes(k)?'★ ':''}${esc(v)}</button>`).join('')}</div><div class="mabt" hidden><button class="mini mabcp" type="button">कॉपी</button><p class="sh"></p></div></details>`;
+
 // षोडशोपचार: पुराणोक्त श्लोक + वेदोक्त ऋचा (पुरुषसूक्त — देव; श्रीसूक्त — देवी)
 const UPS={
  avahana:'आगच्छ देवदेवेश तेजोराशे जगत्पते।\nक्रियमाणां मया पूजां गृहाण सुरसत्तम॥',
@@ -95,15 +101,13 @@ function renderPuja(){
   U('arghya','अर्घ्यम्','हस्तयोः अर्घ्यं समर्पयामि।','गन्ध-पुष्प-अक्षत मिला जल हाथों में।'),
   U('achamana','आचमनीयम्','मुखे आचमनीयं समर्पयामि।','मुख के सामने जल।')];
  // ४. स्नान एवं अभिषेक
- const snHead=[ 'स्नान सङ्कल्प',J(LB(vsrc,VED('snana',fe)),LB('पुराणोक्त',P(UPS.snana)),N+'। स्नानं समर्पयामि। अब क्रम से अभिषेक-द्रव्य:'),'क्रम: शुद्धोदक → गन्धोदक → कुङ्कुमोदक → हरिद्रा → फलोदक → उद्वर्तन → शुद्धोदक → पुरुषसूक्त, श्रीसूक्त अभिषेक'+(deity==='ayyappa'||deity==='murugan'?' → नमकम्–चमकम्':deity==='lalita'?' → ललिता सहस्रनाम':'')+'।'];
+ const snHead=[ 'स्नान सङ्कल्प',J(LB(vsrc,VED('snana',fe)),LB('पुराणोक्त',P(UPS.snana)),N+'। स्नानं समर्पयामि। अब क्रम से अभिषेक-द्रव्य:'),'क्रम: शुद्धोदक → गन्धोदक → कुङ्कुमोदक → हरिद्रा → फलोदक → उद्वर्तन → शुद्धोदक → महाभिषेक ('+sukSeq(deity)+')।'];
  const abRow=k=>{const r=DR2[k];let pu=r[3];if(fe)pu=fem(FEM(pu));
   const lab=(deity==='ayyappa'&&k==='ghrita')?'घृत स्नान — नेय्याभिषेकम् (मुख्य अभिषेक)':r[0];
   let note=r[4];if(deity==='ayyappa'&&k==='ghrita')note='इरुमुडि के नारियल का घी इसी समय • '+note;
   return [lab,J(LB('वेदोक्त',RES(r[2])),LB('पुराणोक्त',pu),N+'। '+r[1]+' स्नानं समर्पयामि।'+''),note]};
  const ab=SNQ.map(abRow), abx=ABL[deity].map(abRow), sh2=abRow('shuddha2');
  const S=SUK[deity];
- const sukLi=(x,i,start)=>{const txt=x[1]==='lsn'?LSN:vsText(x[1]);const lines=txt.split('\n').length;
-  return `<li class="step"><b>${i+start}</b><h4>${esc(x[0])}</h4><button class="mini" data-c>कॉपी</button><p class="m">${esc(x[2])} • ${dn(lines)} पंक्तियाँ — पूरा पाठ नीचे</p><details class="ash suk"><summary>पूरा पाठ खोलें</summary><p class="sh">${esc(txt)}</p></details><p class="sh" style="margin-top:6px">${esc(N+'। '+x[0].replace(/ अभिषेक$/,'')+' अभिषेकं समर्पयामि।')}</p></li>`};
  const fin2=['स्नान समापन',N+'। अभिषेकानन्तरं शुद्धाचमनीयं समर्पयामि।','स्वच्छ वस्त्र से देवता/श्रीचक्र को पोंछकर पीठ पर स्थापित करें।'];
  // ५. वस्त्र से पुष्प
  const post=[U('vastra','वस्त्रम्',fe?'कौशेय वस्त्रं (साड़ी/चुनरी) समर्पयामि।':'वस्त्रयुग्मं समर्पयामि।'),
@@ -134,15 +138,15 @@ function renderPuja(){
   ['समापन घोष',d.end]];
  const C=(n,id,title,body)=>`<section class="ch" id="${id}"><h3 class="grp"><span>${n}</span>${title}</h3>${body}</section>`;
  const chs=[['ch1','पूर्वाङ्ग'],['ch2','प्राणप्रतिष्ठा, ध्यान, आवाहन'],['ch3','आसन, पाद्य, अर्घ्य, आचमनीय'],['ch4',deity==='lalita'?'स्नान एवं श्रीचक्राभिषेक':'स्नान एवं अभिषेक'],['ch5','वस्त्र, गन्ध, अक्षत, पुष्प'],['ch6',deity==='lalita'?'अर्चना (१०८ नाम, नवावरण)':'अष्टोत्तर अर्चना'],['ch7','धूप, दीप, नैवेद्य, नीराजन'],['ch8','महामन्त्र पुष्पाञ्जलि, प्रदक्षिणा, क्षमा'],['ch9','तीर्थ, आशीर्वाद, उद्वासन']];
- const SN={venkatesha:'स्नान: शुद्धोदक, गन्धोदक, कुङ्कुमोदक, हरिद्रा, फलोदक, उद्वर्तन, शुद्धोदक • सूक्त: पुरुषसूक्त, श्रीसूक्त',ayyappa:'स्नान: शुद्धोदक, गन्धोदक, कुङ्कुमोदक, हरिद्रा, फलोदक, उद्वर्तन, शुद्धोदक • सूक्त: पुरुषसूक्त, श्रीसूक्त, नमकम्–चमकम् • नेय्याभिषेकम्',murugan:'स्नान: शुद्धोदक, गन्धोदक, कुङ्कुमोदक, हरिद्रा, फलोदक, उद्वर्तन, शुद्धोदक • सूक्त: पुरुषसूक्त, श्रीसूक्त, नमकम्–चमकम्',lalita:'स्नान: शुद्धोदक, गन्धोदक, कुङ्कुमोदक, हरिद्रा, फलोदक, उद्वर्तन, शुद्धोदक • पुरुषसूक्त, श्रीसूक्त, ललिता सहस्रनाम अभिषेक'};
+ const SN={venkatesha:'स्नान: शुद्धोदक, गन्धोदक, कुङ्कुमोदक, हरिद्रा, फलोदक, उद्वर्तन, शुद्धोदक • सूक्त: पुरुषसूक्त, श्रीसूक्त',ayyappa:'स्नान: शुद्धोदक, गन्धोदक, कुङ्कुमोदक, हरिद्रा, फलोदक, उद्वर्तन, शुद्धोदक • महाभिषेक: पुरुषसूक्त, नमकम्–चमकम् • नेय्याभिषेकम्',murugan:'स्नान: शुद्धोदक, गन्धोदक, कुङ्कुमोदक, हरिद्रा, फलोदक, उद्वर्तन, शुद्धोदक • सूक्त: पुरुषसूक्त, श्रीसूक्त, नमकम्–चमकम्',lalita:'स्नान: शुद्धोदक, गन्धोदक, कुङ्कुमोदक, हरिद्रा, फलोदक, उद्वर्तन, शुद्धोदक • पुरुषसूक्त, श्रीसूक्त, ललिता सहस्रनाम अभिषेक'};
  let h=`<div class="dtitle"><small>सम्पूर्ण पूजा विधान — केवल इसी देवता का</small><h2>${esc(d.n)}</h2><p>${esc(SN[deity]||'')}</p></div><nav class="chx" aria-label="पूजा के अध्याय">${chs.map((c,i)=>`<a href="#${c[0]}">${dn(i+1)}. ${esc(c[1])}</a>`).join('')}</nav>`;
- h+=`<p class="note">क्रम: पूर्वाङ्ग → ध्यान-आवाहन → आसन, पाद्य, अर्घ्य, आचमनीय → स्नान (शुद्धोदक → गन्धोदक → कुङ्कुमोदक → हरिद्रा → फलोदक → उद्वर्तन → शुद्धोदक → पुरुषसूक्त, श्रीसूक्त अभिषेक${deity==='ayyappa'||deity==='murugan'?' → नमकम्–चमकम्':deity==='lalita'?' → ललिता सहस्रनाम':''}) → वस्त्र… → अर्चना → धूप, दीप, नैवेद्य, नीराजन → मन्त्रपुष्प → प्रदक्षिणा, नमस्कार, क्षमा। हर उपचार पर <b>वेदोक्त</b> (${fe?'श्रीसूक्त':'पुरुषसूक्त'} की ऋचा) और <b>पुराणोक्त</b> श्लोक दोनों दिए हैं।</p>`;
+ h+=`<p class="note">क्रम: पूर्वाङ्ग → ध्यान-आवाहन → आसन, पाद्य, अर्घ्य, आचमनीय → स्नान (शुद्धोदक → गन्धोदक → कुङ्कुमोदक → हरिद्रा → फलोदक → उद्वर्तन → शुद्धोदक → महाभिषेक: ${esc(sukSeq(deity))}) → वस्त्र… → अर्चना → धूप, दीप, नैवेद्य, नीराजन → मन्त्रपुष्प → प्रदक्षिणा, नमस्कार, क्षमा। हर उपचार पर <b>वेदोक्त</b> (${fe?'श्रीसूक्त':'पुरुषसूक्त'} की ऋचा) और <b>पुराणोक्त</b> श्लोक दोनों दिए हैं।</p>`;
  let n=0;const ol=(arr)=>{const s=`<ol class="steps" start="${n+1}">${stepHTML(arr,n+1)}</ol>`;n+=arr.length;return s};
  h+=C('१','ch1','पूर्वाङ्ग',ol(PURVA));
  h+=C('२','ch2','प्राणप्रतिष्ठा, ध्यान, आवाहन',ol([pp,...dhy,avh]));
  h+=C('३','ch3','आसन, पाद्य, अर्घ्य, आचमनीय (स्नान से पहले)',ol(pre));
  let a4=ol([snHead])+`<h4 class="sub">स्नान क्रम — शुद्धोदक से उद्वर्तन तक</h4>`+ol(ab)+`<details class="ash"><summary>ऐच्छिक: पञ्चामृत एवं विशेष द्रव्य (परम्परा अनुसार) — करें तो यहीं, दूसरे शुद्धोदक स्नान से पहले</summary><p class="note">${esc(d.abn)}</p><ol class="steps">${stepHTML(abx.map(x=>[x[0],x[1]+'\nतदनन्तरं शुद्धोदक स्नानं समर्पयामि।',x[2]]),1)}</ol></details>`+`<h4 class="sub">शुद्धोदक स्नान (पुनः)</h4>`+ol([sh2]);
- a4+=`<h4 class="sub">${esc(S.n)}</h4><p class="note">${esc(S.note)}</p><ol class="steps" start="${n+1}">${S.l.map((x,i)=>sukLi(x,i,n+1)).join('')}</ol>`;n+=S.l.length;
+ a4+=`<h4 class="sub">महाभिषेक — ${esc(sukSeq(deity))}</h4><p class="note">${esc(S.note)} ★ वाले इस देवता के लिए; बाकी स्तोत्र भी चुन सकते हैं।</p><ol class="steps" start="${n+1}"><li class="step"><b>${n+1}</b><h4>महाभिषेक</h4><button class="mini" data-c>कॉपी</button><p class="m">धारा: शुद्धोदक या क्षीर — शंख/शृङ्ग से अखण्ड धारा; क्रम: ${esc(sukSeq(deity))}</p>${mabFolder(S.l)}<p class="sh" style="margin-top:6px">${esc(N+'। '+S.l.map(k=>MAB[k].replace('श्रीरुद्र — ','')).join(', ')+' महाभिषेकं समर्पयामि।')}</p></li></ol>`;n+=1;
  a4+=`<h4 class="sub">स्नान समापन</h4>`+ol([fin2]);
  h+=C('४','ch4',chs[3][1],a4);
  h+=C('५','ch5','वस्त्र, '+(fe?'आभरण':'उपवीत')+', गन्ध, अक्षत, पुष्प',ol(post));
@@ -154,10 +158,15 @@ function renderPuja(){
  h+=`<p class="note dend">ॐ तत्सत्। ${esc(d.n)} की पूजा सम्पूर्ण। नीचे इसी देवता के घोष/नामावली। दूसरे देवता की पूजा के लिए ऊपर देवता बदलें।</p>`;
  $('puja').innerHTML=h;
  ['ayyappa','murugan','venkatesha','lalita'].forEach(k=>{const s=document.getElementById(k);if(s)s.style.display=k===deity?'':'none'});
- const vs=document.getElementById('sukta');if(vs)vs.style.display='none';
+ 
  $('tabs').innerHTML=Object.entries(D).map(([k,x])=>`<button role="tab" data-d="${k}" aria-selected="${k===deity}">${esc(x.tab)}</button>`).join('');
 }
 
 // नेविगेशन: देवता के लिंक दबाने पर वही देवता चुनें
-document.querySelectorAll('a[href="#sukta"]').forEach(a=>{a.style.display='none'});
+document.querySelectorAll('a[href="#sukta"]').forEach(a=>{a.textContent='महाभिषेक'});
+// महाभिषेक फ़ोल्डर: बटन दबाने पर वही स्तोत्र दिखे
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mab]');if(b){e.preventDefault();const f=b.closest('.mabf'),t=f.querySelector('.mabt');
+ f.querySelectorAll('[data-mab]').forEach(x=>x.setAttribute('aria-pressed',x===b));t.hidden=false;t.querySelector('.sh').textContent=mabText(b.dataset.mab);return}
+ const c=e.target.closest('.mabcp');if(c){e.preventDefault();copyText(c.parentNode.querySelector('.sh').textContent,c)}});
+document.querySelectorAll('.vs-fill').forEach(p=>{p.textContent=mabText(p.dataset.k)});
 ['ayyappa','murugan','venkatesha','lalita'].forEach(k=>document.querySelectorAll('a[href="#'+k+'"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setTimeout(()=>{setDeity(k);const v=document.getElementById('vidhi');if(v)v.scrollIntoView({behavior:'smooth'})},0)})));
