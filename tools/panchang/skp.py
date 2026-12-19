@@ -36,7 +36,7 @@ function build(w){var k=cur(),L=LOC[k],now=Date.now(),o=civ(now,L.tz),cv={y:+o.y
  var pk=c.paksha?'कृष्ण':'शुक्ल',kar=c.kar1+' परं '+c.kar2,mA=(c.adhik?'अधिक ':'')+c.masa,mP=(c.adhik?'अधिक ':'')+c.pmasa;
  var tail=function(m){return ' '+c.ayana+' '+c.ritu+'-'+bb('ऋतौ')+', '+m+'-'+bb('मासे')+', '+pk+'-'+bb('पक्षे')+', '+c.tithiLoc+' - '+bb('तिथौ')+', '+c.vaar+' -'+bb('वासरे')+' '+c.naks+' - '+bb('नक्षत्रे')+', '+c.yoga+' -'+bb('योगे')+', '+kar+' – '+bb('करणे')+' – <span class="o">सुमुहूर्ते</span> '+c.moonR+' -'+bb('राशिस्थिते चन्द्रे')+', '+c.sunR+'–'+bb('राशिस्थिते सूर्ये')+', '+c.jupR+'–'+bb('राशिस्थिते देवगुरौ')};
  var sw=P.sakaWords(c.saka);
- var hA=sw+' श्री शालिवाहन-शके अस्मिन्वर्तमाने <span class="p">'+c.sakaName+'नाम</span> संवत्सरे, <span class="p">'+P.vikWords(c.vikG)+' विक्रमाब्धे '+c.vikName+'नाम संवत्सरे,</span>'+tail(mA);
+ var hA=sw+' श्री शालिवाहन-शके अस्मिन्वर्तमाने <span class="p">'+c.sakaName+'नाम</span> संवत्सरे, <span class="p">'+P.vikWords(c.vikG)+' विक्रमाब्दे '+c.vikName+'नाम संवत्सरे,</span>'+tail(mA);
  var hP=sw+' श्री शालिवाहन-शके अस्मिन्वर्तमाने <span class="p">'+c.sakaName+'नाम संवत्सरे</span>,'+tail(mP);
  w._t={a:hA.replace(/<[^>]+>/g,''),p:hP.replace(/<[^>]+>/g,'')};
  w.querySelectorAll('.sk-tg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===k)});

@@ -16,7 +16,7 @@ function civ(ms){const o={};new Intl.DateTimeFormat('en-GB',{timeZone:L.tz,hourC
 const now = Date.now(), o = civ(now), c = P.compute(now,{y:+o.year,m:+o.month,d:+o.day},L.lat,L.lon);
 const pk = c.paksha ? 'कृष्ण' : 'शुक्ल', mA = (c.adhik?'अधिक ':'') + c.masa;
 const dateLine = o.day+'-'+o.month+'-'+o.year+' '+mA+', '+pk+', '+c.tithi+', '+c.vaarN;
-const sankalp = P.sakaWords(c.saka)+' श्री शालिवाहन-शके अस्मिन्वर्तमाने '+c.sakaName+'नाम संवत्सरे, '+P.vikWords(c.vikG)+' विक्रमाब्धे '+c.vikName+'नाम संवत्सरे, '+c.ayana+' '+c.ritu+'-ऋतौ, '+mA+'-मासे, '+pk+'-पक्षे, '+c.tithiLoc+' - तिथौ, '+c.vaar+' -वासरे '+c.naks+' - नक्षत्रे, '+c.yoga+' -योगे, '+c.kar1+' परं '+c.kar2+' – करणे – सुमुहूर्ते '+c.moonR+' -राशिस्थिते चन्द्रे, '+c.sunR+'–राशिस्थिते सूर्ये, '+c.jupR+'–राशिस्थिते देवगुरौ';
+const sankalp = P.sakaWords(c.saka)+' श्री शालिवाहन-शके अस्मिन्वर्तमाने '+c.sakaName+'नाम संवत्सरे, '+P.vikWords(c.vikG)+' विक्रमाब्दे '+c.vikName+'नाम संवत्सरे, '+c.ayana+' '+c.ritu+'-ऋतौ, '+mA+'-मासे, '+pk+'-पक्षे, '+c.tithiLoc+' - तिथौ, '+c.vaar+' -वासरे '+c.naks+' - नक्षत्रे, '+c.yoga+' -योगे, '+c.kar1+' परं '+c.kar2+' – करणे – सुमुहूर्ते '+c.moonR+' -राशिस्थिते चन्द्रे, '+c.sunR+'–राशिस्थिते सूर्ये, '+c.jupR+'–राशिस्थिते देवगुरौ';
 const SAF = new Color('#f3c15a'), CREAM = new Color('#fff3dc'), SOFT = new Color('#ffe2b4');
 const fam = (typeof config !== 'undefined' && config.widgetFamily) || 'large';
 const w = new ListWidget();
