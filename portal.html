@@ -183,6 +183,7 @@ a{color:inherit;text-decoration:none}
 
 
 
+
 <!--p2--><style>.greet .pach{align-items:flex-end!important}.greet .pach img{width:min(150px,36vw)!important;height:auto!important;aspect-ratio:420/589;object-fit:contain!important;object-position:center bottom;background:radial-gradient(58% 42% at 50% 30%,rgba(255,206,110,.6),rgba(255,206,110,0) 72%);-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))!important;margin-bottom:-1.4rem}
 #portal[style*="block"]{display:flex!important;flex-direction:column}
 #portal .hero{display:contents}
@@ -497,6 +498,7 @@ addEventListener('pageshow',function(e){if(e.persisted)all()});
     
     
     
+    
     </div>
   </div>
   <label class="glass search">🔍 <input id="q" placeholder="खोजें · Search (Kundli, Namkaran, Google, Instagram…)" autocomplete="off" /></label>
@@ -524,6 +526,7 @@ function show(groups) {
   const lib = groups.filter(g => g.lib).flatMap(g => g.links);
   if (lib.length) main.push({ ...lib[0], icon: '📚', title: 'ग्रंथालय', desc: 'Granthalaya · पूजा पद्धति' });
   main.push({ icon: '🧭', title: 'वास्तु विचार', desc: 'Vastu Vichar · नक्शा · PDF', url: 'https://www.niyatiweddings.co.uk/granthalaya/vastu/' });
+  main.push({ icon: '🕰️', title: 'दिवस मुहूर्त', desc: 'Din Muhurat · राहुकाल · चौघड़िया', url: 'https://www.niyatiweddings.co.uk/granthalaya/din-muhurat/' });
   const other = groups.filter(g => !g.main && !g.lib);
   const FIC = ['🌐', '📱', '🎨', '🗂️', '📂'];
   const tile = l => `<a class="glass tile item" href="${esc(isLocal(l.url) ? local(l.url) : l.url)}" data-s="${esc((l.title + ' ' + l.desc).toLowerCase())}"><span class="ic">${esc(l.icon)}</span><span><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></span></a>`;
@@ -702,6 +705,8 @@ function init(){btn();var s=null;try{s=localStorage.getItem(K)}catch(e){}
   setTimeout(function(){if(on&&!perm&&needAsk())b.classList.add("need")},1500)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 }catch(e){}})();</script><!--/nrot-->
+
+
 
 
 
