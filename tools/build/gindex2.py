@@ -109,6 +109,13 @@ html{background:#f8eedb}
 @keyframes gflo{50%{transform:translateY(-5px)}}
 @keyframes ghal{50%{box-shadow:0 0 0 3px #d9ad3c,0 0 0 10px rgba(241,207,115,.3)}}
 @media(prefers-reduced-motion:reduce){.bk,.tool{transition:none}}
+.gban{position:relative;margin:4px 0 16px;padding:7px;border-radius:28px;line-height:normal;overflow:visible;border:0;background:linear-gradient(135deg,#f9e4a0,#c9921f 30%,#fff1c2 50%,#b8801a 70%,#f6d77c);box-shadow:0 0 0 2px #7a1520,0 0 26px rgba(241,190,70,.6),0 14px 30px rgba(92,15,18,.35)}
+.gban img{border-radius:22px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.gcap{margin:6px 2px 1px;text-align:center;color:#4a0a0e;line-height:1.4}
+.gcap span{display:block;font-size:clamp(13.5px,3.6vw,15.5px);font-weight:600}
+.gcap b{display:inline-block;margin-top:5px;padding:3px 12px;border-radius:999px;background:#7a1520;color:#fbe9c6;font-size:clamp(12.5px,3.3vw,14px);font-weight:600}
+@media(prefers-reduced-motion:no-preference){.gban{animation:gbg 4s ease-in-out infinite}}
+@keyframes gbg{50%{box-shadow:0 0 0 2px #7a1520,0 0 40px rgba(241,190,70,.85),0 14px 30px rgba(92,15,18,.35)}}
 .fold{margin:0 0 14px;border-radius:22px;border-width:2px;box-shadow:0 8px 20px rgba(92,15,18,.10)}
 .fold>summary{min-height:96px;padding:16px;gap:16px;background:linear-gradient(115deg,color-mix(in srgb,var(--oc) 16%,#fff),#fff 70%)}
 .fold .fi{width:72px;height:66px;border-radius:8px 18px 18px 18px;font-size:36px;margin-top:8px}
@@ -183,8 +190,7 @@ TOOLS = [('vastu/', '🧭', '#2e7d32', 'वास्तु विचार', '�
 
 body = '<div class="w">\n'
 body += ('<section class="gban"><img src="granthalaya-banner.webp" srcset="granthalaya-banner-s.webp 836w, granthalaya-banner.webp 1672w" sizes="(max-width:900px) 100vw, 900px" '
-         'width="1672" height="941" alt="नियति ग्रंथालय · Niyati Granthalaya · Digital Library" fetchpriority="high"></section>\n')
-body += f'<section class="gtop">{EMB}<div class="gtt"><p class="k">Niyati Granthalaya</p><h1>ग्रंथालय</h1><p>नियति का डिजिटल ग्रंथालय — पूजा पद्धति, संस्कार, कथा-ग्रंथ और आचार्यों के लिए उपयोगी ऐप, एक ही स्थान पर। हर ग्रंथ मोबाइल पर ऐप की तरह, बिना नेट के भी।</p><span class="lk">🔒 केवल आमंत्रित आचार्यों हेतु · पासवर्ड से सुरक्षित</span></div></section>\n'
+         'width="1672" height="941" alt="नियति ग्रंथालय · Niyati Granthalaya · Digital Library" fetchpriority="high"><p class="gcap"><span>नियति का डिजिटल ग्रंथालय — पूजा पद्धति, संस्कार, कथा-ग्रंथ और आचार्यों के ऐप · बिना नेट के भी</span><b>🔒 केवल आमंत्रित आचार्यों हेतु · पासवर्ड से सुरक्षित</b></p></section>\n')
 body += gurucard.html('guruji-cutout.webp') + '\n'
 body += ('<section class="aban"><img src="../images/acharya-cutout.webp" alt="आचार्य श्री हिनलभाई भोगायता"><div><small>रचयिता · संचालक</small><b>आचार्य श्री हिनलभाई भोगायता</b>'
          '<span>M.A., B.Ed. · संस्कृत · धर्मशास्त्र · वैदिक कर्मकाण्ड</span><span>नियति — हिन्दू धार्मिक कार्य सेवा · UK / India</span></div></section>\n')
