@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gurucard
 G = sys.argv[1]
 shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'acharya-cutout.webp'), f'{G}/images/acharya-cutout.webp')
+for _b in ('granthalaya-banner.webp', 'granthalaya-banner-s.webp'):
+    shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), _b), f'{G}/granthalaya/{_b}')
 f = f'{G}/granthalaya/index.html'
 s = open(f, encoding='utf-8').read()
 if not os.path.exists(f'{G}/granthalaya/guruji-cutout.webp'):
@@ -16,6 +18,7 @@ CSS = r'''body{margin:0;min-height:100vh;font-family:Mukta,"Noto Sans Devanagari
 html{background:#f8eedb}
 *{box-sizing:border-box;min-width:0}
 .w{max-width:1040px;margin:0 auto;padding:14px 12px 40px;display:grid;gap:16px}
+.gban{margin:0 0 14px;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(60,8,14,.35);border:1px solid rgba(241,207,115,.55);line-height:0}.gban img{width:100%;height:auto;display:block}
 .gtop{position:relative;overflow:hidden;border-radius:26px;padding:22px 18px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;align-items:center;color:#fbe9c6;background:radial-gradient(90% 120% at 0% 0%,rgba(255,193,7,.35),transparent 60%),radial-gradient(90% 120% at 100% 100%,rgba(0,121,107,.4),transparent 60%),linear-gradient(120deg,#7a1520,#a8321b 55%,#5c0f12);border:2px solid #d9ad3c;box-shadow:inset 0 0 0 5px rgba(0,0,0,.18),inset 0 0 0 6px rgba(241,207,115,.6),0 12px 28px rgba(92,15,18,.25)}
 .gtop:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4l6 20 20 6-20 6-6 20-6-20-20-6 20-6z' fill='%23ffe3a3' fill-opacity='.07'/%3E%3C/svg%3E");pointer-events:none}
 .gtop svg{width:100%;height:auto;display:block;position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
@@ -162,6 +165,8 @@ TOOLS = [('vastu/', '🧭', '#2e7d32', 'वास्तु विचार', '�
          ('/kundli/', '🪐', '#283593', 'कुंडली', 'जन्मपत्री'), ('/muhurat/', '📅', '#b71c1c', 'मुहूर्त', 'शुभ समय'), ('/namkaran/', '👶', '#6a1b9a', 'नामकरण', 'नामाक्षर')]
 
 body = '<div class="w">\n'
+body += ('<section class="gban"><img src="granthalaya-banner.webp" srcset="granthalaya-banner-s.webp 836w, granthalaya-banner.webp 1672w" sizes="(max-width:900px) 100vw, 900px" '
+         'width="1672" height="941" alt="नियति ग्रंथालय · Niyati Granthalaya · Digital Library" fetchpriority="high"></section>\n')
 body += f'<section class="gtop">{EMB}<div class="gtt"><p class="k">Niyati Granthalaya</p><h1>ग्रंथालय</h1><p>नियति का डिजिटल ग्रंथालय — पूजा पद्धति, संस्कार, कथा-ग्रंथ और आचार्यों के लिए उपयोगी ऐप, एक ही स्थान पर। हर ग्रंथ मोबाइल पर ऐप की तरह, बिना नेट के भी।</p><span class="lk">🔒 केवल आमंत्रित आचार्यों हेतु · पासवर्ड से सुरक्षित</span></div></section>\n'
 body += gurucard.html('guruji-cutout.webp') + '\n'
 body += ('<section class="aban"><img src="../images/acharya-cutout.webp" alt="आचार्य श्री हिनलभाई भोगायता"><div><small>रचयिता · संचालक</small><b>आचार्य श्री हिनलभाई भोगायता</b>'
