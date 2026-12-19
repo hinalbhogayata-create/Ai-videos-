@@ -9,6 +9,17 @@ G = sys.argv[1]
 shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'acharya-cutout.webp'), f'{G}/images/acharya-cutout.webp')
 for _b in ('granthalaya-banner.webp', 'granthalaya-banner-s.webp'):
     shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), _b), f'{G}/granthalaya/{_b}')
+_ID = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gicons')
+os.makedirs(f'{G}/granthalaya/icons', exist_ok=True)
+for _b in os.listdir(_ID):
+    shutil.copyfile(os.path.join(_ID, _b), f'{G}/granthalaya/icons/{_b}')
+ICON = {'shrimad-bhagavad-gita/': 'gita', 'gita-pravachan-note/': 'gita-note', 'shrimad-bhagavat/': 'bhagavat', 'shrichakra-nityarchan/': 'shrichakra',
+        'shrichakra-anukramanika/': 'shrichakra-krama', 'aaj-ka-panchang/': 'panchang', 'vivah-paddhati/': 'vivah', 'saptapadi/': 'saptapadi',
+        'sanskar-paddhati/': 'sanskar', 'tulsi-vivah-pujan/': 'tulsi-vivah', 'dakshin-puja-paddhati/': 'dakshin', 'markandeya-pujan/': 'markandeya',
+        'nitya-tarpan-vidhi/': 'tarpan', 'kharmas-video-script/': 'kharmas', 'tulsi-vivah-video-script/': 'tulsi-script', 'school-visit-guide/': 'school-guide',
+        'flyers/': 'flyers', 'gujarati-font-demo/': 'gujarati-font'}
+def fimg(k):
+    return f'<span class="fi im"><img src="icons/f-{k}.webp" alt="" width="256" height="256" loading="lazy"></span>'
 f = f'{G}/granthalaya/index.html'
 s = open(f, encoding='utf-8').read()
 if not os.path.exists(f'{G}/granthalaya/guruji-cutout.webp'):
@@ -109,6 +120,11 @@ html{background:#f8eedb}
 @keyframes gflo{50%{transform:translateY(-5px)}}
 @keyframes ghal{50%{box-shadow:0 0 0 3px #d9ad3c,0 0 0 10px rgba(241,207,115,.3)}}
 @media(prefers-reduced-motion:reduce){.bk,.tool{transition:none}}
+.fold .fi.im{width:88px;height:88px;border-radius:50%;margin:0;background:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--oc) 55%,#f1cf73),0 8px 18px color-mix(in srgb,var(--oc) 40%,transparent)}
+.fold .fi.im:after{display:none}
+.fi.im img,.bk .i.im img{width:100%;height:100%;display:block;border-radius:50%}
+.bk .i.im{width:84px;height:84px;background:none;box-shadow:0 0 0 3px #f1cf73,0 6px 14px rgba(92,15,18,.25)}
+.bk:active .i.im,.fold>summary:active .fi.im{transform:scale(.96)}
 .gban{position:relative;margin:4px 0 16px;padding:7px;border-radius:28px;line-height:normal;overflow:visible;border:0;background:linear-gradient(135deg,#f9e4a0,#c9921f 30%,#fff1c2 50%,#b8801a 70%,#f6d77c);box-shadow:0 0 0 2px #7a1520,0 0 26px rgba(241,190,70,.6),0 14px 30px rgba(92,15,18,.35)}
 .gban img{border-radius:22px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
 .gcap{margin:6px 2px 1px;text-align:center;color:#4a0a0e;line-height:1.4}
@@ -149,7 +165,8 @@ EMB = ('<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" 
 
 def card(href, icon, title, sub, tags):
     t = ''.join('<span class="tg%s">%s</span>' % (' app' if x in ('ऐप', 'मुहूर्त') else '', x) for x in tags)
-    return f'<a class="bk" href="{href}"><span class="i">{icon}</span><span><b>{title}</b><small>{sub}</small>{t}</span></a>'
+    ic = f'<span class="i im"><img src="icons/{ICON[href]}.webp" alt="" width="256" height="256" loading="lazy"></span>' if href in ICON else f'<span class="i">{icon}</span>'
+    return f'<a class="bk" href="{href}">{ic}<span><b>{title}</b><small>{sub}</small>{t}</span></a>'
 
 GROUPS = [
  ('shastra', '📖', 'शास्त्र, पुराण एवं कथा', 'गीता · भागवत', '#7b1fa2', [
@@ -194,15 +211,15 @@ body += ('<section class="gban"><img src="granthalaya-banner.webp" srcset="grant
 body += gurucard.html('guruji-cutout.webp') + '\n'
 body += ('<section class="aban"><img src="../images/acharya-cutout.webp" alt="आचार्य श्री हिनलभाई भोगायता"><div><small>रचयिता · संचालक</small><b>आचार्य श्री हिनलभाई भोगायता</b>'
          '<span>M.A., B.Ed. · संस्कृत · धर्मशास्त्र · वैदिक कर्मकाण्ड</span><span>नियति — हिन्दू धार्मिक कार्य सेवा · UK / India</span></div></section>\n')
-body += ('<section class="sec" style="--sc:#00796b"><details class="fold svf" data-k="apps" style="--oc:#00796b"><summary><span class="fi">📱</span><span class="ft"><b>आचार्यों के ऐप</b>'
+body += ('<section class="sec" style="--sc:#00796b"><details class="fold svf" data-k="apps" style="--oc:#00796b"><summary>'+fimg('apps')+'<span class="ft"><b>आचार्यों के ऐप</b>'
          f'<small>वास्तु · पञ्चाङ्ग · कुंडली · मुहूर्त · नामकरण · {len(TOOLS)} ऐप</small></span><span class="fc" aria-hidden="true">›</span></summary><div class="tools">')
 body += ''.join(f'<a class="tool" href="{u}" style="--c:{c}"><em>{e}</em><b>{h}</b><small>{d}</small></a>' for u, e, c, h, d in TOOLS) + '</div></details></section>\n'
 body += '<section class="sec" style="--sc:#7a1520" id="lib"><h2><i>📚</i>ग्रंथ एवं पद्धतियाँ</h2><label class="srch">🔍 <input id="gq" type="search" placeholder="ग्रंथ खोजें — जैसे विवाह, तर्पण, गीता…" aria-label="ग्रंथ खोजें"></label>'
 for key, ic, name, sub, col, cards in GROUPS:
-    body += (f'<details class="fold" data-k="{key}" style="--oc:{col}"><summary><span class="fi">{ic}</span><span class="ft"><b>{name}</b><small>{sub} · {len(cards)} ग्रंथ</small></span><span class="fc" aria-hidden="true">›</span></summary>'
+    body += (f'<details class="fold" data-k="{key}" style="--oc:{col}"><summary>{fimg(key)}<span class="ft"><b>{name}</b><small>{sub} · {len(cards)} ग्रंथ</small></span><span class="fc" aria-hidden="true">›</span></summary>'
              f'<div class="grid">' + ''.join(cards) + '</div></details>')
 body += '<p class="fhint">📁 फ़ोल्डर को छूकर खोलें · फिर छूकर बन्द करें</p></section>\n'
-body += ('<section class="sec" style="--sc:#c43e00"><details class="fold svf" data-k="seva" style="--oc:#c43e00"><summary><span class="fi">🙏</span><span class="ft"><b>नियति की सेवाएँ</b>'
+body += ('<section class="sec" style="--sc:#c43e00"><details class="fold svf" data-k="seva" style="--oc:#c43e00"><summary>'+fimg('seva')+'<span class="ft"><b>नियति की सेवाएँ</b>'
          f'<small>Niyati — Hindu Religious Work Services · {len(SERV)} सेवाएँ</small></span><span class="fc" aria-hidden="true">›</span></summary>'
          '<p class="in">यूके और भारत में वैदिक विधि से सभी धार्मिक कार्य — किसी सेवा को छूकर उसका विवरण देखें।</p><div class="svc">')
 body += ''.join(f'<details class="sv" style="--c:{c}"><summary><em>{e}</em><span><b>{h}</b><small>{d}</small></span><i aria-hidden="true">＋</i></summary><ul>' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></details>' for e, c, h, d, L in SERV) + '</div></details></section>\n'
