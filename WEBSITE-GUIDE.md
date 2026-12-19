@@ -57,3 +57,16 @@ It serves the site locally and checks: every page loads with no JS errors, no br
 ## 5. Contacts used in the site footer
 
 WhatsApp +44 7741 922710 · Facebook (main) `share/1cdMddd8Li`, (Jyotish) `share/19thWwqmyD` · Instagram `uk_hindu_priest_service` · YouTube `@acharya_shree_hinalbhai` · Google review `g.page/r/CXJyZFwRMldxEBM/review`.
+
+## Claude के बिना चलना (Independence)
+
+The website runs entirely on GitHub Pages (branch `gh-pages`, domain niyatiweddings.co.uk). Nothing on it calls Claude or any paid API:
+- Every page is static HTML/JS; panchang, muhurat, kundli and vastu are calculated in the browser.
+- Vastu room detection uses Tesseract.js OCR hosted on the site itself (`granthalaya/vastu/ocr/`), and the map library (Leaflet) is hosted in `granthalaya/vastu/leaflet/`.
+- Pages that used to live only as Claude artifacts or Claude Docs are copied into the locked Granthalaya (sources in `tools/claude_export/src/`, built by `tools/claude_export/build.py`, which `tools/au.py` runs).
+- Old claude.ai links inside the encrypted portal list are redirected to the website copies when the portal opens (`CLMAP` in `portal.html`).
+- The Shri Chakra "edit/comment" button now opens WhatsApp (07459088180) with the selected text instead of Claude comments.
+
+Things that still need the outside world (all free, none is Claude): GitHub Pages hosting, the domain renewal, Google Fonts, OpenStreetMap/ArcGIS map tiles and city search (open-meteo / nominatim), WhatsApp links.
+Printed-panchang dates (`muhurat/panchang_dates.js`, `vivah_panchang.js`) cover 2026–2028 and must be typed in for later years; the computed muhurats continue automatically.
+The Claude scheduled tasks (weekly site check, EHMCC bhajan tasks, visa check) only stop if the Claude account stops — the website itself keeps working.

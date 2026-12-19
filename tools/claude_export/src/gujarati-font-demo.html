@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gujarati Font Demo — Vivah Paddhati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;700&family=Baloo+Bhai+2:wght@400;700&family=Hind+Vadodara:wght@400;700&family=Lora:wght@700&family=Mukta+Vaani:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&family=Noto+Serif+Gujarati:wght@400;700&family=Rasa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --maroon:#7A1F1F; --gold:#B07A1C; --navy:#1E2B4A; --guj:#4A1A00; --cream:#FFF8EA; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#F4ECDD; color:var(--navy); font-family:'Lora', Georgia, serif; }
+  header { background:linear-gradient(135deg,#7A1F1F,#9C2A1C); color:#fff; text-align:center; padding:18px 14px 16px; }
+  header .om { color:#F7D47E; font-size:15px; letter-spacing:1px; }
+  header h1 { margin:6px 0 4px; font-size:21px; }
+  header p { margin:0; font-size:13px; color:#F7D47E; }
+  .controls { position:sticky; top:0; z-index:5; display:flex; gap:8px; justify-content:center; padding:10px; background:#F4ECDD; border-bottom:1px solid #E3CFA3; }
+  .controls button { font:700 14px 'Lora',serif; border:1.5px solid var(--maroon); color:var(--maroon); background:#fff; border-radius:20px; padding:7px 14px; }
+  .controls button.on { background:var(--maroon); color:#fff; }
+  main { max-width:620px; margin:0 auto; padding:14px 12px 40px; }
+  .card { background:var(--cream); border:2px solid #C8860F; border-radius:14px; padding:14px 14px 16px; margin:0 0 16px; box-shadow:0 2px 6px rgba(0,0,0,.06); }
+  .num { display:inline-block; background:var(--maroon); color:#fff; font-weight:700; font-size:13px; border-radius:12px; padding:2px 10px; }
+  .name { font-size:19px; font-weight:700; color:var(--maroon); margin:6px 0 2px; }
+  .note { font-size:12.5px; color:var(--gold); margin:0 0 10px; }
+  .label { font-size:13px; font-weight:700; color:var(--gold); margin:12px 0 6px; }
+  .alpha { text-align:center; color:var(--guj); font-size:27px; line-height:1.55; letter-spacing:.06em; }
+  .phrase { display:flex; flex-wrap:wrap; gap:4px 12px; }
+  .w { display:flex; flex-direction:column; }
+  .w .en { font-weight:700; font-size:17px; color:var(--navy); line-height:1.3; }
+  .w .gu { font-size:16.5px; color:var(--guj); line-height:1.45; }
+  body.bold .alpha, body.bold .gu { font-weight:700; }
+  footer { text-align:center; font-size:12.5px; color:#7a6a50; padding:0 16px 30px; }
+</style>
+</head>
+<body class="bold">
+<header>
+  <div class="om">॥ श्री गणेशाय नमः ॥</div>
+  <h1>Gujarati Font Demo</h1>
+  <p>Vivah Paddhati · ગુજરાતી ફોન્ટ ડેમો</p>
+</header>
+<div class="controls">
+  <button id="b-bold" class="on" type="button">Bold · બોલ્ડ</button>
+  <button id="b-normal" type="button">Normal · સાદા</button>
+</div>
+<main id="list"></main>
+<footer>Choose the number you like · જે ગમે તે નંબર જણાવો</footer>
+<script>
+const FONTS = [
+  ['Hind Vadodara', 'Clean and simple, very easy to read'],
+  ['Noto Sans Gujarati', 'Modern and clear, by Google'],
+  ['Mukta Vaani', 'Soft, open letters'],
+  ['Anek Gujarati', 'Clear, slightly wide letters'],
+  ['Baloo Bhai 2', 'Round and friendly'],
+  ['Noto Serif Gujarati', 'Traditional, book style'],
+  ['Rasa', 'Elegant, traditional print style'],
+];
+const ALPHA = ['ક ખ ગ ઘ ચ છ જ ઝ ટ ઠ ડ ઢ ણ', 'ત થ દ ધ ન પ ફ બ ભ મ ય ર લ', 'વ શ ષ સ હ ળ ક્ષ જ્ઞ'];
+const EN = "The bride's mother pours water from a kalash, and the bride's father washes the groom's feet.".split(' ');
+const GU = "ધ બ્રાઇડ્સ મધર પોર્સ વોટર ફ્રોમ અ કળશ, એન્ડ ધ બ્રાઇડ્સ ફાધર વોશિસ ધ ગ્રૂમ્સ ફીટ.".split(' ');
+const list = document.getElementById('list');
+FONTS.forEach(([f, note], i) => {
+  const c = document.createElement('section'); c.className = 'card';
+  c.innerHTML = `<span class="num">${i + 1}</span>
+    <div class="name">${f}</div><p class="note">${note}</p>
+    <div class="label">• Alphabet / Sample:</div>
+    <div class="alpha" style="font-family:'${f}'">${ALPHA.join('<br>')}</div>
+    <div class="label">• Phrase:</div>
+    <div class="phrase">${EN.map((e, j) => `<span class="w"><span class="en">${e}</span><span class="gu" style="font-family:'${f}'">${GU[j]}</span></span>`).join('')}</div>`;
+  list.appendChild(c);
+});
+const bb = document.getElementById('b-bold'), bn = document.getElementById('b-normal');
+bb.onclick = () => { document.body.classList.add('bold'); bb.classList.add('on'); bn.classList.remove('on'); };
+bn.onclick = () => { document.body.classList.remove('bold'); bn.classList.add('on'); bb.classList.remove('on'); };
+</script>
+</body>
+</html>
