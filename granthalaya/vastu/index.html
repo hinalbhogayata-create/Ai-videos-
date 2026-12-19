@@ -66,7 +66,7 @@ function init(){btn();var s=null;try{s=localStorage.getItem(K)}catch(e){}
   // ऐप दोबारा खुलने पर यदि सेंसर बन्द मिले तो बटन पर हल्का संकेत — दबाते ही फिर चालू।
   setTimeout(function(){if(on&&!perm&&needAsk())b.classList.add("need")},1500)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-}catch(e){}})();</script><!--/nrot--><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261219x";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
+}catch(e){}})();</script><!--/nrot--><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261219y";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(localStorage.getItem("niyati-acharya")!=="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97")document.documentElement.classList.add("nlock")}catch(e){document.documentElement.classList.add("nlock")}</script>
 <style>html.nlock body>*:not(#nLock){display:none!important}#nLock{display:none}html.nlock #nLock{display:grid;min-height:100vh;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 70%);font-family:Mukta,sans-serif}
@@ -151,6 +151,7 @@ select,input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 
 .lst{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
 .it{border:1px solid var(--line);border-left:6px solid var(--mute);border-radius:10px;padding:9px 12px}
 .it.best{border-left-color:var(--good)}.it.ok{border-left-color:#5aa36f}.it.mild{border-left-color:var(--mid)}.it.bad{border-left-color:var(--bad)}
+.ask{min-height:3.3em}#q3{min-height:44px}.ask.fl{animation:askfl .9s ease}@keyframes askfl{0%{background:#ffe08a;transform:scale(1.03)}100%{background:transparent;transform:none}}
 .it h3{margin:0;font-size:17px;line-height:1.35}
 .it h3 span{font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--line);margin-left:6px;white-space:nowrap}
 .it p{margin:4px 0 0;font-size:15.5px}
@@ -715,21 +716,22 @@ function draw(){if(!st.W||!st.plot)return;const f=Math.max(st.W,st.H)/42;ov.setA
 // ---------------- interaction ----------------
 let drag=null;
 function pt(ev){const r=ov.getBoundingClientRect();return [(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height]}
-ov.addEventListener('pointerdown',ev=>{const [u,v]=pt(ev);const hd=ev.target.closest('.hd'),rm=ev.target.closest('.rm');hidePop();
+let ovT=0;document.addEventListener('click',e=>{const w=ovT&&Date.now()-ovT<600;ovT=0;if(w&&!e.target.closest('#ov')){e.stopPropagation();e.preventDefault()}},true);
+ov.addEventListener('pointerdown',ev=>{ovT=Date.now();const [u,v]=pt(ev);const hd=ev.target.closest('.hd'),rm=ev.target.closest('.rm');hidePop();
  if(hd){drag={k:hd.dataset.k};ov.setPointerCapture(ev.pointerId);return}
  if(rm){drag={i:+rm.dataset.i,u,v,moved:false};ov.setPointerCapture(ev.pointerId);return}
  if(sel){placed(u,v);drag={i:st.rooms.length-1,u,v,moved:true,nw:1};try{ov.setPointerCapture(ev.pointerId)}catch(e){}loupe(u,v,true)}});
 ov.addEventListener('pointermove',ev=>{if(!drag)return;const [u,v]=pt(ev);if(drag.k){const p=st.plot;if(drag.k==='tl'){p.x0=Math.min(u,p.x1-.05);p.y0=Math.min(v,p.y1-.05)}else{p.x1=Math.max(u,p.x0+.05);p.y1=Math.max(v,p.y0+.05)}draw();loupe(u,v,true);return}
  const r=st.rooms[drag.i];if(Math.abs(u-drag.u)+Math.abs(v-drag.v)>.01)drag.moved=true;if(drag.moved){r.x=Math.min(1,Math.max(0,u));r.y=Math.min(1,Math.max(0,v));draw();loupe(r.x,r.y,true)}});
 ov.addEventListener('pointercancel',()=>{loupe(0,0,false)});
-ov.addEventListener('pointerup',ev=>{if(!drag)return;loupe(0,0,false);const d=drag;drag=null;if(d.i!=null&&!d.moved)openPop(d.i,ev);else{if(d.i!=null&&st.rooms[d.i].t==='entrance')autoNorth();save();draw();report()}});
+ov.addEventListener('pointerup',ev=>{ovT=Date.now();if(!drag)return;loupe(0,0,false);const d=drag;drag=null;if(d.i!=null&&!d.moved)openPop(d.i,ev);else{if(d.i!=null&&st.rooms[d.i].t==='entrance')autoNorth();save();draw();report()}});
 function hidePop(){$('#pop').style.display='none'}
 function openPop(i,ev){const r=st.rooms[i],pop=$('#pop'),sr=$('#stage').getBoundingClientRect();
  pop.innerHTML=`<select id="pt" aria-label="type">${Object.keys(RT).map(k=>`<option value="${k}"${k===r.t?' selected':''}>${E(t(RT[k].h,RT[k].e))}</option>`).join('')}</select><button class="btn" id="pdel" type="button">${t('हटाएँ','Delete')}</button><button class="btn" id="pok" type="button">${t('ठीक','OK')}</button>`+(r.label?`<div class="note" style="width:100%">${t('नक्शे पर लिखा','Written on plan')}: ${E(r.label)}</div>`:'');
  pop.style.display='flex';pop.style.left=Math.min(sr.width-300,Math.max(4,ev.clientX-sr.left-100))+'px';pop.style.top=Math.min(sr.height-110,ev.clientY-sr.top+18)+'px';
  $('#pt').onchange=e=>{r.t=e.target.value;save();draw();report()};$('#pdel').onclick=()=>{st.rooms.splice(i,1);hidePop();save();draw();report()};$('#pok').onclick=hidePop}
 $('#nr').addEventListener('input',e=>{st.th=+e.target.value;st.face='';st.tn=true;roseUI();wizUI();draw();report();save()});
-$$('[data-n]').forEach(b=>b.addEventListener('click',()=>{st.th=+b.dataset.n;st.face='';st.tn=true;roseUI();wizUI();draw();report();save()}));
+$$('[data-n]').forEach(b=>b.addEventListener('click',()=>{st.th=+b.dataset.n;st.face='';st.tn=true;roseUI();wizUI();draw();report();save();if(st.step===2&&mainDoor())autoGo(3)}));
 $('#flr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.del){delFloor();return}const k=+b.dataset.f;if(k!==(st.cf||0)||b.classList.contains('add'))goFloor(k)});
 $('#clr').addEventListener('click',()=>{st.rooms=[];st.cuts=[];st.ext=[];save();draw();report()});
 function mainDoor(){return st.rooms.find(r=>r.t==='entrance'&&r.main)||st.rooms.find(r=>r.t==='entrance')}
@@ -995,7 +997,8 @@ function idealMap(pdf){const G=[['NW','N','NE'],['W','C','E'],['SW','S','SE']],M
   return `<li><b>${E(t(R0.h,R0.e))}${r.label?' ('+E(r.label)+')':''}</b> — ${t('अभी','now')} ${tb(ZN[z])} ${lv==='bad'?'✗':'!'} → ${t('आदर्श','ideal')}: <b>${R0.b.map(q=>tb(ZN[q])).join(', ')}</b>${R0.o&&R0.o.length?` <small>(${t('विकल्प','alternative')}: ${R0.o.map(q=>tb(ZS[q])).join(', ')})</small>`:''}</li>`}).filter(Boolean);
  const door=`<p style="margin:6px 0"><b>${t('मुख्य द्वार','Main door')}:</b> ${t('उत्तर, पूर्व या ईशान की ओर का द्वार श्रेष्ठ; सटीक शुभ स्थान ३२ पद-विचार में देखें।','a door facing north, east or north-east is best; see the 32-pada check for the exact spot.')}</p>`;
  return `<h2 style="margin-top:16px${pdf?';background:#1f7a45':''}">🏠 ${t('आदर्श वास्तु नक्शा — कौन-सा कक्ष कहाँ हो','Ideal Vastu map — which room where')}</h2>${grid}${door}${sug.length?`<p style="margin:8px 0 2px"><b>${t('आपके घर के लिए सुझाव — क्या कहाँ ले जाएँ','Suggestions for your home — what to move where')}</b></p><ul class="lst" style="margin-top:4px">${sug.join('')}</ul>`:`<p class="note">✓ ${t('सभी कक्ष आदर्श या स्वीकार्य दिशा में हैं।','All rooms are in an ideal or acceptable direction.')}</p>`}`}
-function report(){const R=$('#report');if(!R)return;const head=`<h2 class="rh">${t('वास्तु रिपोर्ट','Vastu report')}</h2>`;
+let rT=null;function report(){clearTimeout(rT);rT=setTimeout(reportNow,(st.step||1)<4?700:0)}
+function reportNow(){const R=$('#report');if(!R)return;const head=`<h2 class="rh">${t('वास्तु रिपोर्ट','Vastu report')}</h2>`;
  if(!st.img||!st.W||!st.plot){R.innerHTML=head+`<p class="note">${t('नक्शा चुनकर कमरे लगाएँ — रिपोर्ट यहाँ अपने-आप बनेगी।','Choose a plan and mark rooms — the report appears here.')}</p>`;return}
  const a=analyzeAll(),[vt,vc]=verdict(a.score),g=groups(a);const canPdf=!ART||DL;const vok=a.items.filter(i=>i.pr&&i.pr.ok).length,vno=a.items.filter(i=>i.pr&&!i.pr.ok).length;const tl=$('#gtally');if(tl)tl.innerHTML=`<b>${t('इस नक्शे में','In this plan')}:</b> <span class="ok">✓ ${vok} ${t('ग्रंथ-सम्मत','agree')}</span> · <span class="no">✗ ${vno} ${t('ग्रंथ-विरुद्ध','against')}</span>`;
  R.innerHTML=head+`<div class="sum"><div class="dial" data-s="${a.score}" data-c="${vc}" style="background:conic-gradient(${vc} ${a.score*3.6}deg,var(--line) 0)"><div class="dial" style="width:88px;height:88px;background:var(--card)"><span class="num">${a.score}</span><small>/ 100</small></div></div>
@@ -1143,18 +1146,25 @@ function wizUI(){const n=st.step||1;$('#wback').hidden=n===1;const nx=$('#wnext'
    `✓ ${E(t('द्वार लग गया।','Door marked.'))} <span class="hand">🧭</span> ${E(t('अब बताएँ घर का मुख किस दिशा में है — कम्पास बटन दबाएँ या नीचे दिशा चुनें।','Now tell which way the house faces — use the compass button or pick below.'))}`;
   nx.textContent=t('आगे: कमरे ›','Next: rooms ›');nx.disabled=!ok}
  if(n===3){const q=Q[st.qi];if(q){const c=st.rooms.filter(r=>r.t===q[0]).length;
-   $('#ask3').innerHTML=c&&!q[1]?`✓ ${E(nm(q[0]))}`:`<span class="hand">👆</span> ${E(c?t(`और ${RT[q[0]].h} है? फिर टैप करें — नहीं तो “आगे”।`,`Another ${RT[q[0]].e}? Tap again — or “Next”.`):t(`${RT[q[0]].h} कहाँ है? नक्शे पर उसके बीच में टैप करें।`,`Where is the ${RT[q[0]].e}? Tap the middle of it on the plan.`))}`;
-   $('#qnext').textContent=c?t('आगे ›','Next ›'):t('नहीं है · आगे ›','None · next ›');$('#qmore').hidden=true;$('#q3').hidden=false}
-  else{$('#ask3').innerHTML=`<span class="ok">✓</span> ${E(t('मुख्य कमरे हो गए। कोई और कमरा हो तो नीचे “अन्य कमरा” से जोड़ें, नहीं तो रिपोर्ट देखें।','Main rooms done. Add any other room below, or see the report.'))}`;$('#q3').hidden=true}
+   const lq=st.lq&&RT[st.lq]?st.lq:'';
+   $('#ask3').innerHTML=(lq?`<span class="ok">✓</span> ${E(t(`${RT[lq].h} का स्थान लग गया।`,`${RT[lq].e} marked.`))} `:'')+`<span class="hand">👆</span> ${E(t(`अब: ${RT[q[0]].h} कहाँ है? नक्शे पर उसके बीच में टैप करें।`,`Next: where is the ${RT[q[0]].e}? Tap the middle of it on the plan.`))} <small style="opacity:.75">(${st.qi+1}/${Q.length})</small>`;
+   $('#qnext').textContent=t(`${RT[q[0]].h} नहीं है · आगे ›`,`No ${RT[q[0]].e} · next ›`);const mq=$('#qmore');mq.hidden=!lq;if(lq)mq.textContent='+ '+t(`एक और ${RT[lq].h}`,`another ${RT[lq].e}`);$('#q3').hidden=false}
+  else{$('#ask3').innerHTML=`<span class="ok">✓</span> ${E(agOn?t('मुख्य कमरे हो गए — रिपोर्ट खुल रही है… (कोई और कमरा जोड़ना हो तो बाद में “‹ पीछे” से आएँ)','Main rooms done — opening the report… (to add another room, come back with “‹ Back”)'):t('मुख्य कमरे हो गए। कोई और कमरा हो तो नीचे से चुनकर नक्शे पर टैप करें, नहीं तो “रिपोर्ट देखें”।','Main rooms done. Pick any other room below and tap the plan, or “See report”.'))}`;const mq=$('#qmore'),lq=st.lq&&RT[st.lq]?st.lq:'';$('#q3').hidden=!lq;$('#qnext').hidden=true;mq.hidden=!lq;if(lq)mq.textContent='+ '+t(`एक और ${RT[lq].h}`,`another ${RT[lq].e}`)}
+  if(Q[st.qi])$('#qnext').hidden=false;
   $('#qback').hidden=st.qi===0;nx.textContent=t('रिपोर्ट देखें ›','See report ›');nx.disabled=false}
  $('#hint').textContent=n>1&&st.img?t('📍 गोल बिन्दु ही असली स्थान है — उसे कमरे के ठीक बीच में रखें (द्वार के लिए: दरवाज़े पर)। खींचकर सरकाएँ · टैप करके बदलें/हटाएँ · ⚠ = दो दिशाओं की सीमा पर · नारंगी कोने बाहरी दीवार पर।','📍 The round dot is the exact spot — put it at the centre of the room (for the door: on the door). Drag to move · tap to change/delete · ⚠ = on the line between two directions · orange corners on the outer walls.'):''}
 function placed(u,v){const k=sel;st.rooms.push({t:k,x:u,y:v,main:k==='entrance'&&!mainDoor()});
- if(k==='entrance'){sel='';autoNorth()}
- else if(st.step===3&&Q[st.qi]&&Q[st.qi][0]===k&&!Q[st.qi][1]){st.qi++;sel=st.qi<Q.length?Q[st.qi][0]:''}
- else if(st.step===3&&!(Q[st.qi]&&Q[st.qi][0]===k)){sel=st.qi<Q.length?Q[st.qi][0]:''}
+ st.lq='';
+ if(k==='entrance'){sel='';autoNorth();if(st.step===2&&(st.face!==''||st.tn))autoGo(3)}
+ else if(st.step===3&&Q[st.qi]&&Q[st.qi][0]===k){st.qi++;st.lq=k;sel=st.qi<Q.length?Q[st.qi][0]:'';if(st.qi>=Q.length)autoGo(4)}
+ else if(st.step===3){st.lq=k;sel=st.qi<Q.length?Q[st.qi][0]:''}
+ flashAsk()
  $$('#pal button').forEach(x=>x.classList.toggle('on',x.dataset.k===sel));save();draw();report();wizUI()}
-$('#qnext').addEventListener('click',()=>{st.qi++;sel=st.qi<Q.length?Q[st.qi][0]:'';save();wizUI()});
-$('#qback').addEventListener('click',()=>{st.qi=Math.max(0,st.qi-1);sel=Q[st.qi][0];save();wizUI()});
+$('#qnext').addEventListener('click',()=>{st.qi++;st.lq='';sel=st.qi<Q.length?Q[st.qi][0]:'';$$('#pal button').forEach(x=>x.classList.toggle('on',x.dataset.k===sel));save();wizUI();flashAsk();if(st.qi>=Q.length)autoGo(4)});
+$('#qmore').addEventListener('click',()=>{if(!st.lq||!RT[st.lq])return;sel=st.lq;$$('#pal button').forEach(x=>x.classList.toggle('on',x.dataset.k===sel));$('#ask3').innerHTML=`<span class="hand">👆</span> ${E(t(`दूसरा ${RT[sel].h} कहाँ है? नक्शे पर टैप करें।`,`Where is the other ${RT[sel].e}? Tap it on the plan.`))}`;$('#qmore').hidden=true;flashAsk()});
+let agT=null,agOn=0;function autoGo(n){clearTimeout(agT);agOn=1;agT=setTimeout(()=>{agOn=0;if((st.step||1)<n&&st.img)goStep(n)},n===4?1300:900)}
+function flashAsk(){const a=$(st.step===2?'#ask2':'#ask3');if(!a)return;a.classList.toggle('fl',false);void a.offsetWidth;a.classList.toggle('fl',true)}
+$('#qback').addEventListener('click',()=>{st.lq='';clearTimeout(agT);st.qi=Math.max(0,st.qi-1);sel=Q[st.qi][0];save();wizUI()});
 $('#wnext').addEventListener('click',()=>goStep(Math.min(4,(st.step||1)+1)));
 $('#wback').addEventListener('click',()=>goStep(Math.max(1,(st.step||1)-1)));
 $$('#stp li').forEach(li=>li.addEventListener('click',()=>{const k=+li.dataset.s;if(k===1||st.img)goStep(k)}));
@@ -1163,7 +1173,7 @@ $('#c-addr').addEventListener('click',()=>{const a=$('#addr');a.hidden=!a.hidden
 const RO=[['NW',315],['N',0],['NE',45],['W',270],null,['E',90],['SW',225],['S',180],['SE',135]],RC={N:'#2e7d32',NE:'#c99700',E:'#e65100',SE:'#c62828',S:'#7b1fa2',SW:'#5d4037',W:'#1565c0',NW:'#00838f'};
 function roseUI(){const f=st.face===''?null:+st.face,on=f==null?null:dir8(f);$('#rose').innerHTML=RO.map(o=>o?`<button type="button" data-f="${o[1]}" style="--rc:${RC[o[0]]}" class="${on===o[0]?'on':''}">${E(LG==='en'?ZN[o[0]].e.replace(/ \(.*\)/,''):ZS[o[0]].h)}</button>`:`<div class="rc">${t('घर का मुख','Facing')}<b>${f==null?'—':Math.round(f)+'°'}</b></div>`).join('')}
 $('#rose').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setFace(+b.dataset.f)});
-function setFace(v){st.face=String(Math.round(nrm(v)));if(!(st.addr&&st.addr.plan))st.tn=false;autoNorth(true);roseUI();save();draw();report();wizUI()}
+function setFace(v){st.face=String(Math.round(nrm(v)));if(!(st.addr&&st.addr.plan))st.tn=false;autoNorth(true);roseUI();save();draw();report();wizUI();flashAsk();if(st.step===2&&mainDoor())autoGo(3)}
 // प्रमाण sheet
 $('#pram').addEventListener('click',()=>{$('#sheet').hidden=false;$('#shx').focus()});
 $('#shx').addEventListener('click',()=>{$('#sheet').hidden=true;$('#pram').focus()});
