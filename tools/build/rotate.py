@@ -13,7 +13,7 @@ html.nr270 body{transform:translateY(var(--nr-h)) rotate(-90deg)}
 #nRot{position:fixed;left:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:2147482000;width:46px;height:46px;border-radius:50%;border:1px solid rgba(241,207,115,.6);
  background:rgba(60,8,14,.82);color:#f1cf73;font:600 20px/1 system-ui,sans-serif;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #nRot svg{width:24px;height:24px}
-#nRot.on{background:linear-gradient(145deg,#f2a93b,#c4570b);color:#fff;border-color:#ffe08a}
+#nRot.need{opacity:.75;border-style:dashed}#nRot.on{background:linear-gradient(145deg,#f2a93b,#c4570b);color:#fff;border-color:#ffe08a}
 #nRot.on:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,224,138,.6);animation:nRp 2.4s ease-out infinite}
 #nRot:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
 @keyframes nRp{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
@@ -46,19 +46,21 @@ function motion(e){var g=e.accelerationIncludingGravity;if(!g||g.x==null)return;
  if(want!==cur&&now-since>350)apply(want)}
 function toast(m){if(!t){t=document.createElement("div");t.id="nRotT";t.setAttribute("role","status");H.appendChild(t)}t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},3200)}
 function listen(){window.removeEventListener("devicemotion",motion);window.addEventListener("devicemotion",motion)}
+function needAsk(){var D=window.DeviceMotionEvent;return !!(D&&typeof D.requestPermission==="function")}
 function ask(cb){var D=window.DeviceMotionEvent;if(D&&typeof D.requestPermission==="function"){D.requestPermission().then(function(r){cb(r==="granted")},function(){cb(false)})}else cb(true)}
 function setOn(v,quiet){on=v;try{localStorage.setItem(K,v?"1":"0")}catch(e){}if(b){b.classList.toggle("on",v);b.setAttribute("aria-pressed",v?"true":"false")}
  if(v){listen();if(!quiet)toast("📱 घुमाव चालू — फ़ोन को जिस ओर घुमाएँगे, पेज उसी ओर घूमेगा")}else{window.removeEventListener("devicemotion",motion);apply(0);if(!quiet)toast("घुमाव बन्द — पेज सीधा रहेगा")}}
 function btn(){b=document.createElement("button");b.id="nRot";b.type="button";b.setAttribute("aria-label","घुमाव · Auto-rotate");b.title="घुमाव · Auto-rotate";
  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="17" rx="2"/><path d="M11 17h2"/><path d="M3 12a9 9 0 0 0 5 8"/><path d="M3.5 17.5 5 20.5l3-1"/><path d="M21 12a9 9 0 0 0-5-8"/><path d="M20.5 6.5 19 3.5l-3 1"/></svg>';
- b.addEventListener("click",function(){if(on){setOn(false)}else{ask(function(ok){if(ok)setOn(true);else toast("फ़ोन ने मोशन सेंसर की अनुमति नहीं दी — Settings › Safari › Motion & Orientation Access चालू करें")})}});
+ b.addEventListener("click",function(){if(on&&!perm&&needAsk()){ask(function(ok){b.classList.remove("need");if(ok){listen();toast("📱 घुमाव चालू — फ़ोन को जिस ओर घुमाएँगे, पेज उसी ओर घूमेगा")}else setOn(false,true)});return}if(on){setOn(false)}else{ask(function(ok){if(ok)setOn(true);else toast("फ़ोन ने मोशन सेंसर की अनुमति नहीं दी — Settings › Safari › Motion & Orientation Access चालू करें")})}});
  H.appendChild(b);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")}
 window.addEventListener("resize",function(){if(cur&&window.innerWidth>window.innerHeight&&!H.classList.contains("nr90")&&!H.classList.contains("nr270"))return;if(cur)dims()});
 window.addEventListener("orientationchange",function(){setTimeout(function(){if(window.innerWidth>window.innerHeight&&cur){cur=0;H.classList.remove("nr90","nr270")}},300)});
 function init(){btn();var s=null;try{s=localStorage.getItem(K)}catch(e){}
  if(s==="1"){on=true;b.classList.add("on");listen();
-  // iOS asks once per launch: the first touch on the page renews the sensor permission
-  var once=function(){document.removeEventListener("touchend",once,true);if(!perm)ask(function(){listen()})};document.addEventListener("touchend",once,true)}}
+  // iOS: अनुमति केवल घुमाव बटन दबाने पर माँगी जाती है (पेज छूने पर कोई popup नहीं)।
+  // ऐप दोबारा खुलने पर यदि सेंसर बन्द मिले तो बटन पर हल्का संकेत — दबाते ही फिर चालू।
+  setTimeout(function(){if(on&&!perm&&needAsk())b.classList.add("need")},1500)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 }catch(e){}})();'''
 
