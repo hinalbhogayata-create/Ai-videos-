@@ -108,7 +108,23 @@ html{background:#f8eedb}
 @keyframes gfl{to{transform:scale(.88,1.12)}}
 @keyframes gflo{50%{transform:translateY(-5px)}}
 @keyframes ghal{50%{box-shadow:0 0 0 3px #d9ad3c,0 0 0 10px rgba(241,207,115,.3)}}
-@media(prefers-reduced-motion:reduce){.bk,.tool{transition:none}}'''
+@media(prefers-reduced-motion:reduce){.bk,.tool{transition:none}}
+.fold{margin:0 0 14px;border-radius:22px;border-width:2px;box-shadow:0 8px 20px rgba(92,15,18,.10)}
+.fold>summary{min-height:96px;padding:16px;gap:16px;background:linear-gradient(115deg,color-mix(in srgb,var(--oc) 16%,#fff),#fff 70%)}
+.fold .fi{width:72px;height:66px;border-radius:8px 18px 18px 18px;font-size:36px;margin-top:8px}
+.fold .fi:after{left:0;top:-9px;width:34px;height:14px;border-radius:8px 8px 0 0;z-index:0;background:color-mix(in srgb,var(--oc) 65%,#fff)}
+.fold .ft b{font-size:clamp(1.4rem,5.6vw,1.75rem);line-height:1.25}
+.fold .ft small{font-size:clamp(.98rem,3.8vw,1.08rem);margin-top:4px}
+.fold .fc{width:44px;height:44px;font-size:30px;color:#fff;background:var(--oc)}
+.fold>.grid,.fold>.tools,.fold>.svc,.fold>.in{padding:14px}
+.fold>.tools{padding:14px}
+.svf{margin:0;border:0;box-shadow:none;background:transparent}.svf>summary{padding:6px 2px;background:transparent}
+.bk{padding:16px;gap:16px;min-height:96px}
+.bk .i{width:66px;height:66px;font-size:26px}
+.bk b{font-size:clamp(1.25rem,5vw,1.45rem)}.bk small{font-size:clamp(1rem,3.9vw,1.08rem)}
+.tg{font-size:.9rem;padding:.12rem .65rem}
+.tool b{font-size:18px}.tool small{font-size:14px}.tool em{width:64px;height:64px;font-size:34px}
+.fhint{font-size:1rem}'''
 
 def pet():
     import math
@@ -137,12 +153,13 @@ GROUPS = [
    card('shrichakra-nityarchan/', 'श्री', 'श्रीचक्र नित्यार्चन विधि', 'श्री विद्या नित्य कर्म · परम पूज्य डॉ. नरेन्द्र कुमार पंड्या जी · ॥ गुरु कृपा ही केवलम् ॥', ['ऐप', 'ऑफ़लाइन']),
    card('shrichakra-anukramanika/', 'क्र', 'श्रीचक्र नित्यार्चन — चरण अनुक्रमणिका', 'नित्यार्चन के सभी चरण क्रम से · एक दृष्टि में', ['ऐप']),
    card('aaj-ka-panchang/', 'सं', 'सङ्कल्प पञ्चाङ्ग · UK / India', 'आज का संकल्प-वाक्य — समय के साथ अपने-आप बदलता है · मोबाइल होम-स्क्रीन पर लगाएँ', ['ऐप', 'ऑफ़लाइन'])]),
- ('puja', '🔥', 'पूजा पद्धति एवं कर्मकाण्ड', 'तर्पण · विवाह · संस्कार · पूजन', '#c43e00', [
-   card('nitya-tarpan-vidhi/', 'त', 'नित्य तर्पण विधि', 'सुगम याग विधान · संकल्प-पंचांग, देव-ऋषि-पितृ तर्पण, यम-भीष्म तर्पण, अर्घ्यदान', ['ऐप', 'नित्य']),
-   card('saptapadi/', 'स', 'सप्तपदी — सात फेरे', 'पारस्कर गृह्यसूत्र मंत्र · वर-वधू के सात वचन · हिंदी / English', ['लेख']),
-   card('tulsi-vivah-pujan/', 'तु', 'तुलसी विवाह पूजन पद्धति (संस्कृत)', 'सामग्री, संकल्प, गणेश-कलश, षोडशोपचार, कन्यादान, मंगलाष्टक', ['लेख']),
+ ('vivah', '💍', 'विवाह एवं संस्कार', 'विवाह · सप्तपदी · षोडश संस्कार · तुलसी विवाह', '#b71c1c', [
    card('vivah-paddhati/', 'वि', 'वैदिक विवाह पद्धति', 'वर पूजन से आशीर्वाद तक 18 विधियाँ · हर अंग्रेज़ी शब्द के नीचे गुजराती उच्चारण', ['ऐप', 'ऑफ़लाइन', '18 विधियाँ']),
+   card('saptapadi/', 'स', 'सप्तपदी — सात फेरे', 'पारस्कर गृह्यसूत्र मंत्र · वर-वधू के सात वचन · हिंदी / English', ['लेख']),
    card('sanskar-paddhati/', 'सं', 'संस्कार प्रयोग पद्धति', 'गर्भाधान से उपनयन-विवाह तक सभी संस्कार · नामकरण (नामाक्षर), अन्नप्राशन, कर्णवेध आदि · नियम, शुभ मुहूर्त व पूजा-विधि', ['ऐप', 'मुहूर्त', '19 संस्कार']),
+   card('tulsi-vivah-pujan/', 'तु', 'तुलसी विवाह पूजन पद्धति (संस्कृत)', 'सामग्री, संकल्प, गणेश-कलश, षोडशोपचार, कन्यादान, मंगलाष्टक', ['लेख'])]),
+ ('puja', '🔥', 'पूजा पद्धति एवं कर्मकाण्ड', 'दक्षिण भारतीय पूजा · मार्कण्डेय · तर्पण', '#c43e00', [
+   card('nitya-tarpan-vidhi/', 'त', 'नित्य तर्पण विधि', 'सुगम याग विधान · संकल्प-पंचांग, देव-ऋषि-पितृ तर्पण, यम-भीष्म तर्पण, अर्घ्यदान', ['ऐप', 'नित्य']),
    card('dakshin-puja-paddhati/', 'द', 'दक्षिण भारतीय वैदिक पूजा पद्धति', 'महासंकल्प, पुरुषसूक्त, श्रीसूक्त, रुद्र (नमकम्–चमकम्), अय्यप्पा, सुब्रह्मण्य, वेङ्कटेश्वर, ललिता', ['ऐप', 'पंचांग सहित']),
    card('markandeya-pujan/', 'मा', 'मार्कण्डेय पूजन विधान', 'वर्षवृद्धि (जन्मदिन) · दीर्घायु व आरोग्य हेतु · षोडश देवता आवाहन, षोडशोपचार, मार्कण्डेय व षष्ठी प्रार्थना', ['ऐप', 'जन्मदिन'])]),
  ('sangrah', '🗂️', 'लेख, स्क्रिप्ट एवं फ़्लायर', 'वीडियो स्क्रिप्ट · मार्गदर्शिका · फ़्लायर', '#5d4037', [
@@ -171,8 +188,9 @@ body += f'<section class="gtop">{EMB}<div class="gtt"><p class="k">Niyati Granth
 body += gurucard.html('guruji-cutout.webp') + '\n'
 body += ('<section class="aban"><img src="../images/acharya-cutout.webp" alt="आचार्य श्री हिनलभाई भोगायता"><div><small>रचयिता · संचालक</small><b>आचार्य श्री हिनलभाई भोगायता</b>'
          '<span>M.A., B.Ed. · संस्कृत · धर्मशास्त्र · वैदिक कर्मकाण्ड</span><span>नियति — हिन्दू धार्मिक कार्य सेवा · UK / India</span></div></section>\n')
-body += '<section class="sec" style="--sc:#00796b"><h2><i>📱</i>आचार्यों के ऐप</h2><p class="in">वास्तु विचार, पञ्चाङ्ग, कुंडली, मुहूर्त, नामकरण — छूते ही खुलते हैं</p><div class="tools">'
-body += ''.join(f'<a class="tool" href="{u}" style="--c:{c}"><em>{e}</em><b>{h}</b><small>{d}</small></a>' for u, e, c, h, d in TOOLS) + '</div></section>\n'
+body += ('<section class="sec" style="--sc:#00796b"><details class="fold svf" data-k="apps" style="--oc:#00796b"><summary><span class="fi">📱</span><span class="ft"><b>आचार्यों के ऐप</b>'
+         f'<small>वास्तु · पञ्चाङ्ग · कुंडली · मुहूर्त · नामकरण · {len(TOOLS)} ऐप</small></span><span class="fc" aria-hidden="true">›</span></summary><div class="tools">')
+body += ''.join(f'<a class="tool" href="{u}" style="--c:{c}"><em>{e}</em><b>{h}</b><small>{d}</small></a>' for u, e, c, h, d in TOOLS) + '</div></details></section>\n'
 body += '<section class="sec" style="--sc:#7a1520" id="lib"><h2><i>📚</i>ग्रंथ एवं पद्धतियाँ</h2><label class="srch">🔍 <input id="gq" type="search" placeholder="ग्रंथ खोजें — जैसे विवाह, तर्पण, गीता…" aria-label="ग्रंथ खोजें"></label>'
 for key, ic, name, sub, col, cards in GROUPS:
     body += (f'<details class="fold" data-k="{key}" style="--oc:{col}"><summary><span class="fi">{ic}</span><span class="ft"><b>{name}</b><small>{sub} · {len(cards)} ग्रंथ</small></span><span class="fc" aria-hidden="true">›</span></summary>'
