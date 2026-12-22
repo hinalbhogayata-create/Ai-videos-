@@ -83,6 +83,8 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
 <script src="/kundli/js/places-in.js"></script>
 <script src="/kundli/js/tz-anchors.js"></script>
 <script src="/kundli/js/place-search.js"></script>
+<script src="/kundli/js/npdf.js"></script>
+<script src="gotra.js?v=7264c122"></script>
 <script>
 (function () {
   "use strict";
@@ -130,6 +132,7 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
   else if (/^m-/.test(F) && MT[F.slice(2)]) { kind = "m"; typ = F.slice(2); }
   else if (/^s-/.test(F) && SK[F.slice(2)]) { kind = "s"; typ = F.slice(2); }
 
+  if (F === "gotra" && window.GotraForm) { document.title = T("विवाह — गोत्र विवरण", "Wedding — Gotra details"); window.GotraForm({ T: T, $: $, esc: esc, WA: WA, EN: EN }); return; }
   if (!kind) { chooser(); return; }
 
   function chooser() {
@@ -142,6 +145,7 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
     h += "<h3>" + T("षोडश संस्कार मुहूर्त", "Muhurat for the 16 Samskaras") + "</h3>";
     Object.keys(SK).filter(function (k) { return SK[k][3]; }).forEach(function (k) { h += '<a href="?f=s-' + k + lp + '"><span>🪔</span>' + dn(SK[k][3]) + ". " + T(SK[k][0], SK[k][1]) + "</a>"; });
     h += '<a href="?f=m-vivah' + lp + '"><span>💍</span>' + dn(15) + ". " + T("विवाह", "Vivah (marriage)") + "</a>";
+    h += '<a href="?f=gotra' + lp + '"><span>📜</span>' + T("विवाह — गोत्र विवरण (दोनों पक्ष)", "Wedding — gotra details (both families)") + "</a>";
     h += "<h3>" + T("उप-संस्कार मुहूर्त", "Muhurat for the sub-samskaras") + "</h3>";
     Object.keys(SK).filter(function (k) { return !SK[k][3]; }).forEach(function (k) { h += '<a href="?f=s-' + k + lp + '"><span>🪔</span>' + T(SK[k][0], SK[k][1]) + "</a>"; });
     $("m").innerHTML = h + "</div>";
