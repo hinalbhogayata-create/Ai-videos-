@@ -505,7 +505,7 @@ function moonAt(jd){var s=A.siderealPositionsAt(jd),NKD=360/27;return {nk:Math.f
 function birthT(){var jd=birthJd();if(jd==null){var b=di(dOf($('mD').value.split('-').map(Number)),bloc());return b?b.samples[0].t:null}return moonAt(jd).t}
 function ord(n){return n+'वाँ'}
 function wins(d,L,list){return list.slice(0,1).map(function(w){return '<span class="w">⭐ शुभ मुहूर्त</span><small>'+tname(w.t)+' · '+NAK[w.nk]+' नक्षत्र · '+msa(w.start,w.t)+'</small>'}).join('')}
-var MASA_NAMA=__MASANAMA__,NAK_NAMA=__NAKNAMA__,LKCSS=__LKCSS__;
+var MASA_NAMA=__MASANAMA__,MASA_NAMA_F=__MASANAMAF__,NAK_NAMA=__NAKNAMA__,LKCSS=__LKCSS__;
 function rom(t){var C={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l'},
  V={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au'},Mt={'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au'};
  return String(t).split(/(\s+|[\/(),·—-])/).map(function(w){var o='',ch=[...w];for(var i=0;i<ch.length;i++){var c=ch[i],n=ch[i+1];
@@ -516,8 +516,8 @@ function naamData(){var jd=birthJd();if(jd==null)return null;var b=moonAt(jd),bo
  var lm=null;try{lm=M.lunarMonth(jd)}catch(e){}var ai=lm?lm.idx:null,pi=ai==null?null:(b.t>15?(ai+1)%12:ai);
  var nn=NAK_NAMA[b.nk<=20?b.nk:b.nk+1];
  return {b:b,boy:boy,ak:PADA[b.nk][b.pada],nak:NAK[b.nk],dev:NAK_DEVA[b.nk],
-  dn:kd?(boy?kd+'भक्त / '+kd+'दास':kd+'भक्ता / '+kd+'दासी'):'',kd:kd,
-  mn:ai==null?null:MASA_NAMA[ai],mnp:(pi!=null&&pi!==ai)?MASA_NAMA[pi]:null,adh:lm&&lm.adhika,
+  dn:kd?(boy?kd+'भक्त':kd+'भक्ता'):'',kd:kd,
+  mn:ai==null?null:(boy?MASA_NAMA[ai]:[MASA_NAMA[ai][0],MASA_NAMA_F[ai]]),mnp:(pi!=null&&pi!==ai)?(boy?MASA_NAMA[pi]:[MASA_NAMA[pi][0],MASA_NAMA_F[pi]]):null,adh:lm&&lm.adhika,
   nn:boy?nn:null}}
 function janmaPK(){var jd=birthJd(),L=bloc();if(jd==null||!L||!window.PK)return null;var dv=$('mD').value.split('-').map(Number);
  try{var c=PK.compute((jd-2440587.5)*864e5,{y:dv[0],m:dv[1],d:dv[2]},L.lat,L.lon);c.pk=c.paksha?'कृष्ण':'शुक्ल';c.mA=(c.adhik?'अधिक ':'')+c.masa;c.mP=(c.adhik?'अधिक ':'')+c.pmasa;
@@ -530,9 +530,9 @@ function naamPatra(){var d=naamData();if(!d)return '';var c=janmaPK();
   g('नक्षत्र · चरण',c.naks+' · '+(d.b.pada+1)+'वाँ चरण')+g('योग · करण',c.yoga+' · '+c.kar1)+g('चन्द्र राशि',c.moonR)+g('सूर्य राशि',c.sunR)+'</div></div>':'';
  var r=function(h,v,n){return '<tr><th>'+h+'</th><td><b>'+v+'</b>'+(n?'<small>'+n+'</small>':'')+'</td></tr>'};
  return '<div class="npt"><h4>📜 नामकरण — चार नाम <small>(श्रीनैमित्तिककर्मप्रकाश)</small></h4><table>'+
-  r('1. देवता-नाम',d.dn||'—',d.kd?'कुलदेवता “'+esc(d.kd)+'” के साथ “'+(d.boy?'भक्त / दास':'भक्ता / दासी')+'”':'ऊपर कुलदेवता / इष्टदेव का नाम भरें, फिर “मुहूर्त देखें” दबाएँ')+
+  r('1. देवता-नाम',d.dn||'—',d.kd?'कुलदेवता “'+esc(d.kd)+'” के साथ “'+(d.boy?'भक्त':'भक्ता')+'” (ग्रन्थ)':'ऊपर कुलदेवता / इष्टदेव का नाम भरें, फिर “मुहूर्त देखें” दबाएँ')+
   r('2. मास-नाम',d.mn?d.mn[1]:'—',d.mn?'जन्म-मास: '+d.mn[0]+(d.adh?' (अधिक)':'')+' (अमान्त)'+(d.mnp?' · पूर्णिमान्त गणना में '+d.mnp[0]+' मास → '+d.mnp[1]:''):'')+
-  r('3. नक्षत्र-नाम',d.nn?d.nn[1]:'—',d.nn?'जन्म-नक्षत्र: '+d.nak:'बालिका का नक्षत्र-नाम नहीं रखा जाता (ग्रन्थ)')+
+  r('3. नक्षत्र-नाम',d.nn?d.nn[1]:'—',d.nn?'जन्म-नक्षत्र: '+d.nak:'आश्वलायन मुनि ने कन्या के नक्षत्र-नाम का निषेध किया है — इसलिए कन्या का नक्षत्र-नाम नहीं रखा जाता (ग्रन्थ पृ. ३०२)')+
   r('4. व्यावहारिक नाम','“'+d.ak+'” से',d.boy?'बोलचाल का नाम — नामाक्षर से आरम्भ; बालक के नाम में सम अक्षर (2, 4)':'बोलचाल का नाम — नामाक्षर से आरम्भ; बालिका के नाम में विषम अक्षर (3, 5), “आ” से अन्त')+
   '</table><p class="nptn">नक्षत्र-देवता: <b>'+d.dev+'</b> · चारों नाम काँसे की थाली में चावल पर सोने की सलाई से लिखकर पूजन किया जाता है।</p>'+(c?'<div class="lek"><h4>✍️ थाली में लेखन</h4><p>'+c.lek+' —</p><ol><li>देवता-नाम: <b>'+(d.dn||'……')+'</b></li><li>मास-नाम: <b>'+(d.mn?d.mn[1]:'……')+'</b></li>'+(d.nn?'<li>नक्षत्र-नाम: <b>'+d.nn[1]+'</b></li>':'')+'<li>व्यावहारिक नाम: <b>'+d.ak+'……</b></li></ol></div>':'')+'</div>'+pkH}
 function akshar(){var jd=birthJd();if(jd==null)return '<div class="kal">नामाक्षर के लिए <b>जन्म समय</b> भी भरें।</div>';
@@ -565,7 +565,7 @@ function lkData(){var dv=$('lkD').value,tv=$('lkT').value,P=LK.p;if(!dv||!tv||!P
  var first=nm?[...nm].slice(0,2).join(''):'',okA=nm&&PADA[b.nk].some(function(x){return nm.indexOf(x)===0||nm.indexOf(x.charAt(0))===0&&x.length===1});
  var okP=nm&&(nm.indexOf(ak)===0||(ak.length===1&&nm.charAt(0)===ak));
  return {c:c,b:b,boy:boy,kd:kd,sy:sy,S:S,cv:cv,bs:bs,mainM:mainM,nm:nm,ak:ak,okP:okP,okA:okA,
-  dn:kd?(boy?kd+'भक्त':kd+'भक्ता'):'',dn2:kd?(boy?kd+'दास':kd+'दासी'):'',mn:MASA_NAMA[mi],mnName:MASA_NAMA[mi][0],nn:boy?nn:null,dev:NAK_DEVA[b.nk],
+  dn:kd?(boy?kd+'भक्त':kd+'भक्ता'):'',dn2:'',mn:boy?MASA_NAMA[mi]:[MASA_NAMA[mi][0],MASA_NAMA_F[mi]],mnName:MASA_NAMA[mi][0],nn:boy?nn:null,dev:NAK_DEVA[b.nk],
   f:($('lkF').value||'').trim(),g:($('lkO').value||'').trim(),place:LK.p.n,
   lek:'श्रीगणेशाय नमः। '+PK.sakaWords(c.saka)+' श्रीशालिवाहन-शके '+c.sakaName+'नाम संवत्सरे, '+PK.vikWords(c.vikG)+' विक्रमाब्दे '+c.vikName+'नाम संवत्सरे, '+c.ayana+' '+c.ritu+'-ऋतौ, '+mainM+'-मासे, '+c.pk+'-पक्षे, '+c.tithiLoc+'-तिथौ, '+c.vaar+'-वासरे, '+c.naks+'-नक्षत्रे, '+c.yoga+'-योगे, '+c.kar1+'-करणे, '+c.moonR+'-राशिस्थिते चन्द्रे '+(boy?'जातस्य शिशोः':'जातायाः कन्यायाः')+' नामकरणम्।'}}
 function lkHTML(d,pdf){var c=d.c,p2=function(n){return String(n).padStart(2,'0')},E=esc;
@@ -575,11 +575,11 @@ function lkHTML(d,pdf){var c=d.c,p2=function(n){return String(n).padStart(2,'0')
  var r=function(h,v,n){return '<tr><th>'+h+'</th><td><b>'+v+'</b>'+(n?'<small>'+n+'</small>':'')+'</td></tr>'};
  return '<div class="lkp">'+(pdf?'':'<div class="lkom">॥ श्रीगणेशाय नमः ॥</div>')+
   '<div class="lkwho">'+(d.boy?'पुत्र':'पुत्री')+(d.nm?' <b>'+E(d.nm)+'</b>':'')+(d.f?' · पिता: <b>'+E(d.f)+'</b>':'')+(d.g?' · गोत्र: <b>'+E(d.g)+'</b>':'')+'<br>जन्म: '+hiD(d.cv.ms0)+', '+p2(d.cv.h)+':'+p2(d.cv.mi)+' ('+d.S.n+' समय) · '+E(d.place)+'</div>'+
-  '<div class="lek"><h4>✍️ थाली में लेखन</h4><p>'+d.lek+'</p><ol><li>देवता-नाम: <b>'+(d.dn?d.dn+' / '+d.dn2:'……')+'</b></li><li>मास-नाम: <b>'+d.mn[1]+'</b></li>'+(d.nn?'<li>नक्षत्र-नाम: <b>'+d.nn[1]+'</b></li>':'')+'<li>व्यावहारिक नाम: <b>'+(d.nm?E(d.nm):d.ak+'……')+'</b></li></ol></div>'+
+  '<div class="lek"><h4>✍️ थाली में लेखन</h4><p>'+d.lek+'</p><ol><li>देवता-नाम: <b>'+(d.dn||'……')+'</b></li><li>मास-नाम: <b>'+d.mn[1]+'</b></li>'+(d.nn?'<li>नक्षत्र-नाम: <b>'+d.nn[1]+'</b></li>':'')+'<li>व्यावहारिक नाम: <b>'+(d.nm?E(d.nm):d.ak+'……')+'</b></li></ol></div>'+
   '<div class="npt"><h4>📜 चार नाम</h4><table>'+
-  r('1. देवता-नाम',d.dn?d.dn+' / '+d.dn2:'—',d.kd?'कुलदेवता “'+E(d.kd)+'” से':'कुलदेवता / इष्टदेव का नाम भरें')+
+  r('1. देवता-नाम',d.dn||'—',d.kd?'कुलदेवता “'+E(d.kd)+'” से':'कुलदेवता / इष्टदेव का नाम भरें')+
   r('2. मास-नाम',d.mn[1],'जन्म-मास: '+d.mnName+(d.sy==='np'?' (पूर्णिमान्त)':' (अमान्त)'))+
-  r('3. नक्षत्र-नाम',d.nn?d.nn[1]:'—',d.nn?'जन्म-नक्षत्र: '+c.naks:'बालिका का नक्षत्र-नाम नहीं रखा जाता (ग्रन्थ)')+
+  r('3. नक्षत्र-नाम',d.nn?d.nn[1]:'—',d.nn?'जन्म-नक्षत्र: '+c.naks:'आश्वलायन मुनि ने कन्या के नक्षत्र-नाम का निषेध किया है — इसलिए कन्या का नक्षत्र-नाम नहीं रखा जाता (ग्रन्थ पृ. ३०२)')+
   '<tr><th>4. व्यावहारिक नाम</th><td>'+nmRow+'</td></tr></table></div>'+
   '<div class="jpk"><h4>🗓️ जन्म पञ्चाङ्ग <small>('+d.S.n+' के अनुसार)</small></h4><div class="jg">'+
   g('संवत्','विक्रम '+c.vikG+' · शक '+c.saka)+g('संवत्सर',c.vikName)+g('अयन · ऋतु',c.ayana.replace(/े$/,'')+' · '+c.ritu)+mon+
@@ -805,7 +805,7 @@ EN = {'garbhadhan':'Garbhadhana','pumsavan':'Pumsavana','simant':'Simantonnayana
 NAMES = {x['id']: {'hi': x['name'], 'en': EN.get(x['id'], x['id'])} for x in C.SANS if x['mu']}
 import re as _re
 LKCSS_PY = ' '.join(_re.findall(r'(?m)^(\.lkh\{.*|\.jpk,\.lek\{.*|\.npt\{.*)$', CSS))
-APP = APP.replace('__LKCSS__', json.dumps(LKCSS_PY, ensure_ascii=False)).replace('__MASANAMA__', json.dumps(C.MASA_NAMA, ensure_ascii=False)).replace('__NAKNAMA__', json.dumps(C.NAK_NAMA, ensure_ascii=False)).replace('__NAMES__', json.dumps(NAMES, ensure_ascii=False)).replace('__CFG__', cfg).replace('__NK__', nkdata).replace('__JANOI__', janoi)
+APP = APP.replace('__LKCSS__', json.dumps(LKCSS_PY, ensure_ascii=False)).replace('__MASANAMAF__', json.dumps(C.MASA_NAMA_F, ensure_ascii=False)).replace('__MASANAMA__', json.dumps(C.MASA_NAMA, ensure_ascii=False)).replace('__NAKNAMA__', json.dumps(C.NAK_NAMA, ensure_ascii=False)).replace('__NAMES__', json.dumps(NAMES, ensure_ascii=False)).replace('__CFG__', cfg).replace('__NK__', nkdata).replace('__JANOI__', janoi)
 BODY = '\n<main class="wrap">\n' + '\n'.join(home) + '\n'.join(views) + MU + '\n</main>\n'
 page = head_top + CSS + gvcss + nb_to_head + '</head>\n' + body_lock + BODY + APP + tail
 page = page.replace('<h1>ग्रंथालय · Granthalaya</h1>', '<h1>संस्कार प्रयोग पद्धति</h1>', 1)
