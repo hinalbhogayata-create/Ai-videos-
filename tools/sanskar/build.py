@@ -7,6 +7,18 @@ Usage: build.py <gh-pages worktree> <dev repo>"""
 import sys, os, re, json, shutil, html as H
 G, DEV = sys.argv[1], sys.argv[2]
 sys.path.insert(0, DEV + '/tools/panchang'); import skp
+LEKH = r'''<div class="mbox lkf"><p class="lkh">✍️ नामकरण में थाली पर लिखे जाने वाले चार नाम और जन्म-पञ्चाङ्ग — शिशु का नया नाम भरें, बाकी सब अपने-आप बनेगा; फिर PDF भेजें।</p><div class="mf">
+<label class="full"><span>शिशु का नया नाम <small>(व्यावहारिक नाम)</small></span><input id="lkN" type="text" placeholder="जैसे: भाविका, भार्गव"></label>
+<label><span>शिशु</span><select id="lkG"><option value="b">बालक (पुत्र)</option><option value="f">बालिका (पुत्री)</option></select></label>
+<label><span>कुलदेवता / इष्टदेव</span><input id="lkK" type="text" list="kdl" placeholder="जैसे: कृष्ण, अम्बा"></label>
+<label><span>पिता का नाम <small>(वैकल्पिक)</small></span><input id="lkF" type="text"></label>
+<label><span>गोत्र <small>(वैकल्पिक)</small></span><input id="lkO" type="text" placeholder="जैसे: कश्यप"></label>
+<label><span>जन्म तारीख</span><input id="lkD" type="date"></label>
+<label><span>जन्म समय</span><input id="lkT" type="time"></label>
+<label class="full"><span>जन्म स्थान <small>(सूची से चुनें)</small></span><input id="lkP" type="text" placeholder="जैसे: Leicester, अहमदाबाद, Kathmandu"></label>
+<label class="full"><span>पञ्चाङ्ग किस देश के अनुसार?</span><select id="lkS"><option value="b">जन्म स्थान के अनुसार</option><option value="in">भारत (IST · उज्जैन) — अमान्त व पूर्णिमान्त दोनों</option><option value="np">नेपाल (NPT · काठमाडौं) — पूर्णिमान्त + विक्रम संवत् सौर-मास</option><option value="uk">UK (लन्दन समय)</option></select></label>
+</div></div><div id="lkOut"></div>
+<div class="lkb" id="lkBtn" hidden><button type="button" class="pgo" id="lkPdf">📄 लेखन पत्र PDF</button><div class="pmsg" id="lkMsg"></div></div>'''
 sys.path.insert(0, DEV + '/tools/sanskar'); import content as C
 
 src = open(f'{G}/granthalaya/nitya-tarpan-vidhi/index.html', encoding='utf-8').read()
@@ -104,6 +116,8 @@ for s in C.SANS:
     tabs.append(('vidhi', 'पूजा विधि')); pans.append(vd)
     if s.get('samagri'):
         tabs.append(('sam', 'सामग्री')); pans.append('<ul class="sam">' + ''.join(f'<li>{e(x)}</li>' for x in s['samagri']) + '</ul>')
+    if sid == 'namkaran':
+        tabs.append(('lekh', 'लेखन कार्य')); pans.append(LEKH)
     num = f'<span class="nb">{str(s["n"]).translate(DEVA)}</span>' if s['n'] else '<span class="nb up">उप</span>'
     views.append(f'''<section class="sv" id="v-{sid}" hidden>
 <a class="back" href="#">← सभी संस्कार</a>
@@ -132,6 +146,7 @@ MU = '''<details class="card ppj" id="mPP" hidden></details>
 <label id="lD"><span id="lDt">जन्म तारीख</span><input type="date" id="mD"></label>
 <label id="lTm"><span>जन्म समय <small>(नामाक्षर, चन्द्र-बल हेतु)</small></span><input type="time" id="mTm"></label>
 <label id="lG"><span>शिशु</span><select id="mG"><option value="b">बालक</option><option value="f">बालिका</option></select></label>
+<label id="lKD"><span>कुलदेवता / इष्टदेव <small>(देवता-नाम हेतु)</small></span><input id="mKD" type="text" list="kdl" placeholder="जैसे: कृष्ण, शिव, राम, अम्बा"><datalist id="kdl"><option value="कृष्ण"><option value="राम"><option value="शिव"><option value="गणेश"><option value="हनुमान"><option value="विष्णु"><option value="नारायण"><option value="अम्बा"><option value="दुर्गा"><option value="लक्ष्मी"><option value="सरस्वती"><option value="गायत्री"><option value="बहुचर"><option value="खोडियार"><option value="चामुण्डा"><option value="मोमाई"><option value="आशापुरा"><option value="रांदल"></datalist></label>
 <label id="lV"><span>वर्ण</span><select id="mV"><option value="b">ब्राह्मण</option><option value="k">क्षत्रिय</option><option value="v">वैश्य</option></select></label>
 <label class="full" id="lBP"><span>जन्म स्थान <small>(विश्व का कोई भी शहर / गाँव)</small></span><input id="mBP" type="text" placeholder="जैसे: Leicester, अहमदाबाद, મોરબી, New Jersey"><small class="pin" id="iBP"></small></label>
 <label class="full" id="lEP"><span id="lEPt">संस्कार का स्थान <small>(खाली = जन्म स्थान)</small></span><input id="mEP" type="text" placeholder="जहाँ संस्कार होगा — शहर / गाँव"><small class="pin" id="iEP"></small></label>
@@ -236,6 +251,9 @@ a.go{display:block;text-align:center;margin:14px 0;padding:11px;border-radius:12
 .ak .big{font:700 30px/1.2 'Noto Serif Devanagari',serif;color:var(--mar);text-align:center}
 .ak .big small{display:block;font:600 11px/1.4 Mukta,sans-serif;color:var(--mute)}
 .ak p{margin:0;font:500 14.5px/1.6 Mukta,sans-serif}
+.npt{border:2px solid var(--gold,#d9ad3c);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--card,#fffdf8)}.npt h4{margin:0 0 6px;font:400 19px/1.3 'Yatra One',serif;color:var(--mar)}.npt h4 small{font:500 12.5px Mukta,sans-serif;color:var(--mute)}.npt table{width:100%;border-collapse:collapse}.npt th{text-align:left;vertical-align:top;font:600 14px Mukta,sans-serif;color:var(--mute);padding:6px 8px 6px 0;white-space:nowrap;width:1%}.npt td{padding:6px 0;border-top:1px dashed var(--line,#e3cfa9);font:15px/1.45 Mukta,sans-serif}.npt th{border-top:1px dashed var(--line,#e3cfa9)}.npt tr:first-child th,.npt tr:first-child td{border-top:0}.npt td b{font:700 18px 'Noto Serif Devanagari',serif;color:var(--mar)}.npt td small{display:block;font-size:13px;color:var(--mute)}.lkh{margin:0 0 8px;font:500 15px/1.55 Mukta,sans-serif}.lkb{margin:10px 0}.lkp>div{margin-bottom:10px}.lkom{text-align:center;font:400 22px/1.4 'Yatra One',serif;color:#b0271f;margin:4px 0 8px}.lkwho{font:15px/1.6 Mukta,sans-serif;text-align:center}.lkwho b{color:var(--mar,#7a1010)}.lkbig{font:700 22px 'Noto Serif Devanagari',serif!important}
+.jpk,.lek{border:2px solid var(--gold,#d9ad3c);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--card,#fffdf8)}.jpk h4,.lek h4{margin:0 0 6px;font:400 19px/1.3 'Yatra One',serif;color:var(--mar)}.jpk h4 small{font:500 12.5px Mukta,sans-serif;color:var(--mute)}.jg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.jg>div{background:var(--mantra,#fbf0d9);border-radius:10px;padding:6px 9px}.jg i{display:block;font:normal 600 12.5px Mukta,sans-serif;color:var(--mute)}.jg b{font:600 15.5px/1.4 'Noto Serif Devanagari',serif;color:var(--mar)}.jg b small{font:500 11.5px Mukta,sans-serif;color:var(--mute)}.lek{margin-top:10px;background:var(--mantra,#fbf0d9)}.lek p{margin:0 0 6px;font:500 16px/1.8 'Tiro Devanagari Sanskrit','Noto Serif Devanagari',serif;color:#6e0d0d}.lek ol{margin:0;padding-left:22px;font:15.5px/1.7 'Noto Serif Devanagari',serif}.lek ol b{color:var(--mar)}
+.nptn{margin:6px 0 0;font:13.5px/1.5 Mukta,sans-serif;color:var(--mute)}
 .note{font-size:.78em;color:var(--mute);margin-top:10px}
 .ps-wrap{position:relative}.ps-wrap input{width:100%}
 .ps-list{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(90,30,10,.18);max-height:300px;overflow-y:auto}
@@ -415,6 +433,7 @@ function show(id,tab){
  if(v.id==='v-home'){cur=null;if(sk)$('skHome').appendChild(sk);return}
  cur=id;var slot=v.querySelector('.skslot');if(sk&&slot)slot.appendChild(sk);
  var ms=v.querySelector('.mslot');if(ms){ms.appendChild($('mform'));setup(id)}
+ if(id==='namkaran'&&window.lkInit)setTimeout(lkInit,0);
  var bs=v.querySelectorAll('.tabs button'),t=tab||curTab[id]||bs[0].getAttribute('data-p');
  if(!v.querySelector('.pn[data-p="'+t+'"]'))t=bs[0].getAttribute('data-p');
  bs.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-p')===t)});
@@ -450,7 +469,7 @@ function ppJ(k){var b=$('mPP');if(!b)return;if(k!=='upanayan'||typeof JANOI_P===
 function setup(id){var k=CFG[id],b=bkind();ppJ(k);
  $('lD').hidden=b==='none';$('lDt').textContent=BL[b]||'';$('mD').value=ST[b]||'';
  $('lTm').hidden=b!=='birth'||k==='shashthi';$('lBP').hidden=b!=='birth';$('lEPt').innerHTML=b==='birth'?'संस्कार का स्थान <small>(खाली = जन्म स्थान)</small>':'संस्कार का स्थान <small>(विश्व का कोई भी शहर / गाँव)</small>';
- $('lNk').hidden=$('lRa').hidden=$('lW').hidden=MOTHER.indexOf(k)<0;$('lG').hidden=['namkaran','dolarohan','annaprashan'].indexOf(k)<0;$('lV').hidden=k!=='upanayan'&&k!=='keshant';
+ $('lNk').hidden=$('lRa').hidden=$('lW').hidden=MOTHER.indexOf(k)<0;$('lG').hidden=['namkaran','dolarohan','annaprashan'].indexOf(k)<0;$('lKD').hidden=k!=='namkaran';$('lV').hidden=k!=='upanayan'&&k!=='keshant';
  if(MOTHER.indexOf(k)>=0)wcalc();$('mR').innerHTML=''}
 // ---------- स्थान: विश्व का कोई भी शहर / गाँव (कुंडली वाली स्थान-खोज) ----------
 var PL={bp:ST.bp||null,ep:ST.ep||null,wp:ST.wp||null};
@@ -486,9 +505,94 @@ function moonAt(jd){var s=A.siderealPositionsAt(jd),NKD=360/27;return {nk:Math.f
 function birthT(){var jd=birthJd();if(jd==null){var b=di(dOf($('mD').value.split('-').map(Number)),bloc());return b?b.samples[0].t:null}return moonAt(jd).t}
 function ord(n){return n+'वाँ'}
 function wins(d,L,list){return list.slice(0,1).map(function(w){return '<span class="w">⭐ शुभ मुहूर्त</span><small>'+tname(w.t)+' · '+NAK[w.nk]+' नक्षत्र · '+msa(w.start,w.t)+'</small>'}).join('')}
+var MASA_NAMA=__MASANAMA__,NAK_NAMA=__NAKNAMA__,LKCSS=__LKCSS__;
+function rom(t){var C={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l'},
+ V={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au'},Mt={'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au'};
+ return String(t).split(/(\s+|[\/(),·—-])/).map(function(w){var o='',ch=[...w];for(var i=0;i<ch.length;i++){var c=ch[i],n=ch[i+1];
+  if(C[c]){o+=C[c];if(n==='्'){i++}else if(Mt[n]){o+=Mt[n];i++}else{var e=!ch[i+1]||!/[\u0900-\u097F]/.test(ch[i+1]);if(!(e&&o.length>1&&ch[i-1]!=='्'))o+='a'}}
+  else if(V[c])o+=V[c];else if(c==='ं'||c==='ँ')o+='n';else if(c==='ः')o+='h';else if(Mt[c])o+=Mt[c];else if(c!=='़')o+=c}
+  return o?o.charAt(0).toUpperCase()+o.slice(1):o}).join('')}
+function naamData(){var jd=birthJd();if(jd==null)return null;var b=moonAt(jd),boy=$('mG').value!=='f',kd=($('mKD').value||'').trim().replace(/\s+/g,'');
+ var lm=null;try{lm=M.lunarMonth(jd)}catch(e){}var ai=lm?lm.idx:null,pi=ai==null?null:(b.t>15?(ai+1)%12:ai);
+ var nn=NAK_NAMA[b.nk<=20?b.nk:b.nk+1];
+ return {b:b,boy:boy,ak:PADA[b.nk][b.pada],nak:NAK[b.nk],dev:NAK_DEVA[b.nk],
+  dn:kd?(boy?kd+'भक्त / '+kd+'दास':kd+'भक्ता / '+kd+'दासी'):'',kd:kd,
+  mn:ai==null?null:MASA_NAMA[ai],mnp:(pi!=null&&pi!==ai)?MASA_NAMA[pi]:null,adh:lm&&lm.adhika,
+  nn:boy?nn:null}}
+function janmaPK(){var jd=birthJd(),L=bloc();if(jd==null||!L||!window.PK)return null;var dv=$('mD').value.split('-').map(Number);
+ try{var c=PK.compute((jd-2440587.5)*864e5,{y:dv[0],m:dv[1],d:dv[2]},L.lat,L.lon);c.pk=c.paksha?'कृष्ण':'शुक्ल';c.mA=(c.adhik?'अधिक ':'')+c.masa;c.mP=(c.adhik?'अधिक ':'')+c.pmasa;
+  c.lek='श्रीगणेशाय नमः। '+PK.sakaWords(c.saka)+' श्रीशालिवाहन-शके '+c.sakaName+'नाम संवत्सरे, '+PK.vikWords(c.vikG)+' विक्रमाब्दे '+c.vikName+'नाम संवत्सरे, '+c.ayana+' '+c.ritu+'-ऋतौ, '+c.mA+'-मासे, '+c.pk+'-पक्षे, '+c.tithiLoc+'-तिथौ, '+c.vaar+'-वासरे, '+c.naks+'-नक्षत्रे, '+c.yoga+'-योगे, '+c.kar1+'-करणे, '+c.moonR+'-राशिस्थिते चन्द्रे शुभ-मुहूर्ते जातस्य शिशोः';return c}catch(e){return null}}
+function naamPatra(){var d=naamData();if(!d)return '';var c=janmaPK();
+ var g=function(h,v){return '<div><i>'+h+'</i><b>'+v+'</b></div>'};
+ var pkH=c?'<div class="jpk"><h4>🗓️ जन्म पञ्चाङ्ग <small>(जन्म स्थान व समय के अनुसार)</small></h4><div class="jg">'+
+  g('संवत्','विक्रम '+c.vikG+' · शक '+c.saka)+g('संवत्सर',c.vikName)+g('अयन · ऋतु',c.ayana.replace(/े$/,'')+' · '+c.ritu)+
+  g('मास','<span>'+c.mA+'</span> <small>(अमान्त)</small>'+(c.mP!==c.mA?' / '+c.mP+' <small>(पूर्णिमान्त)</small>':''))+g('पक्ष · तिथि',c.pk+' '+c.tithi)+g('वार',c.vaarN)+
+  g('नक्षत्र · चरण',c.naks+' · '+(d.b.pada+1)+'वाँ चरण')+g('योग · करण',c.yoga+' · '+c.kar1)+g('चन्द्र राशि',c.moonR)+g('सूर्य राशि',c.sunR)+'</div></div>':'';
+ var r=function(h,v,n){return '<tr><th>'+h+'</th><td><b>'+v+'</b>'+(n?'<small>'+n+'</small>':'')+'</td></tr>'};
+ return '<div class="npt"><h4>📜 नामकरण — चार नाम <small>(श्रीनैमित्तिककर्मप्रकाश)</small></h4><table>'+
+  r('1. देवता-नाम',d.dn||'—',d.kd?'कुलदेवता “'+esc(d.kd)+'” के साथ “'+(d.boy?'भक्त / दास':'भक्ता / दासी')+'”':'ऊपर कुलदेवता / इष्टदेव का नाम भरें, फिर “मुहूर्त देखें” दबाएँ')+
+  r('2. मास-नाम',d.mn?d.mn[1]:'—',d.mn?'जन्म-मास: '+d.mn[0]+(d.adh?' (अधिक)':'')+' (अमान्त)'+(d.mnp?' · पूर्णिमान्त गणना में '+d.mnp[0]+' मास → '+d.mnp[1]:''):'')+
+  r('3. नक्षत्र-नाम',d.nn?d.nn[1]:'—',d.nn?'जन्म-नक्षत्र: '+d.nak:'बालिका का नक्षत्र-नाम नहीं रखा जाता (ग्रन्थ)')+
+  r('4. व्यावहारिक नाम','“'+d.ak+'” से',d.boy?'बोलचाल का नाम — नामाक्षर से आरम्भ; बालक के नाम में सम अक्षर (2, 4)':'बोलचाल का नाम — नामाक्षर से आरम्भ; बालिका के नाम में विषम अक्षर (3, 5), “आ” से अन्त')+
+  '</table><p class="nptn">नक्षत्र-देवता: <b>'+d.dev+'</b> · चारों नाम काँसे की थाली में चावल पर सोने की सलाई से लिखकर पूजन किया जाता है।</p>'+(c?'<div class="lek"><h4>✍️ थाली में लेखन</h4><p>'+c.lek+' —</p><ol><li>देवता-नाम: <b>'+(d.dn||'……')+'</b></li><li>मास-नाम: <b>'+(d.mn?d.mn[1]:'……')+'</b></li>'+(d.nn?'<li>नक्षत्र-नाम: <b>'+d.nn[1]+'</b></li>':'')+'<li>व्यावहारिक नाम: <b>'+d.ak+'……</b></li></ol></div>':'')+'</div>'+pkH}
 function akshar(){var jd=birthJd();if(jd==null)return '<div class="kal">नामाक्षर के लिए <b>जन्म समय</b> भी भरें।</div>';
  var b=moonAt(jd),pl=PADA[b.nk],boy=$('mG').value!=='f';
- return '<div class="ak"><div class="big">'+pl[b.pada]+'<small>नामाक्षर</small></div><p><b>'+NAK[b.nk]+'</b> नक्षत्र, '+(b.pada+1)+'वाँ चरण · राशि <b>'+RASHI[b.rashi]+'</b><br>चारों चरण-अक्षर: '+pl.join(' · ')+'<br>राशि-अक्षर (गुजराती परम्परा): <b>'+RASHI_HI[b.rashi]+'</b> · '+RASHI_GU[b.rashi]+'<br><small>नक्षत्र देवता: '+NAK_DEVA[b.nk]+' · '+(boy?'बालक: सम अक्षरों (2, 4) का नाम शुभ':'बालिका: विषम अक्षरों (3, 5) का नाम शुभ')+'</small></p></div>'+(GANDA.indexOf(b.nk)>=0?'<div class="kal">⚠️ '+NAK[b.nk]+' गण्डमूल नक्षत्र है — 27वें दिन इसी नक्षत्र में मूल-शान्ति का विचार करें।</div>':'')}
+ return '<div class="ak"><div class="big">'+pl[b.pada]+'<small>नामाक्षर</small></div><p><b>'+NAK[b.nk]+'</b> नक्षत्र, '+(b.pada+1)+'वाँ चरण · राशि <b>'+RASHI[b.rashi]+'</b><br>चारों चरण-अक्षर: '+pl.join(' · ')+'<br>राशि-अक्षर (गुजराती परम्परा): <b>'+RASHI_HI[b.rashi]+'</b> · '+RASHI_GU[b.rashi]+'<br><small>नक्षत्र देवता: '+NAK_DEVA[b.nk]+' · '+(boy?'बालक: सम अक्षरों (2, 4) का नाम शुभ':'बालिका: विषम अक्षरों (3, 5) का नाम शुभ')+'</small></p></div>'+(GANDA.indexOf(b.nk)>=0?'<div class="kal">⚠️ '+NAK[b.nk]+' गण्डमूल नक्षत्र है — 27वें दिन इसी नक्षत्र में मूल-शान्ति का विचार करें।</div>':'')+naamPatra()}
+
+// ---------- लेखन कार्य (नामकरण) ----------
+var LK={p:null,att:0},SYS={in:{tz:'Asia/Kolkata',lat:23.1765,lon:75.7885,n:'भारत (IST)'},np:{tz:'Asia/Kathmandu',lat:27.7172,lon:85.324,n:'नेपाल (NPT)'},uk:{tz:'Europe/London',lat:51.5072,lon:-0.1276,n:'UK (लन्दन)'}};
+var BSM=['वैशाख','जेठ','असार','साउन','भदौ','असोज','कात्तिक','मंसिर','पुस','माघ','फागुन','चैत'];
+function lkCiv(ms,tz){var o=ms+A.tzOffsetMinutes(ms,tz)*60000,d=new Date(o);return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes(),ms0:Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}}
+function lkInit(){if(LK.init)return lkRun();LK.init=1;
+ if(window.PlaceSearch)PlaceSearch.attach($('lkP'),function(e){LK.p=mk(e);lkRun()});
+ $('lkP').addEventListener('input',function(){LK.p=null;lkRun()});
+ ['lkN','lkG','lkK','lkF','lkO','lkD','lkT','lkS'].forEach(function(i){$(i).addEventListener('input',lkRun);$(i).addEventListener('change',lkRun)});
+ $('lkPdf').onclick=lkPdf;if(window.NPDF&&NPDF.dual)NPDF.dual($('lkPdf'));lkRun()}
+function lkFill(){if(!$('lkD').value&&$('mD').value)$('lkD').value=$('mD').value;if(!$('lkT').value&&$('mTm').value)$('lkT').value=$('mTm').value;
+ if(!LK.p&&PL.bp){LK.p=PL.bp;$('lkP').value=PL.bp.n}if(!$('lkK').value&&$('mKD').value)$('lkK').value=$('mKD').value;if(!LK.gs){$('lkG').value=$('mG').value;LK.gs=1}}
+function lkData(){var dv=$('lkD').value,tv=$('lkT').value,P=LK.p;if(!dv||!tv||!P)return null;
+ var a=dv.split('-').map(Number),q=tv.split(':').map(Number),u=Date.UTC(a[0],a[1]-1,a[2],q[0],q[1]),ms=u-A.tzOffsetMinutes(u,P.tz)*60000,jd=ms/DAY+2440587.5;
+ var sy=$('lkS').value,S=SYS[sy]||{tz:P.tz,lat:P.lat,lon:P.lon,n:'जन्म स्थान'},cv=lkCiv(ms,S.tz),c;
+ try{c=PK.compute(ms,{y:cv.y,m:cv.m,d:cv.d},S.lat,S.lon)}catch(e){return null}
+ var b=moonAt(jd),boy=$('lkG').value!=='f',kd=($('lkK').value||'').trim().replace(/\s+/g,'');
+ var lm=null;try{lm=M.lunarMonth(jd)}catch(e){}var ai=lm?lm.idx:0,pi=c.paksha?(ai+1)%12:ai;
+ c.pk=c.paksha?'कृष्ण':'शुक्ल';c.mA=(c.adhik?'अधिक ':'')+c.masa;c.mP=(c.adhik?'अधिक ':'')+c.pmasa;
+ var mi=sy==='np'?pi:ai,mainM=sy==='np'?c.mP:c.mA;
+ var sun=A.siderealPositionsAt(jd).Sun,r=Math.floor(sun/30),t0=jd;while(Math.floor(A.siderealPositionsAt(t0-1).Sun/30)===r)t0-=1;var lo=t0-1,hi=t0;for(var k=0;k<20;k++){var md=(lo+hi)/2;if(Math.floor(A.siderealPositionsAt(md).Sun/30)===r)hi=md;else lo=md}
+ var sk=lkCiv((hi-2440587.5)*DAY,'Asia/Kathmandu'),gate=Math.round((cv.ms0-sk.ms0)/DAY);if(gate<1)gate=1;
+ var bs={y:cv.y+(r<=8&&cv.m>=4?57:56),m:BSM[r],d:gate};
+ var nn=NAK_NAMA[b.nk<=20?b.nk:b.nk+1],nm=($('lkN').value||'').trim(),ak=PADA[b.nk][b.pada];
+ var first=nm?[...nm].slice(0,2).join(''):'',okA=nm&&PADA[b.nk].some(function(x){return nm.indexOf(x)===0||nm.indexOf(x.charAt(0))===0&&x.length===1});
+ var okP=nm&&(nm.indexOf(ak)===0||(ak.length===1&&nm.charAt(0)===ak));
+ return {c:c,b:b,boy:boy,kd:kd,sy:sy,S:S,cv:cv,bs:bs,mainM:mainM,nm:nm,ak:ak,okP:okP,okA:okA,
+  dn:kd?(boy?kd+'भक्त':kd+'भक्ता'):'',dn2:kd?(boy?kd+'दास':kd+'दासी'):'',mn:MASA_NAMA[mi],mnName:MASA_NAMA[mi][0],nn:boy?nn:null,dev:NAK_DEVA[b.nk],
+  f:($('lkF').value||'').trim(),g:($('lkO').value||'').trim(),place:LK.p.n,
+  lek:'श्रीगणेशाय नमः। '+PK.sakaWords(c.saka)+' श्रीशालिवाहन-शके '+c.sakaName+'नाम संवत्सरे, '+PK.vikWords(c.vikG)+' विक्रमाब्दे '+c.vikName+'नाम संवत्सरे, '+c.ayana+' '+c.ritu+'-ऋतौ, '+mainM+'-मासे, '+c.pk+'-पक्षे, '+c.tithiLoc+'-तिथौ, '+c.vaar+'-वासरे, '+c.naks+'-नक्षत्रे, '+c.yoga+'-योगे, '+c.kar1+'-करणे, '+c.moonR+'-राशिस्थिते चन्द्रे '+(boy?'जातस्य शिशोः':'जातायाः कन्यायाः')+' नामकरणम्।'}}
+function lkHTML(d,pdf){var c=d.c,p2=function(n){return String(n).padStart(2,'0')},E=esc;
+ var g=function(h,v){return '<div><i>'+h+'</i><b>'+v+'</b></div>'};
+ var mon=d.sy==='np'?g('मास (पूर्णिमान्त)',c.mP)+g('विक्रम संवत् (सौर)',d.bs.y+' '+d.bs.m+' '+d.bs.d+' गते'):d.sy==='in'?g('मास — अमान्त (गुजरात, महाराष्ट्र)',c.mA)+g('मास — पूर्णिमान्त (उत्तर भारत)',c.mP):g('मास (अमान्त / पूर्णिमान्त)',c.mA+(c.mP!==c.mA?' / '+c.mP:''));
+ var nmRow=d.nm?'<b class="lkbig">'+E(d.nm)+'</b>'+(d.okP?'<small>✓ नामाक्षर “'+d.ak+'” से आरम्भ</small>':d.okA?'<small>✓ जन्म-नक्षत्र के अक्षर से आरम्भ (चरण-अक्षर “'+d.ak+'”)</small>':'<small>ℹ️ जन्म-नामाक्षर “'+d.ak+'” है ('+PADA[d.b.nk].join(' · ')+')</small>'):'<b>“'+d.ak+'” से</b><small>ऊपर शिशु का नया नाम भरें</small>';
+ var r=function(h,v,n){return '<tr><th>'+h+'</th><td><b>'+v+'</b>'+(n?'<small>'+n+'</small>':'')+'</td></tr>'};
+ return '<div class="lkp">'+(pdf?'':'<div class="lkom">॥ श्रीगणेशाय नमः ॥</div>')+
+  '<div class="lkwho">'+(d.boy?'पुत्र':'पुत्री')+(d.nm?' <b>'+E(d.nm)+'</b>':'')+(d.f?' · पिता: <b>'+E(d.f)+'</b>':'')+(d.g?' · गोत्र: <b>'+E(d.g)+'</b>':'')+'<br>जन्म: '+hiD(d.cv.ms0)+', '+p2(d.cv.h)+':'+p2(d.cv.mi)+' ('+d.S.n+' समय) · '+E(d.place)+'</div>'+
+  '<div class="lek"><h4>✍️ थाली में लेखन</h4><p>'+d.lek+'</p><ol><li>देवता-नाम: <b>'+(d.dn?d.dn+' / '+d.dn2:'……')+'</b></li><li>मास-नाम: <b>'+d.mn[1]+'</b></li>'+(d.nn?'<li>नक्षत्र-नाम: <b>'+d.nn[1]+'</b></li>':'')+'<li>व्यावहारिक नाम: <b>'+(d.nm?E(d.nm):d.ak+'……')+'</b></li></ol></div>'+
+  '<div class="npt"><h4>📜 चार नाम</h4><table>'+
+  r('1. देवता-नाम',d.dn?d.dn+' / '+d.dn2:'—',d.kd?'कुलदेवता “'+E(d.kd)+'” से':'कुलदेवता / इष्टदेव का नाम भरें')+
+  r('2. मास-नाम',d.mn[1],'जन्म-मास: '+d.mnName+(d.sy==='np'?' (पूर्णिमान्त)':' (अमान्त)'))+
+  r('3. नक्षत्र-नाम',d.nn?d.nn[1]:'—',d.nn?'जन्म-नक्षत्र: '+c.naks:'बालिका का नक्षत्र-नाम नहीं रखा जाता (ग्रन्थ)')+
+  '<tr><th>4. व्यावहारिक नाम</th><td>'+nmRow+'</td></tr></table></div>'+
+  '<div class="jpk"><h4>🗓️ जन्म पञ्चाङ्ग <small>('+d.S.n+' के अनुसार)</small></h4><div class="jg">'+
+  g('संवत्','विक्रम '+c.vikG+' · शक '+c.saka)+g('संवत्सर',c.vikName)+g('अयन · ऋतु',c.ayana.replace(/े$/,'')+' · '+c.ritu)+mon+
+  g('पक्ष · तिथि',c.pk+' '+c.tithi)+g('वार',c.vaarN)+g('नक्षत्र · चरण',c.naks+' · '+(d.b.pada+1)+'वाँ चरण')+g('नक्षत्र-देवता',d.dev)+
+  g('योग · करण',c.yoga+' · '+c.kar1)+g('चन्द्र राशि',c.moonR+' <small>(राशि-अक्षर: '+RASHI_HI[d.b.rashi]+')</small>')+g('सूर्य राशि',c.sunR)+g('नामाक्षर',d.ak)+'</div>'+
+  (d.sy==='np'?'<p class="nptn">नेपाल: विक्रम संवत् का सौर-मास/गते गणित से निकाला है — एक बार नेपाली पात्रो से मिला लें।</p>':'')+'</div></div>'}
+function lkRun(){lkFill();var d=lkData(),o=$('lkOut');
+ if(!d){var m=[];if(!$('lkD').value)m.push('जन्म तारीख');if(!$('lkT').value)m.push('जन्म समय');if(!LK.p)m.push('जन्म स्थान (सूची से चुनें)');o.innerHTML='<div class="kal">शेष: '+m.join(', ')+'</div>';$('lkBtn').hidden=true;return}
+ o.innerHTML=lkHTML(d,false);$('lkBtn').hidden=false}
+function lkPdf(){var d=lkData();if(!d||!window.NPDF)return;var w=document.createElement('div');w.innerHTML=lkHTML(d,true);var bl=[].slice.call(w.firstChild.children).filter(function(x){return !x.classList.contains('npt')}).map(function(x){return x.outerHTML});var j=bl.pop();bl.splice(1,0,j.replace('class="jg"','class="jg" style="grid-template-columns:1fr 1fr 1fr"'));
+ bl.unshift('<style>'+LKCSS+'</style><div class="lkom">॥ श्रीगणेशाय नमः ॥</div>');
+ NPDF.make({title:'नामकरण संस्कार — लेखन पत्र',sub:(d.nm?d.nm+' · ':'')+'चार नाम व जन्म पञ्चाङ्ग · '+d.S.n,blocks:bl,filename:'Namkaran-Lekhan-'+(d.nm?rom(d.nm):'Patra')+'.pdf',msg:$('lkMsg')}).catch(function(){})}
+window.lkInit=lkInit;
 // ---------- PDF (हिन्दी + English) ----------
 var RES=[],CTX=null;
 var NAMES=__NAMES__;
@@ -556,11 +660,11 @@ function pdfBuild(items,cmp){
  var MW=MOTHER.indexOf(k)>=0,WEN=k==='sutika'?'Mother':'Wife';
  if(MW&&C.P&&C.P.auto){var wd=$('mWD').value.split('-').map(Number),wms=Date.UTC(wd[0],wd[1]-1,wd[2]);rows.push([C.P.who+' का जन्म · '+WEN+'’s birth',hiD(wms)+' · '+$('mWT').value,PL.wp.n])}
  if(C.P)rows.push([(MW?C.P.who+' का ':'')+'नक्षत्र / राशि · '+(MW?WEN+'’s ':'')+'Nakshatra / Rashi',(C.P.nk!=null?NAK[C.P.nk]:'—')+' / '+(C.P.rashi!=null?RASHI[C.P.rashi]:'—'),(C.P.nk!=null?NAK_EN[C.P.nk]:'—')+' / '+(C.P.rashi!=null?RASHI_EN[C.P.rashi].split(' (')[0]:'—')]);
- if(k==='namkaran'){var jd=birthJd();if(jd!=null){var mb=moonAt(jd);rows.push(['नामाक्षर · Name syllable',PADA[mb.nk][mb.pada],NAK_EN[mb.nk]+' pada '+(mb.pada+1)])}}
+ if(k==='namkaran'){var jd=birthJd();if(jd!=null){var mb=moonAt(jd);rows.push(['नामाक्षर · Name syllable',PADA[mb.nk][mb.pada],NAK_EN[mb.nk]+' pada '+(mb.pada+1)]);var nd=naamData();if(nd){var E_=PEN?rom:function(x){return x};if(PEN)rows[rows.length-1][1]=rom(nd.ak)+' ('+nd.ak+')';rows.push(['नक्षत्र-देवता · Nakshatra deity',E_(nd.dev),'']);if(nd.dn)rows.push(['देवता-नाम · Deity name',PEN?nd.dn.split(' / ').map(rom).join(' / '):nd.dn,'']);if(nd.mn)rows.push(['मास-नाम · Month name',E_(nd.mn[1]),E_(nd.mn[0])+(nd.mnp?' / '+E_(nd.mnp[0])+' → '+E_(nd.mnp[1]):'')]);rows.push(['नक्षत्र-नाम · Nakshatra name',nd.nn?E_(nd.nn[1]):'—',nd.nn?(PEN?NAK_EN[nd.b.nk]:nd.nak):(PEN?'not given to a girl':'बालिका हेतु नहीं')]);var jc=janmaPK();if(jc){rows.push(['जन्म मास · पक्ष · तिथि · Lunar date',PEN?rom(jc.mA)+', '+rom(jc.pk)+' '+rom(jc.tithi):jc.mA+' (अमान्त), '+jc.pk+' पक्ष, '+jc.tithi,'']);rows.push(['वार · योग · करण · Day · Yoga · Karana',PEN?rom(jc.vaarN)+' · '+rom(jc.yoga)+' · '+rom(jc.kar1):jc.vaarN+' · '+jc.yoga+' · '+jc.kar1,'']);rows.push(['संवत् · Samvat',(PEN?'Vikram ':'विक्रम ')+jc.vikG+' · '+(PEN?'Shaka ':'शक ')+jc.saka,''])}rows.push(['व्यावहारिक नाम · Common name',PEN?'starting with “'+rom(nd.ak)+'” ('+nd.ak+')':'“'+nd.ak+'” से',''])}}}
  if(k==='upanayan'||k==='keshant'){var vv=$('mV');rows.push(['वर्ण · Varna',vv.options[vv.selectedIndex].text,{b:'Brahmin',k:'Kshatriya',v:'Vaishya'}[vv.value]])}
  if(NP){var H=NP.h,HM=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'],HW=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
   var mr=[PEN?['Sanskar',N.en]:['संस्कार',N.hi+' · '+N.en]];rows.forEach(function(r){if(r)mr.push([PEN?(r[0].split(' · ')[1]||r[0]):r[0].split(' · ')[0],r[1]+(r[2]?' ('+r[2]+')':'')])});mr.push(['गणना तिथि',hiD(todayMs)]);
-  add(H.meta(mr));if(C.txt)add(H.note('<b>शास्त्रीय काल:</b> '+esc(C.txt)));
+  add(H.meta(mr));if(C.txt)add(H.note('<b>शास्त्रीय काल:</b> '+esc(C.txt)));if(k==='namkaran'){var jl=janmaPK(),ndl=naamData();if(jl&&ndl)add(H.note('<b>'+(PEN?'Writing on the plate (Sanskrit)':'थाली में लेखन')+':</b> '+jl.lek+' — '+[ndl.dn?ndl.dn.split(' / ')[0]:'',ndl.mn?ndl.mn[1]:'',ndl.nn?ndl.nn[1]:''].filter(Boolean).join(', ')+(PEN?' · common name from “'+ndl.ak+'”':' · व्यावहारिक नाम “'+ndl.ak+'” से')))}
   var nu=items.filter(function(x){return x.uttam}).length;add(H.sum([[items.length,'चयनित शुभ मुहूर्त']].concat(nu?[[nu,'उत्तम मुहूर्त']]:[])));
   add(H.h2('⭐ शुभ मुहूर्त','#b8862b'));
   items.forEach(function(it){var dt=new Date(it.ms),col=it.uttam?'#1f7a45':'#b26a00',ln,bs,ex='',ex0='';
@@ -699,7 +803,9 @@ route();
 cfg = json.dumps(CFGJS, ensure_ascii=False)
 EN = {'garbhadhan':'Garbhadhana','pumsavan':'Pumsavana','simant':'Simantonnayana (Shrimant)','sutika':'Sutika Snana','namkaran':'Namakarana (Naming Ceremony)','dolarohan':'Dolarohana (Cradle Ceremony)','dugdhapan':'Dugdhapana','shashthi':'Shashthi Pujan (Chhathi)','nishkraman':'Nishkramana (First Outing)','annaprashan':'Annaprashana (First Feeding)','mundan':'Chudakarma (Mundan)','karnavedh':'Karnavedha (Ear Piercing)','vidyarambh':'Vidyarambha (Akshararambha)','upanayan':'Upanayana (Yajnopavita)','keshant':'Keshanta (Godana)','vivah':'Vivaha (Marriage)','vardhapan':'Vardhapana (Birthday)','markandeya':'Varshavriddhi · Markandeya Pujan (Birthday)'}
 NAMES = {x['id']: {'hi': x['name'], 'en': EN.get(x['id'], x['id'])} for x in C.SANS if x['mu']}
-APP = APP.replace('__NAMES__', json.dumps(NAMES, ensure_ascii=False)).replace('__CFG__', cfg).replace('__NK__', nkdata).replace('__JANOI__', janoi)
+import re as _re
+LKCSS_PY = ' '.join(_re.findall(r'(?m)^(\.lkh\{.*|\.jpk,\.lek\{.*|\.npt\{.*)$', CSS))
+APP = APP.replace('__LKCSS__', json.dumps(LKCSS_PY, ensure_ascii=False)).replace('__MASANAMA__', json.dumps(C.MASA_NAMA, ensure_ascii=False)).replace('__NAKNAMA__', json.dumps(C.NAK_NAMA, ensure_ascii=False)).replace('__NAMES__', json.dumps(NAMES, ensure_ascii=False)).replace('__CFG__', cfg).replace('__NK__', nkdata).replace('__JANOI__', janoi)
 BODY = '\n<main class="wrap">\n' + '\n'.join(home) + '\n'.join(views) + MU + '\n</main>\n'
 page = head_top + CSS + gvcss + nb_to_head + '</head>\n' + body_lock + BODY + APP + tail
 page = page.replace('<h1>ग्रंथालय · Granthalaya</h1>', '<h1>संस्कार प्रयोग पद्धति</h1>', 1)
