@@ -145,7 +145,7 @@ self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')retu
  const html=req.mode==='navigate'||path.endsWith('.html')||path.endsWith('/');
  if(html){e.respondWith((async()=>{
    try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),known?6000:15000);
-    const r=await fetch(req,{signal:ctl.signal});clearTimeout(t);
+    const r=await fetch(req,{signal:ctl.signal,cache:'no-cache'});clearTimeout(t);
     if(r.ok&&known&&!u.search){const c=await caches.open(C);c.put(path,r.clone())}
     return r}catch(x){const m=await fromCache(req,path);if(m)return m;
     const c=await caches.open(C);return (await c.match('/granthalaya/index.html'))||new Response('<h2 style="font-family:sans-serif">ऑफलाइन — यह पेज अभी सहेजा नहीं गया। नेट चालू करके एक बार खोलें।</h2>',{headers:{'content-type':'text/html; charset=utf-8'}})}})());return}
