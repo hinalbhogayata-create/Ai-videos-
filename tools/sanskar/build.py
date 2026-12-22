@@ -446,7 +446,7 @@ document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener
  if(w.d)$('mWD').value=w.d;if(w.t)$('mWT').value=w.t;if(w.pl){x=P(w.pl);$('mWP').value=w.pl.n;PL.wp=x}
  if(d.fr&&d.to){$('mOwn').checked=true;$('mOwn').dispatchEvent(new Event('change'));$('mOwnB').hidden=false;$('mF').value=d.fr;$('mT').value=d.to}
  pinfo();if(MOTHER.indexOf(k)>=0)wcalc();save();$('mR').innerHTML=''};
-function route(){var h=decodeURIComponent(location.hash.slice(1)).split('/');var id=h[0]==='shishu'?'annaprashan':h[0];show(id,h[1]);window.scrollTo(0,0)}
+function route(){var h=decodeURIComponent(location.hash.slice(1)).split('/');var id=h[0]==='shishu'?'annaprashan':h[0];if(window.NK_ONLY){id='namkaran';h[1]=h[1]||'lekh'}show(id,h[1]);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 // ---------- muhurat form ----------
@@ -822,5 +822,15 @@ RED = '''<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="
 os.makedirs(f'{G}/granthalaya/shishu-sanskar', exist_ok=True)
 for f in os.listdir(f'{G}/granthalaya/shishu-sanskar'): os.remove(f'{G}/granthalaya/shishu-sanskar/{f}')
 open(f'{G}/granthalaya/shishu-sanskar/index.html', 'w', encoding='utf-8').write(RED.format(u='../sanskar-paddhati/', h='#annaprashan'))
-open(f'{G}/namkaran/index.html', 'w', encoding='utf-8').write(RED.format(u='../granthalaya/sanskar-paddhati/', h='#namkaran/mu'))
+# /namkaran/ — standalone Namkaran app (same code as the granth's namkaran view, opens on "लेखन कार्य")
+nk = page
+for a, b in [('"../../', '"../'), ("'../../", "'../"), ('src="world-cities.js', 'src="../granthalaya/sanskar-paddhati/world-cities.js'),
+             ('src="guruji-cutout.webp', 'src="../granthalaya/sanskar-paddhati/guruji-cutout.webp'), ('href="../vivah-paddhati/', 'href="../granthalaya/vivah-paddhati/'),
+             ('href="../markandeya-pujan/', 'href="../granthalaya/markandeya-pujan/'), ('href="../"', 'href="../granthalaya/"')]:
+    nk = nk.replace(a, b)
+nk = re.sub(r'<link rel="manifest"[^>]*>', '', nk)
+nk = re.sub(r'<title>[^<]*</title>', '<title>नामकरण · नामाक्षर व लेखन · Niyati</title>', nk, 1)
+nk = nk.replace('<h1>संस्कार प्रयोग पद्धति</h1>', '<h1>नामकरण · नामाक्षर</h1>', 1)
+nk = nk.replace('</head>', '<script>window.NK_ONLY=1</script><style>#v-home,#v-namkaran .back{display:none!important}#v-namkaran .tabs button[data-p=lekh]{order:-1}</style></head>', 1)
+open(f'{G}/namkaran/index.html', 'w', encoding='utf-8').write(nk)
 print('built', len(page))
