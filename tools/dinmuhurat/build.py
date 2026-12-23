@@ -81,6 +81,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Mukta,'Noto Seri
 .rw .rb{background:#fdecea;border-color:#c62828}.rw .rb b{color:#b71c1c}
 .lgr{display:flex;justify-content:center}#dmLg{display:inline-flex;padding:3px;border-radius:999px;background:#f1e4c8}#dmLg button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font:700 15px Mukta,"Noto Sans Gujarati",sans-serif;color:var(--mar)}#dmLg button.on{background:var(--mar);color:#ffe08a}
 .pdr{text-align:center;margin:4px 0 12px}#dmPdf{all:unset;cursor:pointer;display:inline-block;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,#7a1520,#a8321b);color:#ffe08a;font:700 17px Mukta,"Noto Sans Gujarati",sans-serif;box-shadow:0 6px 16px rgba(92,15,18,.25)}#dmMsg{margin-top:8px}
+.rec{border:2px solid #2e7d32;background:linear-gradient(#f3fbf3,#fffdf8)}.rcg{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:560px){.rcg{grid-template-columns:repeat(3,1fr)}}
+.rcc{padding:10px;border-radius:14px;background:#fff;border:1px solid #cfe6cf}.rcc.rc1{border:2px solid #2e7d32;background:#eef8ee}.rcc h3{margin:0;font-size:16.5px;color:#1b5e20}.rcc h3 em{font-style:normal;font-size:12px;padding:1px 8px;border-radius:999px;background:#2e7d32;color:#fff;margin-left:4px;vertical-align:2px}
+.rcc p{margin:2px 0 6px;font-size:13px;color:var(--mute)}.rci{padding:6px 8px;border-radius:10px;background:#e3f2e3;margin-top:5px}.rci .t2{display:block;font-weight:700;color:#1b3d1b;font-size:15.5px}.rci b{display:block;color:#1b5e20;font-size:14.5px}.rci small{display:block;font-size:12.5px;color:#4a5a4a}.rci.rno{background:#f4f1ec;color:#6b5d4d;font-size:13.5px}
 .fn{text-align:center;font-size:12.5px;color:var(--mute);margin-top:10px}
 </style>
 """

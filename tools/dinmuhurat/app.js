@@ -111,6 +111,19 @@ function run(){
  bad.forEach(function(x){sm+=chip('kn','⛔ '+x[0],x[1],x[2])});
  sm+=chip('kp','🪔 '+L('प्रदोष','Pradosh','પ્રદોષ'),set,set+3*nm);
  pan.forEach(function(x){sm+=chip('kn','⚠️ '+L('पंचक','Panchak','પંચક'),x[0],x[1])});
+ // ---- अनुशंसित (recommended) मुहूर्त: प्रातः · मध्याह्न · सायं-शयन ----
+ (function(){var o=parts(rise,TZ),off=Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)-Math.floor(rise/60000)*60000,noon=(rise+set)/2,bed=DAY0+22*36e5-off;
+  var all=tl(rise,set).concat(tl(set,nr)).filter(function(r){return r.cls==='g'||r.cls==='a'});
+  var PER=[['🌅',L('प्रातः (सुबह)','Morning','પ્રાતઃ (સવાર)'),rise,noon,L('सूर्योदय से मध्याह्न तक — सबसे उत्तम','Sunrise to midday — the best','સૂર્યોદયથી મધ્યાહ્ન સુધી — સૌથી ઉત્તમ')],
+   ['☀️',L('मध्याह्न (दोपहर)','Midday / afternoon','મધ્યાહ્ન (બપોર)'),noon,set,L('मध्याह्न से सूर्यास्त तक','Midday to sunset','મધ્યાહ્નથી સૂર્યાસ્ત સુધી')],
+   ['🌙',L('सायं · शयन से पहले','Evening · before bed','સાંજ · શયન પહેલાં'),set,Math.max(bed,set+36e5),L('सूर्यास्त से रात 10 बजे तक','Sunset to 10 pm','સૂર્યાસ્તથી રાત્રે 10 વાગ્યા સુધી')]];
+  var cols=PER.map(function(P,pi){var li=[];all.forEach(function(r){var md=(r.a+r.b)/2,k=md<noon?0:md<set?1:(r.a<PER[2][3]?2:-1);if(k!==pi)return;var a=r.a,b=pi===2?Math.min(r.b,PER[2][3]):r.b;if(b-a>=20*60000||r.cls==='a')li.push({a:a,b:b,r:r})});
+   li.sort(function(x,y){return (y.r.cls==='a')-(x.r.cls==='a')||(y.b-y.a)-(x.b-x.a)});li=li.slice(0,2).sort(function(x,y){return x.a-y.a});
+   var body=li.length?li.map(function(x){var nm=x.r.cls==='a'?'⭐ '+L('अभिजित','Abhijit','અભિજિત'):chn(x.r.ls);var w=x.r.cls==='a'?'':CHW(x.r.ls[0])||'';
+     return '<div class="rci"><span class="t2">'+tm(x.a)+' – '+tm(x.b)+'</span><b>'+nm+'</b>'+(w?'<small>'+w+'</small>':'')+'</div>'}).join('')
+    :'<div class="rci rno">'+L('इस समय में कोई साफ़ शुभ मुहूर्त नहीं','No clear auspicious time in this part','આ સમયમાં કોઈ સ્પષ્ટ શુભ મુહૂર્ત નથી')+'</div>';
+   return '<div class="rcc'+(pi===0?' rc1':'')+'"><h3>'+P[0]+' '+P[1]+(pi===0&&li.length?' <em>'+L('अनुशंसित','Recommended','ભલામણ')+'</em>':'')+'</h3><p>'+P[4]+'</p>'+body+'</div>'});
+  h+='<section class="dc rec"><h2>⭐ '+L('अनुशंसित मुहूर्त','Recommended muhurat','ભલામણ કરેલ મુહૂર્ત')+' <small>'+L('राहुकाल, यमगण्ड, गुलिक, दुर्मुहूर्त व भद्रा हटाकर — शुभ कार्य हेतु सबसे अच्छे समय','Rahu Kaal, Yamaganda, Gulika, Durmuhurta and Bhadra removed — the best times for auspicious work','રાહુકાળ, યમગંડ, ગુલિક, દુર્મુહૂર્ત અને ભદ્રા કાઢીને — શુભ કાર્ય માટે સૌથી સારા સમય')+'</small></h2><div class="rcg">'+cols.join('')+'</div></section>'})();
  h+='<section class="dc sm"><h2>📌 '+L('आज के सभी मुहूर्त — एक नज़र में','All muhurtas of the day — at a glance','આજનાં બધાં મુહૂર્ત — એક નજરે')+'</h2><div class="cks">'+sm+'</div>'+(pan.length?'<p class="nt">'+L('पंचक में दक्षिण दिशा की यात्रा, लकड़ी-संग्रह, छत डालना, चारपाई बनाना टालें।','During Panchak avoid travel to the south, collecting wood, laying a roof and making a bed.','પંચકમાં દક્ષિણ દિશાની યાત્રા, લાકડાં ભેગાં કરવાં, છત નાખવી, ખાટલો બનાવવો ટાળો.')+'</p>':'')+'</section>';
  var dayR=tl(rise,set),ngtR=tl(set,nr),gs=dayR.filter(function(r){return r.cls==='g'||r.cls==='a'});
  h+='<section class="dc tlx"><h2>☀️ '+L('दिन का समय-क्रम','Daytime timeline','દિવસનો સમય-ક્રમ')+' <small>'+L('सूर्योदय '+tm(rise)+' से सूर्यास्त '+tm(set)+' तक · ✅ = यहाँ से यहाँ तक सब शुभ','Sunrise '+tm(rise)+' to sunset '+tm(set)+' · ✅ = auspicious throughout','સૂર્યોદય '+tm(rise)+' થી સૂર્યાસ્ત '+tm(set)+' સુધી · ✅ = અહીંથી અહીં સુધી બધું શુભ')+'</small></h2><ul class="rw">'+dayR.map(rowH).join('')+'</ul>'+
