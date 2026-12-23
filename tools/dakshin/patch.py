@@ -23,6 +23,27 @@ VSN_T = open(os.path.join(HERE, 'vsn.txt'), encoding='utf-8').read().strip()   #
 assert VSN_T.count('॥१०८॥') == 1, 'VSN incomplete'
 LSN += 'const VSN=' + json.dumps(VSN_T, ensure_ascii=False) + ';\n'
 
+# श्रीचक्र नित्यार्चन (संक्षिप्त विधि) के देवी-मानसपूजा श्लोक — ललिता पूजा के हर उपचार में
+_t = re.sub(r'<script.*?</script>|<style.*?</style>', '', s, flags=re.S)
+_t = re.sub(r'<br\s*/?>', '\n', _t); _t = re.sub(r'</(p|h\d|div|li)>', '\n', _t)
+_t = html.unescape(re.sub(r'<[^>]+>', '', _t))
+_i = _t.index('॥ संक्षिप्त श्रीचक्र नित्यार्चन विधिः ॥'); _j = _t.index('‹ सपर्याक्रमः', _i)
+DMK = {'ध्यानम्': 'dhyana', 'आवाहनम्': 'avahana', 'आसनम्': 'asana', 'पाद्यम्': 'padya', 'अर्घ्यम्': 'arghya', 'आचमनीयम्': 'achamana',
+       'मधुपर्कः': 'madhuparka', 'स्नानम्': 'snana', 'वस्त्रम्': 'vastra', 'आभरणानि': 'abharana', 'गन्धम्': 'gandha', 'पुष्पाणि': 'pushpa',
+       'धूपम्': 'dhupa', 'दीपम्': 'dipa', 'नैवेद्यम्': 'naivedya', 'नीराजनम्': 'nirajana', 'पुष्पाञ्जलिः': 'pushpanjali', 'वन्दनम्': 'vandana',
+       'क्षमाप्रार्थना': 'kshama'}
+DMP = {}
+for b in re.split(r'\n\s*✿ ', '\n' + _t[_i:_j])[1:]:
+    L = [x.strip() for x in b.split('\n') if x.strip()]
+    ttl = re.sub(r'^[०-९]+\.\s*', '', L[0]); L = L[1:]
+    if L and L[0] == '॥ वैदिक मन्त्र ॥':
+        k = 1
+        while k < len(L) and not L[k].endswith('॥'): k += 1
+        L = L[k + 1:]
+    L = [x for x in L if not x.startswith('❖')]
+    if ttl in DMK and L: DMP[DMK[ttl]] = '\n'.join(L)
+assert len(DMP) == 19, ('DMP', sorted(DMP))
+LSN += 'const DMP=' + json.dumps(DMP, ensure_ascii=False) + ';\n'
 R = open(os.path.join(HERE, 'render.js'), encoding='utf-8').read()
 a = t.index('/*dk-new*/') if '/*dk-new*/' in t else t.index('function renderPuja(){')
 b = t.index('\nfunction render(){', a)

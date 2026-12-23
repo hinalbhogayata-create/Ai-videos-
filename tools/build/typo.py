@@ -10,7 +10,7 @@ FONT = ('<link rel="stylesheet" id="tyF" href="https://fonts.googleapis.com/css2
 SA = ('.pg .box,.sh,.vsh,.mabt,p.sl,p.mt,p.vd,div.m,div.tr-m,blockquote p,.shloka,.dv,.mz-on')
 CSS = ('<style id="tyCss">'
  ':root{--mzV:#a3141c;--mzP:#173f93;--mzK:#b35300;--mzH:#5d4838}'
- '@media(prefers-color-scheme:dark){:root{--mzV:#ff9a9a;--mzP:#a9c4ff;--mzK:#ffb870;--mzH:#d6c6b4}}'
+ '.mzdk{--mzV:#ff9a9a;--mzP:#a9c4ff;--mzK:#ffb870;--mzH:#d6c6b4}'
  'html.dark,.dark{--mzV:#ff9a9a;--mzP:#a9c4ff;--mzK:#ffb870;--mzH:#d6c6b4}'
  'body,body :where(p,li,div,span,a,button,input,select,textarea,label,small,b,strong,em,td,th,summary,dd,dt,figcaption){font-family:"Lora","Noto Serif Devanagari","Noto Serif Gujarati",Georgia,serif!important}'
  'body :where(h1,h2,h3,h4,h5,.dtitle,.gkn){font-family:"Cormorant Garamond","Yatra One","Noto Serif Gujarati",serif!important;font-weight:700}'
@@ -24,7 +24,14 @@ CSS = ('<style id="tyCss">'
  'background:color-mix(in srgb,var(--mzH) 7%,transparent);color:var(--mzH)}.mzleg i{font-style:normal;font-weight:700}'
  '.mzleg i:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;background:currentColor;vertical-align:0}'
  '</style>')
-JS = r'''<script id="tyJs">(function(){
+JS = r'''<script id="tyDk">/* हल्के मन्त्र-रंग केवल वहीं जहाँ पीछे सचमुच गहरा रंग हो (फ़ोन Dark Mode में हो पर पेज क्रीम हो तो गहरे रंग ही रहें) */
+(function(){function bg(e){for(;e&&e.nodeType===1;e=e.parentElement){var c=getComputedStyle(e).backgroundColor,m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5))return m}return[255,255,255]}
+function lum(m){return(.299*m[0]+.587*m[1]+.114*m[2])/255}
+function run(){document.querySelectorAll('.mz,.mzleg,.lb.mzl-v,.lb.mzl-p').forEach(function(e){var p=e.parentElement||e;var d=lum(bg(p))<.45;if(p.classList.contains('mzdk')!==d)p.classList.toggle('mzdk',d)})}
+var t;function q(){clearTimeout(t);t=setTimeout(run,120)}
+if(document.readyState!=='loading')q();else document.addEventListener('DOMContentLoaded',q);addEventListener('load',q);
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',q)}catch(e){}
+new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-theme']})})();</script>'''+'''<script id="tyJs">(function(){
 var SEL="''' + SA.replace('.mz-on', '.mz-on') + r'''";
 var SV=/[\u0951\u0952\u1CDA\u1CD0-\u1CF9]/,HI=/(^|\s)(है|हैं|के|की|का|में|से|करें|और|पर|को|लिए|यह|जो|तथा|बाद|पहले|हाथ|जल|फिर|लें|दें|रखें|करना|किया)(?=\s|[।,.;:]|$)|[A-Za-z]{3,}|[\u0A80-\u0AFF]/;
 var KR=/(समर्पयामि|पूजयामि|आवाहयामि|ध्यायामि|दर्शयामि|आघ्रापयामि|निवेदयामि|धारयामि|स्थापयामि|तर्पयामि|नमस्करोमि|प्रार्थयामि|कल्पयामि|अर्पयामि|अलङ्करोमि|प्रदक्षिणं|विनियोगः|करिष्ये)/;
@@ -66,6 +73,7 @@ for f in files:
     s = re.sub(r'<link rel="stylesheet" id="tyF"[^>]*>', '', s)
     s = re.sub(r'<style id="tyCss">.*?</style>', '', s, flags=re.S)
     s = re.sub(r'<script id="tyJs">.*?</script>', '', s, flags=re.S)
+    s = re.sub(r'<script id="tyDk">.*?</script>', '', s, flags=re.S)
     s = s.replace('</head>', FONT + CSS + '</head>', 1)
     i = s.rfind('</body>')
     s = s[:i] + JS + s[i:] if i > 0 else s + JS
