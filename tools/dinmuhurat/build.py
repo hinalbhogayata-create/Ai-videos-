@@ -79,6 +79,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Mukta,'Noto Seri
 .rw .rc{background:#fffbea;border-color:#e6c65a}.rw .rc b{color:#7a5a00}
 .rw .rx{background:#f4f1ec;border-color:#c9bfb0}.rw .rx b{color:#6b5d4d}
 .rw .rb{background:#fdecea;border-color:#c62828}.rw .rb b{color:#b71c1c}
+.lgr{display:flex;justify-content:center}#dmLg{display:inline-flex;padding:3px;border-radius:999px;background:#f1e4c8}#dmLg button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font:700 15px Mukta,"Noto Sans Gujarati",sans-serif;color:var(--mar)}#dmLg button.on{background:var(--mar);color:#ffe08a}
+.pdr{text-align:center;margin:4px 0 12px}#dmPdf{all:unset;cursor:pointer;display:inline-block;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,#7a1520,#a8321b);color:#ffe08a;font:700 17px Mukta,"Noto Sans Gujarati",sans-serif;box-shadow:0 6px 16px rgba(92,15,18,.25)}#dmMsg{margin-top:8px}
 .fn{text-align:center;font-size:12.5px;color:var(--mute);margin-top:10px}
 </style>
 """
@@ -86,14 +88,16 @@ BODY = r"""
 <main class="dm">
 <header class="dh"><h1>दिवस मुहूर्त</h1><p>दिनांक चुनें — उस दिन के शुभ समय, राहुकाल, चौघड़िया और पूरा मुहूर्त-विचार</p></header>
 <div class="ctl">
+<div class="lgr"><span id="dmLg" role="group" aria-label="भाषा / Language"><button type="button" data-l="hi">हिंदी</button><button type="button" data-l="en">English</button><button type="button" data-l="gu">ગુજરાતી</button></span></div>
 <div class="dr"><button type="button" id="dmP" aria-label="पिछला दिन">◀</button><input type="date" id="dmD" aria-label="दिनांक"><button type="button" id="dmN" aria-label="अगला दिन">▶</button><button type="button" id="dmT">आज</button></div>
 <div class="pl"><span id="dmR"><button type="button" data-r="uk">🇬🇧 UK</button><button type="button" data-r="in">🇮🇳 भारत</button></span><select id="dmC" aria-label="शहर"></select></div>
 </div>
 <div id="dmOut"></div>
+<div class="pdr"><button type="button" id="dmPdf">📄 PDF बनाएँ / WhatsApp पर भेजें</button><div id="dmMsg" class="nt" aria-live="polite"></div></div>
 <p class="fn">गणना स्थानीय सूर्योदय-सूर्यास्त और खगोलीय सूत्रों (लाहिरी अयनांश) से फ़ोन पर ही होती है — बिना नेट के भी।<br>विवाह, गृह प्रवेश जैसे बड़े संस्कारों हेतु आचार्य से विस्तृत मुहूर्त अवश्य दिखवाएँ।</p>
 </main>
 """
-html = (head_top + CSS + nb_to_head + '</head>\n' + body_lock + '\n' + BODY + '<script>' + pk + '</script>\n<script>' +
+html = (head_top + CSS + nb_to_head + '</head>\n' + body_lock + '\n' + BODY + '<script>' + pk + '</script>\n<script src="../../kundli/js/npdf.js"></script>\n<script>' +
         open(os.path.join(H, 'app.js'), encoding='utf-8').read() + '</script>\n' + tail)
 html = html.replace('<h1>ग्रंथालय · Granthalaya</h1>', '<h1>दिवस मुहूर्त</h1>')
 open(f'{out}/index.html', 'w', encoding='utf-8').write(html)
