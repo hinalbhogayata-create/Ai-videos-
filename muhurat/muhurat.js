@@ -669,6 +669,7 @@
       ${paddhati(T, false)}
       <p class="note"><b>आधार:</b> ${esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि")}. गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। हर 10 मिनट पर तिथि, नक्षत्र, वार, योग, करण (भद्रा), राहुकाल, गण्डान्त व लग्न जाँचे गए; दिन-स्तर पर मास, खरमास, चातुर्मास, अधिक मास, होलाष्टक व गुरु-शुक्र अस्त। <span class="lg-u">हरा</span> = उत्तम, <span class="lg-m">पीला</span> = मध्यम। अन्तिम निर्णय आचार्य स्वयं करें।</p>
     </div>`;
+    /*pd-h*/ if (window.__PD) window.__PD.after(T, out, res.map((x) => iso([x.y, x.m, x.d])), best.map((x) => iso([x.y, x.m, x.d])), plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]));
     /*npdf-r*/(function () {
       const act = out.querySelector(".res-act"); if (!act) return;
       const b = document.createElement("button"); b.className = "btn sm pdfb"; b.type = "button"; b.textContent = "📄 PDF"; act.prepend(b); if (window.NPDF && NPDF.dual) NPDF.dual(b);
@@ -692,10 +693,9 @@
         if (window.__PD) blocks.push(...window.__PD.blocks(T.id, plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]), res.map((x) => iso([x.y, x.m, x.d])), H));
         blocks.push(H.note("<b>आधार:</b> " + H.esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि") + "। गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।"));
         const fnm = (nmT + " " + (names || "")).trim().replace(/[^\wऀ-ॿ]+/g, "-").slice(0, 50), ds = td.getFullYear() + String(td.getMonth() + 1).padStart(2, "0") + String(td.getDate()).padStart(2, "0");
-        try { await NPDF.make({ title, sub: (EN ? "Auspicious Muhurat Sheet" : "शुभ मुहूर्त पत्रक · Auspicious Muhurat") + (names ? " · " + names : ""), blocks, filename: `Muhurat-${fnm}-${ds}.pdf`, msg: pm }); } catch (e) { /* message shown */ } finally { b.disabled = false; }
+        try { await NPDF.make({ title, sub: (EN ? "Auspicious Muhurat Sheet" : "शुभ मुहूर्त पत्रक · Auspicious Muhurat") + (names ? " · " + names : ""), blocks, filename: `${fnm}${/मुहूर्त|muhurat/i.test(fnm) ? "" : "-Muhurat"}-${ds}.pdf`, msg: pm }); } catch (e) { /* message shown */ } finally { b.disabled = false; }
       });
     })();/*/npdf-r*/
-    /*pd-h*/ if (window.__PD) window.__PD.after(T, out, res.map((x) => iso([x.y, x.m, x.d])), best.map((x) => iso([x.y, x.m, x.d])), plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]));
     $("waBtn").addEventListener("click", () => {
       const txt = `🕉️ ${tileName(T)} — शुभ मुहूर्त${names ? " (" + names + ")" : ""}\n📍 ${loc.name}\n\n` + best.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]}\n🪔 ${hinduDate(x)}${/*nt-w*/""}`).join("\n\n") +
         `\n\n— Niyati Hindu Religious Work Services\nAcharya Shree Hinalbhai Bhogayata · +44 7741 922710`;

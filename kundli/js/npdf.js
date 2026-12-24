@@ -32,14 +32,18 @@
     '.npg .tb{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 10px}.npg .tb th{background:#7a1520;color:#fff;text-align:left;padding:6px 8px;font-weight:700}' +
     '.npg .tb td{border-bottom:1px solid #ead9b9;padding:6px 8px;vertical-align:top}.npg .tb tr:nth-child(even) td{background:#fdf8ee}' +
     '.npg .note{font-size:13px;color:#6b5a48;margin-top:10px}.npg .mantra{font:18px/1.75 "Tiro Devanagari Sanskrit",serif;background:#fff3dc;border:1px solid #e9c97a;border-radius:10px;padding:10px 14px;margin:8px 0;color:#5c0f12;text-align:center}' +
-    '.npg .ft{position:absolute;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;gap:10px;padding:0 44px;background:#5c0f12;color:#f6e3c0;font-size:12.5px}' +
-    '.npg .ft img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #d9ad3c;background:#f6e3b8}' +
-    '.npg .ft .fn{flex:1;line-height:1.3}.npg .ft .fn b{display:block;color:#ffe3a3;font-size:13.5px}.npg .ft .so{display:flex;gap:6px}.npg .ft .pno{color:#ffe3a3;font-weight:700;margin-left:6px}' +
-    '.npg .ic{width:22px;height:22px;display:block}' +
+    '.npg .nft{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;gap:14px;padding:0 40px;background:#5c0f12;color:#f6e3c0;text-align:left;font-size:12.5px;border-top:3px solid #d9ad3c}' +
+    '.npg .nft img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #fff3d6;box-shadow:0 0 0 2px #d9ad3c;background:#f6e3b8;flex:none}' +
+    '.npg .nft .nfn{flex:1;min-width:0;line-height:1.25}.npg .nft .nfn b{display:block;color:#ffe3a3;font:400 16px/1.2 "Yatra One",Mukta,serif;letter-spacing:.2px}.npg .nft .nfn span{display:block;color:#f3d9b0;font:600 10.5px/1.3 Mukta,sans-serif;letter-spacing:.6px;text-transform:uppercase;opacity:.9}' +
+    '.npg .nft .nfc{display:flex;flex-direction:column;gap:3px;padding-left:14px;border-left:1px solid rgba(255,227,163,.35);font:600 12.5px/1.2 Mukta,sans-serif;color:#fff}.npg .nft .nfc span{display:flex;align-items:center;gap:6px;white-space:nowrap}.npg .nft .nfc svg{width:16px;height:16px;flex:none;border-radius:50%}' +
+    '.npg .nft .pno{margin-left:6px;padding:3px 10px;border-radius:999px;background:#d9ad3c;color:#4a0a0d;font:700 11.5px/1.3 Poppins,Mukta,sans-serif;white-space:nowrap}.npg .nft .pno:empty{display:none}' +
+'.npg .ic{width:22px;height:22px;display:block}' +
     '.npg .sig{margin-top:18px;padding:16px 18px 14px;border-radius:14px;background:linear-gradient(110deg,#fff8e7,#fde7b8);border:1px solid #d9ad3c}' +
     '.npg .sg1{display:flex;gap:18px;align-items:center}.npg .sg1>div{flex:1;min-width:0}' +
     '.npg .sig .sg1>img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid #fff;box-shadow:0 0 0 3px #d9ad3c;flex:none}' +
     '.npg .sig .nm{font:400 26px/1.2 "Yatra One",serif;color:#7a1520}' +
+    '.npg .srv{margin-top:12px;padding:10px 10px 12px;border-radius:12px;background:#fff;border:1px solid #e3c27a}.npg .srh{font:700 14px/1.3 Mukta,sans-serif;color:#7a1520;text-align:center;margin-bottom:8px}' +
+    '.npg .srg{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.npg .sri{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 3px 6px;border-radius:10px;background:linear-gradient(#fff8ea,#fbe6bb);border:1px solid #d9ad3c;text-align:center}.npg .sri span{font-size:22px;line-height:1.1}.npg .sri b{font:700 11.5px/1.2 Mukta,sans-serif;color:#4a0a0d}' +
     '.npg .sig .web{margin-top:4px;font-size:14px;color:#5a3a22}' +
     /*sbar-css*/'.sbar{margin-top:12px;padding:12px 14px;border-radius:999px;background:#7a1520;display:flex;align-items:center;gap:16px;color:#fff}.sbar .sic{display:flex;gap:9px;flex:none}.sbar .sic svg{width:40px;height:40px;display:block;border-radius:50%;box-shadow:0 0 0 2.5px #fff,0 3px 8px rgba(0,0,0,.35)}.sbar .sid{flex:1;min-width:0;line-height:1.3}.sbar .sid b{display:block;font:400 21px/1.25 "Yatra One",serif;color:#ffe3a3}.sbar .sid small{display:block;font:500 12.5px Mukta,sans-serif;color:#fff;opacity:.92}'/*/sbar-css*/;
   var IC = {
@@ -53,11 +57,17 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ls(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { no(new Error(src)); }; document.head.appendChild(s); }); }
   function head(title, sub, en) { return '<div class="hd"><h1' + (String(title).length > 20 ? ' class="lg"' : '') + '>' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h1><div class="br"><div><b>' + (en ? 'Niyati' : 'नियति · Niyati') + '</b>Hindu Religious Work Services</div><img src="' + BRAND + '" alt=""></div></div>'; }
-  function foot(en) { return '<div class="ft"><img src="' + ACH + '" alt=""><div class="fn"><b>' + (en ? 'Acharya Shri Hinalbhai Bhogayata' : 'आचार्य श्री हिनलभाई भोगायता') + '</b>niyatiweddings.co.uk · WhatsApp 07459088180</div><div class="so">' + IC.ig + IC.yt + IC.fb + IC.wa + '</div><span class="pno"></span></div>'; }
+  function foot(en) { var sm = function (x) { return x.replace(/class="ic"( width="22" height="22")?/, 'width="16" height="16"'); }; return '<div class="nft"><img src="' + ACH + '" alt=""><div class="nfn"><b>' + (en ? 'Acharya Shri Hinalbhai Bhogayata' : 'आचार्य श्री हिनलभाई भोगायता') + '</b><span>Niyati · Hindu Religious Work Services</span></div><div class="nfc"><span data-u="' + SITE + '/">' + sm(IC.web) + 'niyatiweddings.co.uk</span><span data-u="https://wa.me/447459088180">' + sm(IC.wa) + 'WhatsApp 07459088180</span></div><span class="pno"></span></div>'; }
   /*sbar-html*/function sbar(en) { return '<div class="sbar"><div class="sic">' + IC.fb + IC.wa + IC.ig + IC.yt + '</div><div class="sid"><b>Niyati Hindu Religious Work Services</b><small>Facebook · WhatsApp · Instagram · YouTube — ' + (en ? 'one name (ID) on every platform' : 'सभी पर इसी एक नाम (ID) से जुड़ें') + '</small></div></div>'; }/*/sbar-html*/
+  var SITE = 'https://www.niyatiweddings.co.uk';
+  var SRV = [['🕉️', 'जन्म कुंडली', 'Birth chart', 'kundli'], ['💞', 'कुंडली मिलान', 'Kundli matching', 'milan'], ['❓', 'प्रश्न कुंडली', 'Prashna', 'prashna'], ['◷', 'भूतकाल विचार', 'Past events', 'bhut'],
+    ['💍', 'विवाह मुहूर्त', 'Wedding muhurat', 'm-vivah'], ['📜', 'विवाह गोत्र फ़ॉर्म', 'Wedding gotra form', 'gotra'], ['🏠', 'गृहप्रवेश', 'Griha Pravesh', 'm-grihapravesh'], ['⛏️', 'भूमिपूजन', 'Bhoomi Pujan', 'm-bhoomipujan'],
+    ['🏪', 'व्यापार आरम्भ', 'Business opening', 'm-vyapar'], ['🚗', 'वाहन मुहूर्त', 'Vehicle muhurat', 'm-vahan'], ['🛕', 'देव प्रतिष्ठा', 'Deity Pratishtha', 'm-pratishtha'], ['🪔', 'संस्कार · पूजा · अन्य', 'Samskara · puja · all', '']];
+  function srv(en) { var l = en ? 'en' : 'hi'; return '<div class="srv"><div class="srh">' + (en ? '👆 Tap a service — fill the form and send it to us on WhatsApp' : '👆 जिस सेवा हेतु चाहिए, उस चिह्न को स्पर्श करें — फ़ॉर्म भरकर हमें WhatsApp पर भेजें') + '</div><div class="srg">' +
+    SRV.map(function (x) { return '<div class="sri" data-u="' + SITE + '/yajman/' + (x[3] ? '?f=' + x[3] + '&l=' + l : '?l=' + l) + '"><span>' + x[0] + '</span><b>' + (en ? x[2] : x[1]) + '</b></div>'; }).join('') + '</div></div>'; }
   function sig(en) {
     return '<div class="sig"><div class="sg1"><img src="' + ACH + '" alt=""><div><div class="nm">' + (en ? 'Acharya Shri Hinalbhai Bhogayata' : 'आचार्य श्री हिनलभाई भोगायता') + '</div><div>M.A., B.Ed. · ' + (en ? 'Sanskrit · Dharmashastra · Jyotish · Vastu' : 'संस्कृत · धर्मशास्त्र · ज्योतिष · वास्तु') + '</div><div style="color:#7a1520;font-weight:700">' + (en ? 'Niyati — Hindu Religious Work Services' : 'नियति — हिन्दू धार्मिक कार्य सेवा') + '</div>' +
-      '<div class="web">' + IC.web.replace('class="ic"', 'class="ic" style="display:inline-block;vertical-align:-6px;margin-right:4px"') + ' niyatiweddings.co.uk · ' + IC.wa.replace('class="ic"', 'class="ic" style="display:inline-block;vertical-align:-6px;margin:0 4px"') + '07459088180</div></div></div>' + sbar(en) + '</div>';
+      '<div class="web">' + IC.web.replace('class="ic"', 'class="ic" style="display:inline-block;vertical-align:-6px;margin-right:4px"') + ' niyatiweddings.co.uk · ' + IC.wa.replace('class="ic"', 'class="ic" style="display:inline-block;vertical-align:-6px;margin:0 4px"') + '07459088180</div></div></div>' + srv(en) + sbar(en) + '</div>';
   }
 
   function css() { if (document.getElementById('npdfCss')) return; var s = document.createElement('style'); s.id = 'npdfCss'; s.textContent = CSS; document.head.appendChild(s); if (!document.getElementById('npdfFont')) { var l = document.createElement('link'); l.id = 'npdfFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap'; document.head.appendChild(l); } }
@@ -142,6 +152,7 @@
         pages[i].querySelector('.pno').textContent = (i + 1) + ' / ' + pages.length; say(L('PDF बन रही है… पृष्ठ ', 'Making the PDF… page ') + (i + 1) + ' / ' + pages.length);
         var cv = await window.html2canvas(pages[i], { scale: sc, backgroundColor: '#ffffff', useCORS: true, logging: false, width: 794, height: 1123, windowWidth: 794 });
         if (i) pdf.addPage('a4', 'portrait'); pdf.addImage(cv.toDataURL('image/jpeg', .93), 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); cv.width = cv.height = 0;
+        var P0 = pages[i].getBoundingClientRect(), k2 = 210 / 794; [].forEach.call(pages[i].querySelectorAll('[data-u]'), function (e) { var r = e.getBoundingClientRect(); try { pdf.link((r.left - P0.left) * k2, (r.top - P0.top) * k2, r.width * k2, r.height * k2, { url: e.getAttribute('data-u') }); } catch (x) { } });
       }
       var blob = pdf.output('blob'), fn = o.filename || 'Niyati.pdf', url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
@@ -161,7 +172,7 @@
     var b = document.createElement('button'); b.type = 'button';
     b.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:0;border-radius:999px;background:#25d366;color:#fff;font:700 16px/1.2 Mukta,"Noto Sans Devanagari",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);touch-action:manipulation';
     b.innerHTML = '<span style="display:inline-flex;width:24px;height:24px">' + IC.wa.replace('class="ic" width="22" height="22"', 'width="24" height="24"') + '</span>' + L('WhatsApp पर भेजें', 'Send on WhatsApp');
-    b.onclick = function () { if (can) navigator.share({ files: [file], title: fn, text: msg }).catch(function () { }); else window.open('https://wa.me/?text=' + encodeURIComponent(msg + ' — ' + L('PDF (डाउनलोड से) संलग्न करें', 'attach the PDF (from Downloads)')), '_blank'); };
+    b.onclick = function () { if (can) { navigator.share({ files: [file] }).catch(function () { }); return; } var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); var n = w.querySelector('.npdf-n') || w.appendChild(document.createElement('p')); n.className = 'npdf-n'; n.style.cssText = 'margin:6px 0 0;font:500 14px/1.4 Mukta,sans-serif;color:#5a3a22'; n.textContent = L('PDF सहेज ली गई है (' + fn + ') — WhatsApp खोलकर 📎 से यही PDF भेजें।', 'PDF saved (' + fn + ') — open WhatsApp and attach it with 📎.'); };
     w.appendChild(b); el.appendChild(w);
   }
   try { css(); } catch (e) { }
