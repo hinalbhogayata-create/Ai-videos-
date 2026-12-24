@@ -166,3 +166,12 @@ assert t.count(A) == 1
 t = t.replace(A, A + '    /*wa-k*/ if (window.NPDF && NPDF.wa) NPDF.wa(blob, fname, box.querySelector(".bkv-msg-acts") || box, tt("h", "e") === "e"); /*/wa-k*/\n')
 open(p, 'w', encoding='utf-8').write(t)
 print('wa: kundli book')
+
+# iPhone/iPad: kundli PDF अपने-आप अलग Safari पेज (blob: पता) में न खुले — WhatsApp में केवल PDF जाए (idempotent)
+p = f'{G}/kundli/js/book.js'; t = open(p, encoding='utf-8').read()
+A = '    document.body.appendChild(a); a.click(); a.remove();\n    setTimeout(() => URL.revokeObjectURL(url), 60000);'
+B = '    if (!(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) { document.body.appendChild(a); a.click(); a.remove(); } /*ios-nb*/\n    setTimeout(() => URL.revokeObjectURL(url), 60000);'
+if '/*ios-nb*/' not in t:
+    assert t.count(A) == 1, 'book saveBlob'
+    t = t.replace(A, B)
+open(p, 'w', encoding='utf-8').write(t)
