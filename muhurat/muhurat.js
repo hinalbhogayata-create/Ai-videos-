@@ -724,6 +724,7 @@
     $("tabMuhurat").hidden = id !== "tabMuhurat"; $("tabPanchang").hidden = id !== "tabPanchang"; /*vt*/ if ($("tabVivah")) $("tabVivah").hidden = id !== "tabVivah"; /*yr*/ if ($("tabYearly")) $("tabYearly").hidden = id !== "tabYearly";
     if (id === "tabPanchang") panchang();
   }
+  /*p3tab*/ if (/[?&]tab=panchang/.test(location.search)) setTimeout(() => showTab("tabPanchang"), 0); if (location.hash === "#yajman") setTimeout(() => { const y = document.getElementById("yfIn"); if (y) y.scrollIntoView({ block: "start" }); }, 400); /*/p3tab*/
   document.querySelectorAll(".mtabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
   // ---------- start ----------
