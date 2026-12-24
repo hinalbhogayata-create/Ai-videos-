@@ -208,6 +208,7 @@ a{color:inherit;text-decoration:none}
 
 
 
+
 <!--p2--><style>.greet .pach{align-items:flex-end!important}.greet .pach img{width:min(150px,36vw)!important;height:auto!important;aspect-ratio:420/589;object-fit:contain!important;object-position:center bottom;background:radial-gradient(58% 42% at 50% 30%,rgba(255,206,110,.6),rgba(255,206,110,0) 72%);-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))!important;margin-bottom:-1.4rem}
 #portal[style*="block"]{display:flex!important;flex-direction:column}
 #portal .hero{display:contents}
@@ -408,6 +409,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)all(
 addEventListener('pageshow',function(e){if(e.persisted)all()});
 })();
 </script><!--/skp--></div><!--/pskp-->
+    
     
     
     
@@ -913,8 +915,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 
 
+
+
 <!--p2j--><script>(function(){var P=document.getElementById("portal");if(P)[".search","#list","#empty",".foot"].forEach(function(q){var e=document.querySelector(q);if(e&&e.parentNode!==P)P.appendChild(e)});var h=document.querySelector(".pskp>h3");if(!h)return;var p=h.parentNode,K="portal-pskp";h.setAttribute("role","button");h.tabIndex=0;function set(o){p.classList.toggle("op",o);h.setAttribute("aria-expanded",o?"true":"false")}set(localStorage.getItem(K)==="1");function tg(){var o=!p.classList.contains("op");set(o);try{localStorage.setItem(K,o?"1":"0")}catch(e){}}h.addEventListener("click",tg);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}})})();</script><!--/p2j-->
-<script src="/kundli/js/yfin.js?v=332c9938"></script>
 <script id="tyDk">/* हल्के मन्त्र-रंग केवल वहीं जहाँ पीछे सचमुच गहरा रंग हो (फ़ोन Dark Mode में हो पर पेज क्रीम हो तो गहरे रंग ही रहें) */
 (function(){function bg(e){for(;e&&e.nodeType===1;e=e.parentElement){var c=getComputedStyle(e).backgroundColor,m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5))return m}return[255,255,255]}
 function lum(m){return(.299*m[0]+.587*m[1]+.114*m[2])/255}
