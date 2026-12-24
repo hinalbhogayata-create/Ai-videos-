@@ -22,7 +22,7 @@
         }
         blocks.push(H.note(tt("<b>आधार:</b> मुहूर्त चिन्तामणि आदि ग्रंथ। समय स्थान के स्थानीय समय में (+1 = अगले दिन)। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।", "<b>Basis:</b> Muhurta Chintamani and other texts. Times are local (+1 = next day). Final decision by the Acharya.")));
         const title = tt(T.hi, T.en) + (/मुहूर्त|uhurt/.test(tt(T.hi, T.en)) ? "" : tt(" मुहूर्त", " Muhurta"));
-        try { await NPDF.make({ title, sub: tt("शुभ मुहूर्त पत्रक", "Auspicious Muhurta") + " · " + label + " · " + PL, blocks, en: EN, filename: `Muhurat-${T.en.replace(/[^\w]+/g, "-")}-${label.replace(/[^\wऀ-ॿ]+/g, "-")}.pdf`.replace(/-+/g, "-"), msg: pm }); } catch (e) { /* message shown */ } finally { btn.disabled = false; }
+        try { await NPDF.make({ title, sub: tt("शुभ मुहूर्त पत्रक", "Auspicious Muhurta") + " · " + label + " · " + PL, blocks, en: EN, filename: `${T.en.replace(/\([^)]*\)/g, "").trim().replace(/[^\w]+/g, "-")}-Muhurat-${label.replace(/[^\wऀ-ॿ]+/g, "-")}.pdf`.replace(/-+/g, "-"), msg: pm }); } catch (e) { /* message shown */ } finally { btn.disabled = false; }
       }
 
       // 1) PDF of the month list

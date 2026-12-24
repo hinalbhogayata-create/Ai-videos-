@@ -21,6 +21,6 @@
         if (window.__PD) blocks.push(...window.__PD.blocks(T.id, plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]), res.map((x) => iso([x.y, x.m, x.d])), H));
         blocks.push(H.note("<b>आधार:</b> " + H.esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि") + "। गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।"));
         const fnm = (nmT + " " + (names || "")).trim().replace(/[^\wऀ-ॿ]+/g, "-").slice(0, 50), ds = td.getFullYear() + String(td.getMonth() + 1).padStart(2, "0") + String(td.getDate()).padStart(2, "0");
-        try { await NPDF.make({ title, sub: (EN ? "Auspicious Muhurat Sheet" : "शुभ मुहूर्त पत्रक · Auspicious Muhurat") + (names ? " · " + names : ""), blocks, filename: `Muhurat-${fnm}-${ds}.pdf`, msg: pm }); } catch (e) { /* message shown */ } finally { b.disabled = false; }
+        try { await NPDF.make({ title, sub: (EN ? "Auspicious Muhurat Sheet" : "शुभ मुहूर्त पत्रक · Auspicious Muhurat") + (names ? " · " + names : ""), blocks, filename: `${fnm}${/मुहूर्त|muhurat/i.test(fnm) ? "" : "-Muhurat"}-${ds}.pdf`, msg: pm }); } catch (e) { /* message shown */ } finally { b.disabled = false; }
       });
     })();/*/npdf-r*/
