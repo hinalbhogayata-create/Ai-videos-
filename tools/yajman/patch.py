@@ -7,6 +7,7 @@ os.makedirs(f'{G}/yajman', exist_ok=True)
 shutil.copyfile(f'{HERE}/index.html', f'{G}/yajman/index.html')
 shutil.copyfile(f'{HERE}/yf.js', f'{G}/kundli/js/yf.js')
 for f in ('acharya.webp', 'acharya-og.jpg', 'gotra.js'): shutil.copyfile(f'{HERE}/{f}', f'{G}/yajman/{f}')
+os.makedirs(f'{G}/places', exist_ok=True); shutil.copyfile(f'{HERE}/../places/world-cities2.js', f'{G}/places/world-cities2.js')
 _t = open(f'{G}/yajman/index.html', encoding='utf-8').read().replace('src="gotra.js"', 'src="gotra.js?v=' + hashlib.sha1(open(f'{HERE}/gotra.js', 'rb').read()).hexdigest()[:8] + '"'); open(f'{G}/yajman/index.html', 'w', encoding='utf-8').write(_t)
 V = hashlib.sha1(open(f'{HERE}/yf.js', 'rb').read()).hexdigest()[:8]
 RX = re.compile(r'<script src="[^"]*kundli/js/yf\.js[^"]*"></script>\n?|<script src="js/yf\.js[^"]*"></script>\n?')

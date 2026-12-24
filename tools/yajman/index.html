@@ -39,6 +39,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#c4570b;box-sh
 .row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 @media (max-width:420px){.row{grid-template-columns:1fr}}
 .req::before{content:"* ";color:#b3261e}
+.fsh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;border-radius:12px;background:#eef8ee;border:1px solid #9cc79c;font-size:14.5px;color:#1b3d1b}.fsh span{flex:1 1 200px}.fsh button{border:0;border-radius:999px;padding:8px 16px;background:#25d366;color:#fff;font:700 15px Mukta,sans-serif;cursor:pointer}
 .pin{display:block;color:#1e7a3c;font-size:14px;font-weight:500;margin-top:4px;min-height:0}
 .ps-wrap{position:relative}
 .ps-list{position:absolute;z-index:20;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid #e1cdb2;border-radius:12px;box-shadow:0 12px 30px rgba(60,20,10,.18);max-height:300px;overflow:auto}
@@ -80,6 +81,7 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
 </script>
 <script src="/kundli/js/cities.js"></script>
 <script src="/granthalaya/sanskar-paddhati/world-cities.js"></script>
+<script src="/places/world-cities2.js"></script>
 <script src="/kundli/js/places-in.js"></script>
 <script src="/kundli/js/tz-anchors.js"></script>
 <script src="/kundli/js/place-search.js"></script>
@@ -189,6 +191,7 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
       : kind === "prashna" ? T("इन विवरणों से आचार्य श्री आपके प्रश्न का सटीक विचार कर सकेंगे। ", "With these details Acharya Shri can study your question accurately. ")
       : T("इन विवरणों से आचार्य श्री आपकी कुंडली सटीक और सही तरीके से बना सकेंगे। ", "With these details Acharya Shri can prepare your kundli accurately and correctly. ")) + T("नीचे विवरण भरकर हरे बटन से WhatsApp पर भेजें।", "Fill in the details below and send them on WhatsApp with the green button.") + "</span></div></div>");
 
+  H.push('<div class="fsh"><span>' + T("यह फ़ॉर्म किसी और को भेजना है? वे स्वयं भरकर WhatsApp पर भेज देंगे।", "Want to send this form to someone? They can fill it in and send it on WhatsApp.") + '</span><button type="button" id="fshB">📤 ' + T("फ़ॉर्म भेजें", "Send form") + '</button></div>');
   if (kind === "kundli" || kind === "bhut") {
     H.push(person("a", "👤 " + T("जन्म विवरण", "Birth details"), { gender: 1, nameReq: 1, timeReq: 1 }));
     H.push(noteF(kind === "kundli" ? T("किस विषय में जानना है?", "What would you like to know about?") + " <small>" + T("वैकल्पिक — जैसे नौकरी, विवाह, स्वास्थ्य, संतान", "optional — e.g. job, marriage, health, children") + "</small>" : null));
@@ -223,11 +226,11 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
       if (typ === "vahan") c += "<label>" + T("कौन-सा वाहन?", "Which vehicle?") + '<input id="vh" placeholder="' + T("जैसे: कार, स्कूटर", "e.g. car, scooter") + '"></label>';
       H.push(c + "</div>");
       H.push(rangeF());
-      if (typ !== "pratishtha") {
-        H.push(person("a", "🙏 " + T("जिनके नाम से कार्य है", "Person in whose name the work is") + " <small>" + T("वैकल्पिक — भरेंगे तो चन्द्र-बल व तारा-बल भी देखा जाएगा", "optional — if given, their Chandra-bala and Tara-bala are also checked") + "</small>", { opt: 1 }));
+      {
+        H.push(person("a", "🙏 " + T("यजमान (जिनके नाम से कार्य है)", "Yajman (person in whose name the work is)") + " <small>" + T("इनसे चन्द्र-बल व तारा-बल देखा जाता है", "used to check their Chandra-bala and Tara-bala") + "</small>", { nameReq: 1, timeReq: 1 }));
         H.push('<details class="opt"><summary>➕ ' + T("पति / पत्नी / सह-कर्ता का विवरण भी जोड़ें", "Also add husband / wife / co-owner") + " <small>" + OPT + "</small></summary>" + person("b", "🙏 " + T("पति / पत्नी / सह-कर्ता", "Husband / wife / co-owner"), { opt: 1 }) + "</details>");
       }
-      H.push(sankalp(typ === "pratishtha"));
+      H.push(sankalp(false));
     }
     H.push(noteF());
   } else if (kind === "s") {
@@ -265,6 +268,9 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
     });
     inp.addEventListener("input", function () { PL[id] = null; show(id); });
   });
+
+  (function () { var b = $("fshB"); if (!b) return; b.onclick = function () { var u = location.origin + location.pathname + location.search, t = "🙏 " + title[1] + " — " + T("कृपया यह फ़ॉर्म भरकर भेजें · आचार्य श्री हिनलभाई भोगायता", "please fill in this form and send it · Acharya Shri Hinalbhai Bhogayata");
+    if (navigator.share) navigator.share({ title: title[1], text: t, url: u }).catch(function () {}); else window.open("https://wa.me/?text=" + encodeURIComponent(t + "\n" + u), "_blank"); }; })();
 
   // ---------- भेजें ----------
   var v = function (id) { var e = $(id); return e ? String(e.value || "").trim() : ""; };
