@@ -22,3 +22,11 @@ put('kundli/index.html', r'<script src="js/place-search\.js[^"]*"></script>', f'
 put('muhurat/index.html', r'<script src="cities\.js[^"]*"></script>', f'<script src="/kundli/js/yf.js?v={V}"></script>', True)
 put('granthalaya/sanskar-paddhati/index.html', r'<script src="\.\./\.\./namkaran/lib/astro\.js[^"]*"></script>', f'<script src="../../kundli/js/yf.js?v={V}"></script>', True)
 print('yajman ok', V)
+
+# पंडित पोर्टल: यजमान का लौटा फ़ॉर्म पोर्टल-ऐप में ही खोलने का बटन
+shutil.copyfile(f'{HERE}/yfin.js', f'{G}/kundli/js/yfin.js')
+VI = hashlib.sha1(open(f'{HERE}/yfin.js', 'rb').read()).hexdigest()[:8]
+_p = f'{G}/portal.html'; _t = open(_p, encoding='utf-8').read()
+_t = re.sub(r'<script src="/kundli/js/yfin\.js[^"]*"></script>\n?', '', _t)
+_t = _t.replace('</body>', f'<script src="/kundli/js/yfin.js?v={VI}"></script>\n</body>', 1)
+open(_p, 'w', encoding='utf-8').write(_t)
