@@ -351,7 +351,7 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
     if (d.nt) L.push("", T("संदेश: ", "Message: ") + d.nt);
     while (L[L.length - 1] === "") L.pop();
     var path = kind === "m" ? "/muhurat/" : kind === "s" ? "/granthalaya/sanskar-paddhati/" : "/kundli/";
-    L.push("", T("— आचार्य श्री के लिए: यह संदेश कॉपी करके पंडित पोर्टल में \"📥 यजमान का भरा फ़ॉर्म खोलें\" दबाएँ (या यह लिंक दबाएँ):", "— For Acharya Shri: copy this message and tap \"📥 Open yajman form\" in the Pandit Portal (or tap this link):"), location.origin + path + "#yf=" + b64(JSON.stringify(d)));
+    L.push("", T("— आचार्य श्री के लिए: यह संदेश कॉपी करके पोर्टल → मुहूर्त में \"📥 यजमान का भरा फ़ॉर्म खोलें\" दबाएँ (या यह लिंक दबाएँ):", "— For Acharya Shri: copy this message and tap \"📥 Open yajman form\" in Portal → Muhurat (or tap this link):"), location.origin + path + "#yf=" + b64(JSON.stringify(d)));
     var txt = L.join("\n");
     window.location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
     setTimeout(function () {
