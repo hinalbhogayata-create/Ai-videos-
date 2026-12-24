@@ -441,7 +441,7 @@
       setFlow(1); $("s2").scrollIntoView({ behavior: "smooth", block: "start" }); return;
     }
     buildPersons(T);
-    /*optp*/ if (T.grp === "o") { const pb = $("personsBox"), dt = document.createElement("details"); dt.className = "optp"; dt.innerHTML = "<summary>👤 जिनका कार्य है, उनका जन्म विवरण <small>वैकल्पिक — भरेंगे तो चन्द्र-बल व तारा-बल भी जाँचा जाएगा</small></summary>"; while (pb.firstChild) dt.appendChild(pb.firstChild); pb.appendChild(dt); }
+    /*optp*/ if (T.grp === "o") { const pb = $("personsBox"), dt = document.createElement("details"); dt.className = "optp"; dt.open = true; dt.innerHTML = "<summary>👤 यजमान (जिनका कार्य है) का जन्म विवरण <small>आवश्यक — नाम, जन्म तिथि, समय व स्थान से चन्द्र-बल व तारा-बल जाँचा जाता है</small></summary>"; while (pb.firstChild) dt.appendChild(pb.firstChild); pb.appendChild(dt); }
     $("howBox").innerHTML = paddhati(T, false);
     $("s2").hidden = false; $("s3").hidden = false;
     $("tradBox").hidden = T.id !== "vivah";
@@ -469,6 +469,15 @@
   function buildPersons(T) {
     const who = WHO[T.id];
     $("chosen").innerHTML = `${T.ic} <b>${esc(tileName(T))}</b>${T.when ? ` <small>· ${esc(T.when[0])}</small>` : ""}`;
+    /*yf-share*/ (function () {
+      const MTK = ["vivah", "grihapravesh", "bhoomipujan", "vyapar", "vahan", "pratishtha"], SKK = ["garbhadhan", "pumsavan", "simant", "jatakarma", "namkaran", "nishkraman", "annaprashan", "mundan", "karnavedh", "vidyarambh", "upanayan", "vedarambh", "keshant", "samavartan"];
+      const f = MTK.includes(T.id) ? "m-" + T.id : SKK.includes(T.id) ? "s-" + T.id : "", url = "https://www.niyatiweddings.co.uk/yajman/" + (f ? "?f=" + f : "");
+      let b = $("yfShare"); if (!b) { b = document.createElement("div"); b.id = "yfShare"; b.className = "yfs"; $("chosen").insertAdjacentElement("afterend", b); }
+      b.innerHTML = `<span>📤 यजमान से विवरण मँगवाना है? उन्हें यह फ़ॉर्म भेजें — वे नाम, जन्म तिथि, समय व स्थान भरकर WhatsApp पर लौटा देंगे।</span><button type="button" class="yfb">📤 फ़ॉर्म भेजें</button><button type="button" class="yfc">🔗 लिंक कॉपी</button>`;
+      const txt = "🙏 " + tileName(T) + " हेतु कृपया यह फ़ॉर्म भरकर भेजें — आचार्य श्री हिनलभाई भोगायता";
+      b.querySelector(".yfb").onclick = () => { if (navigator.share) navigator.share({ title: tileName(T), text: txt, url }).catch(() => {}); else window.open("https://wa.me/?text=" + encodeURIComponent(txt + "\n" + url), "_blank"); };
+      b.querySelector(".yfc").onclick = (e) => { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { e.target.textContent = "✓ कॉपी हो गया"; }).catch(() => { prompt("लिंक:", url); }); };
+    })(); /*/yf-share*/
     let h = "";
     if (who === "child") {
       $("s2title").textContent = "किस बालक / बालिका का संस्कार?";
@@ -530,6 +539,11 @@
     if ((who === "child" || who === "preg") && !$(who === "child" ? "aDate" : "gDate").value && !$("ownRange").checked) {
       out.innerHTML = `<div class="card warn">${who === "child" ? "बालक / बालिका की जन्म तिथि" : "गर्भधारण की अनुमानित तिथि"} भरें — उसी से शास्त्रीय काल निकलेगा।</div>`; return;
     }
+    /*karta-req*/ if (who === "owner" || who === "couple") {
+      const need = [], chk = (k, lab) => { const mi = []; if (!$(k + "Name") || !$(k + "Name").value.trim()) mi.push("नाम"); if (!$(k + "Date") || !$(k + "Date").value) mi.push("जन्म तिथि"); if (!$(k + "Time") || !$(k + "Time").value) mi.push("जन्म समय"); if (!placeOf(k)) mi.push("जन्म स्थान (सूची से चुनें)"); if (mi.length) need.push("<b>" + lab + ":</b> " + mi.join(", ")); };
+      chk("a", who === "couple" ? "वर" : "यजमान / कर्ता"); if (who === "couple") chk("b", "कन्या");
+      if (need.length) { out.innerHTML = `<div class="card warn">🙏 यजमान के नाम से चन्द्र-बल व तारा-बल देखने हेतु ये विवरण भरें:<br>${need.join("<br>")}<br><small>जन्म समय पता न हो तो अनुमानित समय लिखें।</small></div>`; out.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    } /*/karta-req*/
     M.setTradition($("mTrad").value);
     const vivah = T.id === "vivah";
     const nm = (p, d) => (p && p.name) || d;
@@ -669,7 +683,6 @@
       ${paddhati(T, false)}
       <p class="note"><b>आधार:</b> ${esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि")}. गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। हर 10 मिनट पर तिथि, नक्षत्र, वार, योग, करण (भद्रा), राहुकाल, गण्डान्त व लग्न जाँचे गए; दिन-स्तर पर मास, खरमास, चातुर्मास, अधिक मास, होलाष्टक व गुरु-शुक्र अस्त। <span class="lg-u">हरा</span> = उत्तम, <span class="lg-m">पीला</span> = मध्यम। अन्तिम निर्णय आचार्य स्वयं करें।</p>
     </div>`;
-    /*pd-h*/ if (window.__PD) window.__PD.after(T, out, res.map((x) => iso([x.y, x.m, x.d])), best.map((x) => iso([x.y, x.m, x.d])), plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]));
     /*npdf-r*/(function () {
       const act = out.querySelector(".res-act"); if (!act) return;
       const b = document.createElement("button"); b.className = "btn sm pdfb"; b.type = "button"; b.textContent = "📄 PDF"; act.prepend(b); if (window.NPDF && NPDF.dual) NPDF.dual(b);
@@ -696,6 +709,7 @@
         try { await NPDF.make({ title, sub: (EN ? "Auspicious Muhurat Sheet" : "शुभ मुहूर्त पत्रक · Auspicious Muhurat") + (names ? " · " + names : ""), blocks, filename: `${fnm}${/मुहूर्त|muhurat/i.test(fnm) ? "" : "-Muhurat"}-${ds}.pdf`, msg: pm }); } catch (e) { /* message shown */ } finally { b.disabled = false; }
       });
     })();/*/npdf-r*/
+    /*pd-h*/ if (window.__PD) window.__PD.after(T, out, res.map((x) => iso([x.y, x.m, x.d])), best.map((x) => iso([x.y, x.m, x.d])), plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]));
     $("waBtn").addEventListener("click", () => {
       const txt = `🕉️ ${tileName(T)} — शुभ मुहूर्त${names ? " (" + names + ")" : ""}\n📍 ${loc.name}\n\n` + best.map((x) => `📅 ${x.d} ${MONTH[x.m - 1]} ${x.y}, ${VAAR[x.r.di.wd]}\n🪔 ${hinduDate(x)}${/*nt-w*/""}`).join("\n\n") +
         `\n\n— Niyati Hindu Religious Work Services\nAcharya Shree Hinalbhai Bhogayata · +44 7741 922710`;
