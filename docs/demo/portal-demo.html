@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>पंडित पोर्टल — डेमो</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700&family=Poppins:wght@500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+:root{--m1:#2a0609;--m2:#4a0c12;--m3:#7a1520;--g:#d9ad3c;--g2:#f3d27a;--iv:#fffaf1;--ink:#2b1a12;--mu:#7a6550}
+*{box-sizing:border-box;margin:0}
+body{font-family:Mukta,"Noto Sans Devanagari",sans-serif;background:#f6efe2;color:var(--ink);padding-bottom:96px}
+.hero{position:relative;overflow:hidden;padding:calc(14px + env(safe-area-inset-top)) 18px 74px;background:radial-gradient(120% 80% at 85% 0%,#8d1d27 0%,var(--m2) 45%,var(--m1) 100%);color:#fff;border-radius:0 0 34px 34px}
+.hero:before{content:"";position:absolute;right:-90px;top:-70px;width:300px;height:300px;background:url(/images/mandala.svg) center/contain no-repeat;opacity:.13;filter:invert(83%) sepia(43%) saturate(600%) hue-rotate(5deg);animation:spin 90s linear infinite}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{position:relative;display:flex;align-items:center;gap:10px}
+.bar img{width:40px;height:40px;border-radius:12px;background:#fff8ea;padding:3px}
+.bar h1{font:700 22px/1.1 Mukta,sans-serif;letter-spacing:.3px;color:var(--g2)}.bar small{display:block;font:500 11px Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f0d9b4;opacity:.8}
+.bar .sp{flex:1}.ib{width:40px;height:40px;border-radius:14px;border:1px solid rgba(243,210,122,.35);background:rgba(255,255,255,.07);display:grid;place-items:center;color:var(--g2)}
+.ib svg{width:20px;height:20px;stroke:var(--g2)}
+.hi{position:relative;margin-top:20px;display:flex;align-items:center;gap:14px}
+.hi .av{width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--g);background:#f6e3b8;box-shadow:0 0 0 4px rgba(217,173,60,.18)}
+.hi p{font-size:14px;color:#f0d9b4}.hi b{display:block;font:400 22px/1.25 "Yatra One",serif;color:#fff}
+.om{position:relative;margin-top:12px;font:15px/1.5 "Tiro Devanagari Sanskrit",serif;color:#f3d27a;opacity:.9}
+.wrap{padding:0 16px;margin-top:-56px;position:relative}
+.today{background:linear-gradient(135deg,#fffdf8,#fff4dc);border:1px solid #ecd39a;border-radius:24px;padding:14px 16px;box-shadow:0 14px 30px rgba(74,12,18,.18)}
+.today .t1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.today h2{font:400 19px "Yatra One",serif;color:var(--m3)}.today .loc{font:600 12px Poppins,sans-serif;color:var(--m3);background:#f9e6bd;border-radius:999px;padding:3px 10px}
+.today .t2{margin-top:2px;font-size:15px;color:var(--mu)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.chip{background:#fff;border:1px solid #f0dfb8;border-radius:14px;padding:8px 6px;text-align:center}
+.chip i{display:block;font-style:normal;font-size:11.5px;color:var(--mu)}.chip b{font-size:15px;color:var(--ink)}
+.chip.bad b{color:#b3261e}.chip.ok b{color:#1e7a3c}
+.demo{font-size:11px;color:#a08b6e;text-align:right;margin-top:6px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 6px}
+.q{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font:600 13px/1.2 Mukta,sans-serif;text-align:center}
+.q span{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,var(--m3),var(--m2));box-shadow:0 8px 16px rgba(122,21,32,.28),inset 0 1px 0 rgba(255,255,255,.15);border:1px solid rgba(217,173,60,.5)}
+.q svg{width:27px;height:27px;stroke:var(--g2)}
+.sh{display:flex;align-items:center;gap:10px;margin:22px 2px 10px}
+.sh h3{font:400 19px "Yatra One",serif;color:var(--m3)}.sh:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#dcc08a,transparent)}
+.sh a{order:3;font:600 13px Mukta;color:var(--m3);text-decoration:none}
+.yf{text-decoration:none;display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#123d22,#1f5c36);color:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 10px 22px rgba(18,61,34,.25);position:relative;overflow:hidden}
+.yf:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.06)}
+.yf .n{width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:22px;flex:none}
+.yf b{display:block;font-size:16.5px}.yf small{color:#cfe8d6;font-size:13px}
+.yf em{margin-left:auto;font-style:normal;background:#ffd54f;color:#3b2a00;font:700 12px Poppins;border-radius:999px;padding:4px 10px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{display:flex;gap:11px;align-items:center;background:var(--iv);border:1px solid #efdcb2;border-radius:20px;padding:13px 12px;text-decoration:none;color:var(--ink);box-shadow:0 4px 12px rgba(90,40,10,.06);position:relative}
+.card .ic{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;border:1.5px solid var(--g);box-shadow:0 0 0 3px #fbf0d6}
+.card .ic svg{width:22px;height:22px;stroke:var(--m3)}
+.card b{display:block;font-size:15.5px;line-height:1.2}.card small{font-size:12px;color:var(--mu)}
+.lib{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.bk{flex:none;width:150px;height:184px;border-radius:20px;padding:14px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;box-shadow:0 10px 20px rgba(60,10,15,.22)}
+.bk:before{content:"";position:absolute;inset:8px;border:1px solid rgba(243,210,122,.45);border-radius:14px}
+.bk:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;background:url(/images/mandala.svg) center/contain no-repeat;opacity:.16;filter:invert(1)}
+.bk i{font-style:normal;font-size:30px;position:absolute;top:18px;left:18px}
+.bk b{font:400 17px/1.25 "Yatra One",serif;position:relative}.bk small{position:relative;font-size:12px;opacity:.85}
+.b1{background:linear-gradient(160deg,#9b1f2b,#4a0c12)}.b2{background:linear-gradient(160deg,#a3541a,#5a2508)}.b3{background:linear-gradient(160deg,#1f5c4a,#0e3026)}.b4{background:linear-gradient(160deg,#3b3f8f,#1b1d4d)}.b5{background:linear-gradient(160deg,#7a5a12,#3d2c05)}
+.guru{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#fff8e7,#fde9bd);border:1px solid #e8c879;border-radius:22px;padding:12px 14px;margin-top:6px}
+.guru img{width:56px;height:56px;object-fit:cover;object-position:top;border-radius:50%;background:#f6dca0;border:2px solid #fff;box-shadow:0 0 0 2px var(--g)}
+.guru p{font:14px/1.5 "Tiro Devanagari Sanskrit",serif;color:var(--m3)}.guru b{display:block;font:600 14px Mukta;color:var(--ink)}
+.foot{text-align:center;font-size:12px;color:#a08b6e;margin:22px 0 6px}
+.nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));height:66px;border-radius:24px;background:rgba(42,6,9,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;justify-content:space-around;align-items:center;box-shadow:0 12px 30px rgba(42,6,9,.35);border:1px solid rgba(217,173,60,.35)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#d9c3a0;text-decoration:none;font:500 11px Mukta;opacity:.85}
+.nav svg{width:22px;height:22px;stroke:currentColor}
+.nav a.on{color:var(--g2);opacity:1}.nav a.on svg{filter:drop-shadow(0 0 6px rgba(243,210,122,.6))}
+.nav .mid{width:56px;height:56px;margin-top:-30px;border-radius:50%;background:linear-gradient(145deg,var(--g2),var(--g));display:grid;place-items:center;box-shadow:0 8px 18px rgba(217,173,60,.5);border:3px solid #f6efe2;color:var(--m2);opacity:1}
+.nav .mid svg{width:26px;height:26px}
+svg{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<header class="hero">
+  <div class="bar"><img src="/images/niyati-brand.webp" alt=""><div><h1>पंडित पोर्टल</h1><small>Niyati · Pandit Portal</small></div><span class="sp"></span>
+    <span class="ib"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>
+    <span class="ib"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+  <div class="hi"><img class="av" src="/images/acharya-cutout.webp" alt=""><div><p>🙏 सुप्रभात</p><b>आचार्य श्री हिनलभाई भोगायता</b></div></div>
+  <p class="om">॥ गुरुकृपा हि केवलम् ॥</p>
+</header>
+<main class="wrap">
+  <section class="today">
+    <div class="t1"><h2>आज का पञ्चाङ्ग</h2><span class="loc">📍 London · UK</span></div>
+    <p class="t2">शुक्रवार, २५ दिसम्बर २०२६ · पौष शुक्ल</p>
+    <div class="chips">
+      <div class="chip"><i>तिथि</i><b>— — —</b></div><div class="chip"><i>नक्षत्र</i><b>— — —</b></div><div class="chip"><i>योग</i><b>— — —</b></div>
+      <div class="chip"><i>🌅 सूर्योदय</i><b>— : —</b></div><div class="chip ok"><i>⭐ अभिजित</i><b>— : —</b></div><div class="chip bad"><i>⛔ राहुकाल</i><b>— : —</b></div>
+    </div>
+    <p class="demo">डेमो — असली पोर्टल में यहाँ आज का पंचांग अपने-आप आएगा</p>
+  </section>
+
+  <nav class="qa">
+    <a class="q" href="#"><span><svg viewBox="0 0 24 24"><path d="M5 14c1.5 3 4 4 7 4s5.5-1 7-4z"/><path d="M12 5c1.5 2 1.8 3.5 0 5.5-1.8-2-1.5-3.5 0-5.5z"/></svg></span>शुभ मुहूर्त</a>
+    <a class="q" href="#"><span><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/><path d="M12 5L19 12 12 19 5 12z"/></svg></span>कुंडली</a>
+    <a class="q" href="#"><span><svg viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13" rx="2"/><path d="M4.5 10h15M9 4v4M15 4v4"/></svg></span>पंचांग</a>
+    <a class="q" href="#"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 19c1.2-3.3 3.6-5 6.5-5s5.3 1.7 6.5 5"/></svg></span>यजमान</a>
+  </nav>
+
+  <div class="sh"><h3>यजमान के फ़ॉर्म</h3></div>
+  <a class="yf" href="#"><span class="n">📥</span><span><b>भरा हुआ फ़ॉर्म खोलें</b><small>WhatsApp संदेश कॉपी करें → यहाँ दबाएँ</small></span><em>नया</em></a>
+
+  <div class="sh"><h3>सेवाएँ</h3><a href="#">सभी →</a></div>
+  <div class="grid">
+    <a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/><path d="M12 5L19 12 12 19 5 12z"/></svg></span><span><b>जन्म कुंडली</b><small>फलादेश · दशा</small></span></a>
+    <a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9.5" cy="13" r="4.5"/><circle cx="14.5" cy="13" r="4.5"/></svg></span><span><b>गुण मिलान</b><small>अष्टकूट · मंगल</small></span></a>
+    <a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 14c1.5 3 4 4 7 4s5.5-1 7-4z"/><path d="M12 5c1.5 2 1.8 3.5 0 5.5-1.8-2-1.5-3.5 0-5.5z"/></svg></span><span><b>शुभ मुहूर्त</b><small>संस्कार · गृहप्रवेश</small></span></a>
+    <a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l2.5 1.8"/></svg></span><span><b>दिवस मुहूर्त</b><small>चौघड़िया · राहुकाल</small></span></a>
+    <a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 18V8l6-3 6 3v10M9.5 18v-4h5v4"/></svg></span><span><b>वास्तु विचार</b><small>नक्शा · PDF</small></span></a>
+    <a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 5h8l3 3v11H7z"/><path d="M9.5 12h6M9.5 15h6"/></svg></span><span><b>नामकरण</b><small>नामाक्षर · लेखन</small></span></a>
+  </div>
+
+  <div class="sh"><h3>ग्रंथालय</h3><a href="#">सभी →</a></div>
+  <div class="lib">
+    <a class="bk b1" href="#"><i>🔱</i><b>श्रीचक्र नित्यार्चन</b><small>श्रीविद्या</small></a>
+    <a class="bk b2" href="#"><i>💍</i><b>वैदिक विवाह पद्धति</b><small>हिंदी · English · ગુજરાતી</small></a>
+    <a class="bk b3" href="#"><i>🪔</i><b>संस्कार पद्धति</b><small>षोडश संस्कार</small></a>
+    <a class="bk b4" href="#"><i>🌺</i><b>दक्षिण पूजा पद्धति</b><small>ललिता · वेंकटेश</small></a>
+    <a class="bk b5" href="#"><i>💧</i><b>नित्य तर्पण विधि</b><small>देव · ऋषि · पितृ</small></a>
+  </div>
+
+  <div class="guru"><img src="/granthalaya/guruji-cutout.webp" alt=""><div><b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b><p>गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ॥</p></div></div>
+  <p class="foot">Niyati · Hindu Religious Work Services</p>
+</main>
+<nav class="nav">
+  <a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/></svg>होम</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>ग्रंथालय</a>
+  <a class="mid" href="#"><svg viewBox="0 0 24 24"><path d="M5 14c1.5 3 4 4 7 4s5.5-1 7-4z"/><path d="M12 5c1.5 2 1.8 3.5 0 5.5-1.8-2-1.5-3.5 0-5.5z"/></svg></a>
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13" rx="2"/><path d="M4.5 10h15M9 4v4M15 4v4"/></svg>पंचांग</a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 19c1.2-3.3 3.6-5 6.5-5s5.3 1.7 6.5 5"/></svg>यजमान</a>
+</nav>
+</body></html>
