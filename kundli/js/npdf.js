@@ -154,8 +154,10 @@
         var P0 = pages[i].getBoundingClientRect(), k2 = 210 / 794; [].forEach.call(pages[i].querySelectorAll('[data-u]'), function (e) { var r = e.getBoundingClientRect(); try { pdf.link((r.left - P0.left) * k2, (r.top - P0.top) * k2, r.width * k2, r.height * k2, { url: e.getAttribute('data-u') }); } catch (x) { } });
       }
       var blob = pdf.output('blob'), fn = o.filename || 'Niyati.pdf', url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
-      if (msg.innerHTML !== undefined) msg.innerHTML = L('✓ PDF तैयार — ', '✓ PDF ready — ') + '<a href="' + url + '" target="_blank" rel="noopener">' + esc(fn) + '</a>' + (/iPhone|iPad/.test(navigator.userAgent) ? '<br><small>' + L('iPhone: PDF खुलने पर Share ⬆️ से WhatsApp / Files में भेजें।', 'iPhone: open the PDF, then use Share ⬆️ to send it to WhatsApp / Files.') + '</small>' : '');
+      var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      // iPhone/iPad: PDF को अलग Safari पेज (blob: पता) में नहीं खोलते — वरना Share करने पर वह पता भी WhatsApp में चला जाता है
+      if (!IOS) { a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); }
+      if (msg.innerHTML !== undefined) msg.innerHTML = L('✓ PDF तैयार — ', '✓ PDF ready — ') + '<b>' + esc(fn) + '</b>' + (IOS ? '<br><small>' + L('नीचे हरे बटन से सीधे WhatsApp पर भेजें (केवल PDF जाएगी)। फ़ोन में सहेजने के लिए उसी में "Save to Files" चुनें।', 'Use the green button below to send it on WhatsApp (only the PDF goes). To keep it, choose "Save to Files" there.') + '</small>' : '');
       if (msg.appendChild) wa(blob, fn, msg, en);
       return { pages: pages.length, blob: blob };
     } catch (e) { console.error(e); say(L('⚠️ PDF नहीं बन सकी — फिर प्रयास करें।', '⚠️ Could not make the PDF — please try again.')); throw e; }

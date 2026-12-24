@@ -484,7 +484,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url; a.download = fname; a.rel = "noopener"; a.style.display = "none";
-    document.body.appendChild(a); a.click(); a.remove();
+    if (!(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) { document.body.appendChild(a); a.click(); a.remove(); } /*ios-nb*/
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
   function canShareFile(file) { try { return !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { return false; } }
