@@ -225,6 +225,10 @@ mark{background:#ffe7a3;color:inherit;border-radius:3px;padding:0 1px}
 .hq p{margin:0;font-family:"Tiro Devanagari Sanskrit",serif;font-size:15.5px;line-height:1.6;color:color-mix(in srgb,var(--b) 75%,#000)}
 .hq span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--ink2);margin-top:2px}.hq .go{padding:2px 10px!important;font-size:12px!important;margin:0!important;background:var(--b)!important}
 .hny{margin-top:8px;padding:10px;border-radius:12px;background:#fff;border:1px solid #ffcc80}.hny table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}.hny th,.hny td{padding:5px 6px;border-bottom:1px solid #f3e0c7;text-align:left}
+
+.lng{display:flex;gap:6px;margin-top:10px}.lng button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}.lng button.on{background:#fff;color:#8e1d29}
+.hfin .hc{margin-top:8px;font-size:13px;opacity:.95}.easy .cons{margin-top:8px;font-size:13.5px;color:#5d4037;font-weight:600}
+.cd>.hfin{margin:10px 14px 0}
 </style>
 <!--nb--><style id="nbCss">
 .nbar{position:fixed!important;left:auto!important;right:calc(14px + env(safe-area-inset-right))!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;transform:none!important;z-index:50;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
@@ -648,14 +652,103 @@ window.NCARDS = [
  rel:['vivah-tithi','muhurta-vivah','malamasa']}
 ];
 </script>
-<script>/* निर्णय-सिन्धु खोज — पूरी तरह ऑफ़लाइन। डेटा: data/*.json (ग्रंथ-पाठ, पन्ना-दर-पन्ना), cards.js (निर्णय-कार्ड), toc.js (प्रकरण-सूची) */
+<script>// ---------- भाषा: हिन्दी · English · ગુજરાતી ----------
+var LANG=(function(){try{return localStorage.getItem('nirnayLang')||'hi'}catch(e){return 'hi'}})();
+function setLang(l){try{localStorage.setItem('nirnayLang',l)}catch(e){}location.reload()}
+// निर्णय-कार्ड: [शीर्षक EN, सरल उत्तर EN, શીર્ષક GU, સરળ ઉત્તર GU]
+var CTX={
+raksha:['Raksha Bandhan (Shravan Purnima) — when, if Bhadra?','Tie the rakhi on Purnima day in the afternoon (aparahna). If Bhadra is present, tie it only after Bhadra ends — evening or even night is fine. If next morning the Purnima lasts less than 3 muhurtas (about 2½ hours) after sunrise, do it on the first day (after Bhadra).','રક્ષાબંધન (શ્રાવણી પૂનમ) — ભદ્રા હોય તો ક્યારે?','પૂનમના દિવસે બપોર પછી (અપરાહ્ણમાં) રાખડી બાંધો. ભદ્રા હોય તો ભદ્રા પૂરી થયા પછી જ બાંધો — સાંજે કે રાત્રે પણ ચાલે. બીજા દિવસે સવારે પૂનમ ૩ મુહૂર્ત (આશરે ૨½ કલાક)થી ઓછી હોય તો પહેલા દિવસે જ (ભદ્રા પછી) બાંધો.'],
+holika:['Holika Dahan — when? What if Bhadra?','Light the Holika on Phalgun Purnima in the evening/night, never during the day. If Bhadra is present, do it after Bhadra ends; if Bhadra lasts beyond midnight, use the Bhadra "puchchha" (tail) time — never the "mukha" (face) time.','હોલિકા દહન — ક્યારે? ભદ્રા હોય તો?','હોલિકા દહન ફાગણ પૂનમની સાંજે/રાત્રે કરો, દિવસે ક્યારેય નહીં. ભદ્રા હોય તો ભદ્રા પૂરી થયા પછી કરો; ભદ્રા મધ્યરાત્રિ પછી સુધી રહે તો ભદ્રાના "પુચ્છ" (અંતિમ ભાગ)ના સમયે — "મુખ"ના સમયે ક્યારેય નહીં.'],
+bhadra:['Bhadra (Vishti karana) — when, mukha/puchchha, what is forbidden?','Auspicious work is not done in Bhadra. Avoid the Bhadra "mukha" completely; the short "puchchha" (tail) part is considered auspicious. Never do Raksha Bandhan or Holika Dahan in Bhadra.','ભદ્રા (વિષ્ટિ કરણ) — ક્યારે, મુખ-પુચ્છ, શું વર્જિત?','ભદ્રામાં શુભ કાર્ય થતું નથી. ભદ્રાનું "મુખ" સંપૂર્ણ છોડો; "પુચ્છ"નો નાનો સમય શુભ ગણાય છે. રક્ષાબંધન અને હોલિકા દહન ભદ્રામાં ક્યારેય ન કરો.'],
+ekadashi:['Ekadashi fast — which day? (Smarta / Vaishnava)','Keep Ekadashi on the day when Ekadashi prevails at sunrise. If Dashami is present at sunrise, keep it the next day. Vaishnavas (ISKCON etc.) also check 96 minutes before sunrise — if Dashami is there, they fast the next day.','એકાદશી વ્રત — કયા દિવસે? (સ્માર્ત / વૈષ્ણવ)','જે દિવસે સૂર્યોદય સમયે એકાદશી હોય તે દિવસે વ્રત કરો. સૂર્યોદયે દશમી હોય તો બીજા દિવસે. વૈષ્ણવો (ઇસ્કોન વગેરે) સૂર્યોદયથી ૯૬ મિનિટ પહેલાં પણ દશમી જુએ છે — ત્યારે તેઓ બીજા દિવસે વ્રત કરે છે.'],
+parana:['Ekadashi Parana — when and how?','Break the fast the next day during Dwadashi only — early morning, before Dwadashi ends. Do not break it in the first quarter of Dwadashi (Harivasara).','એકાદશી પારણાં — ક્યારે અને કેવી રીતે?','વ્રત બીજા દિવસે દ્વાદશીમાં જ છોડો — વહેલી સવારે, દ્વાદશી પૂરી થાય તે પહેલાં. દ્વાદશીના પ્રથમ ચોથા ભાગ (હરિવાસર)માં પારણાં ન કરો.'],
+janmashtami:['Shri Krishna Janmashtami — which day to fast?','Celebrate Janmashtami on the day whose midnight (nishitha) has Ashtami. If both nights have it, or neither does, take the second day. Rohini nakshatra too is most excellent.','શ્રીકૃષ્ણ જન્માષ્ટમી — કયા દિવસે વ્રત?','જે રાત્રે મધ્યરાત્રિ (નિશીથ) સમયે આઠમ હોય તે દિવસે જન્માષ્ટમી ઉજવો. બંને રાત્રે હોય કે એકેય રાત્રે ન હોય — તો બીજા દિવસે. રોહિણી નક્ષત્ર પણ હોય તો સર્વોત્તમ.'],
+shivaratri:['Mahashivaratri — which day? When is parana?','Observe Mahashivaratri on the day whose midnight has Chaturdashi. If no night has it, take the second day. Break the fast next morning.','મહાશિવરાત્રિ — કયા દિવસે? પારણાં ક્યારે?','જે રાત્રે મધ્યરાત્રિ સમયે ચૌદશ હોય તે દિવસે મહાશિવરાત્રિ કરો. એકેય રાત્રે ન હોય તો બીજા દિવસે. બીજા દિવસે સવારે વ્રત છોડો.'],
+deepavali:['Deepavali — Lakshmi Puja on which day, at what time?','Do Lakshmi Puja on Amavasya in the evening (Pradosh kala, after sunset). If Amavasya is there in the evening on both days, take the second day.','દીપાવલી — લક્ષ્મી પૂજન કયા દિવસે, કયા સમયે?','લક્ષ્મી પૂજન અમાસના દિવસે સાંજે (સૂર્યાસ્ત પછી પ્રદોષ કાળમાં) કરો. બંને દિવસે સાંજે અમાસ હોય તો બીજા દિવસે.'],
+narak:['Narak Chaturdashi (Roop Chaudas) — when is the oil bath?','On Narak Chaturdashi take an oil-and-ubtan bath before sunrise, at dawn. Take the day which has Chaturdashi at dawn.','નરક ચતુર્દશી (રૂપ ચૌદશ) — અભ્યંગ સ્નાન ક્યારે?','નરક ચતુર્દશીએ સૂર્યોદય પહેલાં, પરોઢે તેલ-ઉબટન લગાવી સ્નાન કરો. જે દિવસે પરોઢે ચૌદશ હોય તે દિવસ.'],
+balipratipada:['Bali Pratipada, Govardhan Puja, Annakut','On the day after Deepavali (Kartik Shukla Pratipada) do Govardhan Puja, Annakut and Bali Puja in the morning. The Gujarati New Year is also on this day.','બલિ પ્રતિપદા, ગોવર્ધન પૂજા, અન્નકૂટ','દીપાવલીના બીજા દિવસે (કારતક સુદ એકમ) સવારે ગોવર્ધન પૂજા, અન્નકૂટ અને બલિ પૂજા કરો. ગુજરાતી નવું વર્ષ પણ આ દિવસે.'],
+ganesh:['Ganesh Chaturthi — which day? Moon-sighting dosha','Celebrate Ganesh Chaturthi on the day Chaturthi prevails at midday, and install Ganpati at midday. Do not look at the Moon that night.','ગણેશ ચતુર્થી — કયા દિવસે? ચંદ્ર-દર્શન દોષ','જે દિવસે બપોરે (મધ્યાહ્નમાં) ચોથ હોય તે દિવસે ગણેશ ચતુર્થી ઉજવો, અને ગણપતિ સ્થાપના બપોરે કરો. આ રાત્રે ચંદ્ર ન જુઓ.'],
+rishipanchami:['Rishi Panchami','Observe Rishi Panchami on the day Panchami prevails at midday; if on both days, the first day. Worship the Saptarishis.','ઋષિ પંચમી','જે દિવસે બપોરે પાંચમ હોય તે દિવસે ઋષિ પંચમી કરો; બંને દિવસે હોય તો પહેલા દિવસે. સપ્તર્ષિઓની પૂજા કરો.'],
+ramnavami:['Shri Ram Navami','Celebrate Ram Navami on the day Navami prevails at midday — Shri Ram was born at midday. If on both days, the second day.','શ્રીરામ નવમી','જે દિવસે બપોરે (મધ્યાહ્નમાં) નોમ હોય તે દિવસે રામ નવમી ઉજવો — શ્રીરામનો જન્મ બપોરે થયો હતો. બંને દિવસે હોય તો બીજા દિવસે.'],
+navaratri:['Navaratri start (Ghatasthapana) — when?','Start Navaratri (Ghatasthapana) on the day Pratipada prevails at sunrise. Do Ghatasthapana in the morning, within about 4 hours after sunrise; if not possible, in the Abhijit muhurta at midday.','નવરાત્રિ આરંભ (ઘટસ્થાપના) — ક્યારે?','જે દિવસે સૂર્યોદયે એકમ હોય તે દિવસે નવરાત્રિ (ઘટસ્થાપના) કરો. ઘટસ્થાપના સવારે, સૂર્યોદય પછી આશરે ૪ કલાકમાં કરો; ન થઈ શકે તો બપોરે અભિજિત મુહૂર્તમાં.'],
+vijayadashami:['Vijayadashami (Dussehra) — Aparajita and Shami puja','Celebrate Dussehra on the day Dashami prevails in the afternoon (aparahna). Do Aparajita and Shami puja in the afternoon.','વિજયાદશમી (દશેરા) — અપરાજિતા અને શમી પૂજન','જે દિવસે બપોર પછી (અપરાહ્ણમાં) દશમ હોય તે દિવસે દશેરા કરો. અપરાજિતા અને શમી પૂજન બપોર પછી કરો.'],
+kojagara:['Kojagari (Sharad) Purnima','Celebrate Sharad Purnima on the night whose midnight has Purnima. Do Lakshmi puja and stay awake at night.','કોજાગરી (શરદ) પૂનમ','જે રાત્રે મધ્યરાત્રિએ પૂનમ હોય તે રાત્રે શરદ પૂનમ ઉજવો. રાત્રે લક્ષ્મી પૂજન અને જાગરણ કરો.'],
+sankashti:['Sankashti Chaturthi','Keep the Sankashti fast on the day Chaturthi prevails at moonrise. Break the fast after offering arghya to the Moon.','સંકષ્ટી ચતુર્થી','જે દિવસે ચંદ્રોદય સમયે ચોથ હોય તે દિવસે સંકષ્ટી વ્રત કરો. ચંદ્રને અર્ઘ્ય આપી વ્રત છોડો.'],
+'shraddha-tithi':['How to find the tithi for Shraddha (annual / parvana)?','Do the annual Shraddha on the day the death-tithi prevails in the afternoon (aparahna). Perform Shraddha around midday (roughly 12 to 3).','શ્રાદ્ધ (વાર્ષિક / પાર્વણ)ની તિથિ કેવી રીતે કાઢવી?','વાર્ષિક શ્રાદ્ધ તે દિવસે કરો જે દિવસે બપોર પછી (અપરાહ્ણમાં) મૃત્યુની તિથિ હોય. શ્રાદ્ધ બપોરે (આશરે ૧૨થી ૩ વચ્ચે) કરો.'],
+mahalaya:['Mahalaya (Pitru Paksha) Shraddha — rules and forbidden days','In Pitru Paksha, do Shraddha on the tithi of the person\'s death — that tithi should be in the afternoon. Do not do ordinary Shraddha on Chaturdashi; if the tithi is not known, do it on Amavasya.','મહાલય (પિતૃપક્ષ) શ્રાદ્ધ — નિયમો અને વર્જ્ય દિવસ','પિતૃપક્ષમાં સ્વજનનું મૃત્યુ જે તિથિએ થયું હોય તે જ તિથિએ શ્રાદ્ધ કરો — તે તિથિ બપોર પછી હોય. ચૌદશે સામાન્ય શ્રાદ્ધ ન કરો; તિથિ યાદ ન હોય તો અમાસે.'],
+grahan:['Eclipse — punya kala, bath, charity, japa','Bathe when the eclipse begins, do japa and puja in the middle, give charity as it ends, and bathe again after it ends. Even during sutak, the eclipse bath and charity must be done.','ગ્રહણ — પુણ્યકાળ, સ્નાન, દાન, જપ','ગ્રહણ શરૂ થાય ત્યારે સ્નાન, વચ્ચે જપ-પૂજા, પૂરું થતી વખતે દાન અને પૂરું થયા પછી ફરી સ્નાન કરો. સૂતકમાં પણ ગ્રહણનું સ્નાન-દાન કરવું.'],
+'grahan-vedh':['Eclipse vedha (sutak) — food till when?','Stop eating about 12 hours before a solar eclipse and about 9 hours before a lunar eclipse. Children, the elderly and the sick may eat up to about 4½ hours before.','ગ્રહણનો વેધ (સૂતક) — ભોજન ક્યાં સુધી?','સૂર્યગ્રહણથી આશરે ૧૨ કલાક અને ચંદ્રગ્રહણથી આશરે ૯ કલાક પહેલાં ભોજન બંધ કરો. બાળકો, વૃદ્ધો, બીમાર આશરે ૪½ કલાક પહેલાં સુધી ખાઈ શકે.'],
+malamasa:['Adhik Maas (Mala / Purushottam Maas) — do\'s and don\'ts','In Adhik Maas do not start new auspicious works like marriage, mundan, janoi, griha-pravesh or new pratishtha. Daily puja, japa, charity, pilgrimage and Bhagwat katha may be done — they are very meritorious.','અધિક માસ (મળ માસ / પુરુષોત્તમ માસ) — શું કરવું, શું નહીં?','અધિક માસમાં લગ્ન, મુંડન, જનોઈ, ગૃહપ્રવેશ, નવી પ્રતિષ્ઠા જેવાં નવાં શુભ કાર્ય ન કરો. રોજની પૂજા, જપ, દાન, તીર્થ, ભાગવત કથા કરી શકાય — તે ખૂબ પુણ્યદાયી છે.'],
+'muhurta-vivah':['Marriage — months, tithis and the "eldest child" rule','For marriage, Magh, Phalgun, Vaishakh and Jyeshtha are best; Margashirsha is fine. If both bride and groom are the eldest children, do not marry in Jyeshtha month.','લગ્ન — માસ, તિથિ અને જ્યેષ્ઠ-વિચાર','લગ્ન માટે મહા, ફાગણ, વૈશાખ, જેઠ શ્રેષ્ઠ; માગશર ઠીક. વર-કન્યા બંને ઘરનું પહેલું (જ્યેષ્ઠ) સંતાન હોય તો જેઠ માસમાં લગ્ન ન કરો.'],
+'ashaucha-mrit':['Death-impurity (sutak) — on the death of a child','On a small child\'s death the sutak is shorter according to age: before naming — family only bathes; parents observe 3 days (son) or 1 day (daughter). See details for older children.','મૃતાશૌચ (મરણ-સૂતક) — બાળકના મૃત્યુ પર','નાના બાળકના મૃત્યુ પર સૂતક ઉંમર પ્રમાણે ઓછું હોય છે: નામકરણ પહેલાં — ઘરના લોકોને ફક્ત સ્નાન; માતા-પિતાને ૩ દિવસ (પુત્ર) કે ૧ દિવસ (પુત્રી). મોટા બાળકો માટે વિસ્તાર જુઓ.'],
+'vivah-milan':['Guna Milan for marriage — Gana, Bhakoot, Nadi','If at least 20 gunas match, marriage is fine; more than 20 is very good. If both have the same Nadi, do not marry. Not also if the signs are 6-8 (shadashtak).','લગ્નમાં ગુણ મિલાન — ગણ, ભકૂટ, નાડી','વર-કન્યાના ઓછામાં ઓછા ૨૦ ગુણ મળે તો લગ્ન ઠીક; ૨૦થી વધુ હોય તો ખૂબ સારું. બંનેની નાડી એક હોય તો લગ્ન ન કરો. રાશિ ૬-૮ (ષડાષ્ટક) હોય તો પણ નહીં.'],
+'vivah-tithi':['Marriage tithi, weekday, nakshatra — and when forbidden','Marriage is best in Shukla paksha, on Mon/Wed/Thu/Fri, and in Rohini, Mrigashira, Magha, the three Uttaras, Hasta, Swati, Mula, Anuradha, Revati. Avoid Amavasya, Bhadra and Sankranti days.','લગ્નની તિથિ, વાર, નક્ષત્ર — અને ક્યારે વર્જિત','લગ્ન સુદ પક્ષમાં, સોમ-બુધ-ગુરુ-શુક્રવારે, અને રોહિણી, મૃગશિર, મઘા, ત્રણે ઉત્તરા, હસ્ત, સ્વાતિ, મૂળ, અનુરાધા, રેવતી નક્ષત્રમાં શ્રેષ્ઠ. અમાસ, ભદ્રા અને સંક્રાંતિના દિવસે ન કરો.'],
+'vivah-gotra':['Gotra, pravara and sapinda in marriage — whom not to marry?','Do not marry within the same gotra (or same pravara). Marriage is not done with relatives (sapinda) up to 7 generations on the father\'s side and 5 on the mother\'s side.','લગ્નમાં ગોત્ર, પ્રવર અને સપિંડ — કોની સાથે લગ્ન નહીં?','એક જ ગોત્ર (કે એક જ પ્રવર)માં લગ્ન ન કરો. પિતા તરફથી ૭ પેઢી અને માતા તરફથી ૫ પેઢી સુધીના સંબંધી (સપિંડ)માં લગ્ન થતાં નથી.'],
+'vivah-sutak':['Sutak (birth/death) during a marriage — what then?','If sutak occurs in the family after the Nandi Shraddha, the marriage is not stopped — it may go ahead (if no other muhurta is available). If sutak comes before the Nandi Shraddha, usually take a new muhurta after the sutak.','લગ્ન સમયે સૂતક (જન્મ/મરણ) આવે તો?','નાંદી શ્રાદ્ધ થઈ ગયા પછી ઘરમાં સૂતક આવે તો લગ્ન અટકતાં નથી — કરી શકાય (બીજું મુહૂર્ત ન મળે તો). નાંદી શ્રાદ્ધ પહેલાં સૂતક આવે તો સામાન્ય રીતે સૂતક પછી નવું મુહૂર્ત લો.'],
+'vivah-bal':['Guru-bala (bride), Surya-bala (groom) — and forbidden periods','Marriage is auspicious if Jupiter is in the 2nd, 5th, 7th, 9th or 11th from the bride\'s sign; in the 4th, 8th or 12th, after Guru-puja. Do not marry when Jupiter or Venus is combust, or in Adhik Maas.','લગ્નમાં ગુરુબળ (કન્યા), સૂર્યબળ (વર) — અને વર્જિત કાળ','કન્યાની રાશિથી ગુરુ ૨, ૫, ૭, ૯, ૧૧મા સ્થાને હોય તો લગ્ન શુભ; ૪, ૮, ૧૨મા હોય તો ગુરુ-પૂજા કરીને. ગુરુ કે શુક્ર અસ્ત હોય, કે અધિક માસ હોય તો લગ્ન ન કરો.']
+};
+function CT(c){var x=CTX[c.id];return LANG==='en'&&x?x[0]:LANG==='gu'&&x?x[2]:c.t}
+function CS(c){var x=CTX[c.id];return LANG==='en'&&x?x[1]:LANG==='gu'&&x?x[3]:(c.s||c.n)}
+// देवनागरी → गुजराती लिपि (नामों के लिए)
+function toGu(s){return String(s).replace(/[\u0900-\u097f]/g,function(ch){var c=ch.charCodeAt(0);if(c===0x093c)return '';if(c===0x0964)return '।';if(c===0x0965)return '॥';var g=String.fromCharCode(c+0x180);return g}).replace(/ળ/g,'ળ')}
+// त्योहार-नाम EN (टुकड़े ' · ' से)
+var FEN={'नवसंवत्सर':'Hindu New Year (Nav Samvatsar)','चैत्र नवरात्र आरम्भ':'Chaitra Navaratri begins','गुड़ी पड़वा':'Gudi Padwa','गणगौर':'Gangaur','सौभाग्य तृतीया':'Saubhagya Tritiya','चैत्र दुर्गाष्टमी':'Chaitra Durgashtami','श्रीरामनवमी':'Shri Ram Navami','स्वामिनारायण जयन्ती':'Swaminarayan Jayanti','महावीर जयन्ती':'Mahavir Jayanti','हनुमान जयन्ती (चैत्र पूर्णिमा)':'Hanuman Jayanti (Chaitra Purnima)','अक्षय तृतीया':'Akshaya Tritiya','परशुराम जयन्ती':'Parashuram Jayanti','आद्य शंकराचार्य जयन्ती':'Adi Shankaracharya Jayanti','गंगा सप्तमी':'Ganga Saptami','सीता नवमी (जानकी जयन्ती)':'Sita Navami (Janaki Jayanti)','नृसिंह जयन्ती':'Narasimha Jayanti','बुद्ध पूर्णिमा':'Buddha Purnima','कूर्म जयन्ती':'Kurma Jayanti','शनि जयन्ती':'Shani Jayanti','वट सावित्री (अमावस्या)':'Vat Savitri (Amavasya)','गंगा दशहरा':'Ganga Dussehra','वट पूर्णिमा':'Vat Purnima','कबीर जयन्ती':'Kabir Jayanti','गुप्त नवरात्र आरम्भ (आषाढ)':'Gupt Navaratri begins (Ashadha)','जगन्नाथ रथयात्रा':'Jagannath Rath Yatra','चातुर्मास आरम्भ (देवशयनी)':'Chaturmas begins (Devshayani)','गुरु पूर्णिमा':'Guru Purnima','व्यास पूजा':'Vyasa Puja','हरियाली तीज':'Hariyali Teej','नाग पंचमी':'Nag Panchami','रक्षाबन्धन':'Raksha Bandhan','श्रावणी उपाकर्म':'Shravani Upakarma','कजरी तीज':'Kajari Teej','संकष्ट चतुर्थी व्रत-आरम्भ (श्रावण कृष्ण)':'Sankashti Chaturthi vrata begins (Shravan Krishna)','बोल चौथ (गुजरात)':'Bol Choth (Gujarat)','शीतला सातम (गुजरात)':'Shitala Satam (Gujarat)','श्रीकृष्ण जन्माष्टमी':'Shri Krishna Janmashtami','नन्दोत्सव':'Nandotsav','पिठोरी':'Pithori','कुशग्रहणी अमावस्या':'Kushagrahani Amavasya','हरतालिका तीज':'Hartalika Teej','श्रीगणेश चतुर्थी':'Shri Ganesh Chaturthi','ऋषि पंचमी':'Rishi Panchami','राधाष्टमी':'Radhashtami','वामन जयन्ती':'Vamana Jayanti','अनन्त चतुर्दशी':'Anant Chaturdashi','गणेश विसर्जन':'Ganesh Visarjan','पूर्णिमा श्राद्ध (पितृपक्ष आरम्भ)':'Purnima Shraddha (Pitru Paksha begins)','मातृ नवमी श्राद्ध':'Matru Navami Shraddha','सर्वपितृ अमावस्या (महालय)':'Sarva Pitru Amavasya (Mahalaya)','शारदीय नवरात्र':'Sharadiya Navaratri','घटस्थापना':'Ghatasthapana','दुर्गाष्टमी (महाअष्टमी)':'Durgashtami (Maha Ashtami)','महानवमी':'Maha Navami','विजयादशमी':'Vijayadashami','दशहरा':'Dussehra','शरद पूर्णिमा':'Sharad Purnima','कोजागरी':'Kojagari','वाल्मीकि जयन्ती':'Valmiki Jayanti','करवा चौथ':'Karva Chauth','अहोई अष्टमी':'Ahoi Ashtami','गोवत्स द्वादशी':'Govatsa Dwadashi','वाघ बारस':'Vagh Baras','धनतेरस':'Dhanteras','धन्वन्तरि जयन्ती':'Dhanvantari Jayanti','नरक चतुर्दशी':'Narak Chaturdashi','रूप चौदस (अभ्यङ्ग-स्नान)':'Roop Chaudas (oil bath)','काली चौदस (गुजरात)':'Kali Chaudas (Gujarat)','दीपावली':'Deepavali','लक्ष्मी पूजन':'Lakshmi Puja','गोवर्धन पूजा':'Govardhan Puja','अन्नकूट':'Annakut','बलि प्रतिपदा':'Bali Pratipada','नूतन वर्ष (गुजरात)':'New Year (Gujarat)','भाई दूज':'Bhai Dooj','यम द्वितीया':'Yama Dwitiya','लाभ पंचमी':'Labh Panchami','ज्ञान पंचमी':'Gyan Panchami','छठ पूजा (सायं अर्घ्य)':'Chhath Puja (evening arghya)','गोपाष्टमी':'Gopashtami','अक्षय (आँवला) नवमी':'Akshaya (Amla) Navami','तुलसी विवाह':'Tulsi Vivah','वैकुण्ठ चतुर्दशी':'Vaikuntha Chaturdashi','कार्तिक पूर्णिमा':'Kartik Purnima','देव दीपावली':'Dev Deepavali','गुरु नानक जयन्ती':'Guru Nanak Jayanti','कालभैरव अष्टमी':'Kalabhairav Ashtami','विवाह पंचमी':'Vivah Panchami','गीता जयन्ती':'Gita Jayanti','दत्तात्रेय जयन्ती':'Dattatreya Jayanti','सकट चौथ (तिलकुटा चौथ)':'Sakat Chauth (Tilkuta Chauth)','मौनी अमावस्या':'Mauni Amavasya','शाकम्भरी जयन्ती (पौष पूर्णिमा)':'Shakambhari Jayanti (Paush Purnima)','गुप्त नवरात्र आरम्भ (माघ)':'Gupt Navaratri begins (Magha)','गणेश जयन्ती (तिल चतुर्थी)':'Ganesh Jayanti (Til Chaturthi)','वसन्त पंचमी':'Vasant Panchami','सरस्वती पूजा':'Saraswati Puja','रथ सप्तमी':'Ratha Saptami','नर्मदा जयन्ती':'Narmada Jayanti','भीष्माष्टमी':'Bhishmashtami','माघ पूर्णिमा':'Magha Purnima','महाशिवरात्रि':'Mahashivaratri','होलाष्टक आरम्भ':'Holashtak begins','होलिका दहन':'Holika Dahan','धुलेंडी':'Dhulendi','होली (रंगोत्सव)':'Holi (festival of colours)','रंग पंचमी':'Rang Panchami','शीतला सप्तमी':'Shitala Saptami','शीतला अष्टमी (बसोड़ा)':'Shitala Ashtami (Basoda)',
+ 'एकादशी':'Ekadashi','पूर्णिमा':'Purnima','अमावस्या':'Amavasya','प्रदोष':'Pradosh','संकष्टी चतुर्थी':'Sankashti Chaturthi','विनायकी चतुर्थी':'Vinayaki Chaturthi','मासिक शिवरात्रि':'Masik Shivaratri','संक्रान्ति':'Sankranti','मकर संक्रान्ति':'Makar Sankranti'};
+var RM={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au','क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ँ':'n','ः':'h','्':''};
+function roman(s){var out='',cs=String(s).split('');for(var i=0;i<cs.length;i++){var ch=cs[i],r=RM[ch];if(r==null){out+=ch;continue}out+=r;if(/[क-ह]/.test(ch)){var nx=cs[i+1];var isMatra=nx&&/[\u093e-\u094d\u0902\u0901]/.test(nx);var end=!nx||/[\s·(),—-]/.test(nx);if(!isMatra&&!end)out+='a'}}
+ return out.replace(/(^|\s)([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
+function FN(n){if(LANG==='hi')return n;if(LANG==='gu')return toGu(n);
+ return String(n).split(' · ').map(function(p){p=p.trim();if(FEN[p])return FEN[p];var k=Object.keys(FEN).filter(function(k){return p.indexOf(k)>=0}).sort(function(a,b){return b.length-a.length})[0];return k?p.replace(k,FEN[k]).replace(/[\u0900-\u097f]+/g,function(w){return roman(w)}):roman(p)}).join(' · ')}
+// सामान्य वाक्यांश [हिन्दी, English, ગુજરાતી]
+var PH=[
+['निर्णय-सिन्धु खोज','Nirnaya-sindhu Search','નિર્ણય-સિંધુ શોધ'],['ग्रंथालय · धर्म-निर्णय','Granthalaya · Dharma decisions','ગ્રંથાલય · ધર્મ-નિર્ણય'],
+['निर्णयसिन्धु · धर्मसिन्धु · मुहूर्तचिन्तामणि · वीरमित्रोदय — मूल ग्रंथ, प्रमाण सहित','Nirnayasindhu · Dharmasindhu · Muhurta Chintamani · Viramitrodaya — original texts, with pramanas','નિર્ણયસિંધુ · ધર્મસિંધુ · મુહૂર્તચિંતામણિ · વીરમિત્રોદય — મૂળ ગ્રંથ, પ્રમાણ સહિત'],
+['🔍 निर्णय','🔍 Decisions','🔍 નિર્ણય'],['📚 ग्रंथ','📚 Granthas','📚 ગ્રંથ'],['📅 पर्व-काल','📅 Festivals','📅 પર્વ-કાળ'],['खोजें','Search','શોધો'],
+['✅ सरल उत्तर','✅ Simple answer','✅ સરળ ઉત્તર'],['सरल उत्तर','Simple answer','સરળ ઉત્તર'],['📚 आधार-ग्रंथ:','📚 Source granthas:','📚 આધાર-ગ્રંથ:'],['आधार-ग्रंथ','Source granthas','આધાર-ગ્રંથ'],
+['इन ग्रंथों से सब निर्णय','all decisions come from these','આ ગ્રંથોમાંથી બધા નિર્ણય'],['निर्णय','decisions','નિર્ણય'],
+['📄 PDF बनाएँ · WhatsApp पर भेजें','📄 Make PDF · Send on WhatsApp','📄 PDF બનાવો · WhatsApp પર મોકલો'],
+['पूरा निर्णय व शास्त्र-प्रमाण ›','Full decision & shastra pramanas ›','પૂરો નિર્ણય અને શાસ્ત્ર-પ્રમાણ ›'],['पूरा निर्णय व प्रमाण ›','Full decision & pramanas ›','પૂરો નિર્ણય અને પ્રમાણ ›'],
+['शास्त्र-प्रमाण','Shastra pramanas','શાસ્ત્ર-પ્રમાણ'],['सम्बन्धित निर्णय','Related decisions','સંબંધિત નિર્ણય'],['ग्रंथ में देखें ›','View in grantha ›','ગ્રંથમાં જુઓ ›'],['देखें ›','View ›','જુઓ ›'],
+['विस्तार से — शास्त्रीय निष्कर्ष व नियम','In detail — shastric conclusion & rules (Hindi)','વિસ્તારથી — શાસ્ત્રીય નિષ્કર્ષ અને નિયમ (હિન્દી)'],['दबाकर खोलें','tap to open','દબાવીને ખોલો'],
+['📅 इस वर्ष कब करें?','📅 When this year?','📅 આ વર્ષે ક્યારે કરવું?'],['(सभी ग्रंथ मिलाकर)','(all granthas combined)','(બધા ગ્રંથો મળીને)'],
+['— कब और किस समय?','— which day and what time?','— ક્યારે અને કયા સમયે?'],['(चरण-दर-चरण, प्रमाण सहित)','(step by step, with pramanas)','(પગલે-પગલે, પ્રમાણ સહિત)'],
+['✅ अंतिम निर्णय','✅ Final decision','✅ અંતિમ નિર્ણય'],['🔥 अंतिम निर्णय','🔥 Final decision','🔥 અંતિમ નિર્ણય'],
+['तिथि कब से कब है?','From when to when is the tithi?','તિથિ ક્યારથી ક્યાં સુધી છે?'],['शास्त्र के अनुसार किस समय वाली तिथि लेनी है?','Which time of day must the tithi cover, per shastra?','શાસ્ત્ર અનુસાર કયા સમયની તિથિ લેવી?'],
+['किस दिन उस समय तिथि है?','On which day is the tithi present at that time?','કયા દિવસે તે સમયે તિથિ છે?'],['भद्रा है?','Is there Bhadra?','ભદ્રા છે?'],['तो कौन-सा दिन? (नियम)','So which day? (rule)','તો કયો દિવસ? (નિયમ)'],
+['किस दिन सूर्यास्त के बाद (प्रदोष में) पूर्णिमा है?','On which day is Purnima present after sunset (Pradosh)?','કયા દિવસે સૂર્યાસ્ત પછી (પ્રદોષમાં) પૂનમ છે?'],['उस शाम (प्रदोष) में भद्रा है?','Is there Bhadra that evening (Pradosh)?','તે સાંજે (પ્રદોષમાં) ભદ્રા છે?'],
+['दिन में कर सकते हैं?','Can it be done in the daytime?','દિવસે કરી શકાય?'],
+['📆 आने वाले वर्ष','📆 Coming years','📆 આવનારાં વર્ષ'],['— अपने-आप गणना','— calculated automatically','— આપમેળે ગણતરી'],['वर्ष','Year','વર્ષ'],['दिन','Day','દિવસ'],['समय','Time','સમય'],
+['ऊपर ‹ › से कोई भी वर्ष चुनें — हर वर्ष की गणना अपने-आप होती है।','Choose any year with ‹ › above — every year is calculated automatically.','ઉપર ‹ › થી કોઈ પણ વર્ષ પસંદ કરો — દરેક વર્ષની ગણતરી આપમેળે થાય છે.'],
+['प्रदोष','Pradosh','પ્રદોષ'],['भद्रा','Bhadra','ભદ્રા'],['भद्रा-मुख (कभी नहीं)','Bhadra-mukha (never)','ભદ્રા-મુખ (ક્યારેય નહીં)'],['भद्रा-पुच्छ','Bhadra-puchchha','ભદ્રા-પુચ્છ'],['दहन का समय','Dahan time','દહનનો સમય'],
+['सूर्यास्त','Sunset','સૂર્યાસ્ત'],['सूर्योदय','Sunrise','સૂર્યોદય'],['आधी रात','Midnight','મધ્યરાત્રિ'],['की रात','night','ની રાત્રિ'],
+['📚 ग्रंथ-संग्रह','📚 Grantha collection','📚 ગ્રંથ-સંગ્રહ'],['📖 पूरा पाठ पढ़ें ›','📖 Read full text ›','📖 પૂરો પાઠ વાંચો ›'],['इस ग्रंथ से लिए गए निर्णय','Decisions taken from this grantha','આ ગ્રંથમાંથી લીધેલા નિર્ણય'],['प्रकरण-सूची','Chapter index','પ્રકરણ-સૂચિ'],
+['🗂️','🗂️','🗂️'],['सम्पूर्ण विषय-सूची — सभी ग्रंथ','Complete subject index — all granthas','સંપૂર્ણ વિષય-સૂચિ — બધા ગ્રંથ'],['हर प्रकरण, पृष्ठ सहित','every chapter, with page','દરેક પ્રકરણ, પૃષ્ઠ સહિત'],
+['ग्रंथों की अनुक्रमणिका में','In the granthas\' index','ગ્રંથોની અનુક્રમણિકામાં'],['प्रकरण','chapters','પ્રકરણ'],['ग्रंथों में मिले स्थान','Places found in the granthas','ગ્રંથોમાં મળેલાં સ્થાન'],['निर्णय-कार्ड','Decision cards','નિર્ણય-કાર્ડ'],
+['🗓️ इस वर्ष के सभी व्रत-पर्व (माह-वार) ›','🗓️ All fasts & festivals this year (month-wise) ›','🗓️ આ વર્ષના બધા વ્રત-પર્વ (માસવાર) ›'],['🗓️ वार्षिक पर्व-पञ्चाङ्ग','🗓️ Annual festival calendar','🗓️ વાર્ષિક પર્વ-પંચાંગ'],
+['‹ वापस','‹ Back','‹ પાછા'],['विवाह','Marriage','વિવાહ'],['व्रत-पर्व','Festivals','વ્રત-પર્વ'],['व्रत-नियम','Vrata rules','વ્રત-નિયમ'],['मुहूर्त','Muhurta','મુહૂર્ત'],['काल-निर्णय','Time decisions','કાળ-નિર્ણય'],['श्राद्ध','Shraddha','શ્રાદ્ધ'],['आशौच (सूतक)','Ashaucha (Sutak)','આશૌચ (સૂતક)'],['संस्कार','Samskara','સંસ્કાર'],
+['तिथि','Tithi','તિથિ'],['मध्याह्न','Madhyahna','મધ્યાહ્ન'],['अपराह्ण','Aparahna','અપરાહ્ણ'],['निशीथ','Nishitha','નિશીથ'],['अरुणोदय (सूर्योदय से ९६ मिनट पहले)','Arunodaya (96 min before sunrise)','અરુણોદય (સૂર્યોદયથી ૯૬ મિનિટ પહેલાં)'],['सूर्योदय के बाद ३ मुहूर्त','3 muhurtas after sunrise','સૂર્યોદય પછી ૩ મુહૂર્ત'],['तिथि आरम्भ','Tithi begins','તિથિ આરંભ'],['तिथि समाप्ति','Tithi ends','તિથિ સમાપ્તિ'],['🕰️ उस दिन के चौघड़िया · राहुकाल · मुहूर्त ›','🕰️ That day\'s Choghadiya · Rahukaal · Muhurta ›','🕰️ તે દિવસના ચોઘડિયાં · રાહુકાળ · મુહૂર્ત ›'],['शास्त्र-नियम व प्रमाण','Shastra rules & pramanas','શાસ્ત્ર-નિયમ અને પ્રમાણ'],['पृष्ठ','page','પૃષ્ઠ'],['पृ.','p.','પૃ.'],
+['अधिक परामर्श के लिए पंडित जी से संपर्क करें।','For further guidance, please consult Pandit ji.','વધુ માર્ગદર્શન માટે પંડિતજીનો સંપર્ક કરો.'],
+['अनुशंसित समय','Recommended time','ભલામણ કરેલો સમય'],['स्थान','Place','સ્થળ'],['दिनांक','Date','તારીખ'],['वार','Weekday','વાર'],
+['विस्तृत शास्त्रीय व्याख्या हिन्दी में है; श्लोक मूल संस्कृत में।','Detailed shastric explanation is in Hindi; shlokas are in the original Sanskrit.','વિસ્તૃત શાસ્ત્રીય સમજૂતી હિન્દીમાં છે; શ્લોક મૂળ સંસ્કૃતમાં.']
+].sort(function(a,b){return b[0].length-a[0].length});
+function T(h){if(LANG==='hi')return h;var k=LANG==='en'?1:2;for(var i=0;i<PH.length;i++)if(PH[i][0]===h)return PH[i][k];return h}
+function TR(s){if(LANG==='hi')return s;var k=LANG==='en'?1:2;PH.forEach(function(p){if(p[0].length>=8&&s.indexOf(p[0])>=0)s=s.split(p[0]).join(p[k])});return s}
+// स्क्रीन पर: नए टेक्स्ट-नोड का अनुवाद (केवल पूरे वाक्यांश; श्लोक/ग्रंथ-पाठ अछूते)
+function trNode(root){if(LANG==='hi')return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;return p&&p.closest&&p.closest('.tx,.q,.hq p,.mantra,script,style,textarea')?2:1}}),n,k=LANG==='en'?1:2;
+ while((n=w.nextNode())){var t=n.nodeValue,tt=t.trim();if(!tt||!/[\u0900-\u097f]/.test(tt))continue;var hit=null;for(var i=0;i<PH.length;i++)if(PH[i][0]===tt){hit=PH[i][k];break}
+  if(hit!=null)n.nodeValue=t.replace(tt,hit);else{var r=TR(t);if(r!==t)n.nodeValue=r}}
+ root.querySelectorAll&&root.querySelectorAll('[placeholder]').forEach(function(e){if(LANG==='en')e.placeholder='e.g. Bhadra on Raksha Bandhan, Ekadashi parana…';if(LANG==='gu')e.placeholder='જેમ કે: રક્ષાબંધનમાં ભદ્રા, એકાદશી પારણાં…'})}
+function langBar(){return '<div class="lng">'+[['hi','हिन्दी'],['en','English'],['gu','ગુજરાતી']].map(function(l){return '<button type="button" data-lang="'+l[0]+'"'+(LANG===l[0]?' class="on"':'')+'>'+l[1]+'</button>'}).join('')+'</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
+
+/* निर्णय-सिन्धु खोज — पूरी तरह ऑफ़लाइन। डेटा: data/*.json (ग्रंथ-पाठ, पन्ना-दर-पन्ना), cards.js (निर्णय-कार्ड), toc.js (प्रकरण-सूची) */
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
 var BOOKS=window.NBOOKS, CARDS=window.NCARDS, TOC=window.NTOC;
-var BK={};BOOKS.forEach(function(b){BK[b.id]=b});
+var BK={};BOOKS.forEach(function(b){BK[b.id]=b;if(LANG!=='hi'){var m={ns:['Nirnayasindhu','નિર્ણયસિંધુ'],ds:['Dharmasindhu','ધર્મસિંધુ'],mc:['Muhurta Chintamani','મુહૂર્તચિંતામણિ'],sp:['Samayaprakasha','સમયપ્રકાશ'],ap:['Ahnikaprakasha','આહ્નિકપ્રકાશ']}[b.id];if(m)b.s=m[LANG==='en'?0:1]}});
 var DATA={};        // id -> {pg:[[leaf,p,text]], byLeaf:{}}
-var DG='०१२३४५६७८९';function dn(n){return String(n).replace(/[0-9]/g,function(d){return DG[d]})}
+var DG=LANG==='en'?'0123456789':LANG==='gu'?'૦૧૨૩૪૫૬૭૮૯':'०१२३४५६७८९',LOC=LANG==='en'?'en-GB':LANG==='gu'?'gu-IN':'hi-IN';function dn(n){return String(n).replace(/[0-9]/g,function(d){return DG[d]})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 // ---------- सामान्यीकरण (OCR-सहिष्णु) ----------
 function nz(s){return s.normalize('NFC').replace(/[\u200c\u200d\u093c\u0951\u0952]/g,'').replace(/[ंँ]/g,'न्').replace(/ः/g,'').replace(/[ञङण]/g,'न').replace(/[षश]/g,'स').replace(/व/g,'ब').replace(/ॠ|ृ/g,'रि').replace(/ऋ/g,'रि').replace(/ळ/g,'ल').replace(/्/g,'').replace(/[।॥|‘’“”"'`\-—,.;:!?()\[\]{}]/g,' ').replace(/\s+/g,' ').toLowerCase().trim()}
@@ -694,8 +787,8 @@ function cardRow(c){return '<button type="button" class="row" data-c="'+c.id+'" 
 function home(){var g={};CARDS.forEach(function(c){(g[c.cat]=g[c.cat]||[]).push(c)});
  var IC=CI;
  $('nres').innerHTML='<p class="nnote">कोई भी प्रश्न ऊपर लिखें — जैसे "विवाह किस मास में", "सूतक में पूजा", "एकादशी पारणा"। सबसे ऊपर <b>निष्कर्ष</b> मिलेगा, फिर प्रमाण और ग्रंथ के पन्ने।</p>'+
- Object.keys(CAT).filter(function(k){return g[k]}).map(function(k){return '<details class="fold cf" style="--c:'+CC[k]+'"><summary><span class="fi">'+IC[k]+'</span>'+CAT[k]+' <small>'+dn(g[k].length)+' निर्णय</small></summary><div class="list">'+g[k].map(cardRow).join('')+'</div></details>'}).join('')+
- shelf()+'<button type="button" class="fold fbtn" id="nyr">🗓️ इस वर्ष के सभी व्रत-पर्व (माह-वार) ›</button>'+
+ Object.keys(CAT).filter(function(k){return g[k]}).map(function(k){return '<details class="fold cf" style="--c:'+CC[k]+'"><summary><span class="fi">'+IC[k]+'</span>'+CAT[k]+' <small>'+dn(g[k].length)+' '+T('निर्णय')+'</small></summary><div class="list">'+g[k].map(cardRow).join('')+'</div></details>'}).join('')+
+ shelf()+allIndex()+'<button type="button" class="fold fbtn" id="nyr">🗓️ इस वर्ष के सभी व्रत-पर्व (माह-वार) ›</button>'+
  '<p class="nnote">इन निर्णय-कार्डों के अतिरिक्त — पाँचों ग्रंथों के <b>हर पन्ने</b> में खोज होती है। "📚 ग्रंथ" में हर ग्रंथ की पूरी प्रकरण-सूची और पूरा पाठ है।</p>';
  $('nyr').onclick=function(){tabs('c')}}
 // ---------- खोज ----------
@@ -705,11 +798,18 @@ function run(){var q=$('nq').value.trim();if(!q){home();return}S.q=q;
  var my=++SEQ, words=nz(expand(q)).split(' ').filter(function(w){return w.length>1&&STW.indexOf(w)<0});
  var qn=nz(q);
  var sc=CARDS.map(function(c){var hay=nz(c.t+' '+c.k+' '+c.q),s=0;words.forEach(function(w){if(hay.indexOf(w)>=0)s+=w.length>3?3:1});if(nz(c.t).indexOf(qn)>=0)s+=6;return [s,c]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]});
- var h='';if(sc.length){var tc=sc[0][1];h+='<div class="ans"><small>✅ सरल उत्तर · '+esc(tc.t)+'</small><p>'+esc(tc.s||tc.n)+'</p><button type="button" class="go" data-c="'+tc.id+'">पूरा निर्णय व शास्त्र-प्रमाण ›</button></div>'}
- h+=festSearch(q);if(sc.length)h+='<h3 class="nsh3">निर्णय-कार्ड</h3><div class="list">'+sc.slice(0,8).map(function(x){return cardRow(x[1])}).join('')+'</div>';
+ var h='';if(sc.length){var tc=sc[0][1];h+='<div class="ans"><small>✅ सरल उत्तर · '+esc(CT(tc))+'</small><p>'+esc(CS(tc))+'</p><button type="button" class="go" data-c="'+tc.id+'">पूरा निर्णय व शास्त्र-प्रमाण ›</button></div>'}
+ h+=festSearch(q);h+=tocSearch(words);if(sc.length)h+='<h3 class="nsh3">निर्णय-कार्ड</h3><div class="list">'+sc.slice(0,8).map(function(x){return cardRow(x[1])}).join('')+'</div>';
  h+='<h3 class="nsh3">ग्रंथों में मिले स्थान <small id="nfs">खोज रहे हैं…</small></h3><div id="nft"></div>';
  $('nres').innerHTML=h;
  loadAll().then(function(){if(my!==SEQ)return;fullText(q,words)}).catch(function(){$('nfs').textContent='ग्रंथ-पाठ लोड नहीं हुआ — एक बार नेट से पेज खोलें, फिर बिना नेट भी चलेगा।'})}
+function tocSearch(words){var W=words.filter(function(w){return w.length>2}).map(sk).filter(function(x){return x.length>=2});if(!W.length)return '';var out=[];
+ BOOKS.forEach(function(b){var T=TOC[b.id]||[],sec='';T.forEach(function(e){if(e[0]==='#'){sec=e[1];return}var t=sk(e[1]),n=0;W.forEach(function(w){if(t.indexOf(w)>=0)n++});if(n)out.push({b:b.id,e:e,n:n,sec:sec})})});
+ if(!out.length)return '';out.sort(function(a,b){return b.n-a.n});
+ return '<details class="fold cf" style="--c:#5d4037" open><summary><span class="fi">📑</span>ग्रंथों की अनुक्रमणिका में <small>'+dn(out.length)+' प्रकरण</small></summary><div class="list">'+out.slice(0,25).map(function(o){var pn=pageNo(o.b,o.e[0]);return '<button type="button" class="te" data-b="'+o.b+'" data-l="'+o.e[0]+'" style="--b:'+BC[o.b]+'"><span>'+chip(o.b)+' '+esc(o.e[1])+'<small style="display:block;color:var(--ink2)">'+esc(o.sec)+'</small></span><i>'+(pn?'पृ. '+pn:'')+'</i></button>'}).join('')+'</div></details>'}
+// सम्पूर्ण विषय-सूची (सभी ग्रंथ)
+function allIndex(){return '<details class="fold cf" style="--c:#37474f"><summary><span class="fi">🗂️</span>सम्पूर्ण विषय-सूची — सभी ग्रंथ <small>हर प्रकरण, पृष्ठ सहित</small></summary><div>'+BOOKS.map(function(b){var T=TOC[b.id]||[],n=T.filter(function(e){return e[0]!=='#'}).length;if(!n)return '';
+  return '<details class="fold cf" style="--c:'+BC[b.id]+';margin:6px 10px"><summary><span class="fi">📜</span>'+b.s+' <small>'+dn(n)+' प्रकरण</small></summary><div>'+T.map(function(e){return e[0]==='#'?'<h3 class="nsh3">'+esc(e[1])+'</h3>':'<button type="button" class="te" data-b="'+b.id+'" data-l="'+e[0]+'"><span>'+esc(e[1])+'</span><i>'+(pageNo(b.id,e[0])?'पृ. '+pageNo(b.id,e[0]):'')+'</i></button>'}).join('')+'</div></details>'}).join('')+'</div></details>'}
 function fullText(q,words){
  // शब्द-संयोजन: सभी (या अधिकतम) शब्द एक ही पन्ने पर। हर शब्द के लिए ढीला (skeleton) मिलान भी।
  var raw=nz(q).split(' ').filter(function(w){return w.length>1}),groups=raw.map(function(w){var alt=[w];SYN.forEach(function(s){if(new RegExp(s[0],'i').test(w))alt=alt.concat(nz(s[1]).split(' '))});return alt.map(sk).filter(function(x){return x.length>=2})}).filter(function(g){return g.length});
@@ -732,9 +832,9 @@ function snip(t,groups){var g=groups[0]||[],best=-1;
 // ---------- कार्ड ----------
 function card(id){var c=CARDS.filter(function(x){return x.id===id})[0];if(!c)return;
  (function(){
- var h='<div class="cd"><p class="tg">'+CAT[c.cat]+'</p><h2>'+esc(c.t)+'</h2><p class="qq">❓ '+esc(c.q)+'</p>'+
+ var h='<div class="cd"><p class="tg">'+CAT[c.cat]+'</p><h2>'+esc(CT(c))+'</h2>'+(LANG==='hi'?'<p class="qq">❓ '+esc(c.q)+'</p>':'')+
  '<div class="usedb"><span>📚 आधार-ग्रंथ:</span>'+bks(c).map(function(id){return '<button type="button" class="ub" data-bk="'+id+'" style="--b:'+BC[id]+'">'+cover(id,'cvt')+'<b>'+BK[id].s+'</b></button>'}).join('')+'</div>'+
- '<div class="easy"><b>✅ सरल उत्तर</b><p>'+esc(c.s||c.n)+'</p></div>'+
+ '<div class="easy"><b>✅ सरल उत्तर</b><p>'+esc(CS(c))+'</p><p class="cons">🙏 '+T('अधिक परामर्श के लिए पंडित जी से संपर्क करें।')+'</p></div>'+
  '<div class="sar" id="nsar"></div>'+PB('c:'+c.id)+
  '<details class="fold cf more" style="--c:#8e1d29"><summary><span class="fi">📖</span>विस्तार से — शास्त्रीय निष्कर्ष व नियम <small>दबाकर खोलें</small></summary><div class="nk"><p>'+esc(c.n)+'</p></div><ul class="pt">'+c.r.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul></details>'+
  (c.c?'<div class="yr" id="ncy"></div>':'')+
@@ -753,19 +853,19 @@ function sar(c){var b=$('nsar');if(!b)return;var L=LOCS[S.loc],y=$('ncy'),vd=y?[
 // ---------- PDF · WhatsApp (साइट का साझा NPDF इंजन) ----------
 function PB(k){return '<div class="pdfb"><button type="button" class="pdfbtn" data-pdf="'+k+'">📄 PDF बनाएँ · WhatsApp पर भेजें</button><div class="pmsg"></div></div>'}
 function fname(t){var L=LOCS[S.loc],b=(S.q||t).replace(/[\\/:*?"<>|।॥,.?!—–()\[\]]+/g,' ').trim().replace(/\s+/g,'-').slice(0,60);return b+'-'+S.year+'-'+L.n.replace(/\s*\(.*\)/,'').replace(/\s+/g,'')+'.pdf'}
-function pdfCard(c,msg){var L=LOCS[S.loc],y=$('ncy'),B=[],pr=function(p){var b=BK[p[1]],pn=pageNo(p[1],p[2]);return '<div class="mantra" style="text-align:left">'+esc(p[0])+'</div><p class="note" style="margin:-4px 0 10px">— '+esc(p[3])+'<br>'+where(p)+'</p>'};
- B.push('<div class="pi" style="--lc:#7a1520"><b>प्रश्न</b><p>'+esc(S.q&&S.q!==c.t?S.q+' — '+c.q:c.q)+'</p></div>');
- B.push('<h2>सरल उत्तर</h2><p style="font-size:17px;font-weight:600">'+esc(c.s||c.n)+'</p>');
- var sb=$('nsar');if(sb&&sb.style.display!=='none')B.push('<h2>इस वर्ष कब करें? (सभी ग्रंथ मिलाकर)</h2><div class="pi" style="--lc:#177245">'+sb.innerHTML.replace(/<b>📌[^]*?<\/b>/,'')+'</div>');
- B.push('<h2>विस्तार — शास्त्रीय निष्कर्ष</h2><p style="font-size:16px;font-weight:600">'+esc(c.n)+'</p>');
- B.push('<h2>नियम</h2><ul style="margin:0;padding-left:22px">'+c.r.map(function(r){return '<li style="margin:3px 0">'+esc(r)+'</li>'}).join('')+'</ul>');
- if(y&&y.querySelector('dl')){var rows=[],dts=y.querySelectorAll('dl dt');dts.forEach(function(dt){rows.push('<tr><td><b>'+dt.textContent+'</b></td><td>'+dt.nextElementSibling.innerHTML+'</td></tr>')});
-  B.push('<h2>'+dn(S.year)+' की गणना — '+L.n+'</h2><table class="tb">'+rows.join('')+'</table>');
-  var hg=y.querySelector('.hg');if(hg){var cg=hg.cloneNode(true);cg.querySelectorAll('button,.tl,.hny').forEach(function(x){x.remove()});B.push('<h2>होलिका-दहन — कब, किस समय (चरण-दर-चरण)</h2>'+cg.innerHTML.replace(/<h3[^]*?<\/h3>/,''))}
-  var w=y.querySelector('.why>div');if(w){var cl=w.cloneNode(true);cl.querySelectorAll('button,.bbar,.bl').forEach(function(x){x.remove()});B.push('<h2>भद्रा — मुख · मध्य · पुच्छ: क्यों नहीं, कब छूट</h2>'+cl.innerHTML)}}
- B.push('<h2>शास्त्र-प्रमाण</h2>'+pr(c.p[0]));c.p.slice(1).forEach(function(p){B.push(pr(p))});
- B.push('<p class="note">ग्रंथ-संस्करण: '+BOOKS.filter(function(b){return c.p.some(function(p){return p[1]===b.id})}).map(function(b){return b.n+' — '+b.ed}).join('; ')+'। गणना '+L.n+' के सूर्योदय-सूर्यास्त से।</p>');
- NPDF.make({title:c.t.split(' — ')[0],sub:'निर्णय-सिन्धु · शास्त्र-निर्णय · '+L.n+' · '+dn(S.year),blocks:B,filename:fname(c.t),msg:msg}).catch(function(){})}
+function recBox(sc){var f=sc&&sc.querySelector('.hfin');if(!f)return null;var b=f.querySelector('b'),t=f.querySelector('.ht');return {d:b?b.textContent:'',t:t?t.textContent:''}}
+function consultP(){return '<div class="pi" style="--lc:#7a1520"><p style="font-weight:700">🙏 '+T('अधिक परामर्श के लिए पंडित जी से संपर्क करें।')+'</p><p class="note" style="margin:2px 0 0">'+(LANG==='en'?'Acharya Shri Hinalbhai Bhogayata':LANG==='gu'?'આચાર્ય શ્રી હિનલભાઈ ભોગાયતા':'आचार्य श्री हिनलभाई भोगायता')+' · WhatsApp 07459088180</p></div>'}
+function pdfCard(c,msg){var L=LOCS[S.loc],y=$('ncy'),B=[],pr=function(p){return '<div class="mantra" style="text-align:left">'+esc(p[0])+'</div><p class="note" style="margin:-4px 0 10px">— '+esc(p[3])+'<br>'+TR(where(p))+'</p>'};
+ B.push('<div class="pi" style="--lc:#177245"><b>'+T('सरल उत्तर')+'</b><p style="font-size:17px;font-weight:600">'+esc(CS(c))+'</p></div>');
+ var rb=recBox(y);if(rb){var row=function(k,v){return '<tr><td><b>'+T(k)+'</b></td><td>'+v+'</td></tr>'};
+  B.push('<h2>'+(LANG==='en'?'This year — '+dn(S.year):LANG==='gu'?'આ વર્ષે — '+dn(S.year):'इस वर्ष — '+dn(S.year))+'</h2><table class="tb">'+row('दिनांक',(function(d){var n=/ की रात$/.test(d);d=d.replace(/ की रात$/,'')+' '+dn(S.year);return n?(LANG==='en'?'Night of '+d:LANG==='gu'?d+' ની રાત્રિ':d+' की रात'):d})(rb.d))+row('अनुशंसित समय','<b>'+esc(rb.t||'—')+'</b>')+row('स्थान',esc(L.n))+'</table>');
+  var hg=LANG==='hi'&&y.querySelector('.hg');if(hg){var cg=hg.cloneNode(true);cg.querySelectorAll('button,.tl,.hny,.hfin,h3,.hn').forEach(function(x){x.remove()});cg.querySelectorAll('.hq').forEach(function(x){x.outerHTML='<div class="mantra" style="text-align:left;font-size:14px">'+x.innerHTML+'</div>'});cg.querySelectorAll('*').forEach(function(x){if(x.className!=='mantra'){x.removeAttribute('class');x.removeAttribute('style')}});B.push('<h2>'+(LANG==='en'?'Step by step':LANG==='gu'?'પગલે-પગલે':'चरण-दर-चरण')+'</h2>'+TR(cg.innerHTML))}
+  var ny=y.querySelector('.hny table');if(ny)B.push('<h2>'+T('📆 आने वाले वर्ष')+'</h2><table class="tb">'+TR(ny.innerHTML)+'</table>')}
+ if(LANG==='hi'){B.push('<h2>विस्तार — शास्त्रीय निष्कर्ष</h2><p style="font-size:15px">'+esc(c.n)+'</p>');B.push('<h2>नियम</h2><ul style="margin:0;padding-left:22px">'+c.r.map(function(r){return '<li style="margin:3px 0">'+esc(r)+'</li>'}).join('')+'</ul>')}
+ else B.push('<p class="note">'+T('विस्तृत शास्त्रीय व्याख्या हिन्दी में है; श्लोक मूल संस्कृत में।')+'</p>');
+ B.push('<h2>'+T('शास्त्र-प्रमाण')+'</h2>'+c.p.map(pr).join(''));
+ B.push(consultP());
+ NPDF.make({title:CT(c).split(' — ')[0],sub:T('निर्णय-सिन्धु खोज')+' · '+L.n+' · '+dn(S.year),blocks:B,filename:fname(CT(c)),msg:msg}).catch(function(){})}
 document.addEventListener('click',function(e){var m=e.target.closest('.img1');if(!m)return;var w=m.nextElementSibling;if(w.innerHTML){w.innerHTML='';m.textContent='📷 मूल पन्ने का फ़ोटो देखें (नेट चाहिए)';return}
  w.innerHTML='<img src="'+m.dataset.src+'" alt="मूल पन्ना" onerror="this.outerHTML=\'<p class=nnote>फ़ोटो नहीं खुला — नेट जाँचें।</p>\'">';m.textContent='📷 फ़ोटो छिपाएँ'});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pdf]');if(!b)return;var msg=b.parentNode.querySelector('.pmsg');
@@ -787,7 +887,7 @@ function used(id){return CARDS.filter(function(c){return c.p.some(function(p){re
 function shelf(){return '<details class="fold cf" style="--c:#5d4037" open><summary><span class="fi">📚</span>आधार-ग्रंथ <small>इन ग्रंथों से सब निर्णय</small></summary><div class="shelf">'+BOOKS.map(function(b){return '<button type="button" class="sb1" data-bk="'+b.id+'">'+cover(b.id,'cvs')+'<b>'+b.s+'</b><small>'+dn(used(b.id).length)+' निर्णय</small></button>'}).join('')+'</div></details>'}
 function booksView(){$('nvg').dataset.done=1;
  $('nvg').innerHTML='<div class="ghd"><b>📚 ग्रंथ-संग्रह</b><p>इन '+dn(BOOKS.length)+' मूल ग्रंथों से सारे निष्कर्ष निकाले गए हैं। ग्रंथ पर दबाएँ — परिचय, उससे लिए गए निर्णय, प्रकरण-सूची और पूरा पाठ।</p></div>'+
- '<div class="ggrid">'+BOOKS.map(function(b){var n=used(b.id).length;return '<button type="button" class="gcard" data-bk="'+b.id+'" style="--b:'+BC[b.id]+'">'+cover(b.id)+'<span class="gi"><b>'+b.n+'</b><small>'+b.a+'</small><em>'+dn(n)+' निर्णय · '+dn(Object.keys(window.NPG[b.id]||{}).length)+' पन्ने</em></span></button>'}).join('')+'</div>'+
+ '<div class="ggrid">'+BOOKS.map(function(b){var n=used(b.id).length;return '<button type="button" class="gcard" data-bk="'+b.id+'" style="--b:'+BC[b.id]+'">'+cover(b.id)+'<span class="gi"><b>'+b.n+'</b><small>'+b.a+'</small><em>'+dn(n)+' '+T('निर्णय')+' · '+dn(Object.keys(window.NPG[b.id]||{}).length)+' पन्ने</em></span></button>'}).join('')+'</div>'+
  '<p class="nnote">सभी ग्रंथ सार्वजनिक (public-domain) मुद्रित संस्करण हैं। चित्र — मूल स्कैन का पहला पन्ना (Internet Archive)। वीरमित्रोदय का पाठ संस्कृत विकिस्रोत से है, इसलिए उसका चित्र नहीं, केवल नाम-पट।</p>'}
 function tocView(id){var b=BK[id],T=TOC[id]||[],U=used(id);
  sheet('<div class="tc"><div class="bhero" style="--b:'+BC[id]+'">'+cover(id,'cvb')+'<div><p class="tg">'+(b.ia?'मूल मुद्रित ग्रंथ':'डिजिटल पाठ')+'</p><h2>'+b.n+'</h2><p>'+b.a+'</p><p class="nnote" style="margin:4px 0 0">'+b.ed+'</p></div></div>'+
@@ -810,13 +910,15 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-c],[
 // ---------- पर्व-काल गणना ----------
 var X=window.PKX,PK=window.PK;
 var LOCS={uk:{n:'लंदन (UK)',tz:'Europe/London',lat:51.5072,lon:-0.1276},lei:{n:'लेस्टर (UK)',tz:'Europe/London',lat:52.6369,lon:-1.1398},bhm:{n:'बर्मिंघम (UK)',tz:'Europe/London',lat:52.4862,lon:-1.8904},man:{n:'मैनचेस्टर (UK)',tz:'Europe/London',lat:53.4808,lon:-2.2426},lds:{n:'लीड्स (UK)',tz:'Europe/London',lat:53.8008,lon:-1.5491},brd:{n:'ब्रैडफ़र्ड (UK)',tz:'Europe/London',lat:53.795,lon:-1.7594},cdf:{n:'कार्डिफ़ (UK)',tz:'Europe/London',lat:51.4816,lon:-3.1791},gla:{n:'ग्लासगो (UK)',tz:'Europe/London',lat:55.8642,lon:-4.2518},ahd:{n:'अहमदाबाद',tz:'Asia/Kolkata',lat:23.0225,lon:72.5714},ujj:{n:'उज्जैन',tz:'Asia/Kolkata',lat:23.1765,lon:75.7885},del:{n:'दिल्ली',tz:'Asia/Kolkata',lat:28.6139,lon:77.209},mum:{n:'मुम्बई',tz:'Asia/Kolkata',lat:19.076,lon:72.8777},vns:{n:'वाराणसी',tz:'Asia/Kolkata',lat:25.3176,lon:82.9739}};
+if(LANG!=='hi'){var LN={uk:['London (UK)','લંડન (UK)'],lei:['Leicester (UK)','લેસ્ટર (UK)'],bhm:['Birmingham (UK)','બર્મિંગહામ (UK)'],man:['Manchester (UK)','માન્ચેસ્ટર (UK)'],lds:['Leeds (UK)','લીડ્સ (UK)'],brd:['Bradford (UK)','બ્રેડફર્ડ (UK)'],cdf:['Cardiff (UK)','કાર્ડિફ (UK)'],gla:['Glasgow (UK)','ગ્લાસગો (UK)'],ahd:['Ahmedabad','અમદાવાદ'],ujj:['Ujjain','ઉજ્જૈન'],del:['Delhi','દિલ્હી'],mum:['Mumbai','મુંબઈ'],vns:['Varanasi','વારાણસી']};Object.keys(LOCS).forEach(function(k){if(LN[k])LOCS[k].n=LN[k][LANG==='en'?0:1]})}
 function N(x){return ((x%360)+360)%360}
 function el(t){return N(X.moonLon(t)-X.sunLon(t))}
 function tix(t){return Math.floor(el(t)/12)}           // 0..29
 function kix(t){return Math.floor(el(t)/6)}            // 0..59 करण
 function isV(k){return k>=7&&k<=56&&k%7===0}           // विष्टि
-function fmt(ms,tz){return new Intl.DateTimeFormat('hi-IN',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms)).replace(/[0-9]/g,function(d){return DG[d]})}
-function fdt(ms,tz){return new Intl.DateTimeFormat('hi-IN',{timeZone:tz,day:'numeric',month:'short',weekday:'short'}).format(new Date(ms)).replace(/[0-9]/g,function(d){return DG[d]})}
+function fmt(ms,tz){return new Intl.DateTimeFormat(LOC,{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms)).replace(/[0-9]/g,function(d){return DG[d]})}
+function fdtY(ms,tz){return new Intl.DateTimeFormat(LOC,{timeZone:tz,day:'numeric',month:'long',year:'numeric',weekday:'long'}).format(new Date(ms)).replace(/[0-9]/g,function(d){return DG[d]})}
+function fdt(ms,tz){return new Intl.DateTimeFormat(LOC,{timeZone:tz,day:'numeric',month:'short',weekday:'short'}).format(new Date(ms)).replace(/[0-9]/g,function(d){return DG[d]})}
 function fdtm(ms,tz){return fdt(ms,tz)+' '+fmt(ms,tz)}
 function civ(ms,tz){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(ms)).forEach(function(p){o[p.type]=+p.value});return {y:o.year,m:o.month,d:o.day}}
 function sun(y,m,d,L){return X.sunTimes(y,m,d,L.lat,L.lon)}
@@ -857,13 +959,13 @@ function calcInto(box,spec,mini){var L=LOCS[S.loc],y=S.year,tz=L.tz;
  var R;try{R=findParva(spec,L,y)}catch(e){box.innerHTML='<p class="nnote">गणना नहीं हो सकी।</p>';return}
  var h='<b>📅 '+dn(y)+' — '+L.n+'</b>'+locBar();
  if(!R.length)h+='<p class="nnote">इस वर्ष यह तिथि (अधिक मास छोड़कर) नहीं मिली।</p>';
- R.forEach(function(r){var v=verdict(spec,r.ds),tg=spec.t===30?29:(spec.pk?14+spec.t:spec.t-1);
+ R.forEach(function(r){var h0;(function(){var v=verdict(spec,r.ds),tg=spec.t===30?29:(spec.pk?14+spec.t:spec.t-1);
   h+='<dl><dt>तिथि</dt><dd>'+fdtm(r.span[0],tz)+' से '+fdtm(r.span[1],tz)+'</dd>';
   r.ds.forEach(function(x){h+='<dt>'+fdt(x.d.R,tz)+'</dt><dd>'+x.k[2]+' '+fmt(x.k[0],tz)+'–'+fmt(x.k[1],tz)+' · '+(x.ov>0?'<span class="ok">तिथि व्याप्त ('+dn(Math.round(x.ov*100))+'%)</span>':'<span class="no">व्याप्त नहीं</span>')+'</dd>'});
   if(spec.b){var vv=vishtiIn(r.span[0]-36e5,r.span[1]+36e5),mp=mukhPuch(tg,r.span);
    h+='<dt>भद्रा</dt><dd>'+(vv.length?vv.map(function(s){return fdtm(s[0],tz)+' – '+fmt(s[1],tz)}).join(', '):'नहीं')+'</dd>';
    if(mp&&vv.length)h+='<dt>भद्रा-मुख</dt><dd class="no">'+fmt(mp.mukh[0],tz)+'–'+fmt(mp.mukh[1],tz)+' (सर्वथा त्याज्य)</dd><dt>भद्रा-पुच्छ</dt><dd>'+fmt(mp.puch[0],tz)+'–'+fmt(mp.puch[1],tz)+'</dd>'}
-  h+='</dl>';if(spec.b)h+=bhadraWhy(tg,r.span,tz,spec);
+  h+='</dl>';if(spec.b)h+=bhadraWhy(tg,r.span,tz,spec);h0=h.length;
   if(spec.rk){h+=rakshaVerdict(r,tz);return}
   if(spec.hk){h+=holikaVerdict(r,tz)+holikaGuide(r,tz);return}
   if(v&&v.amb){h+='<p class="vd">⚖️ दोनों दिन '+r.ds[0].k[2]+' में तिथि व्याप्त — ग्रंथ में इस स्थिति का विशेष नियम (कार्ड में) देखकर निर्णय करें।</p>';return}
@@ -871,9 +973,10 @@ function calcInto(box,spec,mini){var L=LOCS[S.loc],y=S.year,tz=L.tz;
    h+='<p class="vd">✅ किसी भी दिन '+r.ds[0].k[2]+' में तिथि नहीं — शास्त्र-नियम से '+(v.none==='u'?'दूसरा (परा)':'पहला (पूर्वा)')+' दिन'+(dd?': <b>'+fdt(dd.d.R,tz)+'</b>':'')+'।</p>';return}
   if(v){var k=v.k,a=k[0],z=k[1];if(spec.b){vishtiIn(a,a+864e5).forEach(function(s){if(s[0]<=a&&s[1]>a)a=s[1]})}
    var tE=r.span[1];if(tE<z&&spec.k!=='nis')z=Math.max(a,tE);
-   h+='<p class="vd">✅ शास्त्र-नियम के अनुसार: <b>'+fdt(v.d.R,tz)+'</b>'+(a<z?' · '+k[2]+' में '+fmt(a,tz)+'–'+fmt(z,tz):'')+(spec.b&&a>=z?' — इस काल में भद्रा है; भद्रा समाप्ति ('+fmt(a,tz)+') के बाद करें':'')+'</p>'}
+   h+='<p class="vd">✅ शास्त्र-नियम के अनुसार: <b>'+fdt(v.d.R,tz)+'</b>'+(a<z?' · '+k[2]+' में <b>'+fmt(a,tz)+' – '+fmt(z,tz)+'</b>':'')+(spec.b&&a>=z?' — इस काल में भद्रा है; भद्रा समाप्ति ('+fmt(a,tz)+') के बाद करें':'')+'</p>'}
   else{var ud=r.ds.filter(function(x){return x.d.R>r.span[0]&&x.d.R<r.span[1]})[0];
-   h+='<p class="vd">⚠️ किसी भी दिन '+r.ds[0].k[2]+' में तिथि नहीं — शास्त्र-नियम से परा (सूर्योदय-व्यापिनी) तिथि ग्राह्य'+(ud?': <b>'+fdt(ud.d.R,tz)+'</b>':'')+'। कार्ड के नियम अवश्य देखें।</p>'}});
+   h+='<p class="vd">⚠️ किसी भी दिन '+r.ds[0].k[2]+' में तिथि नहीं — शास्त्र-नियम से परा (सूर्योदय-व्यापिनी) तिथि ग्राह्य'+(ud?': <b>'+fdt(ud.d.R,tz)+'</b>':'')+'। कार्ड के नियम अवश्य देखें।</p>'}})();
+  var vdm=h.slice(h0).match(/<p class="vd">[^]*?<\/p>/);if(vdm&&!spec.hk)h+=genGuide(spec,r,tz,vdm[0])});
  h+='<p class="nnote">गणना फ़ोन पर ही, खगोलीय सूत्रों से (लाहिरी अयनांश)। दिन को पाँच भागों में बाँटकर मध्याह्न/अपराह्ण; रात्रि के १५ मुहूर्तों से प्रदोष (पहले ३) व निशीथ (८वाँ)।</p>';
  box.innerHTML=h;bindLoc(box,spec,mini)}
 // रक्षाबन्धन — धर्मसिन्धु: उदय-व्यापिनी पूर्णिमा ३ मुहूर्त से अधिक → उसी दिन अपराह्ण/प्रदोष; कम → पूर्व दिन भद्रा-रहित प्रदोष आदि
@@ -882,12 +985,12 @@ function rakshaVerdict(r,tz){var L=LOCS[S.loc],D2=null,D1=null;r.ds.forEach(func
  var free=function(a,z){vishtiIn(a,a+864e5).forEach(function(s){if(s[0]<=a&&s[1]>a)a=s[1]});return [a,z]};
  if(D2){var mu3=(D2.S-D2.R)/5,after=r.span[1]-D2.R;
   if(after>mu3){var ap=kala(D2,'apr'),pr=kala(D2,'prd'),w=free(ap[0],pr[1]);
-   return '<p class="vd">✅ धर्मसिन्धु-नियम: सूर्योदय के बाद पूर्णिमा '+dn(Math.round(after/6e4))+' मिनट (तीन मुहूर्त = '+dn(Math.round(mu3/6e4))+' मि. से अधिक) — <b>'+fdt(D2.R,tz)+'</b> को रक्षाबन्धन। श्रेष्ठ काल: अपराह्ण '+fmt(ap[0],tz)+'–'+fmt(ap[1],tz)+' या प्रदोष '+fmt(pr[0],tz)+'–'+fmt(pr[1],tz)+(w[0]>ap[0]?' (भद्रा '+fmt(w[0],tz)+' तक — उसके बाद)':'')+'।</p>'}
+   return '<p class="vd">✅ धर्मसिन्धु-नियम: सूर्योदय के बाद पूर्णिमा '+dn(Math.round(after/6e4))+' मिनट (तीन मुहूर्त = '+dn(Math.round(mu3/6e4))+' मि. से अधिक) — <b>'+fdt(D2.R,tz)+'</b> को रक्षाबन्धन। श्रेष्ठ काल: अपराह्ण '+fmt(ap[0],tz)+'–'+fmt(ap[1],tz)+' या प्रदोष '+fmt(pr[0],tz)+'–'+fmt(pr[1],tz)+(w[0]>ap[0]?' (भद्रा '+fmt(w[0],tz)+' तक — उसके बाद)':'')+'। अनुशंसित समय: <b>'+(w[0]<ap[1]?fmt(w[0],tz)+' – '+fmt(ap[1],tz)+(ap[1]-w[0]<36e5?' या प्रदोष '+fmt(pr[0],tz)+' – '+fmt(pr[1],tz):''):fmt(w[0],tz)+' – '+fmt(Math.max(pr[1],w[0]+36e5),tz))+'</b>।</p>'}
   else if(D1)return pre(D1,'सूर्योदय के बाद पूर्णिमा केवल '+dn(Math.round(Math.max(0,after)/6e4))+' मिनट (तीन मुहूर्त से कम) — इसलिए पहले दिन')}
  else if(D1)return pre(D1,'अगले सूर्योदय पर पूर्णिमा नहीं — इसलिए पूर्णिमा वाले दिन');
  return '<p class="vd">⚠️ स्थिति असामान्य — कार्ड के नियम देखें।</p>';
  function pre(D,why){var ap=kala(D,'apr'),pr=kala(D,'prd'),a=Math.max(ap[0],r.span[0]),w=free(a,pr[1]);
-  return '<p class="vd">✅ धर्मसिन्धु-नियम: '+why+' <b>'+fdt(D.R,tz)+'</b> को, भद्रा-रहित काल में। '+(w[0]<w[1]?'समय: <b>'+fmt(w[0],tz)+' – '+fmt(w[1],tz)+'</b>'+(w[0]>a?' (भद्रा-समाप्ति के बाद; अपराह्ण/प्रदोष)':' (अपराह्ण से प्रदोष तक)'):'अपराह्ण-प्रदोष में भद्रा है — भद्रा समाप्ति के बाद रात्रि में (निर्णयामृत)')+'।</p>'}}
+  return '<p class="vd">✅ धर्मसिन्धु-नियम: '+why+' <b>'+fdt(D.R,tz)+'</b> को, भद्रा-रहित काल में। '+(w[0]<w[1]?'समय: <b>'+fmt(w[0],tz)+' – '+fmt(w[1],tz)+'</b>'+(w[0]>a?' (भद्रा-समाप्ति के बाद; अपराह्ण/प्रदोष)':' (अपराह्ण से प्रदोष तक)'):'अपराह्ण-प्रदोष में भद्रा है — <b>भद्रा समाप्ति ('+fmt(w[0],tz)+') के बाद</b> रात्रि में (निर्णयामृत)')+'।</p>'}}
 // होलिका — धर्मसिन्धु (फाल्गुन मास, होलिका-निर्णय): प्रदोष-व्यापिनी भद्रा-रहित पूर्णिमा; परदिन प्रदोष-स्पर्श न हो तो —
 // भद्रा निशीथ से पहले समाप्त → भद्रा के बाद; निशीथ के बाद तक → भद्रा-मुख छोड़कर भद्रा में (पुच्छ श्रेष्ठ)
 function holikaVerdict(r,tz){var D1=null,D2=null;r.ds.forEach(function(x){var d=x.d;if(d.S>r.span[0]&&d.S<r.span[1]){if(!D1)D1=d;else D2=d}});
@@ -900,6 +1003,25 @@ function holikaVerdict(r,tz){var D1=null,D2=null;r.ds.forEach(function(x){var d=
  var be=vv[0][1],nis=D1.S+(D1.R2-D1.S)/2;
  if(be<=nis)return '<p class="vd">'+head+'भद्रा निशीथ से पहले समाप्त ('+fmt(be,tz)+') — <b>भद्रा समाप्ति के बाद '+fmt(be,tz)+' से</b> होलिका-दहन।</p>';
  return '<p class="vd">'+head+'भद्रा निशीथ के बाद तक ('+fmt(be,tz)+') — भद्रा-मुख'+(mp?' ('+fmt(mp.mukh[0],tz)+'–'+fmt(mp.mukh[1],tz)+')':'')+' छोड़कर भद्रा में ही; श्रेष्ठ: <b>भद्रा-पुच्छ'+(mp?' '+fmt(mp.puch[0],tz)+' – '+fmt(mp.puch[1],tz):'')+'</b>। (भद्रा-पुच्छ न मिले तो प्रदोष के बाद, मुख छोड़कर।)</p>'}
+
+var KX=LANG==='en'?{apr:'Aparahna — 4th fifth of the day (afternoon)',mad:'Madhyahna — 3rd fifth of the day (midday)',prd:'Pradosh — first 3 muhurtas of the night after sunset (about 2–2½ hours)',nis:'Nishitha — midnight (8th muhurta of the night)',aru:'Arunodaya — 96 minutes before sunrise',uda:'Sunrise — udaya tithi',chd:'At moonrise',pur:'Purvahna — first third of the day'}:LANG==='gu'?{apr:'અપરાહ્ણ — દિવસનો ચોથો પાંચમો ભાગ (બપોર પછી)',mad:'મધ્યાહ્ન — દિવસનો ત્રીજો પાંચમો ભાગ (બપોર)',prd:'પ્રદોષ — સૂર્યાસ્ત પછી રાત્રિના પહેલા ૩ મુહૂર્ત (આશરે ૨–૨½ કલાક)',nis:'નિશીથ — મધ્યરાત્રિ (રાત્રિનું ૮મું મુહૂર્ત)',aru:'અરુણોદય — સૂર્યોદયથી ૯૬ મિનિટ પહેલાં',uda:'સૂર્યોદય — ઉદયા તિથિ',chd:'ચંદ્રોદય સમયે',pur:'પૂર્વાહ્ણ — દિવસનો પહેલો ત્રીજો ભાગ'}:{apr:'अपराह्ण — दिन का चौथा पाँचवाँ भाग (दोपहर बाद)',mad:'मध्याह्न — दिन का तीसरा पाँचवाँ भाग (दोपहर)',prd:'प्रदोष — सूर्यास्त के बाद रात्रि के पहले ३ मुहूर्त (लगभग २–२½ घंटे)',nis:'निशीथ — आधी रात (रात्रि का ८वाँ मुहूर्त)',aru:'अरुणोदय — सूर्योदय से ९६ मिनट पहले',uda:'सूर्योदय — उदया तिथि',chd:'चन्द्रोदय के समय',pur:'पूर्वाह्ण — दिन का पहला तिहाई भाग'};
+function yrRows(spec){if(S._row)return '';var L=LOCS[S.loc],y0=S.year,out=[];S._row=1;
+ try{for(var y=y0+1;y<=y0+3;y++){S.year=y;var tmp=document.createElement('div');calcInto(tmp,spec,true);var vd=tmp.querySelector('.vd');if(!vd)continue;var bs=vd.querySelectorAll('b');
+  out.push('<tr><td><b>'+dn(y)+'</b></td><td>'+(bs[0]?bs[0].innerHTML:'—')+'</td><td>'+(bs[1]?bs[1].innerHTML:'')+'</td></tr>')}}catch(e){}
+ S.year=y0;S._row=0;return out.length?'<div class="hny"><b>📆 आने वाले वर्ष ('+L.n+') — अपने-आप गणना</b><table><tr><th>वर्ष</th><th>दिन</th><th>समय</th></tr>'+out.join('')+'</table><p class="nnote">ऊपर ‹ › से कोई भी वर्ष चुनें — हर वर्ष की गणना अपने-आप होती है।</p></div>':''}
+function genGuide(spec,r,tz,vdHtml){if(S._row)return '';var c=CARDS.filter(function(x){return x.c===spec})[0];if(!c)return '';var L=LOCS[S.loc],st=[],n=0,
+ step=function(q,a,ok,ref){n++;st.push('<li><b class="hn">'+dn(n)+'</b><div><p class="hqq">'+q+'</p><p class="ha '+(ok===false?'no':'ok')+'">'+a+'</p>'+(ref||'')+'</div></li>')},
+ P=function(p){return refq(p[1],p[2],p[0],p[3])};
+ var tn=CT(c).split(' — ')[0].split(' (')[0];
+ step('तिथि कब से कब है?',LANG==='hi'?fdtm(r.span[0],tz)+' से '+fdtm(r.span[1],tz)+' तक ('+L.n+' के समय से)।':fdtm(r.span[0],tz)+' → '+fdtm(r.span[1],tz)+' ('+L.n+')',true,'');
+ if(spec.k)step('शास्त्र के अनुसार किस समय वाली तिथि लेनी है?',KX[spec.k]||spec.k,true,P(c.p[0]));
+ step('किस दिन उस समय तिथि है?',r.ds.map(function(x){return fdt(x.d.R,tz)+': '+(LANG==='hi'?x.k[2]:T(x.k[2]))+' '+fmt(x.k[0],tz)+'–'+fmt(x.k[1],tz)+' — '+(x.ov>0?'✔ '+(LANG==='en'?'tithi present':LANG==='gu'?'તિથિ છે':'तिथि है')+' ('+dn(Math.round(x.ov*100))+'%)':'✘ '+(LANG==='en'?'not present':LANG==='gu'?'તિથિ નથી':'तिथि नहीं'))}).join('<br>'),true,'');
+ if(spec.b){var vv=vishtiIn(r.span[0]-36e5,r.span[1]+36e5);step('भद्रा है?',vv.length?'हाँ — '+vv.map(function(s){return fdtm(s[0],tz)+' – '+fmt(s[1],tz)}).join(', ')+'। भद्रा का समय छोड़ना है।':'नहीं।',!vv.length,c.p[1]?P(c.p[1]):'')}
+ var rule=c.r.filter(function(x){return /दोनों|पहले दिन|दूसरे दिन|परदिन|पूर्व/.test(x)})[0];
+ step('तो कौन-सा दिन? (नियम)',(rule?esc(rule)+'<br>':'')+'→ '+vdHtml.replace(/<\/?p[^>]*>/g,'').replace(/^✅\s*/,''),true,c.p[2]&&!spec.b?P(c.p[2]):'');
+ var bs=(function(){var d=document.createElement('div');d.innerHTML=vdHtml;return d.querySelectorAll('b')})();
+ var fin='<div class="hfin" style="background:linear-gradient(135deg,'+(CC[c.cat]||'#8e1d29')+',#4a148c)"><small>✅ अंतिम निर्णय · '+dn(S.year)+' · '+L.n+'</small><b>'+(bs[0]?bs[0].innerHTML:'—')+'</b>'+(bs[1]?'<p class="ht" style="font-size:24px">'+bs[1].innerHTML+'</p>':'')+''+(spec.k==='nis'?'<p>(आधी रात — अर्थात अगली तारीख़ के आरम्भ में)</p>':'')+'<p class="hc">🙏 '+T('अधिक परामर्श के लिए पंडित जी से संपर्क करें।')+'</p></div>';
+ return '<div class="hg" style="border-color:'+(CC[c.cat]||'#ef6c00')+'"><h3>🧭 '+esc(tn)+' '+dn(S.year)+' — कब और किस समय? <small>(चरण-दर-चरण, प्रमाण सहित)</small></h3>'+fin+'<ol class="hst">'+st.join('')+'</ol>'+yrRows(spec)+'</div>'}
 
 // होलिका-दहन — चरण-दर-चरण: इस वर्ष की स्थिति → कौन-सा प्रमाण लागू → अंतिम दिन व समय
 function hkDecide(r){var D1=null,D2=null;r.ds.forEach(function(x){var d=x.d;if(d.S>r.span[0]&&d.S<r.span[1]){if(!D1)D1=d;else D2=d}});
@@ -919,7 +1041,7 @@ function tline(o,tz){var A=o.day.S,Z=o.day.R2,T=Z-A,pc=function(x){return Math.m
  if(o.day===o.D1&&o.mp&&o.vv.length){h+=sg(o.mp.mukh[0],o.mp.mukh[1],'tm','मुख');h+=sg(o.mp.puch[0],o.mp.puch[1],'tq','पुच्छ')}
  h+=sg(o.a,o.z,'tok','✔');h+='<b class="tn" style="left:'+pc(o.nis)+'%"></b></div><div class="tll"><span>सूर्यास्त '+fmt(A,tz)+'</span><span>आधी रात '+fmt(o.nis,tz)+'</span><span>सूर्योदय '+fmt(Z,tz)+'</span></div>'+
  '<div class="tlk"><span><i class="tp"></i>प्रदोष</span><span><i class="tb2"></i>भद्रा</span><span><i class="tm"></i>भद्रा-मुख (कभी नहीं)</span><span><i class="tq"></i>भद्रा-पुच्छ</span><span><i class="tok"></i>दहन का समय</span></div></div>';return h}
-function holikaGuide(r,tz){var o=hkDecide(r);if(!o)return '';var L=LOCS[S.loc],st=[],n=0,step=function(q,a,ok,refs){n++;st.push('<li><b class="hn">'+dn(n)+'</b><div><p class="hqq">'+q+'</p><p class="ha '+(ok?'ok':'no')+'">'+a+'</p>'+(refs||'')+'</div></li>')};
+function holikaGuide(r,tz){if(S._row)return '';var o=hkDecide(r);if(!o)return '';var L=LOCS[S.loc],st=[],n=0,step=function(q,a,ok,refs){n++;st.push('<li><b class="hn">'+dn(n)+'</b><div><p class="hqq">'+q+'</p><p class="ha '+(ok?'ok':'no')+'">'+a+'</p>'+(refs||'')+'</div></li>')};
  var P0=refq('ns',191,'प्रदोषव्यापिनी ग्राह्या पौर्णिमा फाल्गुनी सदा । तस्यां भद्रामुखं त्यक्त्वा पूज्या होला निशामुखे ॥','नारद-वचन');
  step('किस दिन सूर्यास्त के बाद (प्रदोष में) पूर्णिमा है?',o.D2?'दोनों दिन — '+fdt(o.D1.R,tz)+' और '+fdt(o.D2.R,tz)+' की शाम पूर्णिमा है। तब दूसरा दिन लेते हैं।':'केवल '+fdt(o.D1.R,tz)+' की शाम (प्रदोष '+fmt(o.p1[0],tz)+'–'+fmt(o.p1[1],tz)+') में पूर्णिमा है। अगली शाम से पहले पूर्णिमा समाप्त ('+fdtm(r.span[1],tz)+')। इसलिए यही दिन।',true,P0+(o.D2?refq('ds',138,'सा प्रदोषव्यापिनी भद्रारहिता ग्राह्या ।','धर्मसिन्धु — होलिका-निर्णय'):''));
  if(o.case!=='both'){var v=o.vv[0];
@@ -930,7 +1052,7 @@ function holikaGuide(r,tz){var o=hkDecide(r);if(!o)return '';var L=LOCS[S.loc],s
     refq('ds',138,'निशीथोत्तरं भद्रासमाप्तौ भद्रामुखं त्यक्त्वा भद्रायामेव ।','धर्मसिन्धु')+refq('mc',49,'यामेष्वन्त्यघटीत्रयं शुभकरं पुच्छम्','मुहूर्तचिन्तामणि, श्लोक ४४'))}}
  step('दिन में कर सकते हैं?','नहीं — सूर्यास्त से पहले होलिका-दहन किसी भी ग्रंथ में मान्य नहीं।',false,refq('ds',138,'दिवा होलिकादीपनं तु सर्वग्रन्थविरुद्धम् ।','धर्मसिन्धु'));
  var fin='<div class="hfin"><small>🔥 अंतिम निर्णय · '+dn(S.year)+' · '+L.n+'</small><b>'+fdt(o.day.R,tz)+' की रात</b><p class="ht">'+fmt(o.a,tz)+' – '+fmt(o.z,tz)+'</p>'+(civ(o.a,tz).d!==civ(o.day.R,tz).d?'<p>(आधी रात के बाद — अर्थात '+fdt(o.a,tz)+' तड़के)</p>':'')+'<p>'+({both:'प्रदोष-काल में (दूसरे दिन)',free:'प्रदोष-काल में — भद्रा नहीं',early:'प्रदोष में, भद्रा शुरू होने से पहले',after:'भद्रा खत्म होने के बाद, आधी रात से पहले',puch:'भद्रा-पुच्छ में (भद्रा का शुभ अंतिम भाग)',nopuch:'भद्रा-मुख खत्म होने के बाद (पुच्छ प्रदोष से पहले था)'})[o.case]+'</p>'+
-  (o.mp&&o.vv.length&&o.case!=='both'&&o.case!=='free'?'<p class="hx">❌ न करें: भद्रा-मुख '+fmt(o.mp.mukh[0],tz)+'–'+fmt(o.mp.mukh[1],tz)+'</p>':'')+'</div>';
+  (o.mp&&o.vv.length&&o.case!=='both'&&o.case!=='free'?'<p class="hx">❌ न करें: भद्रा-मुख '+fmt(o.mp.mukh[0],tz)+'–'+fmt(o.mp.mukh[1],tz)+'</p>':'')+'<p class="hc">🙏 '+T('अधिक परामर्श के लिए पंडित जी से संपर्क करें।')+'</p></div>';
  // आने वाले वर्ष — अपने-आप
  var yrs=[];for(var y=S.year+1;y<=S.year+3;y++){try{var R2=findParva({m:11,pk:0,t:15,k:'prd',b:1,hk:1},L,y);if(R2[0]){var q=hkDecide(R2[0]);if(q)yrs.push('<tr><td><b>'+dn(y)+'</b></td><td>'+fdt(q.day.R,tz)+'</td><td>'+fmt(q.a,tz)+' – '+fmt(q.z,tz)+'</td></tr>')}}catch(e){}}
  return '<div class="hg"><h3>🔥 होलिका-दहन '+dn(S.year)+' — कब और किस समय? <small>(चरण-दर-चरण, प्रमाण सहित)</small></h3>'+fin+tline(o,tz)+'<ol class="hst">'+st.join('')+'</ol>'+
@@ -1063,7 +1185,7 @@ function yearCal(L,y){var key=S.loc+y;if(CALC[key])return CALC[key];
  E.sort(function(a,b){return a.p.d.R-b.p.d.R||(a.g==='m'?-1:1)});
  E.forEach(function(e,i){e.id=i});CALC[key]={E:E,D:D};return CALC[key]}
 function wk(ms,tz){return new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short'}).format(new Date(ms))}
-var GMN=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
+var GMN=LANG==='en'?['January','February','March','April','May','June','July','August','September','October','November','December']:LANG==='gu'?['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટેમ્બર','ઑક્ટોબર','નવેમ્બર','ડિસેમ્બર']:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
 function tag(e,tz){var w=wk(e.p.d.R,tz),t=[];if(e.o.am&&w==='Mon')t.push('सोमवती');if(e.o.am&&w==='Sat')t.push('शनैश्चरी');if(e.o.pr)t.push({Mon:'सोम प्रदोष',Tue:'भौम प्रदोष',Sat:'शनि प्रदोष'}[w]||'');if(e.o.sk&&w==='Tue')t.push('अंगारकी');return t.filter(Boolean).join(' · ')}
 function tinfo(e){if(e.x.i<0)return e.ex;var i=e.x.i;return MN[e.x.m]+(e.x.adh?' (अधिक)':'')+' '+(i<15?'शुक्ल':'कृष्ण')+' '+(i===29?'अमावस्या':TN[i%15])+' · '+KN[e.k]}
 var CF='all';
@@ -1073,11 +1195,11 @@ function calYear(box){var L=LOCS[S.loc],y=S.year,tz=L.tz;box.innerHTML='<p class
   var h='<div class="fl">'+[['all','सभी']].concat(Object.keys(GRP).map(function(k){return [k,GRP[k]]})).map(function(g){return '<button type="button" data-cf="'+g[0]+'"'+(CF===g[0]?' class="on"':'')+'>'+g[1]+'</button>'}).join('')+'</div>';
   h+='<p class="nnote">'+dn(y)+' · '+L.n+' — '+dn(E.length)+' प्रविष्टियाँ। किसी पर दबाएँ — तिथि का आरम्भ-अन्त, कर्मकाल और निर्णय।</p>';
   for(var m=0;m<12;m++){if(!by[m])continue;h+='<details class="mo"'+((y===new Date().getFullYear()?m===nowM:m===0)?' open':'')+'><summary>'+GMN[m]+' '+dn(y)+' <small>'+dn(by[m].length)+'</small></summary><div class="list">'+by[m].map(function(e){var tg=tag(e,tz),fl={vr:'⁺',ks:'',bo:'⚖️',bx:'',nn:''}[e.p.f]||'';
-   return '<button type="button" class="cr'+(e.g==='m'?' mj':'')+'" data-ev="'+e.id+'"><span class="dt"><b>'+dn(e.p.d.c.d)+'</b><small>'+fdt(e.p.d.R,tz).split(',')[0]+'</small></span><span><b>'+esc(e.n)+(fl?' '+fl:'')+'</b><small>'+esc(tinfo(e))+(tg?' · <em>'+tg+'</em>':'')+'</small></span></button>'}).join('')+'</div></details>'}
+   return '<button type="button" class="cr'+(e.g==='m'?' mj':'')+'" data-ev="'+e.id+'"><span class="dt"><b>'+dn(e.p.d.c.d)+'</b><small>'+fdt(e.p.d.R,tz).split(',')[0]+'</small></span><span><b>'+esc(FN(e.n))+(fl?' '+fl:'')+'</b><small>'+esc(tinfo(e))+(tg?' · <em>'+tg+'</em>':'')+'</small></span></button>'}).join('')+'</div></details>'}
   box.innerHTML=h;
   box.querySelector('.fl').onclick=function(ev){var b=ev.target.closest('[data-cf]');if(b){CF=b.dataset.cf;calYear(box)}}},30)}
-function evSheet(id){var L=LOCS[S.loc],tz=L.tz,C=yearCal(L,S.year),e=C.E[id];if(!e)return;var x=e.x,h='<div class="cd"><p class="tg">'+dn(S.year)+' · '+L.n+'</p><h2>'+esc(e.n)+'</h2>';
- h+=PB('e:'+id)+'<div class="nk"><b>निर्णय</b><p>'+fdt(e.p.d.R,tz)+(x.i>=0?' — '+esc(tinfo(e)):'')+'</p></div><div class="yr"><dl>';
+function evSheet(id){var L=LOCS[S.loc],tz=L.tz,C=yearCal(L,S.year),e=C.E[id];if(!e)return;var x=e.x,h='<div class="cd"><p class="tg">'+dn(S.year)+' · '+L.n+'</p><h2>'+esc(FN(e.n))+'</h2>';
+ var rc=evRec(e,tz);h+='<div class="hfin"><small>✅ '+T('अंतिम निर्णय')+' · '+L.n+'</small><b>'+fdtY(e.p.d.R,tz)+'</b>'+(rc?'<p class="ht" style="font-size:24px">'+rc+'</p><p>'+T('अनुशंसित समय')+'</p>':'')+(x.i>=0&&LANG==='hi'?'<p>'+esc(tinfo(e))+'</p>':'')+'<p class="hc">🙏 '+T('अधिक परामर्श के लिए पंडित जी से संपर्क करें।')+'</p></div>'+PB('e:'+id)+'<div class="yr"><dl>';
  if(x.i>=0){h+='<dt>तिथि आरम्भ</dt><dd>'+fdtm(x.s,tz)+'</dd><dt>तिथि समाप्ति</dt><dd>'+fdtm(x.e,tz)+'</dd>';
   (e.p.sc||[]).forEach(function(q){h+='<dt>'+fdt(q.d.R,tz)+'</dt><dd>'+(e.k==='chd'?'चन्द्रोदय '+(q.d.mr?fmt(q.d.mr,tz):'—'):({pur:'पूर्वाह्ण',mad:'मध्याह्न',apr:'अपराह्ण',prd:'प्रदोष',nis:'निशीथ',aru:'अरुणोदय'}[e.k])+' '+fmt(q.w[0],tz)+'–'+fmt(q.w[1],tz))+' · '+(q.o>0?'<span class="ok">तिथि व्याप्त'+(e.k==='chd'?'':' ('+dn(Math.round(q.o*100))+'%)')+'</span>':'<span class="no">व्याप्त नहीं</span>')+'</dd>'});
   if(e.k==='uda')(e.p.C||[]).forEach(function(d){h+='<dt>'+fdt(d.R,tz)+'</dt><dd>सूर्योदय '+fmt(d.R,tz)+' · '+(d.R>=x.s&&d.R<x.e?'<span class="ok">तिथि है</span>':'<span class="no">तिथि नहीं</span>')+'</dd>'})}
@@ -1097,9 +1219,21 @@ function evSheet(id){var L=LOCS[S.loc],tz=L.tz,C=yearCal(L,S.year),e=C.E[id];if(
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-ev]');if(b)evSheet(+b.dataset.ev)});
 function festSearch(q){var L=LOCS[S.loc],C;try{C=yearCal(L,S.year)}catch(e){return ''}var STOP=' किस मास में करें करे कब क्या दिन समय नियम तिथि कैसे लिए विधि है और का की के को से व्रत पूजा पूजन होती होता चाहिए करना संस्कार कौन सा सी वाले वाली इस वर्ष साल '.split(' ').map(nz),w=nz(expand(q)).split(' ').filter(function(x){return x.length>2&&STOP.indexOf(x)<0}),tz=L.tz;
  var M=C.E.filter(function(e){var n=nz(e.n).split(' ');return w.some(function(x){return n.some(function(t){return t.indexOf(x)===0})})}).slice(0,6);if(!M.length)return '';
- return '<h3 class="nsh3">📅 '+dn(S.year)+' में ('+L.n+')</h3><div class="list">'+M.map(function(e){return '<button type="button" class="cr" data-ev="'+e.id+'"><span class="dt"><b>'+dn(e.p.d.c.d)+'</b><small>'+GMN[e.p.d.c.m-1].slice(0,4)+'</small></span><span><b>'+esc(e.n)+'</b><small>'+fdt(e.p.d.R,tz)+' · '+esc(tinfo(e))+'</small></span></button>'}).join('')+'</div>'}
+ return '<h3 class="nsh3">📅 '+dn(S.year)+' में ('+L.n+')</h3><div class="list">'+M.map(function(e){return '<button type="button" class="cr" data-ev="'+e.id+'"><span class="dt"><b>'+dn(e.p.d.c.d)+'</b><small>'+GMN[e.p.d.c.m-1].slice(0,4)+'</small></span><span><b>'+esc(FN(e.n))+'</b><small>'+fdt(e.p.d.R,tz)+' · '+esc(tinfo(e))+'</small></span></button>'}).join('')+'</div>'}
 
-function pdfEv(id,msg){var L=LOCS[S.loc],tz=L.tz,e=yearCal(L,S.year).E[id];if(!e)return;var sc=$('nsh').querySelector('.cd'),B=[];
+function evRec(e,tz){var d=e.p.d;if(e.x.i<0)return '';if(e.k==='chd')return d.mr?(LANG==='en'?'Moonrise ':LANG==='gu'?'ચંદ્રોદય ':'चन्द्रोदय ')+fmt(d.mr,tz):'';
+ var q=(e.p.sc||[]).filter(function(q){return q.d===d})[0];if(q&&q.w&&q.o>0){var a=Math.max(q.w[0],e.x.s),z=Math.min(q.w[1],e.x.e);if(e.k==='nis'){a=q.w[0];z=q.w[1]}if(z>a)return fmt(a,tz)+' – '+fmt(z,tz)}
+ if(e.k==='uda'||!e.k){var a2=Math.max(d.R,e.x.s);return fmt(a2,tz)+' – '+fmt(Math.min(e.x.e,d.S),tz)}return ''}
+function pdfEv(id,msg){var L=LOCS[S.loc],tz=L.tz,e=yearCal(L,S.year).E[id];if(!e)return;var rc=evRec(e,tz),B=[],row=function(k,v){return '<tr><td><b>'+T(k)+'</b></td><td>'+v+'</td></tr>'};
+ B.push('<div class="pi" style="--lc:#177245"><b>'+esc(FN(e.n))+'</b><p style="font-size:18px;font-weight:700">'+fdtY(e.p.d.R,tz)+'</p>'+(rc?'<p style="font-size:17px">'+T('अनुशंसित समय')+': <b>'+rc+'</b></p>':'')+'</div>');
+ var t=[row('दिनांक',fdtY(e.p.d.R,tz)),row('अनुशंसित समय',rc||'—'),row('स्थान',esc(L.n))];if(e.x.i>=0){t.push(row('तिथि',fdtm(e.x.s,tz)+' – '+fdtm(e.x.e,tz)))}
+ B.push('<table class="tb">'+t.join('')+'</table>');
+ if(LANG==='hi'){var sc=$('nsh').querySelector('.cd');if(sc)sc.querySelectorAll('.yr .vd').forEach(function(v){B.push('<p class="best">'+v.innerHTML+'</p>')})}
+ var cc=e.o.c?CARDS.filter(function(c){return c.id===e.o.c})[0]:(e.o.ek?CARDS.filter(function(c){return c.id==='ekadashi'})[0]:null);
+ if(cc){B.push('<h2>'+T('सरल उत्तर')+'</h2><p style="font-weight:600">'+esc(CS(cc))+'</p>');B.push('<h2>'+T('शास्त्र-प्रमाण')+'</h2>'+cc.p.slice(0,3).map(function(p){return '<div class="mantra" style="text-align:left">'+esc(p[0])+'</div><p class="note" style="margin:-4px 0 10px">— '+esc(p[3])+'<br>'+TR(where(p))+'</p>'}).join(''))}
+ B.push(consultP());
+ NPDF.make({title:FN(e.n),sub:(LANG==='en'?'Festival decision':LANG==='gu'?'પર્વ-નિર્ણય':'पर्व-निर्णय')+' · '+L.n+' · '+dn(S.year),blocks:B,filename:fname(FN(e.n)),msg:msg}).catch(function(){})}
+function pdfEvOld(id,msg){var L=LOCS[S.loc],tz=L.tz,e=yearCal(L,S.year).E[id];if(!e)return;var sc=$('nsh').querySelector('.cd'),B=[];
  B.push('<div class="pi" style="--lc:#177245"><b>निर्णय</b><p style="font-size:17px;font-weight:700">'+fdt(e.p.d.R,tz)+' '+dn(S.year)+(e.x.i>=0?' — '+esc(tinfo(e)):'')+'</p></div>');
  var rows=[];sc.querySelectorAll('.yr dl dt').forEach(function(dt){rows.push('<tr><td><b>'+dt.textContent+'</b></td><td>'+dt.nextElementSibling.innerHTML+'</td></tr>')});
  B.push('<h2>तिथि व कर्मकाल — '+L.n+'</h2><table class="tb">'+rows.join('')+'</table>');
@@ -1112,6 +1246,7 @@ function pdfEv(id,msg){var L=LOCS[S.loc],tz=L.tz,e=yearCal(L,S.year).E[id];if(!e
 // ---------- आरम्भ ----------
 $('ntk').onclick=function(){tabs('k')};$('ntg').onclick=function(){tabs('g')};$('ntc').onclick=function(){tabs('c')};
 var tm;$('nq').oninput=function(){clearTimeout(tm);tm=setTimeout(run,350)};$('nf').onsubmit=function(e){e.preventDefault();$('nq').blur();run()};
+(function(){var h=document.querySelector('.nhd');if(h)h.insertAdjacentHTML('beforeend',langBar());if(LANG!=='hi'){document.documentElement.lang=LANG==='en'?'en':'gu';trNode(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)trNode(n);else if(n.nodeType===3&&n.parentNode)trNode(n.parentNode)})})}).observe(document.body,{childList:true,subtree:true})}})();
 chips();home();
 var q0=new URLSearchParams(location.search).get('q');if(q0){$('nq').value=q0;run()}
 })();

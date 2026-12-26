@@ -84,6 +84,33 @@
       <div class="yoga ${m.manglik.ok ? "good" : "bad"}"><h4>${m.manglik.ok ? "✅" : "❗"} ${tt("मांगलिक विचार", "Manglik check")}</h4><div>${m.manglik.text}</div></div>
       <p class="note">${tt("गुण मिलान केवल चन्द्र राशि-नक्षत्र पर आधारित है। विवाह-निर्णय में दोनों कुंडलियों का सप्तम भाव, सप्तमेश, शुक्र/गुरु, दशा और आयु का भी विचार किया जाता है; अन्तिम निर्णय अनुभवी ज्योतिषी और परिवार के विवेक से करें।", "Guna milan is based only on the Moon sign and nakshatra. A marriage decision also considers both charts' 7th house and lord, Venus/Jupiter, dashas and longevity; make the final decision with an experienced astrologer and the family's judgement.")}</p></section>`;
 
+    // धर्मसिन्धु (तृतीय परिच्छेद, विवाह-प्रकरण) के अनुसार निर्णय — निर्णय-सिन्धु खोज के साथ एक ही नियम
+    html += (function () {
+      const B = m.B, Gi = m.G, GA = tt(["देव", "मनुष्य", "राक्षस"], ["Deva", "Manushya", "Rakshasa"]);
+      const sameSignDiffNak = B.sign === Gi.sign && B.nak !== Gi.nak, sameNakDiffPada = B.nak === Gi.nak && B.pada !== Gi.pada, samePada = B.nak === Gi.nak && B.pada === Gi.pada;
+      const exc = sameSignDiffNak || sameNakDiffPada;
+      const d1 = ((Gi.sign - B.sign + 12) % 12) + 1, d2 = ((B.sign - Gi.sign + 12) % 12) + 1, pair = [d1, d2].sort((a, b) => a - b).join("-");
+      const rows = []; let bad = false;
+      const row = (ok, q, a, ref) => rows.push(`<li class="${ok === true ? "ok" : ok === false ? "no" : "mid"}"><b>${ok === true ? "✅" : ok === false ? "❌" : "⚠️"} ${q}</b><span>${a}</span>${ref ? `<em>${ref}</em>` : ""}</li>`);
+      const t = m.total;
+      row(t > 20 ? true : t === 20 ? null : false, tt(`कुल गुण: ${t}`, `Total gunas: ${t}`), t > 20 ? tt("२० से अधिक — अति शुभ।", "More than 20 — very auspicious.") : t === 20 ? tt("ठीक २० — मध्यम।", "Exactly 20 — average.") : tt("२० से कम — अशुभ।", "Below 20 — inauspicious."), "“विंशतिगुणसम्भवे मध्यमम् । विंशत्यधिकगुणत्वेऽतिशुभम् । विंशत्यूनत्वेऽशुभम् ॥” — धर्मसिन्धु पृ. १८६");
+      if (samePada) { bad = true; row(false, tt("एक ही नक्षत्र, एक ही चरण", "Same nakshatra and pada"), tt("सर्वथा वर्ज्य।", "Always to be avoided."), "“चरणैक्यं षट्काष्टकं च वर्ज्यम्” — धर्मसिन्धु पृ. १८६"); }
+      else if (exc) row(true, sameSignDiffNak ? tt("एक राशि, भिन्न नक्षत्र", "Same sign, different nakshatra") : tt("एक नक्षत्र, भिन्न चरण", "Same nakshatra, different pada"), tt("शुभ — यहाँ नाडी और गण का दोष नहीं लगता।", "Auspicious — Nadi and Gana doshas do not apply."), "“नक्षत्रभेदे राश्यैक्ये च शुभम् । अत्र नाडीगणादिदोषो न ॥” — धर्मसिन्धु पृ. १८६");
+      if (B.nadi === Gi.nadi && !exc) { bad = true; row(false, tt("नाडी एक है", "Same Nadi"), tt("धर्मसिन्धु के अनुसार सर्वथा वर्ज्य।", "Per Dharmasindhu, always to be avoided."), "“अत्र नाड्यैक्ये मृत्युः । नाडीभेदेऽष्टौ गुणाः । नाड्यैक्यं सर्वथा वर्ज्यम् ॥” — धर्मसिन्धु पृ. १८६"); }
+      else if (B.nadi !== Gi.nadi) row(true, tt("नाडी भिन्न", "Different Nadi"), tt("शुभ — पूरे ८ गुण।", "Auspicious — full 8 gunas."), "");
+      const g = [B.gana, Gi.gana].sort().join("");
+      if (g === "12" && !exc) { bad = true; row(false, tt("गण: मनुष्य–राक्षस", "Gana: Manushya–Rakshasa"), tt("विवाह न करें।", "Do not marry."), "“राक्षसमनुष्ययोर्मरणम् । अतो मनुष्यराक्षसयोर्विवाहो न कार्यः ॥” — धर्मसिन्धु पृ. १८६"); }
+      else if (g === "02" && !exc) row(null, tt("गण: देव–राक्षस", "Gana: Deva–Rakshasa"), tt("वैर — अशुभ माना गया।", "Enmity — considered unfavourable."), "“देवराक्षसयोर्वैरम्” — धर्मसिन्धु पृ. १८६");
+      else row(true, tt(`गण: ${GA[B.gana]}–${GA[Gi.gana]}`, `Gana: ${GA[B.gana]}–${GA[Gi.gana]}`), B.gana === Gi.gana ? tt("एक गण — शुभ।", "Same gana — auspicious.") : exc ? tt("अपवाद से दोष नहीं।", "No dosha due to the exception.") : tt("देव–मनुष्य — मध्यम।", "Deva–Manushya — average."), "“गणैक्ये शुभम् । देवमनुष्ययोर्मध्यमम्” — धर्मसिन्धु पृ. १८६");
+      if (pair === "6-8") { bad = true; row(false, tt("राशिकूट: षडष्टक (६-८)", "Rashi-koota: 6-8"), tt("वर्ज्य — मरण/विपत्ति का भय।", "To be avoided."), "“षट्काष्टके मरणं विपत्तिर्वा … षट्काष्टकं च वर्ज्यम्” — धर्मसिन्धु पृ. १८६"); }
+      else if (pair === "5-9" || pair === "2-12") row(null, tt(`राशिकूट: ${pair === "5-9" ? "नव-पञ्चम (९-५)" : "द्विर्द्वादश (२-१२)"}`, `Rashi-koota: ${pair}`), tt("मध्यम।", "Average."), "धर्मसिन्धु पृ. १८६");
+      else row(true, tt(`राशिकूट: ${pair === "1-1" ? "एक राशि" : pair}`, `Rashi-koota: ${pair}`), tt("शुभ।", "Auspicious."), "“उभयसप्तमे तृतीयैकादशे चतुर्थे दशमे च शुभम्” — धर्मसिन्धु पृ. १८६");
+      const fin = bad ? [false, tt("धर्मसिन्धु के अनुसार यह विवाह वर्ज्य है", "Per Dharmasindhu this match is to be avoided")] : t > 20 ? [true, tt("धर्मसिन्धु के अनुसार अति शुभ मेल", "Per Dharmasindhu: a very auspicious match")] : t === 20 ? [null, tt("धर्मसिन्धु के अनुसार मध्यम मेल", "Per Dharmasindhu: an average match")] : [false, tt("धर्मसिन्धु के अनुसार अशुभ (२० से कम गुण)", "Per Dharmasindhu: inauspicious (below 20)")];
+      return `<section class="card dsm"><h2>📜 ${tt("धर्मसिन्धु · निर्णयसिन्धु के अनुसार निर्णय", "Decision per Dharmasindhu · Nirnayasindhu")}</h2>
+        <div class="dsm-fin ${fin[0] === true ? "ok" : fin[0] === false ? "no" : "mid"}">${fin[1]}</div><ul class="dsm-l">${rows.join("")}</ul>
+        <p class="note">${tt("ध्यान दें: धर्मसिन्धु के अनुसार वर्ण, वश्य, तारा, योनि कूट अल्प-गुण वाले हैं और विवाह के बाधक नहीं। इसके अतिरिक्त गोत्र-प्रवर अलग हो (सगोत्र विवाह वर्जित), पिता से ७ व माता से ५ पीढ़ी तक सपिण्ड न हो, और कन्या को गुरु-बल, वर को सूर्य-बल देखें।", "Note: per Dharmasindhu, Varna, Vashya, Tara and Yoni are minor kootas and do not bar marriage. Also check that gotra/pravara differ, sapinda rules, and Guru-bala for the bride and Surya-bala for the groom.")}</p>
+        <p><a class="ghost" href="../granthalaya/nirnay-sindhu/?q=${encodeURIComponent("गुण मिलान नाडी")}">📖 ${tt("निर्णय-सिन्धु खोज में पूरे प्रमाण देखें", "See full pramanas in Nirnaya-sindhu search")} →</a> <a class="ghost" href="../granthalaya/nirnay-sindhu/?q=${encodeURIComponent("सगोत्र विवाह")}">${tt("गोत्र-सपिण्ड", "Gotra-sapinda")} →</a></p></section>`;
+    })();
     if (window.Vishesh) html += window.Vishesh.couple(rB, rG, m);
     const rep = $("milanReport");
     rep.innerHTML = `<div class="brand-bar"><img class="bb-round" src="img/logo-round.webp" alt="नियति"><img class="bb-wide" src="img/logo-wide.webp" alt="नियति — Hindu Religious Work Service"><span class="bb-name">नियति ज्योतिष कार्यालय</span></div>` + html;
