@@ -66,7 +66,7 @@ function init(){btn();var s=null;try{s=localStorage.getItem(K)}catch(e){}
   // ऐप दोबारा खुलने पर यदि सेंसर बन्द मिले तो बटन पर हल्का संकेत — दबाते ही फिर चालू।
   setTimeout(function(){if(on&&!perm&&needAsk())b.classList.add("need")},1500)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-}catch(e){}})();</script><!--/nrot--><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261226w";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
+}catch(e){}})();</script><!--/nrot--><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="g20261226y";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
 <meta name="robots" content="noindex, nofollow">
 <script>try{if(localStorage.getItem("niyati-acharya")!=="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97")document.documentElement.classList.add("nlock")}catch(e){document.documentElement.classList.add("nlock")}</script>
 <style>html.nlock body>*:not(#nLock){display:none!important}#nLock{display:none}html.nlock #nLock{display:grid;min-height:100vh;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 70%);font-family:'Tiro Devanagari Hindi','Rasa',sans-serif}
@@ -117,7 +117,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Tiro Devanaga
 .mul .lb{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--gd);margin-bottom:6px;letter-spacing:.3px}
 .mul .cp{border:1px solid #ecd3a5;background:#fff;border-radius:8px;padding:2px 9px;font:inherit;font-size:12px;color:var(--gd);cursor:pointer}
 .mul .ty{font-size:11.5px;font-weight:700;color:#a06a10;margin:8px 0 2px;text-transform:none}
-.mul p{margin:0;font-family:'Tiro Devanagari Sanskrit','Rasa','Tiro Devanagari Hindi','Rasa',serif;font-size:17.5px;line-height:1.85;color:#4a1a0c}
+.mul p{margin:0;font-family:'Tiro Devanagari Sanskrit','Rasa','Tiro Devanagari Hindi','Rasa',serif;font-size:27px;line-height:1.8;color:#4a1a0c;font-weight:500}
+.mul p.q0{color:#8e1d12}.mul p.q1{color:#0d47a1}.mul p.q2{color:#1b5e20}
 .mul p.dh{font-weight:700;color:var(--br)}
 .bh{background:#fff;border-left:4px solid var(--or);border-radius:0 12px 12px 0;padding:10px 14px;margin:0 0 10px;font-size:16px;line-height:1.7}
 .bh .lbl,.nt .lbl,.pr .lbl{display:block;font-size:12.5px;font-weight:700;color:var(--or);margin-bottom:2px}
@@ -151,7 +152,7 @@ details.sr[open]>summary:before{transform:rotate(90deg)}
 details.sr ul{margin:0 0 10px;padding-left:20px}details.sr li{margin:3px 0;font-size:15px;line-height:1.65}
 details.sr .kp{font-size:15.5px}details.sr .nt{margin-top:4px}
 :lang(gu) .tk p,:lang(gu) details.sr li,:lang(gu) .kp{font-family:'Rasa','Tiro Devanagari Hindi','Rasa',serif}
-.mul p.cw{margin:0 0 9px}.mul p.cw span{display:block}.mul p.cw span+span{padding-left:1.4em}
+.mul p.cw{margin:0 0 9px}.mul p.cw span{display:block}.mul p.cw span+span{padding-left:1em}
 /* बड़े अक्षर — स्क्रीन के अनुसार */
 .mul p{font-size:clamp(19px,5.1vw,27px)!important;line-height:1.75!important}
 .mul p.cw{margin:0 0 2px}
@@ -292,7 +293,7 @@ function sarHtml(t){return '<details class="sr"'+OPEN+'><summary>'+U('sar')+'</s
 function tikaHtml(a){if(!a||!a.length)return '';return '<div class="tk"><span class="lbl">'+U('tika')+'</span>'+a.map(function(t){var m=t.match(/^(सूचना|दूसरा अर्थ|तीसरा अर्थ|सारांश|सरलार्थ|भावार्थ) — /);return m?'<p class="tn"><b>'+esc(VS(m[1]))+' —</b> '+esc(VS(t.slice(m[0].length)))+'</p>':'<p>'+esc(VS(t))+'</p>'}).join('')+'<div class="cr">'+U('tcr')+'</div></div>'}
 function rf(t){return '<small class="rf">— '+esc(t)+'</small>'}
 function cref(u,k){var kd=U(u[0]),n=u[1]-1;return kd+' · '+(n>0?(LANG==='en'?'after doha '+num(n):LANG==='gu'?'દોહા '+num(n)+' પછી':'दोहा '+num(n)+' के बाद'):(LANG==='en'?'opening':LANG==='gu'?'આરંભ':'आरम्भ'))+' · '+U('chau')+' '+num(k)}
-function two(l,cls){var t=VS(l),k=t.indexOf('।');if(k>0&&k<t.length-3&&t.indexOf('।',k+1)<0){return '<p class="cw'+(cls?' '+cls:'')+'"><span>'+esc(t.slice(0,k+1).trim())+'</span><span>'+esc(t.slice(k+1).trim())+'</span></p>'}return '<p'+(cls?' class="'+cls+'"':'')+'>'+esc(t)+'</p>'}
+var CI=0;function two(l,cls){cls=(cls?cls+' ':'')+'q'+(CI++%3);var t=VS(l).replace(/ ॥/g,'\u00a0॥'),k=t.indexOf('।');if(k>0&&k<t.length-3&&t.indexOf('।',k+1)<0){return '<p class="cw'+(cls?' '+cls:'')+'"><span>'+esc(t.slice(0,k+1).trim())+'</span><span>'+esc(t.slice(k+1).trim())+'</span></p>'}return '<p'+(cls?' class="'+cls+'"':'')+'>'+esc(t)+'</p>'}
 function unit(u){return SK.U[u[0]][u[1]-1]}
 function ulabel(u){var x=unit(u),d=x.d.length?x.d[x.d.length-1]:'',m=d.match(/॥\s*([0-9०-९]+(?:\s*\([^)]*\))?)\s*॥\s*$/);return U(u[0])+' · '+U('doha')+' '+num(m?m[1].replace(/[०-९]/g,function(c){return '०१२३४५६७८९'.indexOf(c)}):u[1])}
 // ---- भाषा पट्टी ----
