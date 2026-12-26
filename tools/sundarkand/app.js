@@ -54,7 +54,7 @@ function sarHtml(t){return '<details class="sr"'+OPEN+'><summary>'+U('sar')+'</s
 function tikaHtml(a){if(!a||!a.length)return '';return '<div class="tk"><span class="lbl">'+U('tika')+'</span>'+a.map(function(t){var m=t.match(/^(सूचना|दूसरा अर्थ|तीसरा अर्थ|सारांश|सरलार्थ|भावार्थ) — /);return m?'<p class="tn"><b>'+esc(VS(m[1]))+' —</b> '+esc(VS(t.slice(m[0].length)))+'</p>':'<p>'+esc(VS(t))+'</p>'}).join('')+'<div class="cr">'+U('tcr')+'</div></div>'}
 function rf(t){return '<small class="rf">— '+esc(t)+'</small>'}
 function cref(u,k){var kd=U(u[0]),n=u[1]-1;return kd+' · '+(n>0?(LANG==='en'?'after doha '+num(n):LANG==='gu'?'દોહા '+num(n)+' પછી':'दोहा '+num(n)+' के बाद'):(LANG==='en'?'opening':LANG==='gu'?'આરંભ':'आरम्भ'))+' · '+U('chau')+' '+num(k)}
-function two(l,cls){var t=VS(l),k=t.indexOf('।');if(k>0&&k<t.length-3&&t.indexOf('।',k+1)<0){return '<p class="cw'+(cls?' '+cls:'')+'"><span>'+esc(t.slice(0,k+1).trim())+'</span><span>'+esc(t.slice(k+1).trim())+'</span></p>'}return '<p'+(cls?' class="'+cls+'"':'')+'>'+esc(t)+'</p>'}
+var CI=0;function two(l,cls){cls=(cls?cls+' ':'')+'q'+(CI++%3);var t=VS(l).replace(/ ॥/g,'\u00a0॥'),k=t.indexOf('।');if(k>0&&k<t.length-3&&t.indexOf('।',k+1)<0){return '<p class="cw'+(cls?' '+cls:'')+'"><span>'+esc(t.slice(0,k+1).trim())+'</span><span>'+esc(t.slice(k+1).trim())+'</span></p>'}return '<p'+(cls?' class="'+cls+'"':'')+'>'+esc(t)+'</p>'}
 function unit(u){return SK.U[u[0]][u[1]-1]}
 function ulabel(u){var x=unit(u),d=x.d.length?x.d[x.d.length-1]:'',m=d.match(/॥\s*([0-9०-९]+(?:\s*\([^)]*\))?)\s*॥\s*$/);return U(u[0])+' · '+U('doha')+' '+num(m?m[1].replace(/[०-९]/g,function(c){return '०१२३४५६७८९'.indexOf(c)}):u[1])}
 // ---- भाषा पट्टी ----

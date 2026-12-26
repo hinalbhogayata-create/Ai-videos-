@@ -27,5 +27,11 @@ s = s.replace('</head>', CSS + JS + '</head>', 1)
 if 'function blk0(b){' not in s:
     assert s.count('function blk(b){') == 1
     s = s.replace('function blk(b){', "function blk(b){return blk0(b)+((b.k==='sh'||b.k==='ad')&&b.r&&window.sdBox?sdBox(b.r):'')}\nfunction blk0(b){", 1)
+BIG = ('<style id="bigShlok">.shlok{font-size:clamp(22px,6.2vw,30px)!important;line-height:1.8!important}'
+       '.shlok .vl{padding:3px 0;font-weight:500}'
+       'blockquote.shlok .vl:nth-of-type(3n+2){color:light-dark(#8e1d12,#ffb38a)!important}blockquote.shlok .vl:nth-of-type(3n){color:light-dark(#0d47a1,#9cc8ff)!important}blockquote.shlok .vl:nth-of-type(3n+1){color:light-dark(#1b5e20,#a5e3a0)!important}'
+       'blockquote.shlok .vl.solo{color:var(--muted)!important}.shlok .tag{font-size:15px!important}.shlok cite{font-size:14px!important}.shlok .bhav{font-size:18px!important}.shlok .copy{font-size:12px!important}</style>')
+s = re.sub(r'<style id="bigShlok">.*?</style>', '', s, flags=re.S)
+s = s.replace('</head>', BIG + '</head>', 1)
 open(P, 'w', encoding='utf-8').write(s)
 print('SD injected', len(SD))

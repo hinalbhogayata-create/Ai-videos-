@@ -32,7 +32,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,'Noto Sa
 .mul .lb{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--gd);margin-bottom:6px;letter-spacing:.3px}
 .mul .cp{border:1px solid #ecd3a5;background:#fff;border-radius:8px;padding:2px 9px;font:inherit;font-size:12px;color:var(--gd);cursor:pointer}
 .mul .ty{font-size:11.5px;font-weight:700;color:#a06a10;margin:8px 0 2px;text-transform:none}
-.mul p{margin:0;font-family:'Tiro Devanagari Sanskrit','Noto Serif Devanagari','Noto Sans Gujarati',serif;font-size:17.5px;line-height:1.85;color:#4a1a0c}
+.mul p{margin:0;font-family:'Tiro Devanagari Sanskrit','Noto Serif Devanagari','Noto Sans Gujarati',serif;font-size:27px;line-height:1.8;color:#4a1a0c;font-weight:500}
+.mul p.q0{color:#8e1d12}.mul p.q1{color:#0d47a1}.mul p.q2{color:#1b5e20}
 .mul p.dh{font-weight:700;color:var(--br)}
 .bh{background:#fff;border-left:4px solid var(--or);border-radius:0 12px 12px 0;padding:10px 14px;margin:0 0 10px;font-size:16px;line-height:1.7}
 .bh .lbl,.nt .lbl,.pr .lbl{display:block;font-size:12.5px;font-weight:700;color:var(--or);margin-bottom:2px}
@@ -66,7 +67,7 @@ details.sr[open]>summary:before{transform:rotate(90deg)}
 details.sr ul{margin:0 0 10px;padding-left:20px}details.sr li{margin:3px 0;font-size:15px;line-height:1.65}
 details.sr .kp{font-size:15.5px}details.sr .nt{margin-top:4px}
 :lang(gu) .tk p,:lang(gu) details.sr li,:lang(gu) .kp{font-family:'Rasa','Tiro Devanagari Hindi',serif}
-.mul p.cw{margin:0 0 9px}.mul p.cw span{display:block}.mul p.cw span+span{padding-left:1.4em}
+.mul p.cw{margin:0 0 9px}.mul p.cw span{display:block}.mul p.cw span+span{padding-left:1em}
 /* बड़े अक्षर — स्क्रीन के अनुसार */
 .mul p{font-size:clamp(19px,5.1vw,27px)!important;line-height:1.75!important}
 .mul p.cw{margin:0 0 2px}
