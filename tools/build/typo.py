@@ -80,7 +80,7 @@ else{all();new MutationObserver(sch).observe(document.body,{childList:true,subtr
 files = glob.glob(f'{G}/granthalaya/**/index.html', recursive=True) + [f'{G}/{x}' for x in ('portal.html', 'kundli/index.html', 'muhurat/index.html', 'namkaran/index.html', 'yajman/index.html')]
 n = 0
 for f in files:
-    if not os.path.exists(f):
+    if not os.path.exists(f) or '/nirnay-sindhu/' in f:
         continue
     s = open(f, encoding='utf-8').read()
     s = re.sub(r'<link rel="stylesheet" id="tyF"[^>]*>', '', s)

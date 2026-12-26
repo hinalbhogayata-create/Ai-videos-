@@ -180,5 +180,5 @@ var pb=$('dmPdf');if(pb)pb.onclick=function(){
  NPDF.make({title:ttl,sub:VN(LAST.wd)+' · '+LAST.dt+' · '+LAST.place,blocks:blocks,en:LG==='en',
   filename:'Din-Muhurat-'+LAST.dt+'-'+REG[S.r].c[S.c][1].replace(/\W+/g,'')+(LG==='hi'?'':'-'+LG)+'.pdf',msg:$('dmMsg')}).catch(function(){});
 };
-ui();fillC();$('dmD').value=today();run();
+ui();fillC();var qd=new URLSearchParams(location.search).get('d');$('dmD').value=/^\d{4}-\d\d-\d\d$/.test(qd||'')?qd:today();run();
 })();

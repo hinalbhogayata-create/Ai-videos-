@@ -69,6 +69,7 @@ HTML = ('<div id="p4">'
  '<div class="p4sh"><h3>सेवाएँ</h3></div><div class="p4card p4rows">'
  + row('di', 'दिवस मुहूर्त', 'चौघड़िया · राहुकाल · होरा', 'granthalaya/din-muhurat/')
  + row('va', 'वास्तु विचार', 'नक्शा जाँच · PDF रिपोर्ट', 'granthalaya/vastu/')
+ + row('se', 'निर्णय-सिन्धु खोज', 'व्रत-पर्व निर्णय · मुहूर्त · शास्त्र-प्रमाण', 'granthalaya/nirnay-sindhu/')
  + f'<a class="p4row" data-k="granth" href="granthalaya/"><span class="ri">{I["gr"]}</span><span class="rt"><b>ग्रंथालय <span class="lk">🔒 निजी</span></b><small>पूजा पद्धति · स्तोत्र · श्रीचक्र नित्यार्चन</small></span><span class="rc">{I["ch"]}</span></a>'
  '</div><button class="p4card p4pb" id="p4ob" aria-expanded="false"><span class="ri">📁</span><span class="rt"><b>अन्य ऐप व फ़ोल्डर</b><small id="p4os">वेबसाइट व अन्य लिंक · दबाकर खोलें</small></span><span class="rc p4chev">'+I['ch']+'</span></button></div>')
 SIG = ('<div id="p4sig"><b>Niyati · Hindu Religious Work Services</b><p>॥ गुरुकृपा हि केवलम् ॥</p>'

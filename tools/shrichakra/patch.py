@@ -47,6 +47,7 @@ VB = lambda t: f'<div class="box" style="background:#FFF6DC;border:1.5pt solid #
 TXT = 'ये तीनों गुरुपादुका-मन्त्र पढ़ें — मृगी मुद्रा से सिर पर पादुका-पूजन की भावना करें, फिर आगे का पाठ आरम्भ करें।'
 def pblock(hid, title):
     return f'<!--gp:{hid}--><h3 class="band" id="{hid}">✿ {title}</h3> ' + ' '.join(MT) + ' ' + VB(TXT) + f'<!--/gp:{hid}--> '
+s = re.sub(r'<!--mdr-->.*?<!--/mdr-->', '', s, flags=re.S)  # मुद्रा-बॉक्स (mudra_patch बाद में फिर जोड़ता है)
 s = re.sub(r'<!--gp:([a-z0-9-]+)-->.*?<!--/gp:[a-z0-9-]+--> ', lambda m: '<h3 class="band" id="jap-0">-</h3> ' if m.group(1) == 'jap-0' else '', s, flags=re.S)
 
 # (क) षोडशी जप — पहला चरण: शीर्षक "गुरुपादुका मन्त्रः", पूरे मन्त्र
