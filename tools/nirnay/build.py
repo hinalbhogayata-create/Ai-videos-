@@ -4,6 +4,7 @@
 ताला, मेनू, फ़ुटर — nitya-tarpan-vidhi से (दिवस मुहूर्त की तरह)। हर ग्रंथालय-पेज के ⋯ मेनू में और ग्रंथालय के ऐप-फ़ोल्डर में लिंक।
 Usage: build.py <gh-pages worktree>"""
 import sys, os, re, json, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from clean import clean
 G = sys.argv[1]; H = os.path.dirname(os.path.abspath(__file__))
 src = open(f'{G}/granthalaya/nitya-tarpan-vidhi/index.html', encoding='utf-8').read()
 out = f'{G}/granthalaya/nirnay-sindhu'; os.makedirs(out + '/data', exist_ok=True)
@@ -24,7 +25,8 @@ BOOKS = []; NPG = {}; NTOC = {}
 SHORT = {'ns': 'निर्णयसिन्धु', 'ds': 'धर्मसिन्धु', 'mc': 'मुहूर्तचिन्तामणि', 'sp': 'समयप्रकाश', 'ap': 'आह्निकप्रकाश'}
 for bid in ['ns', 'ds', 'mc', 'sp', 'ap']:
     d = json.load(open(f'{H}/data/{bid}.json', encoding='utf-8'))
-    shutil.copy(f'{H}/data/{bid}.json', f'{out}/data/{bid}.json')
+    for pg in d['pg']: pg[2] = clean(pg[2], dig=d['src'].startswith('ia:'))
+    json.dump(d, open(f'{out}/data/{bid}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     b = {'id': bid, 'n': d['n'], 's': SHORT[bid], 'a': d['a'], 'ed': d['ed']}
     if d['src'].startswith('ia:'): b['ia'] = d['src'][3:]
     else: b['ws'] = d['src'][3:]
