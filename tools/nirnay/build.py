@@ -22,9 +22,11 @@ pk = open(os.path.join(H, '..', 'panchang', 'pk.js'), encoding='utf-8').read().r
 assert 'window.PKX' in pk
 # ---- ग्रंथ, पृष्ठ-क्रमांक, प्रकरण-सूची ----
 BOOKS = []; NPG = {}; NTOC = {}
-SHORT = {'ns': 'निर्णयसिन्धु', 'ds': 'धर्मसिन्धु', 'mc': 'मुहूर्तचिन्तामणि', 'sp': 'समयप्रकाश', 'ap': 'आह्निकप्रकाश'}
-for bid in ['ns', 'ds', 'mc', 'sp', 'ap']:
+SHORT = {'nh': 'निर्णयसिन्धु हिन्दी टीका', 'ns': 'निर्णयसिन्धु', 'ds': 'धर्मसिन्धु', 'mc': 'मुहूर्तचिन्तामणि', 'sp': 'समयप्रकाश', 'ap': 'आह्निकप्रकाश'}
+NHMAP = {}
+for bid in ['ns', 'nh', 'ds', 'mc', 'sp', 'ap']:
     d = json.load(open(f'{H}/data/{bid}.json', encoding='utf-8'))
+    if 'map' in d: NHMAP = d.pop('map')
     for pg in d['pg']: pg[2] = clean(pg[2], dig=d['src'].startswith('ia:'))
     json.dump(d, open(f'{out}/data/{bid}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     b = {'id': bid, 'n': d['n'], 's': SHORT[bid], 'a': d['a'], 'ed': d['ed']}
@@ -51,11 +53,11 @@ CARDS = open(f'{H}/cards.js', encoding='utf-8').read()
 for m in re.finditer(r"\['((?:[^'\\]|\\.)*)','(ns|ds|mc|sp|ap)',(\d+),", CARDS):
     assert m.group(3) in NPG[m.group(2)], ('leaf missing', m.group(2), m.group(3))
 DATA_JS = ('window.NBOOKS=' + json.dumps(BOOKS, ensure_ascii=False) + ';window.NTOC=' + json.dumps(NTOC, ensure_ascii=False) +
-           ';window.NPG=' + json.dumps(NPG, ensure_ascii=False, separators=(',', ':')) + ';')
+           ';window.NHMAP=' + json.dumps(NHMAP, separators=(',', ':')) + ';window.NPG=' + json.dumps(NPG, ensure_ascii=False, separators=(',', ':')) + ';')
 CSS = open(f'{H}/style.css', encoding='utf-8').read()
 BODY = r"""
 <main class="nz">
-<header class="nhd"><small>ग्रंथालय · धर्म-निर्णय</small><h1>निर्णय-सिन्धु खोज</h1><p>निर्णयसिन्धु · धर्मसिन्धु · मुहूर्तचिन्तामणि · वीरमित्रोदय — मूल ग्रंथ, प्रमाण सहित</p></header>
+<header class="nhd"><small>ग्रंथालय · धर्म-निर्णय</small><h1>निर्णय-सिन्धु खोज</h1><p>निर्णयसिन्धु (हिन्दी टीका सहित) · धर्मसिन्धु · मुहूर्तचिन्तामणि · वीरमित्रोदय — मूल ग्रंथ, प्रमाण सहित</p></header>
 <form id="nf" class="sb" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="nq" type="search" placeholder="जैसे: रक्षाबंधन में भद्रा, एकादशी पारणा…" autocomplete="off" enterkeyhint="search" aria-label="खोजें"><button type="submit">खोजें</button></form>
 <nav class="ntb"><button type="button" id="ntk" class="on">🔍 निर्णय</button><button type="button" id="ntg">📚 ग्रंथ</button><button type="button" id="ntc">📅 पर्व-काल</button></nav>
 <section id="nvk"><div id="nch" class="ch"></div><div id="nres"></div></section>

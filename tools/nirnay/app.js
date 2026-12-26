@@ -3,7 +3,7 @@
 'use strict';
 var $=function(id){return document.getElementById(id)};
 var BOOKS=window.NBOOKS, CARDS=window.NCARDS, TOC=window.NTOC;
-var BK={};BOOKS.forEach(function(b){BK[b.id]=b;if(LANG!=='hi'){var m={ns:['Nirnayasindhu','નિર્ણયસિંધુ'],ds:['Dharmasindhu','ધર્મસિંધુ'],mc:['Muhurta Chintamani','મુહૂર્તચિંતામણિ'],sp:['Samayaprakasha','સમયપ્રકાશ'],ap:['Ahnikaprakasha','આહ્નિકપ્રકાશ']}[b.id];if(m)b.s=m[LANG==='en'?0:1]}});
+var BK={};BOOKS.forEach(function(b){BK[b.id]=b;if(LANG!=='hi'){var m={nh:['Nirnayasindhu — Hindi tika','નિર્ણયસિંધુ — હિન્દી ટીકા'],ns:['Nirnayasindhu','નિર્ણયસિંધુ'],ds:['Dharmasindhu','ધર્મસિંધુ'],mc:['Muhurta Chintamani','મુહૂર્તચિંતામણિ'],sp:['Samayaprakasha','સમયપ્રકાશ'],ap:['Ahnikaprakasha','આહ્નિકપ્રકાશ']}[b.id];if(m)b.s=m[LANG==='en'?0:1]}});
 var DATA={};        // id -> {pg:[[leaf,p,text]], byLeaf:{}}
 var DG=LANG==='en'?'0123456789':LANG==='gu'?'૦૧૨૩૪૫૬૭૮૯':'०१२३४५६७८९',LOC=LANG==='en'?'en-GB':LANG==='gu'?'gu-IN':'hi-IN';function dn(n){return String(n).replace(/[0-9]/g,function(d){return DG[d]})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -36,10 +36,10 @@ function chips(){var C=['विवाह गुण मिलान','विव�
  $('nch').innerHTML=C.map(function(c){return '<button type="button">'+c+'</button>'}).join('');
  $('nch').onclick=function(e){var b=e.target.closest('button');if(b){$('nq').value=b.textContent;run()}}}
 var CC={vivah:'#c2185b',parva:'#e65100',vrata:'#3949ab',muhurta:'#00897b',kaal:'#f9a825',shraddha:'#6d4c41',ashaucha:'#546e7a',samskara:'#7b1fa2'},CI={vivah:'💍',parva:'🪔',vrata:'🌙',muhurta:'⏳',kaal:'☀️',shraddha:'🙏',ashaucha:'🕯️',samskara:'🔱'};
-var BC={ns:'#8e1d29',ds:'#1565c0',mc:'#2e7d32',sp:'#6a1b9a',ap:'#00838f'};
+var BC={nh:'#bf360c',ns:'#8e1d29',ds:'#1565c0',mc:'#2e7d32',sp:'#6a1b9a',ap:'#00838f'};
 function bks(c){return c.p.map(function(p){return p[1]}).filter(function(v,i,a){return a.indexOf(v)===i})}
 function chip(id){return '<span class="bch" style="--b:'+BC[id]+'">'+BK[id].s+'</span>'}
-function cover(id,cls){var b=BK[id];return b.ia?'<img class="'+(cls||'cv')+'" src="covers/'+id+'.webp" alt="'+b.n+' — मूल ग्रंथ का पहला पन्ना" loading="lazy">':'<span class="'+(cls||'cv')+' cvx" style="--b:'+BC[id]+'"><i>॥ श्रीः ॥</i><b>'+b.n.split(' — ')[0]+'</b><b>'+(b.n.split(' — ')[1]||'')+'</b><small>'+b.a.split(' (')[0]+'</small></span>'}
+function cover(id,cls){var b=BK[id];return b.ia&&id!=='nh'?'<img class="'+(cls||'cv')+'" src="covers/'+id+'.webp" alt="'+b.n+' — मूल ग्रंथ का पहला पन्ना" loading="lazy">':'<span class="'+(cls||'cv')+' cvx" style="--b:'+BC[id]+'"><i>॥ श्रीः ॥</i><b>'+b.n.split(' — ')[0]+'</b><b>'+(b.n.split(' — ')[1]||'')+'</b><small>'+b.a.split(' (')[0]+'</small></span>'}
 function cardRow(c){return '<button type="button" class="row" data-c="'+c.id+'" style="--c:'+(CC[c.cat]||'#8e1d29')+'"><span class="i">'+(CI[c.cat]||'📖')+'</span><span><b>'+esc(c.t)+'</b><small class="chs">'+bks(c).map(chip).join('')+'</small></span></button>'}
 function home(){var g={};CARDS.forEach(function(c){(g[c.cat]=g[c.cat]||[]).push(c)});
  var IC=CI;
@@ -95,7 +95,7 @@ function card(id){var c=CARDS.filter(function(x){return x.id===id})[0];if(!c)ret
  '<div class="sar" id="nsar"></div>'+PB('c:'+c.id)+
  '<details class="fold cf more" style="--c:#8e1d29"><summary><span class="fi">📖</span>विस्तार से — शास्त्रीय निष्कर्ष व नियम <small>दबाकर खोलें</small></summary><div class="nk"><p>'+esc(c.n)+'</p></div><ul class="pt">'+c.r.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul></details>'+
  (c.c?'<div class="yr" id="ncy"></div>':'')+
- '<h3 class="nsh3">शास्त्र-प्रमाण</h3>'+c.p.map(function(p){var b=BK[p[1]],pn=pageNo(p[1],p[2]);return '<div class="pr" style="--b:'+BC[p[1]]+'"><span class="prt">'+BK[p[1]].s+'</span><p class="q">'+esc(p[0])+'</p><div class="src"><span>'+esc(p[3])+'<br>'+where(p)+'</span><button type="button" class="go" data-b="'+p[1]+'" data-l="'+p[2]+'">ग्रंथ में देखें ›</button></div></div>'}).join('')+
+ '<h3 class="nsh3">शास्त्र-प्रमाण</h3>'+c.p.map(function(p){var b=BK[p[1]],pn=pageNo(p[1],p[2]);return '<div class="pr" style="--b:'+BC[p[1]]+'"><span class="prt">'+BK[p[1]].s+'</span><p class="q">'+esc(p[0])+'</p><div class="src"><span>'+esc(p[3])+'<br>'+where(p)+'</span><button type="button" class="go" data-b="'+p[1]+'" data-l="'+p[2]+'">ग्रंथ में देखें ›</button>'+(p[1]==='ns'&&window.NHMAP[p[2]]!=null?'<button type="button" class="go" data-b="nh" data-l="'+window.NHMAP[p[2]]+'">हिन्दी टीका ›</button>':'')+'</div></div>'}).join('')+
  (c.rel&&c.rel.length?'<h3 class="nsh3">सम्बन्धित निर्णय</h3><div class="list">'+c.rel.map(function(r){var x=CARDS.filter(function(y){return y.id===r})[0];return x?cardRow(x):''}).join('')+'</div>':'')+
  '<p class="nnote">प्रमाण-पाठ ग्रंथ के मूल स्कैन से मिलाकर शुद्ध किया गया है। "ग्रंथ में देखें" से उसी पन्ने का पूरा पाठ और मूल स्कैन देखें।</p></div>';
  sheet(h);if(c.c)calcInto($('ncy'),c.c,true);sar(c)})()}
@@ -129,12 +129,17 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-pdf]
  if(!window.NPDF){msg.textContent='PDF अभी तैयार नहीं — पेज एक बार नेट से खोलें।';return}
  var k=b.dataset.pdf.split(':');if(k[0]==='c'){var c=CARDS.filter(function(x){return x.id===k[1]})[0];if(c)pdfCard(c,msg)}else if(k[0]==='e')pdfEv(+k[1],msg)});
 // ---------- पन्ना पढ़ें ----------
+// सेतु टीका: हिन्दी वाक्यों को अलग रंग में (संस्कृत मूल सामान्य रंग में)
+var HIW=/(^|[\s,(])(है|हैं|हो|में|को|से|का|की|के|और|नहीं|होता|होती|करना|करे|करें|कहा|लिखा|चाहिये|इसका|उसका|जानना|यह|वह|जो|तो|भी)(?=[\s,।॥)]|$)/g;
+function hiMark(s){return s.split(/(?<=[।॥])\s*/).map(function(x){var m=(x.match(HIW)||[]).length;return m>=2?'<span class="hi1">'+esc(x)+'</span>':esc(x)}).join(' ')}
 function page(id,leaf,hl){load(id).then(function(d){var i=d.byLeaf[leaf];if(i==null){i=0;for(var k=0;k<d.pg.length;k++)if(d.pg[k][0]<=leaf)i=k}
- var p=d.pg[i],b=BK[id],t=esc(p[2]);
+ var p=d.pg[i],b=BK[id],t=id==='nh'?hiMark(p[2]):esc(p[2]);
  var u=scanUrl(id,p[0]);
  sheet('<div class="rd"><p class="tg">'+b.n+' · '+b.a+'</p><h2>पृष्ठ '+(p[1]||'—')+' <small>(स्कैन-पन्ना '+dn(p[0]+1)+')</small></h2>'+
   '<div class="nav"><button type="button" class="pv" data-b="'+id+'" data-i="'+(i-1)+'"'+(i>0?'':' disabled')+'>‹ पिछला</button><button type="button" class="pv" data-b="'+id+'" data-i="'+(i+1)+'"'+(i<d.pg.length-1?'':' disabled')+'>अगला ›</button></div>'+
   (b.ia?'<button type="button" class="fbtn img1" data-src="https://archive.org/download/'+b.ia+'/page/n'+p[0]+'_w1000.jpg">📷 मूल पन्ने का फ़ोटो देखें (नेट चाहिए)</button><div class="imgw"></div>':'')+
+  (id==='ns'&&window.NHMAP[p[0]]!=null?'<button type="button" class="fbtn" style="background:'+BC.nh+'" data-b="nh" data-l="'+window.NHMAP[p[0]]+'">📖 इस पन्ने का हिन्दी अर्थ (सेतु टीका) ›</button>':'')+
+  (id==='nh'?'<p class="nnote">इस संस्करण में हर संस्कृत अंश के बाद पं. ज्वालाप्रसाद मिश्र कृत हिन्दी अर्थ (सेतु टीका, ई. १९१३) छपा है — नीचे पन्ने का पूरा पाठ (हिन्दी अर्थ नीले रंग में)। पन्ने आगे-पीछे करके पूरा प्रसंग पढ़ें।</p>':'')+
   '<div class="tx">'+t+'</div>'+
   (b.ia?'<p class="nnote">यह पाठ स्कैन से मशीन द्वारा पढ़ा गया (OCR) है — कहीं-कहीं अक्षर-त्रुटि सम्भव है। शुद्ध पाठ हेतु मूल स्कैन देखें।</p>':'<p class="nnote">डिजिटल पाठ: संस्कृत विकिस्रोत।</p>')+
   (u?'<a class="scan" href="'+u+'" target="_blank" rel="noopener">📜 मूल स्कैन देखें (नेट चाहिए) ↗</a>':'')+'</div>',true)})}

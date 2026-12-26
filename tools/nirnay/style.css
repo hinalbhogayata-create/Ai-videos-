@@ -143,3 +143,5 @@ mark{background:#ffe7a3;color:inherit;border-radius:3px;padding:0 1px}
 .lng{display:flex;gap:6px;margin-top:10px}.lng button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}.lng button.on{background:#fff;color:#8e1d29}
 .hfin .hc{margin-top:8px;font-size:13px;opacity:.95}.easy .cons{margin-top:8px;font-size:13.5px;color:#5d4037;font-weight:600}
 .cd>.hfin{margin:10px 14px 0}
+
+.tx .hi1{color:#0d47a1;font-family:Mukta,system-ui,sans-serif}@media (prefers-color-scheme:dark){.tx .hi1{color:#9cc8ff}}
