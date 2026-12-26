@@ -15,6 +15,17 @@ for(const k of ['uk','in']){const d=L[k].days,ks=Object.keys(d).sort(),a=[];let 
  for(const x of ks){const t=d[x][0];if(N[t]&&t!==prev)a.push([x,N[t]]);prev=t}o[k]=a}
 console.log(JSON.stringify(o))''', f'{G}/muhurat/yearly_data.js']).decode())
 
+from PIL import Image, ImageDraw
+def port(src, box, out):
+    im = Image.open(src).convert('RGBA').crop(box).resize((320, 320), Image.LANCZOS)
+    bg = Image.new('RGBA', (320, 320)); d = ImageDraw.Draw(bg)
+    for r in range(320, 0, -2):
+        t = r / 320; c = (int(251-(251-232)*t), int(243-(243-205)*t), int(226-(226-150)*t), 255)
+        d.ellipse((160-r*.75, 120-r*.75, 160+r*.75, 120+r*.75), fill=c)
+    bg.alpha_composite(im); bg.convert('RGB').save(out, quality=88)
+port(f'{G}/granthalaya/guruji-cutout.webp', (120, -50, 580, 410), f'{G}/images/p4-guru.webp')
+port(f'{G}/images/acharya-cutout.webp', (35, -40, 385, 310), f'{G}/images/p4-acharya.webp')
+
 SV = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'
 def sv(d): return f'<svg viewBox="0 0 24 24" {SV}>{d}</svg>'
 I = {
@@ -39,8 +50,12 @@ def row(k, t, d, h): return f'<a class="p4row" href="{h}"><span class="ri">{I[k]
 HTML = ('<div id="p4">'
  f'<header class="p4hd">{PAT}<div class="bar"><img src="images/niyati-brand.webp" alt=""><div><b>Pandit Portal</b><small>नियति · पंडित पोर्टल</small></div><span class="sp"></span>'
  f'<button class="ib" id="p4s" aria-label="खोजें">{I["se"]}</button><button class="ib" id="p4l" aria-label="लॉक">{I["lk"]}</button></div>'
- '<div class="me"><span class="av"><img src="images/acharya-cutout.webp" alt=""></span><div><small id="p4gr">🙏</small><h1>आचार्य श्री हिनलभाई भोगायता</h1></div></div>'
- '<div class="gu"><img src="granthalaya/guruji-cutout.webp" alt=""><span>सद्गुरु कृपा · परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</span></div></header>'
+ '<div class="me"><small id="p4gr">🙏</small><h1>आचार्य श्री</h1></div></header>'
+ '<section class="p4card p4gs">'
+ '<div class="gp"><span class="ph g"><img src="images/p4-guru.webp" alt="गुरुजी"></span><div><small>॥ सद्गुरु ॥</small><b>परम पूज्य डॉ. नरेंद्र कुमार पंड्या जी</b><em>गुरु कृपा ही केवलम्</em></div></div>'
+ '<div class="sep"><span>आशीर्वाद से</span></div>'
+ '<div class="gp a"><span class="ph"><img src="images/p4-acharya.webp" alt="आचार्य"></span><div><small>आचार्य</small><b>आचार्य श्री हिनलभाई भोगायता</b><em>M.A., B.Ed. · संस्कृत · धर्मशास्त्र</em></div></div>'
+ '</section>'
  f'<button class="p4card p4pb" id="p4pb" aria-expanded="false"><span class="ri">{I["pa"]}</span><span class="rt"><b>आज का पञ्चाङ्ग</b><small id="p4ps">दबाकर खोलें</small></span><span class="rc p4chev">{I["ch"]}</span></button>'
  '<div id="p4pp" hidden><div id="p4sk"></div>'
  '<div class="p4sh"><h3>आने वाली तिथियाँ</h3><small id="p4fl"></small></div><div class="p4fs" id="p4fs"></div>'
@@ -55,7 +70,7 @@ HTML = ('<div id="p4">'
  + row('di', 'दिवस मुहूर्त', 'चौघड़िया · राहुकाल · होरा', 'granthalaya/din-muhurat/')
  + row('va', 'वास्तु विचार', 'नक्शा जाँच · PDF रिपोर्ट', 'granthalaya/vastu/')
  + f'<a class="p4row" data-k="granth" href="granthalaya/"><span class="ri">{I["gr"]}</span><span class="rt"><b>ग्रंथालय <span class="lk">🔒 निजी</span></b><small>पूजा पद्धति · स्तोत्र · श्रीचक्र नित्यार्चन</small></span><span class="rc">{I["ch"]}</span></a>'
- '</div><div class="p4sh" id="p4oh"><h3>अन्य</h3></div></div>')
+ '</div><button class="p4card p4pb" id="p4ob" aria-expanded="false"><span class="ri">📁</span><span class="rt"><b>अन्य ऐप व फ़ोल्डर</b><small id="p4os">वेबसाइट व अन्य लिंक · दबाकर खोलें</small></span><span class="rc p4chev">'+I['ch']+'</span></button></div>')
 SIG = ('<div id="p4sig"><b>Niyati · Hindu Religious Work Services</b><p>॥ गुरुकृपा हि केवलम् ॥</p>'
  f'<a href="index.html">{I["web"]}वेबसाइट खोलें</a></div>')
 NAV = ('<nav id="p4n">'
@@ -85,6 +100,19 @@ body.p4on #portal>.search input{color:var(--ink)!important}
 .p4hd .me{position:relative;display:flex;align-items:center;gap:12px;margin-top:20px}.p4hd .av{width:48px;height:48px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(234,208,154,.85);flex:none}.p4hd .av img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;background:#f3e3c3}
 .p4hd .me small{display:block;color:#e8c9c9;font-size:13.5px}.p4hd h1{font:600 20px/1.2 Mukta;color:#fff;margin:0}
 .p4hd .gu{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:4px 12px 4px 4px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid rgba(234,208,154,.28);max-width:100%}.p4hd .gu img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#f3e3c3;flex:none}.p4hd .gu span{font:500 12px Mukta;color:#f3dfb6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p4hd .me{display:block!important;margin-top:18px!important}.p4hd .me small{font-size:14px}.p4hd h1{font-size:24px!important}
+.p4hd{padding-bottom:64px!important}
+.p4gs{position:relative;margin-top:-46px!important;padding:16px}
+.p4gs .gp{display:flex;align-items:center;gap:14px}
+.p4gs .ph{width:62px;height:62px;border-radius:50%;padding:2px;background:linear-gradient(140deg,#e9cf98,#b08236 60%,#ead09a);flex:none;box-shadow:0 4px 12px rgba(107,15,26,.15)}
+.p4gs .ph.g{width:74px;height:74px;padding:3px}
+.p4gs .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--sf)}
+.p4gs small{display:block;font:600 11.5px Mukta;letter-spacing:.06em;color:var(--gd)}
+.p4gs b{display:block;font:600 16.5px/1.25 Mukta;color:var(--ink)}.p4gs .a b{font-size:15.5px}
+.p4gs em{display:block;font-style:normal;font-family:"Tiro Devanagari Sanskrit","Tiro Devanagari Hindi",serif;font-size:13px;color:var(--br2);margin-top:1px}.p4gs .a em{font-family:Mukta,sans-serif;color:var(--ink2);font-size:12.5px}
+.p4gs .sep{display:flex;align-items:center;gap:10px;margin:10px 0 10px 36px;color:var(--ink3);font:500 11.5px Mukta}.p4gs .sep:before{content:"";width:2px;height:16px;background:linear-gradient(var(--gdl),var(--gd));border-radius:2px;margin-right:16px}.p4gs .sep:after{content:"";flex:1;height:1px;background:var(--hl)}
+body.p4on:not(.p4open):not(.p4srch) #list{display:none!important}
+body.p4on:not(.p4srch) #list .main.p4emp{display:none!important}#p4ob{margin-top:22px!important}#p4ob .ri{font-size:18px}
 .p4card{display:block;background:var(--sf);border-radius:18px;box-shadow:var(--sh);margin:12px 16px 0;overflow:hidden}
 #p4 .p4pb{display:flex;align-items:center;gap:13px;width:calc(100% - 32px);text-align:left;padding:12px 14px;margin-top:14px}
 .p4chev{transition:transform .2s}#p4pb[aria-expanded=true] .p4chev{transform:rotate(90deg)}
@@ -131,8 +159,8 @@ function cover(){var K={kundli:/(^|\\/)kundli\\/?$/,muhurat:/(^|\\/)muhurat\\/?$
   var cov=/(^|\\/)(kundli|muhurat|namkaran|granthalaya|granthalaya\\/vastu|granthalaya\\/din-muhurat)\\/?$/.test(h);a.classList.toggle('p4cov',cov);
   for(var k in K)if(K[k].test(h)&&!seen[k]){seen[k]=1;document.querySelectorAll('#p4 [data-k='+k+'],#p4n [data-k='+k+']').forEach(function(x){x.setAttribute('href',a.getAttribute('href'))})}});
  var vis=[].some.call(document.querySelectorAll('#list .main a.tile'),function(a){return !a.classList.contains('p4cov')})||document.querySelector('#list .folder,#list .lnk,#list details');
- var oh=q('#p4oh');if(oh)oh.style.display=vis?'':'none';
- var mh=q('#list .main');if(mh){var any=[].some.call(mh.querySelectorAll('a.tile'),function(a){return !a.classList.contains('p4cov')});mh.style.display=any||document.body.classList.contains('p4srch')?'':'none'}}
+ var n=[].filter.call(document.querySelectorAll('#list .main a.tile'),function(a){return !a.classList.contains('p4cov')}).length+document.querySelectorAll('#list .folder').length,os=q('#p4os'),obb=q('#p4ob');if(os)os.textContent=n+' आइटम · दबाकर खोलें';if(obb)obb.style.display=n?'':'none';
+ var mh=q('#list .main');if(mh){var any=[].some.call(mh.querySelectorAll('a.tile'),function(a){return !a.classList.contains('p4cov')});mh.classList.toggle('p4emp',!any)}}
 function setup(){var P=q('#portal');if(!P||q('#p4'))return;
  var t=document.createElement('div');t.innerHTML=HTML;var b=t.firstChild;P.insertBefore(b,P.firstChild);
  var hero=q('#portal>.hero');if(hero){q('#p4sk').appendChild(hero);var k=hero.querySelector('.skw');if(k)k.classList.add('auto')}
@@ -141,6 +169,7 @@ function setup(){var P=q('#portal');if(!P||q('#p4'))return;
  t.innerHTML=NAV;document.body.appendChild(t.firstChild);
  var pb=q('#p4pb'),pp=q('#p4pp');function op(v){pp.hidden=!v;var h3=q('#p4sk .pskp h3');if(v&&h3&&h3.getAttribute('aria-expanded')!=='true')h3.click();pb.setAttribute('aria-expanded',v?'true':'false');if(v){summ();fest()}}
  pb.onclick=function(){op(pp.hidden)};
+ var ob=q('#p4ob');ob.onclick=function(){var v=document.body.classList.toggle('p4open');ob.setAttribute('aria-expanded',v?'true':'false');if(v){var L2=q('#list');if(L2)setTimeout(function(){ob.scrollIntoView({behavior:'smooth',block:'start'})},50)}};
  q('#p4l').onclick=function(){var o=q('#out');if(o)o.click()};
  q('#p4s').onclick=function(){var on=document.body.classList.toggle('p4srch');cover();if(on){var i=q('#q');if(i){i.focus();i.scrollIntoView({block:'center'})}}};
  q('#p4n [data-a=top]').onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
