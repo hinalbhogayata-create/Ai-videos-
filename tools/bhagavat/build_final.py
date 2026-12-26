@@ -40,6 +40,8 @@ MANUAL = {
 F = {}; missing = []
 for key in sorted(R):
     k = '.'.join(map(str, key)); m = ms.get(k)
+    if k == '1.1.1':
+        F[k] = {'s': json.load(open('m111.json'))['1.1.1'], 'src': 'bm', 'rng': [1, 1]}; continue
     if k in MANUAL:
         e = dict(MANUAL[k]); e.setdefault('rng', [key[2], key[2]]); F[k] = e; continue
     if m and m.get('none'):
@@ -68,6 +70,12 @@ for k, e in F.items():
     if e.get('ah'):
         e.pop('ah'); e.pop('a', None)
         if k in OLD and not MANUAL.get(k, {}).get('ah'): e['a'] = OLD[k]['a']
+import glob
+ARTH = {}
+for f in sorted(glob.glob('arth/*.json')): ARTH.update(json.load(open(f)))
+for k, e in F.items():
+    if not e.get('none') and k in ARTH: e['a'] = ARTH[k]
+print('भावार्थ सहित', sum(1 for e in F.values() if e.get('a')), '| भावार्थ बाकी', sum(1 for e in F.values() if not e.get('none') and not e.get('a')))
 json.dump(F, open('sd_final.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('कुल', len(R), '| अंतिम', len(F), '| टीका-नहीं', sum(1 for v in F.values() if v.get('none')),
       '| हिन्दी भावप्रकाशिका', sum(1 for v in F.values() if v.get('ah')), '| बिना हिन्दी', [k for k, v in F.items() if not v.get('none') and not v.get('a')], '| बाकी', missing)
