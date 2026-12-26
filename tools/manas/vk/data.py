@@ -29,12 +29,32 @@ def from_sk(V, k, kd):
                 if body: put(V, k, key, lab, body)
                 else: put(V, k, key, '', x)
 def from_fix(V, k):
+    """OCR का स्थान अनुमान-मात्र है; इसलिए टीका-अनुच्छेदों को मूल पंक्तियों से शब्द-साम्य द्वारा क्रमिक (monotonic) मिलान कर के रखते हैं"""
     p = f'{H}/fix{k}.py'
     if not os.path.exists(p): return
+    from align import grams, sim
     F = importlib.import_module(f'fix{k}').F; A = json.load(open(f'{H}/at{k}.json'))
-    for i, t in F.items():
-        if not t: continue
-        (ui, bi, li), lab = A[i]; put(V, k, f'{ui},{bi},{li}', lab, t)
+    LN = [(ui, bi, li, l) for ui, u in enumerate(K[k]) for bi, (t, ls) in enumerate(u['b']) if t != 'श्लोक' for li, l in enumerate(ls)]
+    pos = {(ui, bi, li): j for j, (ui, bi, li, _) in enumerate(LN)}
+    LG = [grams(x[3]) for x in LN]
+    W = [LG[j] | (LG[j - 1] if j else set()) for j in range(len(LN))]
+    P = [(i, t, A[i][1], pos.get(tuple(A[i][0]), 0)) for i, t in F.items() if t]
+    PG = [grams(t) for _, t, _, _ in P]
+    n, m = len(P), len(LN); NEG = -1e9
+    best = [0.0] * m; back = []
+    for q in range(n):
+        lab, prior = P[q][2], P[q][3]
+        sc = [(sim(PG[q], W[j]) if not lab else 0.0) - .0015 * abs(j - prior) for j in range(m)]
+        run, arg, nb, bk = NEG, 0, [NEG] * m, [0] * m
+        for j in range(m):
+            if best[j] > run: run, arg = best[j], j
+            nb[j] = run + sc[j]; bk[j] = arg
+        back.append(bk); best = nb
+    j = max(range(m), key=lambda x: best[x]); asg = [0] * n
+    for q in range(n - 1, -1, -1):
+        asg[q] = j; j = back[q][j]
+    for q, (i, t, lab, _) in enumerate(P):
+        ui, bi, li, _ = LN[asg[q]]; put(V, k, f'{ui},{bi},{li}', lab, t)
 def build():
     V = {}
     from_sk(V, '4', 'kk'); from_sk(V, '5', 'sk')
