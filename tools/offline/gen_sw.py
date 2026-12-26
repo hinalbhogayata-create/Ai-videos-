@@ -4,8 +4,8 @@
 import hashlib, json, os, re, sys, glob
 
 S = sys.argv[1]
-ROOTS = ['granthalaya', 'kundli', 'namkaran', 'muhurat']
-EXTRA = ['portal.html', 'images/acharya-portal.webp', 'portal.webmanifest', 'images/app/icon-192.png', 'images/app/icon-512.png', 'images/app/icon-maskable-512.png', 'images/app/apple-touch-icon.png', 'index.html', 'images/favicon.png', 'images/niyati-brand.webp', 'images/mandala.svg']
+ROOTS = ['granthalaya', 'kundli', 'namkaran', 'muhurat', 'yajman', 'places']
+EXTRA = ['portal.html', 'images/acharya-portal.webp', 'images/acharya-cutout.webp', 'images/app/keepawake.mp4', 'portal.webmanifest', 'images/app/icon-192.png', 'images/app/icon-512.png', 'images/app/icon-maskable-512.png', 'images/app/apple-touch-icon.png', 'index.html', 'images/favicon.png', 'images/niyati-brand.webp', 'images/mandala.svg']
 SKIP_EXT = {'.md', '.txt'}
 SKIP = {'granthalaya/version.json'}
 
@@ -165,7 +165,7 @@ for f in glob.glob(os.path.join(S, 'granthalaya/*/sw.js')):
 REG = ("<!--sw--><script>/* ऑफलाइन: पूरा ग्रंथालय व पोर्टल फ़ोन में सहेजें */(function(){if(!('serviceWorker' in navigator)||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;"
        "navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});"
        "var sa=navigator.standalone||matchMedia(\"(display-mode: standalone)\").matches,show=sa||/\\/(portal\\.html|granthalaya\\/(index\\.html)?)$/.test(location.pathname),el=null,tm=null;"
-       "function pill(h,hide){if(!show)return;if(!el){el=document.createElement('div');el.id='offpill';el.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;padding:6px 12px;border-radius:999px;background:#2f6f4f;color:#fff;font:600 12.5px/1.4 Mukta,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:80vw';document.body.appendChild(el)}"
+       "function pill(h,hide){if(!show)return;if(!el){el=document.createElement('div');el.id='offpill';el.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;padding:6px 12px;border-radius:999px;background:#2f6f4f;color:#fff;font:600 12.5px/1.4 Tiro Devanagari Hindi,Rasa,serif;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:80vw';document.body.appendChild(el)}"
        "el.innerHTML=h;el.style.display='block';clearTimeout(tm);if(hide)tm=setTimeout(function(){el.style.display='none'},hide)}"
        "navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.t!=='off')return;"
        "if(d.end)pill(d.fail?'⚠️ ऑफलाइन: '+(d.total-d.fail)+'/'+d.total+' सहेजे — नेट पर फिर खोलें':'✅ ऑफलाइन तैयार · सभी ग्रंथ बिना नेट खुलेंगे',d.fail?9000:5000);"

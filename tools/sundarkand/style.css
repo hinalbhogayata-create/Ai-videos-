@@ -50,3 +50,5 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,'Noto Sa
 .intro b{color:var(--br)}
 .ft{color:var(--ink3);font-size:12.5px;text-align:center;margin-top:24px;line-height:1.6}
 #pmsg{font-size:13.5px;color:var(--ink2)}
+
+.skh .skic{display:block;width:84px;height:84px;margin:0 auto 6px;border-radius:50%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}

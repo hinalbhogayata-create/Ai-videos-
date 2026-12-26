@@ -13,7 +13,7 @@ _ID = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gicons')
 os.makedirs(f'{G}/granthalaya/icons', exist_ok=True)
 for _b in os.listdir(_ID):
     shutil.copyfile(os.path.join(_ID, _b), f'{G}/granthalaya/icons/{_b}')
-ICON = {'shrimad-bhagavad-gita/': 'gita', 'gita-pravachan-note/': 'gita-note', 'shrimad-bhagavat/': 'bhagavat', 'shrichakra-nityarchan/': 'shrichakra',
+ICON = {'sundarkand-katha/': 'hanuman', 'shrimad-bhagavad-gita/': 'gita', 'gita-pravachan-note/': 'gita-note', 'shrimad-bhagavat/': 'bhagavat', 'shrichakra-nityarchan/': 'shrichakra',
         'shrichakra-anukramanika/': 'shrichakra-krama', 'aaj-ka-panchang/': 'panchang', 'vivah-paddhati/': 'vivah', 'saptapadi/': 'saptapadi',
         'sanskar-paddhati/': 'sanskar', 'tulsi-vivah-pujan/': 'tulsi-vivah', 'dakshin-puja-paddhati/': 'dakshin', 'markandeya-pujan/': 'markandeya',
         'nitya-tarpan-vidhi/': 'tarpan', 'kharmas-video-script/': 'kharmas', 'tulsi-vivah-video-script/': 'tulsi-script', 'school-visit-guide/': 'school-guide',
@@ -106,7 +106,7 @@ html{background:#f8eedb}
 .aban img{width:84px!important;height:84px!important;border-width:3px!important}
 .aban small{font-size:12px!important;font-weight:600!important;color:#a07a50!important;letter-spacing:.12em!important}
 .aban b{font-size:clamp(19px,5vw,23px)!important}.aban span{font-size:13.5px!important;opacity:.85}
-.aban{position:relative;overflow:hidden;align-items:center!important;padding:10px 16px 0 6px!important;min-height:150px}
+.aban{position:relative;overflow:hidden;align-items:center!important;padding:10px 6px 0 16px!important;min-height:150px;flex-direction:row-reverse!important;text-align:left}
 .aban img{align-self:flex-end;width:118px!important;height:148px!important;object-fit:cover;object-position:50% 0;border-radius:0!important;border:0!important;box-shadow:none!important;background:radial-gradient(60% 55% at 50% 40%,rgba(255,214,140,.55),rgba(255,214,140,0) 70%)!important;filter:drop-shadow(0 4px 8px rgba(92,15,18,.22));animation:none!important}
 .aban>div{padding-bottom:10px}
 @media(prefers-reduced-motion:no-preference){

@@ -78,7 +78,7 @@ CSS = open(f'{H}/style.css', encoding='utf-8').read()
 JS = open(f'{H}/app.js', encoding='utf-8').read()
 BODY = r"""
 <main class="sk">
-<header class="skh"><div class="om">॥ श्री हनुमते नमः ॥</div><h1 id="skT">श्री सुन्दरकाण्ड कथा</h1><p id="skS">श्रीरामचरितमानस · किष्किन्धा पूर्व-कथा सहित · चौपाई, भावार्थ, कथा, वाल्मीकि-प्रमाण</p>
+<header class="skh"><img class="skic" src="../icons/hanuman.webp" alt="" width="96" height="96"><div class="om">॥ श्री हनुमते नमः ॥</div><h1 id="skT">श्री सुन्दरकाण्ड कथा</h1><p id="skS">श्रीरामचरितमानस · किष्किन्धा पूर्व-कथा सहित · चौपाई, भावार्थ, कथा, वाल्मीकि-प्रमाण</p>
 <div class="lng" role="group" aria-label="Language"><button type="button" data-lang="hi">हिंदी</button><button type="button" data-lang="en">English</button><button type="button" data-lang="gu">ગુજરાતી</button></div></header>
 <form id="skf" class="sb" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="skq" type="search" autocomplete="off" enterkeyhint="search"><button type="submit" id="skb">खोजें</button></form>
 <div id="skv"></div>
