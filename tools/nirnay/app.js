@@ -35,12 +35,17 @@ function tabs(t){S.tab=t;['k','g','c'].forEach(function(x){$('nt'+x).classList.t
 function chips(){var C=['विवाह गुण मिलान','विवाह में सूतक','सगोत्र विवाह','एकादशी व्रत','रक्षाबंधन में भद्रा','होलिका दहन','जन्माष्टमी','शिवरात्रि','दीपावली लक्ष्मी पूजन','नवरात्र घटस्थापना','ग्रहण सूतक','अधिक मास','श्राद्ध तिथि','पितृपक्ष','विवाह मास','भद्रा मुख पुच्छ'];
  $('nch').innerHTML=C.map(function(c){return '<button type="button">'+c+'</button>'}).join('');
  $('nch').onclick=function(e){var b=e.target.closest('button');if(b){$('nq').value=b.textContent;run()}}}
-function cardRow(c){return '<button type="button" class="row" data-c="'+c.id+'"><span class="i">'+({vivah:'💍',parva:'🪔',vrata:'🌙',muhurta:'⏳',kaal:'☀️',shraddha:'🙏',ashaucha:'🕯️',samskara:'🔱'}[c.cat]||'📖')+'</span><span><b>'+esc(c.t)+'</b><small>'+CAT[c.cat]+' · '+c.p.map(function(p){return BK[p[1]].s}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' · ')+'</small></span></button>'}
+var CC={vivah:'#c2185b',parva:'#e65100',vrata:'#3949ab',muhurta:'#00897b',kaal:'#f9a825',shraddha:'#6d4c41',ashaucha:'#546e7a',samskara:'#7b1fa2'},CI={vivah:'💍',parva:'🪔',vrata:'🌙',muhurta:'⏳',kaal:'☀️',shraddha:'🙏',ashaucha:'🕯️',samskara:'🔱'};
+var BC={ns:'#8e1d29',ds:'#1565c0',mc:'#2e7d32',sp:'#6a1b9a',ap:'#00838f'};
+function bks(c){return c.p.map(function(p){return p[1]}).filter(function(v,i,a){return a.indexOf(v)===i})}
+function chip(id){return '<span class="bch" style="--b:'+BC[id]+'">'+BK[id].s+'</span>'}
+function cover(id,cls){var b=BK[id];return b.ia?'<img class="'+(cls||'cv')+'" src="covers/'+id+'.webp" alt="'+b.n+' — मूल ग्रंथ का पहला पन्ना" loading="lazy">':'<span class="'+(cls||'cv')+' cvx" style="--b:'+BC[id]+'"><i>॥ श्रीः ॥</i><b>'+b.n.split(' — ')[0]+'</b><b>'+(b.n.split(' — ')[1]||'')+'</b><small>'+b.a.split(' (')[0]+'</small></span>'}
+function cardRow(c){return '<button type="button" class="row" data-c="'+c.id+'" style="--c:'+(CC[c.cat]||'#8e1d29')+'"><span class="i">'+(CI[c.cat]||'📖')+'</span><span><b>'+esc(c.t)+'</b><small class="chs">'+bks(c).map(chip).join('')+'</small></span></button>'}
 function home(){var g={};CARDS.forEach(function(c){(g[c.cat]=g[c.cat]||[]).push(c)});
- var IC={vivah:'💍',parva:'🪔',vrata:'🌙',muhurta:'⏳',kaal:'☀️',shraddha:'🙏',ashaucha:'🕯️',samskara:'🔱'};
+ var IC=CI;
  $('nres').innerHTML='<p class="nnote">कोई भी प्रश्न ऊपर लिखें — जैसे "विवाह किस मास में", "सूतक में पूजा", "एकादशी पारणा"। सबसे ऊपर <b>निष्कर्ष</b> मिलेगा, फिर प्रमाण और ग्रंथ के पन्ने।</p>'+
- Object.keys(CAT).filter(function(k){return g[k]}).map(function(k){return '<details class="fold"><summary>'+IC[k]+' '+CAT[k]+' <small>'+dn(g[k].length)+'</small></summary><div class="list">'+g[k].map(cardRow).join('')+'</div></details>'}).join('')+
- '<button type="button" class="fold fbtn" id="nyr">🗓️ इस वर्ष के सभी व्रत-पर्व (माह-वार) ›</button>'+
+ Object.keys(CAT).filter(function(k){return g[k]}).map(function(k){return '<details class="fold cf" style="--c:'+CC[k]+'"><summary><span class="fi">'+IC[k]+'</span>'+CAT[k]+' <small>'+dn(g[k].length)+' निर्णय</small></summary><div class="list">'+g[k].map(cardRow).join('')+'</div></details>'}).join('')+
+ shelf()+'<button type="button" class="fold fbtn" id="nyr">🗓️ इस वर्ष के सभी व्रत-पर्व (माह-वार) ›</button>'+
  '<p class="nnote">इन निर्णय-कार्डों के अतिरिक्त — पाँचों ग्रंथों के <b>हर पन्ने</b> में खोज होती है। "📚 ग्रंथ" में हर ग्रंथ की पूरी प्रकरण-सूची और पूरा पाठ है।</p>';
  $('nyr').onclick=function(){tabs('c')}}
 // ---------- खोज ----------
@@ -78,11 +83,12 @@ function snip(t,groups){var g=groups[0]||[],best=-1;
 function card(id){var c=CARDS.filter(function(x){return x.id===id})[0];if(!c)return;
  (function(){
  var h='<div class="cd"><p class="tg">'+CAT[c.cat]+'</p><h2>'+esc(c.t)+'</h2><p class="qq">❓ '+esc(c.q)+'</p>'+
+ '<div class="usedb"><span>📚 आधार-ग्रंथ:</span>'+bks(c).map(function(id){return '<button type="button" class="ub" data-bk="'+id+'" style="--b:'+BC[id]+'">'+cover(id,'cvt')+'<b>'+BK[id].s+'</b></button>'}).join('')+'</div>'+
  PB('c:'+c.id)+'<div class="sar" id="nsar"></div>'+
  '<div class="nk"><b>शास्त्रीय निष्कर्ष</b><p>'+esc(c.n)+'</p></div>'+
  '<ul class="pt">'+c.r.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul>'+
  (c.c?'<div class="yr" id="ncy"></div>':'')+
- '<h3 class="nsh3">शास्त्र-प्रमाण</h3>'+c.p.map(function(p){var b=BK[p[1]],pn=pageNo(p[1],p[2]);return '<div class="pr"><p class="q">'+esc(p[0])+'</p><div class="src"><span>'+esc(p[3])+'<br>'+where(p)+'</span><button type="button" class="go" data-b="'+p[1]+'" data-l="'+p[2]+'">ग्रंथ में देखें ›</button></div></div>'}).join('')+
+ '<h3 class="nsh3">शास्त्र-प्रमाण</h3>'+c.p.map(function(p){var b=BK[p[1]],pn=pageNo(p[1],p[2]);return '<div class="pr" style="--b:'+BC[p[1]]+'"><span class="prt">'+BK[p[1]].s+'</span><p class="q">'+esc(p[0])+'</p><div class="src"><span>'+esc(p[3])+'<br>'+where(p)+'</span><button type="button" class="go" data-b="'+p[1]+'" data-l="'+p[2]+'">ग्रंथ में देखें ›</button></div></div>'}).join('')+
  (c.rel&&c.rel.length?'<h3 class="nsh3">सम्बन्धित निर्णय</h3><div class="list">'+c.rel.map(function(r){var x=CARDS.filter(function(y){return y.id===r})[0];return x?cardRow(x):''}).join('')+'</div>':'')+
  '<p class="nnote">प्रमाण-पाठ ग्रंथ के मूल स्कैन से मिलाकर शुद्ध किया गया है। "ग्रंथ में देखें" से उसी पन्ने का पूरा पाठ और मूल स्कैन देखें।</p></div>';
  sheet(h);if(c.c)calcInto($('ncy'),c.c,true);sar(c)})()}
@@ -122,11 +128,18 @@ function page(id,leaf,hl){load(id).then(function(d){var i=d.byLeaf[leaf];if(i==n
   (u?'<a class="scan" href="'+u+'" target="_blank" rel="noopener">📜 मूल स्कैन देखें (नेट चाहिए) ↗</a>':'')+'</div>',true)})}
 function pageIdx(id,i){var d=DATA[id];if(d&&d.pg[i])page(id,d.pg[i][0])}
 // ---------- ग्रंथ ----------
+function used(id){return CARDS.filter(function(c){return c.p.some(function(p){return p[1]===id})})}
+function shelf(){return '<details class="fold cf" style="--c:#5d4037" open><summary><span class="fi">📚</span>आधार-ग्रंथ <small>इन ग्रंथों से सब निर्णय</small></summary><div class="shelf">'+BOOKS.map(function(b){return '<button type="button" class="sb1" data-bk="'+b.id+'">'+cover(b.id,'cvs')+'<b>'+b.s+'</b><small>'+dn(used(b.id).length)+' निर्णय</small></button>'}).join('')+'</div></details>'}
 function booksView(){$('nvg').dataset.done=1;
- $('nvg').innerHTML='<div class="list">'+BOOKS.map(function(b){return '<button type="button" class="row bkr" data-bk="'+b.id+'"><span class="i">📜</span><span><b>'+b.n+'</b><small>'+b.a+'<br>'+b.ed+'</small></span></button>'}).join('')+'</div>'+
- '<p class="nnote">हर ग्रंथ की पूरी प्रकरण-सूची — किसी भी प्रकरण पर दबाएँ, उसी पन्ने से पूरा पाठ पढ़ें (पिछला/अगला)।</p>'}
-function tocView(id){var b=BK[id],T=TOC[id]||[];(function(){
- sheet('<div class="tc"><p class="tg">'+b.a+'</p><h2>'+b.n+'</h2><p class="nnote">'+b.ed+'</p>'+T.map(function(e){return e[0]==='#'?'<h3 class="nsh3">'+esc(e[1])+'</h3>':'<button type="button" class="te" data-b="'+id+'" data-l="'+e[0]+'"><span>'+esc(e[1])+'</span><i>'+(pageNo(id,e[0])||'')+'</i></button>'}).join('')+'</div>')})()}
+ $('nvg').innerHTML='<div class="ghd"><b>📚 ग्रंथ-संग्रह</b><p>इन '+dn(BOOKS.length)+' मूल ग्रंथों से सारे निष्कर्ष निकाले गए हैं। ग्रंथ पर दबाएँ — परिचय, उससे लिए गए निर्णय, प्रकरण-सूची और पूरा पाठ।</p></div>'+
+ '<div class="ggrid">'+BOOKS.map(function(b){var n=used(b.id).length;return '<button type="button" class="gcard" data-bk="'+b.id+'" style="--b:'+BC[b.id]+'">'+cover(b.id)+'<span class="gi"><b>'+b.n+'</b><small>'+b.a+'</small><em>'+dn(n)+' निर्णय · '+dn(Object.keys(window.NPG[b.id]||{}).length)+' पन्ने</em></span></button>'}).join('')+'</div>'+
+ '<p class="nnote">सभी ग्रंथ सार्वजनिक (public-domain) मुद्रित संस्करण हैं। चित्र — मूल स्कैन का पहला पन्ना (Internet Archive)। वीरमित्रोदय का पाठ संस्कृत विकिस्रोत से है, इसलिए उसका चित्र नहीं, केवल नाम-पट।</p>'}
+function tocView(id){var b=BK[id],T=TOC[id]||[],U=used(id);
+ sheet('<div class="tc"><div class="bhero" style="--b:'+BC[id]+'">'+cover(id,'cvb')+'<div><p class="tg">'+(b.ia?'मूल मुद्रित ग्रंथ':'डिजिटल पाठ')+'</p><h2>'+b.n+'</h2><p>'+b.a+'</p><p class="nnote" style="margin:4px 0 0">'+b.ed+'</p></div></div>'+
+  (U.length?'<details class="fold cf" style="--c:'+BC[id]+'" open><summary><span class="fi">✅</span>इस ग्रंथ से लिए गए निर्णय <small>'+dn(U.length)+'</small></summary><div class="list">'+U.map(cardRow).join('')+'</div></details>':'')+
+  '<details class="fold cf" style="--c:'+BC[id]+'"><summary><span class="fi">📑</span>प्रकरण-सूची <small>दबाकर खोलें</small></summary><div>'+T.map(function(e){return e[0]==='#'?'<h3 class="nsh3">'+esc(e[1])+'</h3>':'<button type="button" class="te" data-b="'+id+'" data-l="'+e[0]+'"><span>'+esc(e[1])+'</span><i>'+(pageNo(id,e[0])?'पृ. '+pageNo(id,e[0]):'')+'</i></button>'}).join('')+'</div></details>'+
+  '<button type="button" class="fbtn" style="background:'+BC[id]+'" data-b="'+id+'" data-l="'+(T.filter(function(e){return e[0]!=='#'})[0]||[0])[0]+'">📖 पूरा पाठ पढ़ें ›</button>'+
+  (b.ia?'<a class="scan" href="https://archive.org/details/'+b.ia+'" target="_blank" rel="noopener">📜 पूरा मूल स्कैन (नेट चाहिए) ↗</a>':'')+'</div>')}
 // ---------- शीट (पूर्ण-पृष्ठ परत) ----------
 var STACK=[];
 function sheet(h,replace){var el=$('nsh');if(replace&&STACK.length)STACK.pop();STACK.push(h);el.innerHTML='<div class="stb"><button type="button" class="bk2" aria-label="वापस">‹ वापस</button></div><div class="sc">'+h+'</div>';el.hidden=false;document.body.classList.add('nso');el.scrollTop=0;

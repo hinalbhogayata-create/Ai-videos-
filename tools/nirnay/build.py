@@ -42,6 +42,8 @@ for bid in ['ns', 'ds', 'mc', 'sp', 'ap']:
         NTOC[bid] = T
     else:  # आह्निकप्रकाश: प्रकरण = पन्ने
         NTOC[bid] = [[p[0], p[1]] for p in d['pg']]
+os.makedirs(out + '/covers', exist_ok=True)
+for cf in os.listdir(f'{H}/covers'): shutil.copy(f'{H}/covers/{cf}', f'{out}/covers/{cf}')
 CARDS = open(f'{H}/cards.js', encoding='utf-8').read()
 # प्रमाण जाँच: हर कार्ड-प्रमाण का leaf ग्रंथ में मौजूद हो
 for m in re.finditer(r"\['((?:[^'\\]|\\.)*)','(ns|ds|mc|sp|ap)',(\d+),", CARDS):
