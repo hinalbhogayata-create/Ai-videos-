@@ -69,6 +69,7 @@ def unit_bd(j, n=None):
         if len(re.findall(r'(?<![\u0900-\u097f])(है|हैं|के|में|की|को|से)(?![\u0900-\u097f])', seg)) >= max(3, 0.05*len(seg.split())): break
         lo = toi(m[1]); hi = toi(m[2]) if m[2] else lo
         segs.append((seg, (lo, hi))); last = m.end()
+        if re.fullmatch(r'\s*[-–—]*\s*नह[ीि]ं?\s*ह[ैे]ं?\s*[।॥|\s०-९1-]*', seg): break
         if not mb and not re.search(r'[।॥]\s*$', seg): break
     if not segs and mb and not AV.search(full) and len(full.strip()) > 20:
         hs0 = sx[mb.end():]; mh0 = NUM.search(hs0)
