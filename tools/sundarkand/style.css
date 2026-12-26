@@ -74,3 +74,11 @@ details.sr .kp{font-size:15.5px}details.sr .nt{margin-top:4px}
 .tk p{font-size:clamp(17px,4.4vw,22px)!important;line-height:1.8!important}
 details.sr li,details.sr .kp,.kp{font-size:clamp(16px,4.1vw,20px)!important}
 @media (min-width:700px){.sk{max-width:860px;margin-left:auto;margin-right:auto}}
+/* चौपाई → अर्थ → प्रमाण (हर चौपाई के साथ) */
+.un{margin:14px 0 18px;padding-bottom:6px;border-bottom:1px dashed #e3cfae}
+.un .mul{margin:10px 0 6px}
+.un .tk{margin:0 0 8px 8px}
+.pw{margin:0 0 10px 8px;border-left:4px solid #2e6b3a;border-radius:0 12px 12px 0;background:#f4faf2;padding:8px 10px 2px}
+.pw>.lbl{display:block;font-size:12.5px;font-weight:700;color:#2e6b3a;margin-bottom:4px}
+.pw .pr{margin:0 0 8px;border-color:#cfe3c8}
+.tcr{font-size:11.5px;color:var(--ink3);margin:2px 0 4px 8px}

@@ -71,10 +71,29 @@ data['U'] = {'sk': M['u'], 'kk': M['kk']}
 data['TR'] = {'en': tr_en.T, 'gu': tr_gu.T}
 data['FT'] = {'en': tr_en.F, 'gu': tr_gu.F}
 # श्री विनायकी टीका (मूल, OCR से शुद्ध) — इकाई-वार
-data['VK'] = {'kk': {str(k): v for k, v in VK['kk'].items()}, 'sk': {str(k): v for k, v in VK['sk'].items()}, 'mang': VK['mang']}
+data['VK'] = {'mang': VK['mang']}
+# चौपाई ↔ टीका का क्रमिक मिलान (vk_align.json — हाथ से जाँचा हुआ); हर ब्लॉक = [पहली पंक्ति, अन्तिम पंक्ति, टीका-पाठ, सूचना आदि]
+from align import items as _items
+from pram_place import PLACE
+AL = json.load(open(f'{H}/vk_align.json', encoding='utf-8'))
+data['AL'] = {'kk': {}, 'sk': {}}
+UU = {'sk': {u['n']: u for u in M['u']}, 'kk': {u['n']: u for u in M['kk']}}
 for p in data['P']:
-    for u in p['u']:
-        if str(u[1]) not in data['VK'][u[0]]: print('WARN tika missing', p['id'], u)
+    for kd, n in p['u']:
+        it = _items(UU[kd][n])
+        bl = AL[kd].get(str(n))
+        if bl is None:
+            print('WARN tika missing', p['id'], kd, n); bl = [[i, i, '', []] for i in range(len(it))]
+        data['AL'][kd][str(n)] = bl
+for p in data['P']:
+    pl = PLACE.get(p['id'], {})
+    for j, x in enumerate(p['p']):
+        if j not in pl: continue
+        u, lab = pl[j].split(':'); kd, n = u[:2], int(u[2:])
+        assert [kd, n] in [list(v) for v in p['u']], (p['id'], j, u)
+        it = _items(UU[kd][n]); k = [i for i, y in enumerate(it) if f'{y[0]}{y[1]+1}' == lab][0]
+        bi = [b for b, (a, z, *_r) in enumerate(data['AL'][kd][str(n)]) if a <= k <= z][0]
+        x['at'] = [kd, n, bi]
 # अनुवाद-जाँच: हर प्रसंग के लिए
 for L, T in data['TR'].items():
     miss = [i for i in ids if i not in T]
