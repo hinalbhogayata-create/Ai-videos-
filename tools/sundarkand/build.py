@@ -34,11 +34,11 @@ V['4.3.28'] = 'नानृग्वेदविनीतस्य नायज�
 M = json.load(open(f'{H}/manas.json', encoding='utf-8'))
 EKN = {4: 'Kishkindha Kanda', 5: 'Sundara Kanda', 6: 'Yuddha Kanda', 7: 'Uttara Kanda'}
 def esrc(h):
-    for a, b in [('परम्परागत श्लोक (कथावाचकों में प्रचलित)', 'Traditional shloka (current among katha speakers)'),
+    for a, b in [('दोहा 33 के बाद, चौपाई 1', 'after doha 33, chaupai 1'), ('परम्परागत श्लोक (कथावाचकों में प्रचलित)', 'Traditional shloka (current among katha speakers)'),
                  ('(गीताप्रेस संस्करण का क्रम)', '(Gita Press numbering)'), ('वाल्मीकि रामायण, युद्धकाण्ड', 'Valmiki Ramayana, Yuddha Kanda'),
                  ('श्री हनुमान चालीसा (गोस्वामी तुलसीदास)', 'Shri Hanuman Chalisa (Goswami Tulsidas)'), ('श्री हनुमान चालीसा', 'Shri Hanuman Chalisa'),
                  ('श्रीमद्भगवद्गीता', 'Shrimad Bhagavad Gita'), ('श्रीमद्भागवत महापुराण', 'Shrimad Bhagavata Mahapurana'),
-                 ('श्रीरामचरितमानस, सुन्दरकाण्ड, दोहा', 'Shri Ramcharitmanas, Sundarkand, doha'), ('श्रीरामचरितमानस, सुन्दरकाण्ड', 'Shri Ramcharitmanas, Sundarkand, doha'), ('(फलश्रुति)', '(phalashruti)')]:
+                 ('श्रीरामचरितमानस, सुन्दरकाण्ड, दोहा', 'Shri Ramcharitmanas, Sundarkand, doha'), ('श्रीरामचरितमानस, सुन्दरकाण्ड', 'Shri Ramcharitmanas, Sundarkand'), ('(फलश्रुति)', '(phalashruti)')]:
         h = h.replace(a, b)
     assert not re.search('[\u0900-\u097f]', h), h
     return h
