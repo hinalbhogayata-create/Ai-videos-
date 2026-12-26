@@ -30,6 +30,8 @@ def clean(l):
     l = re.sub(r'॥ ([0-9]+)\s*(\(?[कखगघ]\)?)? ॥', lambda m: '॥' + m.group(1) + (('(' + m.group(2).strip('()') + ')') if m.group(2) else '') + '॥', l)
     return l.replace('  ', ' ')
 TL = {'चौपाई': 'चौ', 'छंद': 'छं', 'दोहा/सोरठा': 'दो', 'श्लोक': 'श्लो'}
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('vkdata', __import__('os').path.dirname(__import__('os').path.abspath(__file__)) + '/vk/data.py'); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m); VT = _m.build()
 D = {'N': KN, 'P': []}
 total = 0
 for k in range(1, 8):
@@ -47,9 +49,11 @@ for k in range(1, 8):
             if ty == 'दोहा/सोरठा' and not re.search(r'॥\s*\d', clean(l)) and False: pass
             if blocks and blocks[-1]['u'] == ui and blocks[-1]['b'] == bi: blocks[-1]['l'].append(clean(l))
             else: blocks.append({'u': ui, 'b': bi, 't': TL[ty], 'l': [clean(l)]})
+            tk = VT.get(str(k), {}).get(f'{ui},{bi},{li}')
+            if tk: blocks[-1].setdefault('k', {})[len(blocks[-1]['l']) - 1] = tk
         nums = [U[ui]['n'] for ui, *_ in seg if U[ui]['n']]
         r = [min(nums), max(nums)] if nums else [0, 0]
-        KP.append({'t': t, 'r': r, 'k': KS[k][len(KP)], 'b': [[b['t'], b['l'], U[b['u']]['n'] if b['t'] == 'दो' else 0] for b in blocks]})
+        KP.append({'t': t, 'r': r, 'k': KS[k][len(KP)], 'b': [[b['t'], b['l'], U[b['u']]['n'] if b['t'] == 'दो' else 0] + ([b['k']] if b.get('k') else []) for b in blocks]})
         total += 1
     D['P'].append(KP)
 D['S'] = SOP
