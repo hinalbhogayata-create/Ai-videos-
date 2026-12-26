@@ -139,3 +139,7 @@ mark{background:#ffe7a3;color:inherit;border-radius:3px;padding:0 1px}
 .hq p{margin:0;font-family:"Tiro Devanagari Sanskrit",serif;font-size:15.5px;line-height:1.6;color:color-mix(in srgb,var(--b) 75%,#000)}
 .hq span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--ink2);margin-top:2px}.hq .go{padding:2px 10px!important;font-size:12px!important;margin:0!important;background:var(--b)!important}
 .hny{margin-top:8px;padding:10px;border-radius:12px;background:#fff;border:1px solid #ffcc80}.hny table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}.hny th,.hny td{padding:5px 6px;border-bottom:1px solid #f3e0c7;text-align:left}
+
+.lng{display:flex;gap:6px;margin-top:10px}.lng button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}.lng button.on{background:#fff;color:#8e1d29}
+.hfin .hc{margin-top:8px;font-size:13px;opacity:.95}.easy .cons{margin-top:8px;font-size:13.5px;color:#5d4037;font-weight:600}
+.cd>.hfin{margin:10px 14px 0}

@@ -88,7 +88,7 @@ function yearCal(L,y){var key=S.loc+y;if(CALC[key])return CALC[key];
  E.sort(function(a,b){return a.p.d.R-b.p.d.R||(a.g==='m'?-1:1)});
  E.forEach(function(e,i){e.id=i});CALC[key]={E:E,D:D};return CALC[key]}
 function wk(ms,tz){return new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short'}).format(new Date(ms))}
-var GMN=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
+var GMN=LANG==='en'?['January','February','March','April','May','June','July','August','September','October','November','December']:LANG==='gu'?['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટેમ્બર','ઑક્ટોબર','નવેમ્બર','ડિસેમ્બર']:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
 function tag(e,tz){var w=wk(e.p.d.R,tz),t=[];if(e.o.am&&w==='Mon')t.push('सोमवती');if(e.o.am&&w==='Sat')t.push('शनैश्चरी');if(e.o.pr)t.push({Mon:'सोम प्रदोष',Tue:'भौम प्रदोष',Sat:'शनि प्रदोष'}[w]||'');if(e.o.sk&&w==='Tue')t.push('अंगारकी');return t.filter(Boolean).join(' · ')}
 function tinfo(e){if(e.x.i<0)return e.ex;var i=e.x.i;return MN[e.x.m]+(e.x.adh?' (अधिक)':'')+' '+(i<15?'शुक्ल':'कृष्ण')+' '+(i===29?'अमावस्या':TN[i%15])+' · '+KN[e.k]}
 var CF='all';
@@ -98,11 +98,11 @@ function calYear(box){var L=LOCS[S.loc],y=S.year,tz=L.tz;box.innerHTML='<p class
   var h='<div class="fl">'+[['all','सभी']].concat(Object.keys(GRP).map(function(k){return [k,GRP[k]]})).map(function(g){return '<button type="button" data-cf="'+g[0]+'"'+(CF===g[0]?' class="on"':'')+'>'+g[1]+'</button>'}).join('')+'</div>';
   h+='<p class="nnote">'+dn(y)+' · '+L.n+' — '+dn(E.length)+' प्रविष्टियाँ। किसी पर दबाएँ — तिथि का आरम्भ-अन्त, कर्मकाल और निर्णय।</p>';
   for(var m=0;m<12;m++){if(!by[m])continue;h+='<details class="mo"'+((y===new Date().getFullYear()?m===nowM:m===0)?' open':'')+'><summary>'+GMN[m]+' '+dn(y)+' <small>'+dn(by[m].length)+'</small></summary><div class="list">'+by[m].map(function(e){var tg=tag(e,tz),fl={vr:'⁺',ks:'',bo:'⚖️',bx:'',nn:''}[e.p.f]||'';
-   return '<button type="button" class="cr'+(e.g==='m'?' mj':'')+'" data-ev="'+e.id+'"><span class="dt"><b>'+dn(e.p.d.c.d)+'</b><small>'+fdt(e.p.d.R,tz).split(',')[0]+'</small></span><span><b>'+esc(e.n)+(fl?' '+fl:'')+'</b><small>'+esc(tinfo(e))+(tg?' · <em>'+tg+'</em>':'')+'</small></span></button>'}).join('')+'</div></details>'}
+   return '<button type="button" class="cr'+(e.g==='m'?' mj':'')+'" data-ev="'+e.id+'"><span class="dt"><b>'+dn(e.p.d.c.d)+'</b><small>'+fdt(e.p.d.R,tz).split(',')[0]+'</small></span><span><b>'+esc(FN(e.n))+(fl?' '+fl:'')+'</b><small>'+esc(tinfo(e))+(tg?' · <em>'+tg+'</em>':'')+'</small></span></button>'}).join('')+'</div></details>'}
   box.innerHTML=h;
   box.querySelector('.fl').onclick=function(ev){var b=ev.target.closest('[data-cf]');if(b){CF=b.dataset.cf;calYear(box)}}},30)}
-function evSheet(id){var L=LOCS[S.loc],tz=L.tz,C=yearCal(L,S.year),e=C.E[id];if(!e)return;var x=e.x,h='<div class="cd"><p class="tg">'+dn(S.year)+' · '+L.n+'</p><h2>'+esc(e.n)+'</h2>';
- h+=PB('e:'+id)+'<div class="nk"><b>निर्णय</b><p>'+fdt(e.p.d.R,tz)+(x.i>=0?' — '+esc(tinfo(e)):'')+'</p></div><div class="yr"><dl>';
+function evSheet(id){var L=LOCS[S.loc],tz=L.tz,C=yearCal(L,S.year),e=C.E[id];if(!e)return;var x=e.x,h='<div class="cd"><p class="tg">'+dn(S.year)+' · '+L.n+'</p><h2>'+esc(FN(e.n))+'</h2>';
+ var rc=evRec(e,tz);h+='<div class="hfin"><small>✅ '+T('अंतिम निर्णय')+' · '+L.n+'</small><b>'+fdtY(e.p.d.R,tz)+'</b>'+(rc?'<p class="ht" style="font-size:24px">'+rc+'</p><p>'+T('अनुशंसित समय')+'</p>':'')+(x.i>=0&&LANG==='hi'?'<p>'+esc(tinfo(e))+'</p>':'')+'<p class="hc">🙏 '+T('अधिक परामर्श के लिए पंडित जी से संपर्क करें।')+'</p></div>'+PB('e:'+id)+'<div class="yr"><dl>';
  if(x.i>=0){h+='<dt>तिथि आरम्भ</dt><dd>'+fdtm(x.s,tz)+'</dd><dt>तिथि समाप्ति</dt><dd>'+fdtm(x.e,tz)+'</dd>';
   (e.p.sc||[]).forEach(function(q){h+='<dt>'+fdt(q.d.R,tz)+'</dt><dd>'+(e.k==='chd'?'चन्द्रोदय '+(q.d.mr?fmt(q.d.mr,tz):'—'):({pur:'पूर्वाह्ण',mad:'मध्याह्न',apr:'अपराह्ण',prd:'प्रदोष',nis:'निशीथ',aru:'अरुणोदय'}[e.k])+' '+fmt(q.w[0],tz)+'–'+fmt(q.w[1],tz))+' · '+(q.o>0?'<span class="ok">तिथि व्याप्त'+(e.k==='chd'?'':' ('+dn(Math.round(q.o*100))+'%)')+'</span>':'<span class="no">व्याप्त नहीं</span>')+'</dd>'});
   if(e.k==='uda')(e.p.C||[]).forEach(function(d){h+='<dt>'+fdt(d.R,tz)+'</dt><dd>सूर्योदय '+fmt(d.R,tz)+' · '+(d.R>=x.s&&d.R<x.e?'<span class="ok">तिथि है</span>':'<span class="no">तिथि नहीं</span>')+'</dd>'})}
@@ -122,9 +122,21 @@ function evSheet(id){var L=LOCS[S.loc],tz=L.tz,C=yearCal(L,S.year),e=C.E[id];if(
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-ev]');if(b)evSheet(+b.dataset.ev)});
 function festSearch(q){var L=LOCS[S.loc],C;try{C=yearCal(L,S.year)}catch(e){return ''}var STOP=' किस मास में करें करे कब क्या दिन समय नियम तिथि कैसे लिए विधि है और का की के को से व्रत पूजा पूजन होती होता चाहिए करना संस्कार कौन सा सी वाले वाली इस वर्ष साल '.split(' ').map(nz),w=nz(expand(q)).split(' ').filter(function(x){return x.length>2&&STOP.indexOf(x)<0}),tz=L.tz;
  var M=C.E.filter(function(e){var n=nz(e.n).split(' ');return w.some(function(x){return n.some(function(t){return t.indexOf(x)===0})})}).slice(0,6);if(!M.length)return '';
- return '<h3 class="nsh3">📅 '+dn(S.year)+' में ('+L.n+')</h3><div class="list">'+M.map(function(e){return '<button type="button" class="cr" data-ev="'+e.id+'"><span class="dt"><b>'+dn(e.p.d.c.d)+'</b><small>'+GMN[e.p.d.c.m-1].slice(0,4)+'</small></span><span><b>'+esc(e.n)+'</b><small>'+fdt(e.p.d.R,tz)+' · '+esc(tinfo(e))+'</small></span></button>'}).join('')+'</div>'}
+ return '<h3 class="nsh3">📅 '+dn(S.year)+' में ('+L.n+')</h3><div class="list">'+M.map(function(e){return '<button type="button" class="cr" data-ev="'+e.id+'"><span class="dt"><b>'+dn(e.p.d.c.d)+'</b><small>'+GMN[e.p.d.c.m-1].slice(0,4)+'</small></span><span><b>'+esc(FN(e.n))+'</b><small>'+fdt(e.p.d.R,tz)+' · '+esc(tinfo(e))+'</small></span></button>'}).join('')+'</div>'}
 
-function pdfEv(id,msg){var L=LOCS[S.loc],tz=L.tz,e=yearCal(L,S.year).E[id];if(!e)return;var sc=$('nsh').querySelector('.cd'),B=[];
+function evRec(e,tz){var d=e.p.d;if(e.x.i<0)return '';if(e.k==='chd')return d.mr?(LANG==='en'?'Moonrise ':LANG==='gu'?'ચંદ્રોદય ':'चन्द्रोदय ')+fmt(d.mr,tz):'';
+ var q=(e.p.sc||[]).filter(function(q){return q.d===d})[0];if(q&&q.w&&q.o>0){var a=Math.max(q.w[0],e.x.s),z=Math.min(q.w[1],e.x.e);if(e.k==='nis'){a=q.w[0];z=q.w[1]}if(z>a)return fmt(a,tz)+' – '+fmt(z,tz)}
+ if(e.k==='uda'||!e.k){var a2=Math.max(d.R,e.x.s);return fmt(a2,tz)+' – '+fmt(Math.min(e.x.e,d.S),tz)}return ''}
+function pdfEv(id,msg){var L=LOCS[S.loc],tz=L.tz,e=yearCal(L,S.year).E[id];if(!e)return;var rc=evRec(e,tz),B=[],row=function(k,v){return '<tr><td><b>'+T(k)+'</b></td><td>'+v+'</td></tr>'};
+ B.push('<div class="pi" style="--lc:#177245"><b>'+esc(FN(e.n))+'</b><p style="font-size:18px;font-weight:700">'+fdtY(e.p.d.R,tz)+'</p>'+(rc?'<p style="font-size:17px">'+T('अनुशंसित समय')+': <b>'+rc+'</b></p>':'')+'</div>');
+ var t=[row('दिनांक',fdtY(e.p.d.R,tz)),row('अनुशंसित समय',rc||'—'),row('स्थान',esc(L.n))];if(e.x.i>=0){t.push(row('तिथि',fdtm(e.x.s,tz)+' – '+fdtm(e.x.e,tz)))}
+ B.push('<table class="tb">'+t.join('')+'</table>');
+ if(LANG==='hi'){var sc=$('nsh').querySelector('.cd');if(sc)sc.querySelectorAll('.yr .vd').forEach(function(v){B.push('<p class="best">'+v.innerHTML+'</p>')})}
+ var cc=e.o.c?CARDS.filter(function(c){return c.id===e.o.c})[0]:(e.o.ek?CARDS.filter(function(c){return c.id==='ekadashi'})[0]:null);
+ if(cc){B.push('<h2>'+T('सरल उत्तर')+'</h2><p style="font-weight:600">'+esc(CS(cc))+'</p>');B.push('<h2>'+T('शास्त्र-प्रमाण')+'</h2>'+cc.p.slice(0,3).map(function(p){return '<div class="mantra" style="text-align:left">'+esc(p[0])+'</div><p class="note" style="margin:-4px 0 10px">— '+esc(p[3])+'<br>'+TR(where(p))+'</p>'}).join(''))}
+ B.push(consultP());
+ NPDF.make({title:FN(e.n),sub:(LANG==='en'?'Festival decision':LANG==='gu'?'પર્વ-નિર્ણય':'पर्व-निर्णय')+' · '+L.n+' · '+dn(S.year),blocks:B,filename:fname(FN(e.n)),msg:msg}).catch(function(){})}
+function pdfEvOld(id,msg){var L=LOCS[S.loc],tz=L.tz,e=yearCal(L,S.year).E[id];if(!e)return;var sc=$('nsh').querySelector('.cd'),B=[];
  B.push('<div class="pi" style="--lc:#177245"><b>निर्णय</b><p style="font-size:17px;font-weight:700">'+fdt(e.p.d.R,tz)+' '+dn(S.year)+(e.x.i>=0?' — '+esc(tinfo(e)):'')+'</p></div>');
  var rows=[];sc.querySelectorAll('.yr dl dt').forEach(function(dt){rows.push('<tr><td><b>'+dt.textContent+'</b></td><td>'+dt.nextElementSibling.innerHTML+'</td></tr>')});
  B.push('<h2>तिथि व कर्मकाल — '+L.n+'</h2><table class="tb">'+rows.join('')+'</table>');

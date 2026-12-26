@@ -67,7 +67,7 @@ BODY = r"""
 """
 html = (head_top + '<style>' + CSS + '</style>\n' + nb_to_head + '</head>\n' + body_lock + '\n' + BODY +
         '<script src="../../kundli/js/npdf.js"></script>\n<script>' + pk + '</script>\n<script>' + DATA_JS + '</script>\n<script>' + CARDS + '</script>\n<script>' +
-        open(f'{H}/app.js', encoding='utf-8').read().replace('/*@CAL@*/', open(f'{H}/cal.js', encoding='utf-8').read()) + '</script>\n' + tail)
+        open(f'{H}/lang.js', encoding='utf-8').read() + '\n' + open(f'{H}/app.js', encoding='utf-8').read().replace('/*@CAL@*/', open(f'{H}/cal.js', encoding='utf-8').read()) + '</script>\n' + tail)
 html = html.replace('<h1>ग्रंथालय · Granthalaya</h1>', '<h1>निर्णय-सिन्धु खोज</h1>', 1)
 # नित्य-तर्पण पेज के अपने अंश हटाएँ: हिंदी/संस्कृत पट्टी (sa) और मन्त्र-रंग/फ़ॉन्ट (typo) — यह टूल अपना फ़ॉन्ट/रंग रखता है
 html = re.sub(r'<!--sa-->.*?<!--/sa-->\n?', '', html, flags=re.S)
