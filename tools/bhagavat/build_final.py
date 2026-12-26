@@ -42,7 +42,8 @@ F = {}; missing = []
 for key in sorted(R):
     k = '.'.join(map(str, key)); m = ms.get(k)
     if k in M111:
-        F[k] = {'s': M111[k], 'src': 'bm', 'rng': [key[2], key[2]]}; continue
+        m = M111[k] if isinstance(M111[k], dict) else {'s': M111[k], 'src': 'bm'}
+        F[k] = {'s': m['s'], 'src': m['src'], 'rng': m.get('rng', [key[2], key[2]])}; continue
     if k in MANUAL:
         e = dict(MANUAL[k]); e.setdefault('rng', [key[2], key[2]]); F[k] = e; continue
     if m and m.get('none'):
