@@ -5,6 +5,7 @@ Usage: build.py <gh-pages worktree>"""
 import sys, os, re, json
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from prasang import P
+from katha import S as KS
 G = sys.argv[1]
 src = open(f'{G}/granthalaya/nitya-tarpan-vidhi/index.html', encoding='utf-8').read()
 out = f'{G}/granthalaya/ramcharitmanas'; os.makedirs(out, exist_ok=True)
@@ -48,7 +49,7 @@ for k in range(1, 8):
             else: blocks.append({'u': ui, 'b': bi, 't': TL[ty], 'l': [clean(l)]})
         nums = [U[ui]['n'] for ui, *_ in seg if U[ui]['n']]
         r = [min(nums), max(nums)] if nums else [0, 0]
-        KP.append({'t': t, 'r': r, 'b': [[b['t'], b['l'], U[b['u']]['n'] if b['t'] == 'दो' else 0] for b in blocks]})
+        KP.append({'t': t, 'r': r, 'k': KS[k][len(KP)], 'b': [[b['t'], b['l'], U[b['u']]['n'] if b['t'] == 'दो' else 0] for b in blocks]})
         total += 1
     D['P'].append(KP)
 D['S'] = SOP

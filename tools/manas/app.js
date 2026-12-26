@@ -13,7 +13,7 @@ function kand(k){var P=RM.P[k-1],h='<div class="crumb"><a href="#">श्री�
  V.innerHTML=h+'</ol>';document.title=RM.N[k-1]+' · श्रीरामचरितमानस'}
 function pras(k,j,hl){var P=RM.P[k-1],p=P[j-1];if(!p)return kand(k);
  var h='<div class="crumb"><a href="#">श्रीरामचरितमानस</a> › <a href="#k='+k+'">'+RM.N[k-1]+'</a> › प्रसंग '+n(j)+'</div>';
- h+='<button type="button" class="cp" id="cp">कॉपी</button><h2 class="pt">'+esc(p.t)+'</h2><p class="pr">'+RM.N[k-1]+' · '+rng(p)+'</p>';
+ h+='<button type="button" class="cp" id="cp">कॉपी</button><h2 class="pt">'+esc(p.t)+'</h2><p class="pr">'+RM.N[k-1]+' · '+rng(p)+'</p>'+(p.k?'<div class="ks"><span class="kl">📖 कथा-सार</span><p>'+esc(p.k)+'</p><small>— यह सार इसी प्रसंग के मूल पाठ ('+RM.N[k-1]+' · '+rng(p)+') के आधार पर है; प्रमाण नीचे दिया मूल पाठ ही है।'+(k==5?' विनायकी टीका सहित पूरा अर्थ “सुन्दरकाण्ड कथा” में देखें।':'')+'</small></div>':'');
  if(k===5)h+='<a class="lk" href="../sundarkand-katha/">📖 सुन्दरकाण्ड की विस्तृत कथा, भावार्थ, विनायकी टीका और वाल्मीकि-प्रमाण के लिए — “श्री सुन्दरकाण्ड कथा” खोलें ›</a>';
  var li=0;p.b.forEach(function(b){h+='<div class="blk '+CL[b[0]]+'"><div class="lb">'+LB[b[0]]+(b[2]?' '+n(b[2]):'')+'</div>'+b[1].map(function(l){var c=li%3;return '<div class="c'+c+'" data-i="'+(li++)+'">'+two(l)+'</div>'}).join('')+'</div>'});
  if(j===P.length)h+='<p class="sop">इति श्रीमद्रामचरितमानसे सकलकलिकलुषविध्वंसने '+RM.S[k-1]+' सोपानः समाप्तः।<br>('+RM.N[k-1]+' समाप्त)</p>';
