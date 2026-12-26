@@ -10,6 +10,7 @@ from c1 import P as P1, FOLDERS as F1
 from c2 import P2
 from c3 import P3
 import tr_en, tr_gu
+from vk0 import VK
 
 G = sys.argv[1]
 src = open(f'{G}/granthalaya/nitya-tarpan-vidhi/index.html', encoding='utf-8').read()
@@ -69,6 +70,11 @@ for p in ALL:
 data['U'] = {'sk': M['u'], 'kk': M['kk']}
 data['TR'] = {'en': tr_en.T, 'gu': tr_gu.T}
 data['FT'] = {'en': tr_en.F, 'gu': tr_gu.F}
+# श्री विनायकी टीका (मूल, OCR से शुद्ध) — इकाई-वार
+data['VK'] = {'kk': {str(k): v for k, v in VK['kk'].items()}, 'sk': {str(k): v for k, v in VK['sk'].items()}, 'mang': VK['mang']}
+for p in data['P']:
+    for u in p['u']:
+        if str(u[1]) not in data['VK'][u[0]]: print('WARN tika missing', p['id'], u)
 # अनुवाद-जाँच: हर प्रसंग के लिए
 for L, T in data['TR'].items():
     miss = [i for i in ids if i not in T]

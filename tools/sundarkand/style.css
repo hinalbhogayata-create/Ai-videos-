@@ -52,3 +52,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,'Noto Sa
 #pmsg{font-size:13.5px;color:var(--ink2)}
 
 .skh .skic{display:block;width:84px;height:84px;margin:0 auto 6px;border-radius:50%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+
+.tk{background:#fffdf7;border:1px solid #e8cf9f;border-left:4px solid var(--br);border-radius:0 12px 12px 0;padding:10px 14px 8px;margin:0 0 10px}
+.tk .lbl{display:block;font-size:12.5px;font-weight:700;color:var(--br);margin-bottom:4px}
+.tk p{font-family:'Tiro Devanagari Hindi','Rasa',serif;margin:0 0 7px;font-size:16.5px;line-height:1.8;color:#2b1a12}
+.tk p.tn{font-size:14.5px;color:#6b4a2e;background:#fbf2e2;border-radius:8px;padding:5px 9px}
+.tk .cr{font-size:11.5px;color:var(--ink3);margin-top:2px}
+details.sr{background:#fff;border:1px dashed #e4c9a0;border-radius:12px;margin:0 0 12px;padding:0 12px}
+details.sr>summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--or);padding:8px 0;list-style:none}
+details.sr>summary::-webkit-details-marker{display:none}
+details.sr>summary:before{content:'▸ ';display:inline-block;transition:transform .2s}
+details.sr[open]>summary:before{transform:rotate(90deg)}
+details.sr ul{margin:0 0 10px;padding-left:20px}details.sr li{margin:3px 0;font-size:15px;line-height:1.65}
+details.sr .kp{font-size:15.5px}details.sr .nt{margin-top:4px}
+:lang(gu) .tk p,:lang(gu) details.sr li,:lang(gu) .kp{font-family:'Rasa','Tiro Devanagari Hindi',serif}
