@@ -1,0 +1,31 @@
+{
+ "name": "श्री सुन्दरकाण्ड कथा",
+ "short_name": "सुन्दरकाण्ड",
+ "id": "/granthalaya/sundarkand-katha/",
+ "start_url": "/granthalaya/sundarkand-katha/",
+ "scope": "/granthalaya/sundarkand-katha/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#fbf5ea",
+ "theme_color": "#5c0f12",
+ "lang": "hi",
+ "icons": [
+  {
+   "src": "/images/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/images/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/images/app/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
