@@ -1,5 +1,5 @@
-"""श्रीविद्या नित्यकर्म पद्धति → सन्ध्योपासनम् → २. प्राणायामः : विनियोग के बाद, प्राणायाम-विधि से पहले
-छोटा "नित्य पञ्चाङ्ग" बॉक्स (मास, पक्ष, तिथि, वार, नक्षत्र, योग, करण) — अपने-आप आज के अनुसार (UK/भारत)।
+"""श्रीविद्या नित्यकर्म पद्धति → सन्ध्योपासनम् : १. अभिषेचन (विनियोग व विधि) के नीचे, २. प्राणायामः से ऊपर
+छोटा "नित्य पञ्चाङ्ग" बॉक्स (अमान्त मास, पक्ष, तिथि, वार, नक्षत्र, योग, करण — एक पंक्ति) — अपने-आप आज के अनुसार (UK/भारत)।
 गणना tools/panchang/pk.js (पोर्टल वाला वही इंजन)। मूल पाठ में कुछ नहीं बदलता। Idempotent.
 Usage: nitya_panchang.py <gh-pages worktree>"""
 import os, re, sys
@@ -27,15 +27,18 @@ if(window.ResizeObserver){var ro=new ResizeObserver(function(es){es.forEach(func
 window.addEventListener('resize',function(){document.querySelectorAll('.npk .nl').forEach(fit)});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();setInterval(draw,60000)})();
 </script><!--/npkjs-->'''
-VIN = 'सर्वेषां प्राणायामे विनियोगः ॥</p>'
 for f in ('shrichakra-nityarchan', 'shrichakra-anukramanika'):
     p = f'{G}/granthalaya/{f}/index.html'
     s = open(p, encoding='utf-8').read()
     s = re.sub(r'<!--npk-->.*?<!--/npk-->', '', s, flags=re.S)
     s = re.sub(r'\n?<!--npkjs-->.*?<!--/npkjs-->', '', s, flags=re.S)
-    i = s.index('id="sandhya-1"'); j = s.index('id="sandhya-2"')
-    k = s.index(VIN, i); assert k < j, f
-    k += len(VIN)
+    # पहले चरण (अभिषेचन) के विनियोग व विधि के नीचे, "२. प्राणायामः" शीर्षक से ठीक ऊपर
+    i0 = s.index('id="sandhya-0"'); i = s.index('id="sandhya-1"')
+    t = s.rfind('<', 0, i)
+    if s.startswith('<div class="step"', t):
+        k = s.rfind('</div>', i0, t); assert s[k+6:t].strip() == '', f
+    else:
+        k = t
     s = s[:k] + BOX + s[k:]
     s = s.replace('</body>', JS + '\n</body>', 1)
     open(p, 'w', encoding='utf-8').write(s)
