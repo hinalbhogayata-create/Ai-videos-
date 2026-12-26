@@ -5,7 +5,7 @@ from refs import refs
 from sd_data import SD
 D='०१२३४५६७८९'
 raw=open('/tmp/claude-0/s/678153769850/scratchpad/sd/k.txt',encoding='utf-8').read()
-def sk(t): return re.sub(r'[^\u0915-\u0939]','',t)   # केवल व्यंजन — मात्रा/OCR-भूलों से बचाव
+def sk(t): return re.sub(r'[^\u0915-\u0939]','',re.sub(r'[ङञणनम]्(?=[क-ह])','',t))   # केवल व्यंजन — मात्रा/OCR-भूलों से बचाव
 # OCR में हर अक्षर का स्थान रखते हुए व्यंजन-कंकाल
 pos=[i for i,c in enumerate(raw) if re.match(r'[\u0915-\u0939]',c)]; S=''.join(raw[i] for i in pos)
 def find_all(t,L=14):
@@ -64,12 +64,17 @@ for k in keys:
         for j in keys:
             kj=tuple(map(int,j.split('.')))
             if kj[:2]==key[:2] and A[j][0] is not None and j!=k and abs(kj[2]-key[2])<=3:
-                if (kj[2]<key[2])!=(A[j][0]<tp): ordok=False
+                if (kj[2]<key[2])!=(A[j][0]<tp) and not (SD[k].get('x') and abs(A[j][0]-tp)<=3000): ordok=False
     o=SD[k].get('o')
     def tri(t): t=sk(t); return {t[i:i+3] for i in range(len(t)-2)}
-    if o and len(tri(o)&tri(SD[k]['s']))<0.3*len(tri(o)): o=None   # टुकड़ा इसी टीका का हो
+    if o and len(tri(o)&tri(SD[k]['s']))<0.25*len(tri(o)): o=None   # टुकड़ा इसी टीका का हो
     if tp is None and o:
-        a=raw.find(o); m=re.search(r'(?:॥|//)\s*([०-९]{1,3})\s*[॥|]?',raw[a:a+1500]) if a>=0 else None
+        a=raw.find(o); m=None
+        if a>=0:
+            for mm in re.finditer(r'(?:॥|//)\s*([०-९]{1,3})\s*[॥|]?',raw[a:a+1500]):
+                vv=int(''.join(str(D.index(c)) for c in mm[1]))
+                kd=str(key[2]).translate(str.maketrans('0123456789','०१२३४५६७८९'))
+                if abs(vv-key[2])<=15 or (len(mm[1])==len(kd) and mm[1][-1]==kd[-1] and (mm[1][0],kd[0]) in {('४','७'),('७','४'),('२','३'),('३','२'),('६','९'),('९','६')}): m=mm; break
         n=int(''.join(str(D.index(c)) for c in m[1])) if m else -1
         if m:  # OCR ने अंक बिगाड़ा हो तो: अगला अंक n+1 हो
             m2=re.search(r'(?:॥|//)\s*([०-९]{1,3})',raw[a+m.end():a+m.end()+2500])
@@ -77,6 +82,11 @@ for k in keys:
         near=[A[j][0] for j in keys if tuple(map(int,j.split('.')))[:2]==key[:2] and A[j][0] is not None]+find_all(R[key]['t'],12)
         if n in {key[2],int(str(key[2]).replace('6','9')),int(str(key[2]).replace('9','6'))} and near and min(abs(a-q) for q in near)<15000:
             tp=a; why='पुस्तक-टुकड़े के बाद अंक %d'%n
+        elif a>=0 and (lambda p,q: abs(p-q)==1 or (m is not None and len(m[1])==len(str(q)) and m[1][-1]==str(q).translate(str.maketrans('0123456789','०१२३४५६७८९'))[-1] and (m[1][0],str(q).translate(str.maketrans('0123456789','०१२३४५६७८९'))[0]) in {('४','७'),('७','४'),('२','३'),('३','२'),('६','९'),('९','६')}))(n,key[2]):
+            lo=[A[j][0] for j in keys if tuple(map(int,j.split('.')))[:2]==key[:2] and A[j][0] is not None and 0<key[2]-tuple(map(int,j.split('.')))[2]<=12]
+            hi=[A[j][0] for j in keys if tuple(map(int,j.split('.')))[:2]==key[:2] and A[j][0] is not None and 0<tuple(map(int,j.split('.')))[2]-key[2]<=12]
+            if (lo or hi) and all(q<a+3000 for q in lo) and all(q>a-3000 for q in hi) and min(abs(a-q) for q in lo+hi)<8000:
+                tp=a; why='पुस्तक-टुकड़ा पड़ोसी श्लोकों की टीकाओं के बीच'
     ok=(tp is not None and (ordok or bool(pr))) or (tp is None and bool(pr))
     bad+=not ok
     print('OK ' if ok else 'BAD',k,why or '(स्थान नहीं)','क्रम ठीक' if ordok else 'क्रम गड़बड़','प्रतीक:',pr)

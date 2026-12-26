@@ -7,8 +7,8 @@ P = f'{G}/granthalaya/shrimad-bhagavat/index.html'
 s = open(P, encoding='utf-8').read()
 CSS = ('<style id="sdCss">.sdt{margin:-8px 0 18px 14px;padding:12px 16px 10px;border-radius:0 12px 12px 0;background:light-dark(#f4f8ff,#16233a);'
        'border-left:5px solid #2c5aa0;white-space:normal;text-align:left}.sdt .tg{display:block;font:700 13px/1.4 "Noto Serif Devanagari",serif;color:light-dark(#1d4580,#9cc0ff);margin-bottom:6px}'
-       '.sdt .sk{font:18px/1.9 "Tiro Devanagari Sanskrit",serif;color:light-dark(#3a1d12,#ffe9c9);margin:0 0 10px}'
-       '.sdt .ha{font:17px/1.8 "Noto Serif Devanagari",serif;color:var(--ink);margin:0 0 6px}'
+       '.sdt .sk{font:18px/1.9 "Tiro Devanagari Sanskrit",serif;color:light-dark(#3a1d12,#ffe9c9);margin:0 0 10px;text-align:left}'
+       '.sdt .ha{font:17px/1.8 "Noto Serif Devanagari",serif;color:var(--ink);margin:0 0 6px;text-align:left}'
        '.sdt .cr{display:block;font-size:11.5px;color:light-dark(#6b7280,#9aa3b2)}</style>')
 JS = ('<script id="sdData">window.SD=' + json.dumps(SD, ensure_ascii=False) + ';'
       'function sdBox(r){var D="०१२३४५६७८९",m=(r||"").match(/^श्रीमद्भागवत ([०-९.]+)$/);if(!m)return "";'
