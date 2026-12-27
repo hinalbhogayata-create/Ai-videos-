@@ -33,8 +33,8 @@ print('yajman ok', V)
 # पंडित पोर्टल: यजमान का लौटा फ़ॉर्म पोर्टल-ऐप में ही खोलने का बटन
 shutil.copyfile(f'{HERE}/yfin.js', f'{G}/kundli/js/yfin.js')
 VI = hashlib.sha1(open(f'{HERE}/yfin.js', 'rb').read()).hexdigest()[:8]
-for _f in ('portal.html', 'muhurat/index.html'):
+for _f in ('portal.html', 'muhurat/index.html', 'namkaran/index.html'):
     _p = f'{G}/{_f}'; _t = open(_p, encoding='utf-8').read()
     _t = re.sub(r'<script src="/kundli/js/yfin\.js[^"]*"></script>\n?', '', _t)
-    if _f.startswith('muhurat'): _t = _t.replace('</body>', f'<script src="/kundli/js/yfin.js?v={VI}"></script>\n</body>', 1)
+    if not _f.startswith('portal'): _t = _t.replace('</body>', f'<script src="/kundli/js/yfin.js?v={VI}"></script>\n</body>', 1)
     open(_p, 'w', encoding='utf-8').write(_t)
