@@ -58,7 +58,7 @@ def from_fix(V, k):
 def build():
     V = {}
     from_sk(V, '4', 'kk'); from_sk(V, '5', 'sk')
-    for k in '134': from_fix(V, k)
+    for k in '123467': from_fix(V, k)
     return V
 if __name__ == '__main__':
     V = build(); print({k: (len(v), sum(len(x) for x in v.values())) for k, v in V.items()})
