@@ -96,7 +96,9 @@ window.addEventListener("pageshow",function(){lw=window.innerWidth});lw=window.i
 window.__nKeep={mark:mark,restore:restore,get:function(){return A}};
 }catch(e){}})();'''
 
-snippet = ('<!--nrot--><script>/* घुमाव: फ़ोन के साथ पेज घूमे */' + KEEP + JS.replace('__CSS__', json.dumps(re.sub(r'\n\s*', '', CSS))) + '</script><!--/nrot-->')
+# घुमाव बटन हटाया (उपयोगकर्ता का निर्णय): फ़ोन का अपना auto-rotation ही पर्याप्त — manifest में orientation "any"।
+# केवल पढ़ने की जगह बनाए रखने वाला KEEP रहता है; पुराना सहेजा "nRot" मान साफ़।
+snippet = ('<!--nrot--><script>/* फ़ोन घुमाने पर पढ़ने की जगह बनी रहे */try{localStorage.removeItem("nRot")}catch(e){}' + KEEP + '</script><!--/nrot-->')
 
 pages = [S + '/portal.html', S + '/granthalaya/index.html', S + '/kundli/index.html', S + '/muhurat/index.html'] + glob.glob(S + '/granthalaya/*/index.html')
 n = 0
