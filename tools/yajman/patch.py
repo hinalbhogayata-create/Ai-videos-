@@ -21,6 +21,13 @@ def put(path, anchor_rx, tag, before):
 put('kundli/index.html', r'<script src="js/place-search\.js[^"]*"></script>', f'<script src="js/yf.js?v={V}"></script>', False)
 put('muhurat/index.html', r'<script src="cities\.js[^"]*"></script>', f'<script src="/kundli/js/yf.js?v={V}"></script>', True)
 put('granthalaya/sanskar-paddhati/index.html', r'<script src="\.\./\.\./namkaran/lib/astro\.js[^"]*"></script>', f'<script src="../../kundli/js/yf.js?v={V}"></script>', True)
+put('namkaran/index.html', r'<script src="\.\./namkaran/lib/astro\.js[^"]*"></script>', f'<script src="../kundli/js/yf.js?v={V}"></script>', True)
+# नामकरण लेखन-फ़ॉर्म (IIFE के भीतर) तक yf.js की पहुँच
+_p = f'{G}/namkaran/index.html'; _t = open(_p, encoding='utf-8').read()
+if 'window.__LKP=' not in _t:
+    assert _t.count('function lkReset(') == 1
+    _t = _t.replace('function lkReset(', "window.__LKP=function(p){LK.p=p||null;LK.gs=1;LK.noFill=1;lkRun()};\nfunction lkReset(", 1)
+    open(_p, 'w', encoding='utf-8').write(_t)
 print('yajman ok', V)
 
 # पंडित पोर्टल: यजमान का लौटा फ़ॉर्म पोर्टल-ऐप में ही खोलने का बटन

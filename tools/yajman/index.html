@@ -246,6 +246,7 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
       H.push(person("b", "👩 " + T("माता का जन्म विवरण", "Mother's birth details"), { opt: 1 }));
     } else if (base === "child") {
       H.push(person("a", "👶 " + T("बालक / बालिका का जन्म विवरण", "Child's birth details"), { gender: 1, child: 1, nameHint: typ === "namkaran" ? T("अभी नाम नहीं रखा है तो खाली छोड़ें", "leave blank if not named yet") : "", timeReq: 1 }));
+      if (typ === "namkaran") H.push('<div class="card"><label>' + T("कुलदेवता / इष्टदेव", "Family deity (Kuldevta)") + " <small>" + OPT + '</small><input id="kd"></label><label>' + T("नाम में कोई विशेष इच्छा (अक्षर, अर्थ, देवता)", "Any wish for the name (letter, meaning, deity)") + " <small>" + OPT + '</small><input id="nw"></label></div>');
       if (typ === "upanayan" || typ === "keshant" || typ === "vedarambh") H.push('<div class="card"><label>' + T("वर्ण / कुल-परम्परा", "Varna / family tradition") + '<select id="vr"><option value="b">' + T("ब्राह्मण", "Brahmin") + '</option><option value="k">' + T("क्षत्रिय", "Kshatriya") + '</option><option value="v">' + T("वैश्य", "Vaishya") + "</option></select></label></div>");
     }
     H.push('<div class="card"><h2>📍 ' + T("संस्कार कहाँ होगा?", "Where will the ceremony be?") + "</h2>" + placeF("cp", T("शहर / गाँव", "Town / village"), 0, base !== "raj" && base !== "garbh" ? T("जन्म स्थान ही हो तो खाली छोड़ें", "leave blank if same as place of birth") : "") + "</div>");
@@ -312,7 +313,7 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
 
     if (a) d.p1 = a; if (b) d.p2 = b;
     var cp = place("cp"); if (cp) d.cp = cp;
-    ["fr", "to", "rd", "vr", "tr", "dv", "vh", "yn", "fa", "go", "nt", "qq"].forEach(function (k) { if (v(k)) d[k] = v(k); });
+    ["fr", "to", "rd", "vr", "tr", "dv", "vh", "yn", "fa", "go", "kd", "nw", "nt", "qq"].forEach(function (k) { if (v(k)) d[k] = v(k); });
     if (EN) d.l = "en";
     if (kind === "prashna") {
       var now = new Date(), qp = place("qp"); if (qp) d.qp = qp;
@@ -348,9 +349,11 @@ footer{text-align:center;color:#8a7464;font-size:14px;padding:0 16px 30px}
     if (kind !== "prashna" && d.yn) L.push(T("यजमान: ", "Yajman: ") + d.yn);
     if (d.fa) L.push(T("पिता: ", "Father: ") + d.fa);
     if (d.go) L.push(T("गोत्र: ", "Gotra: ") + d.go);
+    if (d.kd) L.push(T("कुलदेवता: ", "Kuldevta: ") + d.kd);
+    if (d.nw) L.push(T("नाम हेतु इच्छा: ", "Wish for the name: ") + d.nw);
     if (d.nt) L.push("", T("संदेश: ", "Message: ") + d.nt);
     while (L[L.length - 1] === "") L.pop();
-    var path = kind === "m" ? "/muhurat/" : kind === "s" ? "/granthalaya/sanskar-paddhati/" : "/kundli/";
+    var path = kind === "m" ? "/muhurat/" : kind === "s" ? (typ === "namkaran" ? "/namkaran/" : "/granthalaya/sanskar-paddhati/") : "/kundli/";
     L.push("", T("— आचार्य श्री के लिए: यह संदेश कॉपी करके पोर्टल → मुहूर्त में \"📥 यजमान का भरा फ़ॉर्म खोलें\" दबाएँ (या यह लिंक दबाएँ):", "— For Acharya Shri: copy this message and tap \"📥 Open yajman form\" in Portal → Muhurat (or tap this link):"), location.origin + path + "#yf=" + b64(JSON.stringify(d)));
     var txt = L.join("\n");
     window.location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
