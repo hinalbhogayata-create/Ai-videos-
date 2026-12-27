@@ -104,12 +104,27 @@ CSS = ('<style id="bmCss">.bmd{display:flex;align-items:center;gap:14px;margin:6
        '.vtb{margin:-6px 0 18px;padding:12px 16px 10px;border-radius:12px;background:light-dark(#fffaf0,#231a10);border:1px solid light-dark(#ecd3a6,#5a4022);border-left:5px solid #b8560f}'
        '.vtb .tg{display:block;font:700 13px/1.4 "Noto Serif Devanagari",serif;color:light-dark(#8a4b00,#ffc870);margin-bottom:6px}'
        '.vtb p{font:17px/1.85 "Noto Serif Devanagari",serif;color:var(--ink);margin:0 0 8px;text-align:justify}'
-       '.vtb .cr{display:block;font-size:11.5px;color:light-dark(#6b7280,#9aa3b2)}</style>'
+       '.vtb .cr{display:block;font-size:11.5px;color:light-dark(#6b7280,#9aa3b2)}'
+       '.say{float:right;margin:0 0 6px 8px;padding:7px 12px;border-radius:20px;border:1px solid #b8560f;background:light-dark(#fff1dc,#3a2410);color:light-dark(#7a3300,#ffc870);font:700 13.5px/1 "Noto Serif Devanagari",serif;cursor:pointer}'
+       '.say.all{float:none;display:inline-block;margin-top:8px}.say.on{background:#b8560f;color:#fff}</style>'
+       '<script>(function(){var S=window.speechSynthesis,cur=null;'
+       'function rst(){if(cur){cur.classList.remove("on");cur.textContent=cur.dataset.l}cur=null}'
+       'function txt(el){var c=el.cloneNode(true);c.querySelectorAll(".tag,.copy,cite,.say,.cr,.tg").forEach(function(x){x.remove()});return c.textContent}'
+       'function gather(b){if(!b.classList.contains("all"))return txt(b.closest(".vtb"));var root=b.closest(".bmd").parentElement,o=[];'
+       'root.querySelectorAll(".bmd .cap b,.shlok,.bh4,.vtb").forEach(function(e){o.push(txt(e))});return o.join("। ")}'
+       'function say(b){if(!S){alert("इस ब्राउज़र में आवाज़ (Text-to-Speech) उपलब्ध नहीं है");return}'
+       'if(cur===b){S.cancel();rst();return}S.cancel();rst();cur=b;b.classList.add("on");b.textContent="⏹ रोकें";'
+       'var parts=gather(b).replace(/॥\\s*[०-९]+\\s*॥/g,"।").replace(/[“”"\'()]/g,"").split(/(?<=[।॥!?;])\\s*/).map(function(x){return x.trim()}).filter(function(x){return x.length>1});'
+       'var vs=S.getVoices(),v=vs.filter(function(x){return /^hi/i.test(x.lang)})[0],i=0,me=b;'
+       '(function nx(){if(cur!==me)return;if(i>=parts.length){rst();return}var u=new SpeechSynthesisUtterance(parts[i++]);u.lang="hi-IN";if(v)u.voice=v;u.rate=.9;'
+       'u.onend=nx;u.onerror=function(e){if(e.error!=="interrupted"&&e.error!=="canceled")nx()};S.speak(u)})()}'
+       'document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".say");if(b){e.preventDefault();say(b)}});'
+       'addEventListener("hashchange",function(){if(S)S.cancel();rst()});if(S&&S.onvoiceschanged!==undefined)S.onvoiceschanged=function(){};})();</script>'
        '<script>function _e(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
        'function mdBox(b){var n=b.nm.replace(/^श्री\\s*/,"").replace(/जी$/,"").replace(/…$/,"");var w=n.split(/\\s+/).slice(0,2).join(" ");'
-       'return \'<div class="bmd"><div class="med" aria-hidden="true"><i>श्री</i><b>\'+_e(w)+\'</b></div><div class="cap"><b>\'+_e(b.nm)+\'</b><small>\'+_e(b.s)+\' · नाम-मुद्रा</small></div></div>\'}'
+       'return \'<div class="bmd"><div class="med" aria-hidden="true"><i>श्री</i><b>\'+_e(w)+\'</b></div><div class="cap"><b>\'+_e(b.nm)+\'</b><small>\'+_e(b.s)+\' · नाम-मुद्रा</small><button class="say all" data-l="🔊 पूरा प्रसंग सुनें">🔊 पूरा प्रसंग सुनें</button></div></div>\'}'
        'function vtBox(b){var ps=b.t.split(/(?<=[।!?])\\s+/),o=[],c="";ps.forEach(function(x){c+=(c?" ":"")+x;if(c.length>380){o.push(c);c=""}});if(c)o.push(c);'
-       'return \'<div class="vtb"><span class="tg">📜 \'+_e(b.h)+\'</span>\'+o.map(function(x){return "<p>"+_e(x)+"</p>"}).join("")+\'<span class="cr">— श्रीसीतारामशरण भगवानप्रसाद (रूपकला) जी कृत वार्त्तिक तिलक (१९०४) · स्कैन से; अपठित अंश छोड़ा गया</span></div>\'}</script>')
+       'return \'<div class="vtb"><button class="say" data-l="🔊 कथा सुनें">🔊 कथा सुनें</button><span class="tg">📜 \'+_e(b.h)+\'</span>\'+o.map(function(x){return "<p>"+_e(x)+"</p>"}).join("")+\'<span class="cr">— श्रीसीतारामशरण भगवानप्रसाद (रूपकला) जी कृत वार्त्तिक तिलक (१९०४) · स्कैन से; अपठित अंश छोड़ा गया</span></div>\'}</script>')
 s = s.replace('</head>', CSS + '</head>', 1)
 rep = [('<title>श्रीमद् भागवत सप्ताह अध्ययन', '<title>श्रीभक्तमाल'),
        ('<h1>श्रीमद् भागवत सप्ताह अध्ययन</h1>', '<h1>श्रीभक्तमाल</h1>'),
