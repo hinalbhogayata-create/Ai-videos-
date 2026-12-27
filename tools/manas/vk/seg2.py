@@ -3,7 +3,7 @@ import json, re, sys, os, difflib
 from collections import defaultdict
 H = os.path.dirname(os.path.abspath(__file__))
 K = json.load(open(H + '/../manas_all.json'))
-def nz(s): return re.sub(r'[^\u0915-\u0939\u0905-\u0914]', '', s)
+def nz(s): return re.sub(r'[^\u0915-\u0939\u0905-\u0914]', '', re.sub(r'^\W*(चौ|दो|सो|छं)[०o0]\W*', '', s))
 txt, k, out = sys.argv[1], sys.argv[2], sys.argv[3]
 # मानस की पंक्तियाँ: (इकाई, ब्लॉक, पंक्ति, अर्ध)  — हर चौपाई-पंक्ति के दोनों चरण अलग
 ML = []
@@ -16,7 +16,9 @@ for ui, u in enumerate(K[k]):
 G = defaultdict(set)
 for j, m in enumerate(ML):
     for q in range(len(m[3]) - 2): G[m[3][q:q+3]].add(j)
-def match(l, near, W=(1500, 300), th=.62):
+TH = float(os.environ.get("SEG_TH", ".62"))
+def match(l, near, W=(1500, 300), th=None):
+    th = th or TH
     s = nz(re.sub(r'\d', '', l))
     if len(s) < 7: return None
     cnt = defaultdict(int)

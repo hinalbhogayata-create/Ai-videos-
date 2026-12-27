@@ -29,5 +29,14 @@ for i, s in enumerate(S):
     if i in pos: at = list(ML[pos[i]])
     if at is None: continue
     out.append({'id': f'{k}-{i}', 'n': K[k][at[0]]['n'], 'at': at, 'lab': s['lab'], 'raw': clean(s['t'])})
+# बिना नए आधार के एक ही पंक्ति पर बहुत-से अनुच्छेद = मूल पंक्तियाँ पढ़ी न जा सकीं; अनुमान से न रखें, पहले 3 ही रखें
+runs, cur = [], []
+for x in out:
+    if cur and x['at'] != cur[-1]['at']: runs.append(cur); cur = []
+    cur.append(x)
+if cur: runs.append(cur)
+dropped = sum(max(0, len(r) - 3) for r in runs if len(r) > 8)
+out = [x for r in runs for x in (r[:3] if len(r) > 8 else r)]
+print('dropped (unanchored run)', dropped)
 json.dump(out, open(sys.argv[3], 'w'), ensure_ascii=False, indent=0)
 print('items', len(out), 'anchored', len(pos), 'of', len(cand), 'units', len({x['at'][0] for x in out}), '/', len(K[k]))
