@@ -33,5 +33,28 @@ BIG = ('<style id="bigShlok">.shlok{font-size:clamp(22px,6.2vw,30px)!important;l
        'blockquote.shlok .vl.solo{color:var(--muted)!important}.shlok .tag{font-size:15px!important}.shlok cite{font-size:14px!important}.shlok .bhav{font-size:18px!important}.shlok .copy{font-size:12px!important}</style>')
 s = re.sub(r'<style id="bigShlok">.*?</style>', '', s, flags=re.S)
 s = s.replace('</head>', BIG + '</head>', 1)
+
+# शब्दार्थ (पदच्छेद सहित) — shabd/b*.txt से
+import glob
+SH = {}
+for f in sorted(glob.glob(os.path.join(H, 'shabd', 'b*.txt'))):
+    for l in open(f, encoding='utf-8'):
+        l = l.strip()
+        if l and '|' in l:
+            k, v = l.split('|', 1); SH[k] = [p.split('=', 1) for p in v.split('; ') if '=' in p]
+SHJS = ('<style id="shCss">.shb{margin:-6px 0 14px 14px;padding:10px 14px;border-radius:0 12px 12px 0;background:light-dark(#fff8ec,#2a2014);border-left:5px solid #c77700;text-align:left}'
+        '.shb .tg{display:block;font:700 13px/1.4 "Noto Serif Devanagari",serif;color:light-dark(#8a4b00,#ffc870);margin-bottom:6px}'
+        '.shb .pw{display:inline-block;margin:0 14px 6px 0;font:17px/1.7 "Noto Serif Devanagari",serif;color:var(--ink)}'
+        '.shb .pw b{font-family:"Tiro Devanagari Sanskrit",serif;color:light-dark(#8e1d12,#ffb38a);font-weight:600}'
+        '.shb .cr{display:block;font-size:11.5px;color:light-dark(#6b7280,#9aa3b2)}</style>'
+        '<script id="shData">window.SH=' + json.dumps(SH, ensure_ascii=False) + ';'
+        'function shBox(r){var D="०१२३४५६७८९",m=(r||"").match(/^श्रीमद्भागवत ([०-९.]+)$/);if(!m)return "";'
+        'var k=m[1].replace(/[०-९]/g,function(c){return D.indexOf(c)}),x=window.SH[k];if(!x)return "";'
+        'var e=function(t){return String(t).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};'
+        'return \'<div class="shb"><span class="tg">📖 शब्दार्थ (संस्कृत पद — हिन्दी अर्थ)</span>\'+x.map(function(p){return \'<span class="pw"><b>\'+e(p[0])+\'</b> = \'+e(p[1])+\'</span>\'}).join("")+\'<span class="cr">— पदच्छेद व अन्वय श्रीधरी टीका (भावार्थदीपिका) के अनुसार; शब्दों के अर्थ संस्कृत कोश-प्रमाण से</span></div>\'}</script>')
+s = re.sub(r'<style id="shCss">.*?</style>', '', s, flags=re.S)
+s = re.sub(r'<script id="shData">.*?</script>', '', s, flags=re.S)
+s = s.replace('</head>', SHJS + '</head>', 1)
+s = s.replace("window.sdBox?sdBox(b.r):'')}", "window.sdBox?(window.shBox?shBox(b.r):'')+sdBox(b.r):'')}")
 open(P, 'w', encoding='utf-8').write(s)
-print('SD injected', len(SD))
+print('SD injected', len(SD), 'SH', len(SH))

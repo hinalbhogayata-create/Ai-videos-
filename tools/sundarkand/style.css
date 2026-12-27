@@ -69,7 +69,7 @@ details.sr .kp{font-size:15.5px}details.sr .nt{margin-top:4px}
 :lang(gu) .tk p,:lang(gu) details.sr li,:lang(gu) .kp{font-family:'Rasa','Tiro Devanagari Hindi',serif}
 .mul p.cw{margin:0 0 9px}.mul p.cw span{display:block}.mul p.cw span+span{padding-left:1em}
 /* बड़े अक्षर — स्क्रीन के अनुसार */
-.mul p{font-size:clamp(19px,5.1vw,27px)!important;line-height:1.75!important}
+.mul p{font-size:clamp(24px,7.4vw,34px)!important;line-height:1.7!important}
 .mul p.cw{margin:0 0 2px}
 .mul small.rf{display:block;text-align:right;font-size:clamp(11.5px,2.9vw,14px);color:#a8865a;margin:0 0 12px;font-family:inherit}
 .tk p{font-size:clamp(17px,4.4vw,22px)!important;line-height:1.8!important}
