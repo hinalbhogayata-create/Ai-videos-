@@ -86,7 +86,7 @@ gi = f'{G}/granthalaya/index.html'; g = open(gi, encoding='utf-8').read()
 g = re.sub(r'<a class="bk" href="devi-bhagavat/">.*?</a>', '', g, flags=re.S)
 m = re.search(r'<a class="bk" href="shrimad-bhagavat/">(.*?)</a>', g, flags=re.S)
 if m:
-    icon = re.search(r'<span class="i[^"]*">.*?</span>', m.group(1), flags=re.S).group(0)
+    icon = '<span class="i">दे</span>'  # चिह्न build/granth_badges.py लगाता है
     card = (f'<a class="bk" href="devi-bhagavat/">{icon}<span><b>श्रीमद्देवीभागवत — नवाह कथा</b><small>वेदव्यास कृत · 12 स्कन्ध · 9 दिवस · {nps} प्रसंग · {nsh} मूल श्लोक — शब्दार्थ, नीलकण्ठी टीका, भावार्थ एवं कथा</small>'
             '<span class="tg app">ऐप</span><span class="tg">ऑफ़लाइन</span><span class="tg">9 दिन</span></span></a>')
     g = g[:m.end()] + card + g[m.end():]
