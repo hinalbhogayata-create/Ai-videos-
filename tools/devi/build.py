@@ -34,7 +34,7 @@ for f in sorted(glob.glob(f'{H}/data/d*.txt'), key=lambda x: int(re.search(r'd(\
         elif tag == 'n': P['b'].append({'k': 'n', 't': v})
         else: raise SystemExit(f'bad line in {f}: {ln[:60]}')
 # स्तोत्र-टैब अन्त में (रेंडरर का नियम: अन्तिम = टैब)
-DAYS.sort(key=lambda d: 1 if d.get('tab') else 0)
+DAYS.sort(key=lambda d: 2 if d.get('tab') == 'माहात्म्य' else (1 if d.get('tab') else 0))  # माहात्म्य सबसे अन्त (रेंडरर उसे पहले दिखाता है)
 src = open(f'{G}/granthalaya/shrimad-bhagavat/index.html', encoding='utf-8').read()
 j = src.find('const DAYS='); _, end = json.JSONDecoder().raw_decode(src[j + 11:])
 s = src[:j] + 'const DAYS=' + json.dumps(DAYS, ensure_ascii=False, separators=(',', ':')) + src[j + 11 + end:]
@@ -52,7 +52,7 @@ CSS = ('<style id="dvCss">.shb{margin:-6px 0 14px 14px;padding:10px 14px;border-
        '.sdt .tg{color:light-dark(#1d4580,#9cc0ff)}.sdt .sk{font:18px/1.9 "Tiro Devanagari Sanskrit",serif;color:light-dark(#3a1d12,#ffe9c9);margin:0 0 8px}'
        '.shlok{text-align:center}</style>'
        '<script>function _e(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
-       'function wBox(w){return \'<div class="shb"><span class="tg">📖 शब्दार्थ (संस्कृत पद — हिन्दी अर्थ)</span>\'+w.map(function(p){return \'<span class="pw"><b>\'+_e(p[0])+\'</b> = \'+_e(p[1])+\'</span>\'}).join("")+\'<span class="cr">— पदच्छेद मूल पाठ के अनुसार; अर्थ संस्कृत कोश व नीलकण्ठी टीका के प्रमाण से</span></div>\'}'
+       'function wBox(w){return \'<div class="shb"><span class="tg">📖 शब्दार्थ (संस्कृत पद — हिन्दी अर्थ)</span>\'+w.map(function(p){return \'<span class="pw"><b>\'+_e(p[0])+\'</b> = \'+_e(p[1])+\'</span>\'}).join("")+\'<span class="cr">— पदच्छेद मूल पाठ के अनुसार; अर्थ संस्कृत कोश व टीका के प्रमाण से (देवीभागवत — नीलकण्ठी; ललिता सहस्रनाम — भास्करराय कृत सौभाग्यभास्कर)</span></div>\'}'
        'function tBox(t){return \'<div class="sdt"><span class="tg">📜 नीलकण्ठी टीका (तिलक) — मूल संस्कृत</span><p class="sk">\'+_e(t)+\'</p><span class="cr">— श्री नीलकण्ठ चतुर्धर · पाठ: वेङ्कटेश्वर प्रेस, बम्बई संस्करण · अपठित अंश “…”</span></div>\'}</script>')
 s = s.replace('</head>', CSS + '</head>', 1)
 # पाठ-परिवर्तन
