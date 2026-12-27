@@ -16,12 +16,12 @@
     PlaceSearch.__yf = 1;
   }
 
-  var P = location.pathname, PAGE = /\/kundli\//.test(P) ? "k" : /\/muhurat\//.test(P) ? "m" : /sanskar-paddhati/.test(P) ? "s" : "";
+  var P = location.pathname, PAGE = /\/kundli\//.test(P) ? "k" : /\/muhurat\//.test(P) ? "m" : /sanskar-paddhati/.test(P) ? "s" : /\/namkaran\//.test(P) ? "n" : "";
   if (!PAGE) return;
   var $ = function (i) { return document.getElementById(i); };
   var ORIGIN = /niyatiweddings|localhost|127\.0\.0\.1/.test(location.host) ? location.origin : "https://niyatiweddings.co.uk";
   var FORM = ORIGIN + "/yajman/?f=";
-  var PATH = { k: "/kundli/", m: "/muhurat/", s: "/granthalaya/sanskar-paddhati/" };
+  var PATH = { k: "/kundli/", m: "/muhurat/", s: "/granthalaya/sanskar-paddhati/", n: "/namkaran/" };
 
   var KD = [["kundli", "🕉️", "जन्म कुंडली · फलादेश · भविष्य"], ["bhut", "◷", "भूतकाल विचार"], ["milan", "💞", "गुण मिलान"], ["prashna", "❓", "प्रश्न कुंडली"]];
   var MT = [["m-grihapravesh", "🏠", "गृहप्रवेश"], ["m-bhoomipujan", "⛏️", "भूमिपूजन / शिलान्यास"], ["m-vyapar", "🏪", "व्यापार / दुकान आरम्भ"], ["m-vahan", "🚗", "वाहन क्रय / पूजा"], ["m-pratishtha", "🛕", "देव प्रतिष्ठा"], ["m-vivah", "💍", "विवाह मुहूर्त"]];
@@ -55,6 +55,7 @@
     ".yf-lg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-weight:600;color:#7a1520}.yf-lg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;border:1.5px solid #d9ad3c;color:#7a1520;font-weight:600}.yf-lg button.on{background:#7a1520;border-color:#7a1520;color:#fff}" +
     ".yf-x{all:unset;cursor:pointer;float:right;font-size:26px;line-height:1;color:#7a1520;padding:2px 6px}" +
     ".yf-t{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147482500;background:#1f5130;color:#fff;padding:12px 18px;border-radius:14px;font:600 15px/1.4 Mukta,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}" +
+    ".yf-ex{margin:8px 0;padding:9px 11px;border-radius:10px;background:#eaf7ee;border:1px solid #9bd3ad;color:#1d4d2c;font-size:14px}" +
     ".yf-hl{animation:yfHl 2.4s ease}@keyframes yfHl{0%,60%{box-shadow:0 0 0 4px rgba(37,211,102,.55)}100%{box-shadow:none}}";
   document.head.appendChild(css);
 
@@ -70,6 +71,7 @@
   function current() {
     if (PAGE === "k") { var a = document.querySelector(".tab.svc.active"), v = a && a.dataset.view; return { kundliView: "kundli", milanView: "milan", prashnaView: "prashna", bhutView: "bhut" }[v] || ""; }
     if (PAGE === "m") { var t = document.querySelector("#typeGrid .tile.sel"); if (!t) return ""; var id = t.dataset.t || t.dataset.pd; return id ? "m-" + id : ""; }
+    if (PAGE === "n") return "s-namkaran";
     var h = decodeURIComponent(location.hash.slice(1)).split("/")[0]; return SKN[h] ? "s-" + h : "";
   }
   function sendTo(f, name, en) {
@@ -136,10 +138,10 @@
   function who(d) { var p = d.p1 || {}; return p.n || d.yn || (d.p2 && d.p2.n) || "यजमान"; }
 
   function apply(d, code) {
-    var want = d.k === "m" ? "m" : d.k === "s" ? "s" : "k";
+    var want = d.k === "m" ? "m" : d.k === "s" ? (d.t === "namkaran" && PAGE === "n" ? "n" : "s") : "k";
     if (want !== PAGE) { location.href = PATH[want] + "#yf=" + code; return; }
     try {
-      if (PAGE === "k") applyK(d); else if (PAGE === "m") applyM(d); else applyS(d);
+      if (PAGE === "k") applyK(d); else if (PAGE === "m") applyM(d); else if (PAGE === "n") applyN(d); else applyS(d);
       toast("✅ " + who(d) + " का विवरण भर दिया — एक बार जाँचकर बटन दबाएँ।", 5000);
     } catch (e) { toast("⚠️ विवरण भरने में समस्या: " + e.message, 6000); }
   }
@@ -184,6 +186,21 @@
     if (d.fr && d.to && $("ownRange")) { $("ownRange").checked = true; $("ownRange").dispatchEvent(new Event("change", { bubbles: true })); setV("mFrom", d.fr); setV("mTo", d.to); }
     focus($("s2") || $("typeGrid"));
   }
+  function applyN(d) {
+    var p = d.p1 || {}, pl = p.pl;
+    setV("lkN", p.n || "", "input"); setV("lkG", p.g === "F" ? "f" : "b");
+    setV("lkD", p.d || "", "input"); setV("lkT", p.t || "", "input");
+    if (d.go) setV("lkO", d.go, "input"); if (d.kd) setV("lkK", d.kd, "input");
+    if (pl && $("lkP")) $("lkP").value = pl.n || "";
+    var lp = pl && pl.lat != null ? { n: pl.n, lat: +pl.lat, lon: +pl.lon, tz: pl.tz || "UTC" } : null;
+    if (window.__LKP) window.__LKP(lp);
+    var ex = [];
+    if (d.fa) ex.push("पिता: " + d.fa); if (p2n(d)) ex.push("माता: " + p2n(d)); if (d.nw) ex.push("नाम हेतु इच्छा: " + d.nw); if (d.cp) ex.push("संस्कार स्थान: " + d.cp.n); if (d.nt) ex.push("टिप्पणी: " + d.nt);
+    if (ex.length) { var m = $("lkMsg"); if (m) m.innerHTML = '<div class="yf-ex">📩 ' + ex.map(function (x) { return String(x).replace(/</g, "&lt;"); }).join(" · ") + "</div>"; }
+    if (pl && pl.lat == null) toast("⚠️ जन्म स्थान सूची से एक बार चुन लें।", 5000);
+    var c = $("lkN"); focus(c && (c.closest(".card") || c));
+  }
+  function p2n(d) { return d.p2 && d.p2.n; }
   function applyS(d) {
     var t = d.t || "";
     if (location.hash.slice(1).split("/")[0] !== t) location.hash = "#" + t + "/mu";
@@ -214,6 +231,7 @@
     if (document.querySelector(".yf-bar")) return;
     if (PAGE === "k") { var n = document.querySelector("nav.tabs.services"); if (n) { var x = bar(); x.classList.add("only-acharya", "no-print"); n.insertAdjacentElement("afterend", x); } }
     else if (PAGE === "m") { var s1 = $("s1"); if (s1) s1.insertAdjacentElement("beforebegin", bar()); }
+    else if (PAGE === "n") { var ln = $("lkN"), cd = ln && (ln.closest(".card") || ln.parentNode); if (cd) cd.insertAdjacentElement("afterbegin", bar()); }
     else { var mf = $("mform"); if (mf) mf.insertAdjacentElement("afterbegin", bar()); }
   }
   function pending() {

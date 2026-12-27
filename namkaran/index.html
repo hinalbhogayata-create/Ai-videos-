@@ -713,6 +713,7 @@ addEventListener('pageshow',function(e){if(e.persisted)all()});
 <details class="note pr-how"><summary>गणना कैसे प्रमाणित है?</summary><p>सूर्य: VSOP87, चन्द्र: ELP-2000/82 (Meeus) — निरयण लाहिरी अयनांश। Swiss Ephemeris से 2020–2035 के 600 क्षणों का मिलान: सूर्य ±0.0002°, चन्द्र ±0.003° (नक्षत्र/तिथि-अन्त का समय ±20 सेकण्ड), सूर्योदय ±1 मिनट। हर मुहूर्त-खण्ड की सीमा द्विभाजन से ±10 सेकण्ड तक निकाली जाती है।</p><p>नियम: श्रीनैमित्तिककर्मप्रकाश व मुहूर्त चिन्तामणि — तिथि, वार, नक्षत्र, मास/अयन, लग्न; वर्ज्य: अशुभ योग, भद्रा, राहुकाल, गण्डान्त, क्षय तिथि, गुरु-शुक्र अस्त, खरमास, अधिक मास, चातुर्मास (जहाँ लागू)। जन्म-विवरण होने पर जातक का चन्द्र-बल व तारा-बल भी। हर परिणाम के नीचे “प्रमाण” खोलकर हर नियम की जाँच देखें। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।</p></details>
 </div>
 </main>
+<script src="../kundli/js/yf.js?v=d5195798"></script>
 <script src="../namkaran/lib/astro.js?v=20261212a"></script>
 <script src="../namkaran/lib/muhurta.js?v=20261212a"></script>
 <script src="../kundli/js/npdf.js?v=npdf1"></script>
@@ -948,6 +949,7 @@ function lkInit(){if(LK.init)return lkRun();LK.init=1;
  $('lkP').addEventListener('input',function(){LK.p=null;lkRun()});
  ['lkN','lkG','lkK','lkO','lkD','lkT','lkS'].forEach(function(i){$(i).addEventListener('input',lkRun);$(i).addEventListener('change',lkRun)});
  $('lkReset').onclick=lkReset;$('lkPdf').onclick=lkPdf;$('lkOut').addEventListener('click',function(e){if(e.target&&e.target.id==='nxGo')nxRun()});if(window.NPDF&&NPDF.dual)NPDF.dual($('lkPdf'));lkRun()}
+window.__LKP=function(p){LK.p=p||null;LK.gs=1;LK.noFill=1;lkRun()};
 function lkReset(){['lkN','lkK','lkO','lkD','lkT','lkP'].forEach(function(i){$(i).value=''});$('lkG').value='b';$('lkS').value='b';LK.p=null;LK.noFill=1;LK.gs=1;$('lkMsg').innerHTML='';lkRun();$('lkN').focus()}
 function lkFill(){if(LK.noFill)return;if(!$('lkD').value&&$('mD').value)$('lkD').value=$('mD').value;if(!$('lkT').value&&$('mTm').value)$('lkT').value=$('mTm').value;
  if(!LK.p&&PL.bp){LK.p=PL.bp;$('lkP').value=PL.bp.n}if(!$('lkK').value&&$('mKD').value)$('lkK').value=$('mKD').value;if(!LK.gs){$('lkG').value=$('mG').value;LK.gs=1}}
