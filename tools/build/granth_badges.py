@@ -8,6 +8,7 @@ B = {  # href: (पंक्ति-1, पंक्ति-2, रंग-1, रं�
     'shrimad-bhagavad-gita/': ('श्रीमद्', 'गीता', '#1b6b3a', '#0b3d20'),
     'shrimad-bhagavat/': ('श्रीमद्', 'भागवत', '#1f4fa3', '#0d2a63'),
     'devi-bhagavat/': ('देवी', 'भागवत', '#b0122b', '#5e0616'),
+    'shiv-puran/': ('शिव', 'पुराण', '#4a5a78', '#1e2a40'),
     'sundarkand-katha/': ('सुन्दर', 'काण्ड', '#d9661a', '#8a3008'),
     'ramcharitmanas/': ('राम', 'मानस', '#8a4fc2', '#47206e'),
 }
@@ -24,7 +25,7 @@ CSS = ('<style id="gbCss">.bk .i.gb{width:84px!important;height:84px!important;b
 # श्रेणी-कार्ड पर ग्रंथ-संख्या सही
 def fix(m):
     body = m.group(0); k = body.count('<a class="bk"')
-    return re.sub(r'<small>गीता · भागवत[^<]*</small>', f'<small>गीता · भागवत · देवीभागवत · मानस · सुन्दरकाण्ड · {k} ग्रंथ</small>', body, count=1)
+    return re.sub(r'<small>गीता · भागवत[^<]*</small>', f'<small>गीता · भागवत · देवीभागवत · शिवपुराण · मानस · सुन्दरकाण्ड · {k} ग्रंथ</small>', body, count=1)
 s = re.sub(r'<b>शास्त्र, पुराण एवं कथा</b>.*?</div></details>', fix, s, count=1, flags=re.S)
 s = re.sub(r'<style id="gbCss">.*?</style>', '', s, flags=re.S)
 s = s.replace('</head>', CSS + '</head>', 1)
