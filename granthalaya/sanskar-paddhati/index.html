@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head><!--nrot--><script>/* घुमाव: फ़ोन के साथ पेज घूमे */(function(){try{
+<head>
+<script src="/kundli/js/nodark.js?v=13f92bf8"></script><!--nrot--><script>/* घुमाव: फ़ोन के साथ पेज घूमे */(function(){try{
 // पढ़ने की जगह बनाए रखें: फ़ोन घुमाने (घुमाव बटन या फ़ोन का अपना rotation) पर पेज वहीं रहे जहाँ पढ़ रहे थे
 var H=document.documentElement,SEL="h1,h2,h3,h4,h5,h6,p,li,summary,tr,td,img,figure,blockquote,pre,dt,dd,section,article,details,.step,.card",A=null,lw=0,busy=0;
 function rot(){return H.classList.contains("nr90")||H.classList.contains("nr270")}
@@ -1030,7 +1031,7 @@ function nxR(k,boy){var Q=R[k];if(!Q)return null;var r=Q.r;
 function nxTxt(k,boy){if(k==='annaprashan'&&!boy)return 'पुत्री हेतु: पाँचवाँ या सातवाँ मास (विषम मास)';if(k==='dolarohan'&&!boy)return 'पुत्री हेतु: जन्म से 10, 13, 16 या 22वाँ दिन';if(k==='upanayan')return 'गर्भ से 8वाँ वर्ष (ब्राह्मण) — यहाँ यही दिखाया है; क्षत्रिय 11वाँ, वैश्य 12वाँ वर्ष (पूरी विधि पेज में वर्ण चुनें)';return R[k].txt}
 function nxB(){var v=$('lkD').value;return v?dOf(v.split('-').map(Number)):null}
 function nxKey(d){return $('lkD').value+'|'+(LK.p?LK.p.lat+','+LK.p.lon:'')+'|'+d.boy}
-function lkNext(d,pdf){var b=nxB();if(b==null)return '';var now=today(),R0=NX.key===nxKey(d)?NX.res:{},U=window.NK_ONLY?'../granthalaya/sanskar-paddhati/#':'#',c=d.c;
+function lkNext(d,pdf){var b=nxB();if(b==null)return '';if(pdf){var now0=today(),nm=NXL.filter(function(x){var r=nxR(x[0],d.boy);return r&&!(b+r[r.length-1][1]*DAY<now0)}).map(function(x){return x[1]});nm.push('वर्धापन (जन्मदिन)');return '<div class="nxb"><h4>🪔 आगे के संस्कार</h4><p class="nxt">'+nm.map(function(n,i){return (i+1)+'. '+n}).join(' → ')+'</p></div>'}var now=today(),R0=NX.key===nxKey(d)?NX.res:{},U=window.NK_ONLY?'../granthalaya/sanskar-paddhati/#':'#',c=d.c;
  var li=NXL.map(function(x){var k=x[0],r=nxR(k,d.boy);if(!r)return '';var past=b+r[r.length-1][1]*DAY<now;
   var dt=r.map(function(y){return hiD(b+y[0]*DAY)+(y[1]>y[0]?' — '+hiD(b+y[1]*DAY):'')}).join('<br>📅 ');
   var mu=R0[k],mh=mu===undefined?'':mu.length?mu.map(function(m){return '<div class="nxm">⭐ <b>'+m.d+'</b> · '+m.t+'<small>'+m.p+'</small></div>'}).join(''):'<div class="nxm"><small>इस काल में नियमों के अनुसार शुभ दिन नहीं मिला — आचार्य की सम्मति से कुल-परम्परा अनुसार दिन चुनें।</small></div>';
