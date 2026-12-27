@@ -6,7 +6,6 @@ G = sys.argv[1]; P = f'{G}/granthalaya/index.html'
 s = open(P, encoding='utf-8').read()
 B = {  # href: (पंक्ति-1, पंक्ति-2, रंग-1, रंग-2)
     'shrimad-bhagavad-gita/': ('श्रीमद्', 'गीता', '#1b6b3a', '#0b3d20'),
-    'gita-pravachan-note/': ('गीता', 'नोट्स', '#2c6e8f', '#123a52'),
     'shrimad-bhagavat/': ('श्रीमद्', 'भागवत', '#1f4fa3', '#0d2a63'),
     'devi-bhagavat/': ('देवी', 'भागवत', '#b0122b', '#5e0616'),
     'sundarkand-katha/': ('सुन्दर', 'काण्ड', '#d9661a', '#8a3008'),
