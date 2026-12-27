@@ -10,11 +10,27 @@ B = {  # href: (पंक्ति-1, पंक्ति-2, रंग-1, रं�
     'devi-bhagavat/': ('देवी', 'भागवत', '#b0122b', '#5e0616'),
     'shiv-puran/': ('शिव', 'पुराण', '#4a5a78', '#1e2a40'),
     'sundarkand-katha/': ('सुन्दर', 'काण्ड', '#d9661a', '#8a3008'),
-    'ramcharitmanas/': ('राम', 'मानस', '#8a4fc2', '#47206e'),
+    'ramcharitmanas/': ('श्री', 'रामचरित<br>मानस', '#8a4fc2', '#47206e'),
+    'shrichakra-nityarchan/': ('श्रीचक्र', 'नित्यार्चन', '#a3123a', '#5a0820'),
+    'shrichakra-anukramanika/': ('श्रीचक्र', 'अनुक्रमणिका', '#8e1d52', '#4d0b2b'),
+    'aaj-ka-panchang/': ('सङ्कल्प', 'पञ्चाङ्ग', '#b5651d', '#6b3409'),
+    'vivah-paddhati/': ('वैदिक', 'विवाह', '#c2185b', '#6d0b33'),
+    'saptapadi/': ('सात फेरे', 'सप्तपदी', '#d84315', '#7a2108'),
+    'sanskar-paddhati/': ('संस्कार', 'पद्धति', '#00796b', '#003d36'),
+    'tulsi-vivah-pujan/': ('तुलसी', 'विवाह', '#2e7d32', '#124216'),
+    'nitya-tarpan-vidhi/': ('नित्य', 'तर्पण', '#1565c0', '#0a3266'),
+    'dakshin-puja-paddhati/': ('दक्षिण', 'पूजा', '#6a1b9a', '#360b50'),
+    'markandeya-pujan/': ('मार्कण्डेय', 'पूजन', '#ad5d00', '#5c3000'),
+    'kharmas-video-script/': ('खरमास', 'स्क्रिप्ट', '#455a64', '#1c2a31'),
+    'tulsi-vivah-video-script/': ('तुलसी विवाह', 'स्क्रिप्ट', '#388e3c', '#164a1a'),
+    'school-visit-guide/': ('School', 'Guide', '#0277bd', '#013a5e'),
+    'flyers/': ('फ़्लायर', 'संग्रह', '#ef6c00', '#7f3600'),
+    'gujarati-font-demo/': ('ગુજરાતી', 'Font', '#5d4037', '#2c1d18'),
 }
 n = 0
 for h, (a, b, c1, c2) in B.items():
-    badge = (f'<span class="i gb" style="--g1:{c1};--g2:{c2}"><span>{a}</span><b>{b}</b></span>')
+    L = max(len(x) for x in b.split('<br>')); fs = 21 if L <= 5 else 17 if L <= 7 else 15 if L <= 9 else 13
+    badge = (f'<span class="i gb" style="--g1:{c1};--g2:{c2}"><span>{a}</span><b style="font-size:{fs}px">{b}</b></span>')
     pat = re.compile(r'(<a class="bk" href="%s">)<span class="i[^"]*"[^>]*>.*?</span>(?=<span>)' % re.escape(h), re.S)
     s, k = pat.subn(lambda m: m.group(1) + badge, s, count=1); n += k
 CSS = ('<style id="gbCss">.bk .i.gb{width:84px!important;height:84px!important;border-radius:50%;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;'
