@@ -51,6 +51,7 @@ APPS = [  # (folder, home-screen name, full name)
     ('granthalaya/bhaktamal', 'भक्तमाल', 'श्रीभक्तमाल सटीक'),
     ('granthalaya/subhashit-ratna-bhandagar', 'सुभाषित', 'सुभाषितरत्नभाण्डागारम्'),
     ('granthalaya/shrividya-rahasya', 'श्रीविद्या', 'श्रीविद्या-रहस्यम्'),
+    ('granthalaya/puja-paddhati', 'पूजा', 'पूजा-पद्धति'),
     ('granthalaya/shrimad-bhagavad-gita', 'भगवद्गीता', 'श्रीमद्भगवद्गीता प्रवचन पोथी'),
     ('granthalaya/vivah-paddhati', 'विवाह पद्धति', 'वैदिक विवाह पद्धति'),
     ('granthalaya/sanskar-paddhati', 'संस्कार पद्धति', 'संस्कार प्रयोग पद्धति · मुहूर्त सहित'),
