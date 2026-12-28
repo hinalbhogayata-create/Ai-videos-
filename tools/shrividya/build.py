@@ -13,7 +13,7 @@ def clean(t):
     t = re.sub(r'\{\{.*?\}\}', '', t, flags=re.S); t = re.sub(r'_{5,}', '', t)
     t = re.sub(r'<[^>]+>|\[\[[^\]]*\]\]', '', t)
     return t
-DAYS = []; TU = {}; PKS = {}
+DAYS = []; TU = {}; PKS = {}; BHV = {}
 # ---- भाग १: उपनिषद्
 up = {'n': 'श्रीविद्या-तत्त्व — उपनिषद्', 'd': 'त्रिपुरोपनिषत्, त्रिपुरातापिन्युपनिषत् — मूल पाठ', 'ps': []}
 t = clean(rd('tripura_up.txt'))
@@ -27,6 +27,21 @@ for x, n in ms:
     x = re.sub(r'\n\s*', '\n', x).strip()
     if x: bl.append({'k': 'sh', 'g': 1, 't': x + ' ॥' + n + '॥', 'r': 'त्रिपुरोपनिषत् · ' + n}); TU[n] = bl[-1]
 up['ps'].append({'id': 'tripura', 't': 'त्रिपुरोपनिषत्', 'ref': f'ऋग्वेदीय उपनिषत् · {dv(len(ms))} मन्त्र', 'b': bl})
+# भावनोपनिषत् — मूल + हिन्दी भाव + भास्करराय-भाष्य (मैसूर 1959 संस्करण, sa.wikisource)
+BV = json.load(open(f'{H}/src/bhavanopanishad_bhaskara.json', encoding='utf-8'))
+BH = {}
+for ln in open(f'{H}/bhavana_bhav.txt', encoding='utf-8'):
+    if ln.startswith('#') or not ln.strip(): continue
+    n, m, h = ln.rstrip('\n').split('|', 2); BH[int(n)] = (m.strip(), h.strip())
+bl = [{'k': 'k', 't': 'सार (भास्करराय-भाष्य के आरम्भ के अनुसार): भगवती की उपासना तीन प्रकार की है — कायिक (बाह्य पूजा), वाचिक (जप) और मानसिक (अन्तर्याग)। पहली दो त्रिपुरातापिनी आदि उपनिषदों में कही गई हैं; उससे भी रहस्यभूत तीसरी "भावना" — अपने शरीर को ही श्रीचक्र मानकर उसके प्रत्येक अंग, तत्त्व और वृत्ति को आवरण-देवता के रूप में भावना करना — यह अथर्ववेदीय भावनोपनिषत् बताता है। प्रत्येक सूत्र के नीचे संक्षिप्त हिन्दी भाव और भास्करराय का मूल संस्कृत भाष्य (खोलकर पढ़ें) दिया है।'}]
+for o in BV:
+    n = o['n']; m, h = BH[n]; mool = m or re.sub(r'^[।\s-]+', '', o['m'])
+    sh = {'k': 'sh', 'g': 1, 't': mool + ' ॥' + dv(n) + '॥', 'r': 'भावनोपनिषत् · ' + dv(n)}
+    bt = re.sub(r'\n\s*', ' ', o['bh']).strip()
+    if len(bt) > 40: sh['tk'] = bt
+    bl.append(sh); bl.append({'k': 'bh', 't': h})
+    BHV[str(n)] = sh
+up['ps'].append({'id': 'bhavana', 't': 'भावनोपनिषत् — भास्करराय-भाष्य सहित', 'ref': f'अथर्ववेदीय उपनिषत् · {dv(len(BV))} सूत्र · अन्तर्याग (श्रीचक्र-भावना)', 'b': bl})
 t = clean(rd('tripuratapini_up.txt'))
 body = t[t.index('हरिः ॐ'):]
 body = body[:body.rfind('</poem>')] if '</poem>' in body else body
@@ -87,6 +102,7 @@ for ln in open(f'{H}/bodh.txt', encoding='utf-8'):
     elif tag == 'n': P['b'].append({'k': 'n', 't': v})
     elif tag == 'q': P['b'].append(dict(PKS[dn(v)]))
     elif tag == 'u': P['b'].append(dict(TU[dn(v)]))
+    elif tag == 'b': x = dict(BHV[v]); x.pop('tk', None); P['b'].append(x)
     else: raise SystemExit('bad bodh line: ' + ln[:50])
 DAYS.insert(0, bd)
 src = open(f'{G}/granthalaya/shrimad-bhagavat/index.html', encoding='utf-8').read()
@@ -94,8 +110,10 @@ j = src.find('const DAYS='); _, end = json.JSONDecoder().raw_decode(src[j + 11:]
 s = src[:j] + 'const DAYS=' + json.dumps(DAYS, ensure_ascii=False, separators=(',', ':')) + src[j + 11 + end:]
 for tid in ('sdData', 'shData'): s = re.sub(r'<script id="%s">.*?</script>' % tid, '', s, flags=re.S)
 for tid in ('sdCss', 'shCss'): s = re.sub(r'<style id="%s">.*?</style>' % tid, '', s, flags=re.S)
-s = s.replace("function blk(b){return blk0(b)+((b.k==='sh'||b.k==='ad')&&b.r&&window.sdBox?(window.shBox?shBox(b.r):'')+sdBox(b.r):'')}", "function blk(b){return blk0(b)}")
-s = s.replace('</head>', '<style>.shlok{text-align:center}</style></head>', 1)
+s = s.replace("function blk(b){return blk0(b)+((b.k==='sh'||b.k==='ad')&&b.r&&window.sdBox?(window.shBox?shBox(b.r):'')+sdBox(b.r):'')}", "function blk(b){return blk0(b)+(b.tk?tBox(b.tk):'')}")
+assert 'tBox(b.tk)' in s
+s = s.replace('</head>', '<style>.shlok{text-align:center}details.bsy{margin:-6px 0 16px 14px;padding:8px 14px;border-radius:0 12px 12px 0;background:light-dark(#f4f8ff,#16233a);border-left:5px solid #2c5aa0;text-align:left}details.bsy summary{cursor:pointer;font:700 14px/1.6 "Noto Serif Devanagari",serif;color:light-dark(#1d4580,#9cc0ff)}details.bsy p{font:17px/1.9 "Tiro Devanagari Sanskrit",serif;color:light-dark(#3a1d12,#ffe9c9);margin:8px 0 4px}</style>'
+  '<script>function tBox(t){var e=String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]});return \'<details class="bsy"><summary>📜 श्रीभास्करराय-भाष्य (मूल संस्कृत) — खोलें</summary><p>\'+e+\'</p></details>\'}</script></head>', 1)
 rep = [('<title>श्रीमद् भागवत सप्ताह अध्ययन', '<title>श्रीविद्या-रहस्य एवं उपासना-पद्धति'),
        ('<h1>श्रीमद् भागवत सप्ताह अध्ययन</h1>', '<h1>श्रीविद्या-रहस्य एवं उपासना-पद्धति</h1>'),
        ('<p>सप्ताह कथा — सात दिन, प्रसंगवार श्लोक और उदाहरण</p>', '<p>उपनिषद् एवं परशुरामकल्पसूत्र के मूल पाठ से — श्रीविद्या का तत्त्व और उपासना-क्रम</p>'),
