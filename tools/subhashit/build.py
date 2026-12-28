@@ -6,7 +6,7 @@
 Usage: build.py <gh-pages worktree>"""
 import sys, os, re, json, glob
 H = os.path.dirname(os.path.abspath(__file__)); G = sys.argv[1]
-D = '०१२३४५६७८९'; dv = lambda x: ''.join(D[int(c)] if c.isdigit() else c for c in x)
+D = '०१२३४५६७८९'; dv = lambda x: ''.join(D[int(c)] if c.isdigit() else c for c in str(x))
 DAYS = []; P = None; last = None
 for f in sorted(glob.glob(f'{H}/data/d*.txt'), key=lambda x: int(re.search(r'd(\d+)', os.path.basename(x)).group(1))):
     for ln in open(f, encoding='utf-8'):
@@ -33,6 +33,32 @@ for f in sorted(glob.glob(f'{H}/data/d*.txt'), key=lambda x: int(re.search(r'd(\
             else: P['b'].append({'k': 'lbl', 't': v})
         elif tag == 'n': P['b'].append({'k': 'n', 't': v})
         else: raise SystemExit(f'bad line in {f}: {ln[:60]}')
+# ---- पूरे ग्रन्थ का स्वचालित (दो-OCR मिलान) पाठ: प्रकरण → विषय-फ़ोल्डर ----
+PRN = {1: ('मङ्गलाचरणप्रकरणम्', 'परब्रह्म, देवता, अवतार, कवि-प्रशंसा'), 2: ('सामान्यप्रकरणम्', 'सज्जन, दुर्जन, विद्या, धन, मित्र आदि'), 3: ('राजप्रकरणम्', 'राजा, राजनीति, सेवक, युद्ध'),
+       4: ('चित्रप्रकरणम्', 'समस्या, प्रहेलिका, गुप्त-च्युतक चित्रकाव्य'), 5: ('अन्योक्तिप्रकरणम्', 'सूर्य, चन्द्र, मेघ, पशु-पक्षी, वृक्ष, पञ्चमहाभूत'),
+       6: ('नवरसप्रकरणम्', 'शृङ्गार, ऋतु, नायक-नायिका, हास्य, करुण आदि रस'), 7: ('संकीर्णप्रकरणम्', 'वैराग्य, विचार, विविध')}
+AU = json.load(open(f'{H}/auto.json', encoding='utf-8'))
+CUR = {'विद्याप्रशंसा': set(range(1, 17)), 'जलम्': {14, 15}}
+nd = {}
+for d in DAYS:  # हाथ से शोधित (शब्दार्थ-भावार्थ सहित) विषय
+    k = 2 if d['n'].startswith('सामान्य') else 5
+    for p in d['ps']: p['t'] = p['t'] + ' ✔'; p['ref'] = p['ref'] + ' · शोधित, शब्दार्थ-भावार्थ सहित'
+    nd[k] = d['ps']
+D7 = []
+for k in range(1, 8):
+    D7.append({'n': PRN[k][0], 'd': PRN[k][1], 'ps': list(nd.get(k, []))})
+used = {}
+for i, tp in enumerate(AU):
+    vs = tp['v']
+    if tp['t'] in CUR: vs = [v for v in vs if v['n'] not in CUR[tp['t']]]
+    if not vs: continue
+    ttl = tp['t'] + (f' — भाग {tp["part"]}' if tp.get('part') else '')
+    bl = [{'k': 'lbl', 't': 'मूल पाठ (स्कैन के दो OCR-पाठों का स्वचालित मिलान — अशोधित; कहीं-कहीं अक्षर-त्रुटि सम्भव)'}]
+    for v in vs:
+        x = re.sub(r'\s*।\s*', '।\n', v['t'].strip(), count=1).strip()
+        bl.append({'k': 'sh', 'g': 1, 't': x + ' ॥' + dv(v['n']) + '॥', 'r': f'{PRN[tp["pr"]][0]}, {tp["t"]} {dv(v["n"])}'})
+    D7[tp['pr'] - 1]['ps'].append({'id': f'a{i}', 't': ttl, 'ref': f'{PRN[tp["pr"]][0]} · पृ. {dv(tp["pg"])} · श्लोक {dv(vs[0]["n"])}–{dv(vs[-1]["n"])}', 'b': bl})
+DAYS = D7
 src = open(f'{G}/granthalaya/shrimad-bhagavat/index.html', encoding='utf-8').read()
 j = src.find('const DAYS='); _, end = json.JSONDecoder().raw_decode(src[j + 11:])
 s = src[:j] + 'const DAYS=' + json.dumps(DAYS, ensure_ascii=False, separators=(',', ':')) + src[j + 11 + end:]
@@ -87,7 +113,7 @@ rep = [('<title>श्रीमद् भागवत सप्ताह अध�
 for a, b in rep:
     if a in s: s = s.replace(a, b)
     else: print('WARN not found:', a[:50])
-s = re.sub(r'<div class="note">.*?</div>', '<div class="note">मूल पाठ: सुभाषितरत्नभाण्डागारम् (सं. काशीनाथ पाण्डुरङ्ग परब; निर्णयसागर प्रेस, बम्बई) — मुद्रित संस्करण के स्कैन से, दो पाठों (पुराना OCR व नया संस्कृत OCR) का मिलान करके शुद्ध किया गया। शब्दार्थ एवं भावार्थ: मूल श्लोक के अनुसार संक्षिप्त हिन्दी (ग्रन्थ में हिन्दी टीका नहीं है)। जो विषय अभी शेष हैं, वे क्रमशः जोड़े जा रहे हैं।</div>', s, count=1, flags=re.S)
+s = re.sub(r'<div class="note">.*?</div>', '<div class="note">मूल पाठ: सुभाषितरत्नभाण्डागारम् (सं. काशीनाथ पाण्डुरङ्ग परब; निर्णयसागर प्रेस, बम्बई) — मुद्रित संस्करण के स्कैन से, दो पाठों (पुराना OCR व नया संस्कृत OCR) का मिलान करके शुद्ध किया गया। शब्दार्थ एवं भावार्थ: मूल श्लोक के अनुसार संक्षिप्त हिन्दी (ग्रन्थ में हिन्दी टीका नहीं है)। ✔ चिह्न वाले विषय शोधित (शब्दार्थ-भावार्थ सहित) हैं; शेष सम्पूर्ण ग्रन्थ (लगभग १०,५०० श्लोक) स्कैन-पाठ के स्वचालित मिलान से विषयवार दिया है — उसमें कहीं-कहीं अक्षर-त्रुटि सम्भव है।</div>', s, count=1, flags=re.S)
 s = re.sub(r'<footer class="band">॥ नामसङ्कीर्तनं.*?</footer>', '<footer class="band">॥ पृथिव्यां त्रीणि रत्नानि जलमन्नं सुभाषितम् ।<br>मूढैः पाषाणखण्डेषु रत्नसंज्ञा विधीयते ॥</footer>', s, count=1, flags=re.S)
 s = re.sub(r'<figure class="poster">.*?</figure>', '', s, count=1, flags=re.S)
 C9 = '["#1f4f6b","#2f5240","#6e5418","#7a3b1e","#4a3466","#24425f","#6a2440","#5c4a2a","#3d3a6b"]'
@@ -103,7 +129,7 @@ gi = f'{G}/granthalaya/index.html'; g = open(gi, encoding='utf-8').read()
 g = re.sub(r'<a class="bk" href="subhashit-ratna-bhandagar/">.*?</a>', '', g, flags=re.S)
 m = re.search(r'<a class="bk" href="bhaktamal/">(.*?)</a>', g, flags=re.S)
 if m:
-    card = (f'<a class="bk" href="subhashit-ratna-bhandagar/"><span class="i">सु</span><span><b>सुभाषितरत्नभाण्डागारम्</b><small>संस्कृत सुभाषित · विषयवार फ़ोल्डर · {nps} विषय · {nsh} श्लोक (शब्दार्थ-भावार्थ सहित)</small>'
+    card = (f'<a class="bk" href="subhashit-ratna-bhandagar/"><span class="i">सु</span><span><b>सुभाषितरत्नभाण्डागारम्</b><small>संस्कृत सुभाषित · विषयवार फ़ोल्डर · {nps} विषय · {nsh} श्लोक · ७ प्रकरण · खोज</small>'
             '<span class="tg app">ऐप</span><span class="tg">ऑफ़लाइन</span><span class="tg">सुभाषित</span></span></a>')
     g = g[:m.end()] + card + g[m.end():]
 open(gi, 'w', encoding='utf-8').write(g)
