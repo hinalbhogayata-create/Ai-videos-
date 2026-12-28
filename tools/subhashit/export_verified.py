@@ -36,7 +36,7 @@ out = []
 for root, ds, fs in os.walk(R):
     ds.sort()
     for f in sorted(fs):
-        if not f.endswith('.json') or f == 'failures.json': continue
+        if not f.endswith('.json') or f in ('failures.json', 'restored_output.json'): continue
         rel = os.path.relpath(os.path.join(root, f), R)
         parts = rel[:-5].split('/')
         pr = int(re.match(r'0?(\d+)_', parts[0]).group(1))
