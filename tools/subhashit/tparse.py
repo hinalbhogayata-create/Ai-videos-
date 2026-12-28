@@ -4,7 +4,7 @@ import re, sys, json, os, glob
 D = str.maketrans('०१२३४५६७८९', '0123456789')
 dev = lambda l: len(re.findall(r'[\u0900-\u097F]', l))
 PR = {1: 'मङ्गलाचरणप्रकरणम्', 2: 'सामान्यप्रकरणम्', 3: 'राजप्रकरणम्', 4: 'चित्रप्रकरणम्', 5: 'अन्योक्तिप्रकरणम्', 6: 'नवरसप्रकरणम्', 7: 'संकीर्णप्रकरणम्'}
-NUM = re.compile(r'॥\s*([०-९]{1,3})\s*॥')
+NUM = re.compile(r'(?:॥|\|\|)\s*[.,]?\s*([०-९]{1,3})\s*[.,]?\s*(?:॥|\|\|)')
 lines = []  # (page, line)
 PG = {}  # page -> observed prakarana
 for f in sorted(glob.glob(os.path.join(sys.argv[1], 'p*.txt'))):
