@@ -20,13 +20,10 @@ try:
 except FileNotFoundError:   # sanskrit/raw_etexts क्लोन न हो तो सहेजा हुआ पाठ
     CF = json.load(open(f'{H}/pp_cache.json', encoding='utf-8'))
 FILL0 = {
- 'आयुष्य मन्त्र': [{'k': 'k', 't': 'आयुष्य-मन्त्र (आयु-वृद्धि हेतु), फिर “त्र्यायुषम्”।'}] + [{'k': 'sh', 'g': 1, 't': m, 'r': NK} for m in C.AYUSHYA + [C.TRYAYUSH]],
 }
 vs = open(f'{T}/dakshin/vsn.txt', encoding='utf-8').read().strip()
 FILL0['श्रीविष्णुसहस्रनाम स्तोत्रम्'] = [{'k': 'sh', 'g': 1, 't': x.strip(), 'r': 'श्रीविष्णुसहस्रनाम · संस्कृत विकिस्रोत'} for x in re.split(r'\n\s*\n', vs) if x.strip()]
 FILL = dict(FILL0); FILL.update(CF)
-FILL['श्रीगणपतिपूजन'] = steps([C.PURVANG[0], C.PURVANG[2]]) + CF['श्रीगणपतिपूजन']
-FILL['पूर्णाहुति'] = CF['पूर्णाहुति'] + steps(C.UTTARANG)
 LINK = {'तुलसी विवाह': 'ग्रंथालय में “तुलसी विवाह पूजन” पेज पर पूरी विधि है।',
         'संक्षिप्त यज्ञोपवीत धारण': 'यज्ञोपवीत (उपनयन) की विधि ग्रंथालय के “संस्कार पद्धति” पेज पर है।',
         'जन्मोत्सव': 'वर्धापन (जन्मदिन) विधि ग्रंथालय के “संस्कार पद्धति” पेज के उपसंस्कार भाग में है।',
