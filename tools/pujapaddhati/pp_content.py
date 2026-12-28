@@ -67,6 +67,21 @@ def ayushya():
     b += [S(fix(x) + ' ॥', 'पारस्कर गृह्यसूत्र १.१६.६') for x in ms]
     b.append(N('टंकण-सुधार: डिजिटल प्रति में चौथे मन्त्र में “आयुष्मन्तरते” छपा है; बाकी मन्त्रों की भाँति “आयुष्मन्तस्ते” लिया है। दूसरे मन्त्र में केवल “तेनत्वा” के बीच स्थान दिया।'))
     return b + [V(3, 62)]
+import dss
+DSF = {'सप्तश्लोकी दुर्गा': ['05_anubandhAH/01_shrIsaptashlokI_durgA.md'], 'श्रीदुर्गाष्टोत्तरशतनाम स्तोत्रम्': ['05_anubandhAH/02_durgAShTottarashatanAmastotram.md'],
+       'पाठ विधि': ['02_pAThavidhiH/_index.md', '02_pAThavidhiH/13_dhyAnam.md', '02_pAThavidhiH/14_saptashatInyAsaH.md'],
+       'देवी कवचम्': ['02_pAThavidhiH/01_devyAH_kavacham.md'], 'अर्गला स्तोत्रम्': ['02_pAThavidhiH/02_argalAstotram.md'], 'कीलकम्': ['02_pAThavidhiH/03_kIlakam.md'],
+       'वेदोक्त रात्रिसूक्तम्': ['02_pAThavidhiH/04_vedoktaM_rAtrisUktam.md'], 'तन्त्रोक्त रात्रिसूक्तम्': ['02_pAThavidhiH/05_tantroktaM_rAtrisUktam.md'],
+       'श्रीदेव्यथर्वशीर्षम्': ['02_pAThavidhiH/06_devyatharvashIrSham.md'], 'नवार्ण विधि': ['02_pAThavidhiH/07_navArNavidhiH.md'],
+       'तन्त्रोक्त देवीसूक्तम्': ['04_upasaMhAraH/14_tantroktaM_devIsUktam.md'], 'प्राधानिक रहस्यम्': ['04_upasaMhAraH/15_prAdhAnikaM_rahasyam.md'],
+       'वैकृतिक रहस्यम्': ['04_upasaMhAraH/16_vaikRtikaM_rahasyam.md'], 'मूर्ति रहस्यम्': ['04_upasaMhAraH/17_mUrtirahasyam.md'],
+       'क्षमा प्रार्थना एवं देव्यपराधक्षमापन स्तोत्र': ['05_anubandhAH/03_xamA-prArthanA.md', '05_anubandhAH/06_devyaparAdhaxamApanastotram.md'],
+       'श्रीदुर्गा मानस पूजा': ['05_anubandhAH/04_durgAmAnasa-pUjA.md'], 'दुर्गा द्वात्रिंशन्नाममाला': ['05_anubandhAH/05_durgAdvAtriMshannAmamAlA.md'],
+       'सिद्धकुञ्जिका स्तोत्रम्': ['05_anubandhAH/07_siddhakunjikAstotram.md'], 'सप्तशती के सिद्ध सम्पुट मन्त्र': ['05_anubandhAH/08_saptashatIke_kuCha_siddha_sampuTa-mantra.md']}
+CHF = ['01_madhu-kaiTabha-vadhaH/_index.md', '02_madhyama-charitam/02_mahiShAsura-sainya-vadhaH.md', '02_madhyama-charitam/03_mahiShAsuravadhaH.md', '02_madhyama-charitam/04_shakrAdistutiH.md',
+       '03_uttara-charitam/05_devI-dUta-saMvAdaH.md', '03_uttara-charitam/06_dhUmralochanavadhaH.md', '03_uttara-charitam/07_chaNDa-muNDa-vadhaH.md', '03_uttara-charitam/08_raktabIjavadhaH.md',
+       '03_uttara-charitam/09_nishumbhavadhaH.md', '03_uttara-charitam/10_shumbha-vadhaH.md', '03_uttara-charitam/11_devI-stutiH.md', '03_uttara-charitam/12_phalastutiH.md', '03_uttara-charitam/13_rAja-vaishya-varaH.md']
+DSK = K('मूल संस्कृत पाठ: श्रीदुर्गासप्तशती, गीताप्रेस गोरखपुर संस्करण का पाठ (vishvAsa डिजिटल प्रति)। गीताप्रेस का हिन्दी अनुवाद कॉपीराइट में है, इसलिए नहीं दिया।')
 FILL = {
  'आयुष्य मन्त्र': ayushya(),
  'श्रीगणपतिपूजन': [K('सङ्कल्प के बाद “गणानां त्वा” मन्त्र से गणपति का आवाहन और पाद्य आदि उपचारों से पूजन; फिर प्रार्थना (नवरत्नविवाहपद्धति के क्रम से)।'), V(23, 19),
@@ -95,3 +110,27 @@ FILL = {
  'महामृत्युञ्जय जप विधि': [K('महामृत्युञ्जय मन्त्र शुक्लयजुर्वेद ३.६० है। नवरत्नविवाहपद्धति में नवग्रह-पूजा के बाद “त्र्यम्बकं यजामहे” से त्र्यम्बक-पूजन कहा है।'), V(3, 60)],
  'रुद्राभिषेक': rudra(),
 }
+# दो स्वतंत्र डिजिटल प्रतियों (vishvAsa ↔ ebharati गीताप्रेस) व GRETIL मार्कण्डेयपुराण से मिलान में जहाँ vishvAsa प्रति में टंकण-भूल निकली, वहाँ बहुमत पाठ:
+DFIX = [('सिंहृतिरूपान्ते', 'संहृतिरूपान्ते'), ('महामेधा महास्मृतः', 'महामेधा महास्मृतिः'), ('एवं स्तवाभियुक्तानां', 'एवं स्तवादियुक्तानां'),
+        ('शत्रुभ्यो न भयं तस्य', 'शत्रुतो न भयं तस्य'), ('सर्वं ममैतन्माहात्म्यमुच्चार्यं', 'सर्वं ममैतच्चरितमुच्चार्यं'),
+        ('सावर्णिको मनुर्नाम भवान्भुवि', 'सावर्णिको नाम मनुर्भवान्भुवि'), ('उत्पात्य (उत्पाट्य) भ्रामयामास', 'उत्पात्य भ्रामयामास'),
+        ('सापि देव्या(स्) त्रिशूलेन', 'सापि देव्या त्रिशूलेन'), ('श्रीमहालक्ष्मीप्रीत्यर्थं (अर्थार्थे) मध्यमचरित्रजपे', 'श्रीमहालक्ष्मीप्रीत्यर्थं मध्यमचरित्रजपे'),
+        ('श्रीउत्तरचरित्रस्य (उत्तमचरित्रस्य) रुद्र', 'श्रीउत्तरचरित्रस्य रुद्र'), ('सवैर्श्वर्यकारिणी', 'सर्वैश्वर्यकारिणी'), ('सूक्तस्य कुशकः सौभरो', 'सूक्तस्य कुशिकः सौभरो'),
+        ('ऋषयः सवैर्श्वर्य', 'ऋषयः सर्वैश्वर्य'), ('श्रीगणपतिर्जयति। ‘ॐ ऐं अस्य श्रीनवार्ण', 'श्रीगणपतिर्जयति। ‘ॐ अस्य श्रीनवार्ण'), ('विश्वसारतन्त्रे श्रीदुर्गाष्टोत्तर', 'विश्वसारतन्त्रे दुर्गाष्टोत्तर'), ('\u200d', '')]
+DDROP = ['इति श्रीवाराहपुराणे हरिहरब्रह्मविरचितं', 'इति वेदोक्तं रात्रिसूक्तं सम्पूर्णम्', 'मूलमन्त्रेण हस्तप्रक्षालनम्', 'सिद्धकुञ्जिकास्तोत्रं सम्पूर्णम्*']
+def dfix(bl):
+    out = []
+    for b in bl:
+        if b['k'] == 'sh':
+            if any(d in b['t'] for d in DDROP): continue
+            for a, z in DFIX: b['t'] = b['t'].replace(a, z)
+            b['t'] = _re.sub(r'महासरस्वतीप्रीत्यर्थे \(/[^)]*\) उत्तरचरित्रपाठे \(/[^)]*\)', 'महासरस्वतीप्रीत्यर्थे उत्तरचरित्रपाठे', b['t'])
+        out.append(b)
+    return out
+DSN = K('पाठ-जाँच: यह पाठ दो स्वतंत्र डिजिटल प्रतियों (गोरक्षपुर-पाठ की vishvAsa प्रति तथा ebharati पर गीताप्रेस प्रति) से पंक्ति-पंक्ति मिलाया गया, और अध्याय-पाठ GRETIL मार्कण्डेयपुराण से भी। जहाँ एक प्रति में टंकण-भूल थी वहाँ दोनों अन्य साक्षियों का पाठ रखा गया (जैसे “संहृतिरूपान्ते”, “महास्मृतिः”, “स्तवादियुक्तानां”, “शत्रुतो”, “ममैतच्चरितम्”, “सावर्णिको नाम मनुर्भवान्”); जिन छोटी पुष्पिकाओं की पुष्टि नहीं हुई, वे छोड़ दी गईं।')
+import re as _re
+for k, fs in DSF.items():
+    FILL[k] = [DSK, DSN] + dfix([b for f in fs for b in dss.parse(f)])
+for n, f in enumerate(CHF):
+    import re as _re
+    FILL[[x for x in open(os.path.join(H, 'anukram.txt'), encoding='utf-8').read().split('\n') if x.startswith('दुर्गासप्तशती ')][n]] = [DSK, DSN] + dfix(dss.parse('03_durgAsaptashatI/' + f))
