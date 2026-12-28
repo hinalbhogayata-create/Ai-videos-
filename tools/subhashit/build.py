@@ -59,6 +59,26 @@ for i, tp in enumerate(AU):
         x = re.sub(r'\s*।\s*', '।\n', v['t'].strip(), count=1).strip()
         bl.append({'k': 'sh', 'g': 1, 't': x + ' ॥' + dv(v['n']) + '॥', 'r': f'{PRN[tp["pr"]][0]}, {tp["t"]} {dv(v["n"])}'})
     D7[tp['pr'] - 1]['ps'].append({'id': f'a{i}', 't': ttl, 'ref': f'{PRN[tp["pr"]][0]} · पृ. {dv(tp["pg"])} · श्लोक {dv(vs[0]["n"])}–{dv(vs[-1]["n"])}', 'b': bl})
+# ---- स्कैन-प्रमाणित संस्कृत पाठ (vishvAsa/kAvyam डिजिटल पाठ, satishsanthanam संग्रह MIT के माध्यम से) — केवल वे श्लोक
+# जिनका हर शब्द मूल ग्रन्थ के स्कैन-पाठों (1911 व 1952 संस्करण) में मिला (vcheck.py, export_verified.py)।
+# उस संग्रह के हिन्दी अर्थ AI (मशीन) से बने हैं, ग्रन्थ के नहीं — इसलिए वे यहाँ नहीं दिखाए जाते।
+SK = lambda s: re.sub(r'[^\u0915-\u0939]', '', s)[:14]
+MAN = set()
+for d in D7:
+    for p in d['ps']:
+        for b in p['b']:
+            if b['k'] == 'sh': MAN.add(SK(b['t']))
+VF = json.load(open(f'{H}/srb_verified.json', encoding='utf-8'))
+for i, tp in enumerate(VF):
+    vs = [v for v in tp['v'] if SK(v['sa']) not in MAN]
+    for k in range(0, len(vs), 40):
+        part = vs[k:k + 40]
+        ttl = tp['t'] + (f' — भाग {dv(k // 40 + 1)}' if len(vs) > 40 else '')
+        bl = []
+        for v in part:
+            x = re.sub(r'।\s*', '।\n', v['sa'].strip(), count=1).strip()
+            bl.append({'k': 'sh', 'g': 1, 't': x + ' ॥' + dv(v['n']) + '॥', 'r': f'{PRN[tp["pr"]][0]} · {tp["t"]} · {dv(v["n"])}'})
+        D7[tp['pr'] - 1]['ps'].append({'id': f'v{i}-{k // 40}', 't': ttl, 'ref': f'{PRN[tp["pr"]][0]} · श्लोक {dv(part[0]["n"])}–{dv(part[-1]["n"])} · मूल पाठ (भावार्थ शेष)', 'b': bl})
 DAYS = [d for d in D7 if d['ps']]
 src = open(f'{G}/granthalaya/shrimad-bhagavat/index.html', encoding='utf-8').read()
 j = src.find('const DAYS='); _, end = json.JSONDecoder().raw_decode(src[j + 11:])
@@ -114,7 +134,7 @@ rep = [('<title>श्रीमद् भागवत सप्ताह अध�
 for a, b in rep:
     if a in s: s = s.replace(a, b)
     else: print('WARN not found:', a[:50])
-s = re.sub(r'<div class="note">.*?</div>', '<div class="note">मूल पाठ: सुभाषितरत्नभाण्डागारम् (सं. काशीनाथ पाण्डुरङ्ग परब; निर्णयसागर प्रेस, बम्बई) — मुद्रित संस्करण के स्कैन से, दो पाठों (पुराना OCR व नया संस्कृत OCR) का मिलान करके शुद्ध किया गया। शब्दार्थ एवं भावार्थ: मूल श्लोक के अनुसार संक्षिप्त हिन्दी (ग्रन्थ में हिन्दी टीका नहीं है)। यहाँ केवल शोधित (मूल ग्रन्थ से मिलाए, छन्द से जाँचे) श्लोक शब्दार्थ-भावार्थ सहित रखे हैं; संदेह वाले श्लोक नहीं रखे गए। शेष विषय शुद्ध पाठ मिलने पर क्रमशः जुड़ेंगे।</div>', s, count=1, flags=re.S)
+s = re.sub(r'<div class="note">.*?</div>', '<div class="note">मूल पाठ: सुभाषितरत्नभाण्डागारम् (सं. काशीनाथ पाण्डुरङ्ग परब; निर्णयसागर प्रेस, बम्बई) — मुद्रित संस्करण के स्कैन से, दो पाठों (पुराना OCR व नया संस्कृत OCR) का मिलान करके शुद्ध किया गया। शब्दार्थ एवं भावार्थ: मूल श्लोक के अनुसार संक्षिप्त हिन्दी (ग्रन्थ में हिन्दी टीका नहीं है)। यहाँ केवल वे श्लोक हैं जिनका प्रत्येक शब्द मूल ग्रन्थ (निर्णयसागर, 1911 व 1952 संस्करण) के स्कैन से मिलान में मिला; संदेह वाले श्लोक नहीं रखे। ✔ वाले विषयों में शब्दार्थ-भावार्थ है; अन्य विषयों में अभी केवल मूल श्लोक है, भावार्थ क्रमशः जुड़ेगा। मूल पाठ का डिजिटल स्रोत: vishvAsa/kAvyam (satishsanthanam संग्रह, MIT लाइसेंस)।</div>', s, count=1, flags=re.S)
 s = re.sub(r'<footer class="band">॥ नामसङ्कीर्तनं.*?</footer>', '<footer class="band">॥ पृथिव्यां त्रीणि रत्नानि जलमन्नं सुभाषितम् ।<br>मूढैः पाषाणखण्डेषु रत्नसंज्ञा विधीयते ॥</footer>', s, count=1, flags=re.S)
 s = re.sub(r'<figure class="poster">.*?</figure>', '', s, count=1, flags=re.S)
 C9 = '["#1f4f6b","#2f5240","#6e5418","#7a3b1e","#4a3466","#24425f","#6a2440","#5c4a2a","#3d3a6b"]'
