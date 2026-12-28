@@ -10,9 +10,10 @@ rd = lambda f: open(f'{H}/src/{f}', encoding='utf-8').read()
 def clean(t):
     t = t.replace('{\\म्+}', 'ं')
     t = re.sub(r'##\[##\s*(.*?)\s*##\]##', r'[पाठान्तर: \1]', t, flags=re.S)
-    t = re.sub(r'<[^>]+>|\{\{[^}]*\}\}|\[\[[^\]]*\]\]', '', t)
+    t = re.sub(r'\{\{.*?\}\}', '', t, flags=re.S); t = re.sub(r'_{5,}', '', t)
+    t = re.sub(r'<[^>]+>|\[\[[^\]]*\]\]', '', t)
     return t
-DAYS = []
+DAYS = []; TU = {}; PKS = {}
 # ---- भाग १: उपनिषद्
 up = {'n': 'श्रीविद्या-तत्त्व — उपनिषद्', 'd': 'त्रिपुरोपनिषत्, त्रिपुरातापिन्युपनिषत् — मूल पाठ', 'ps': []}
 t = clean(rd('tripura_up.txt'))
@@ -24,7 +25,7 @@ sp = t[t.index('ॐ वाण्मे'):t.index('ॐ तिस्रः')].stri
 bl.append({'k': 'lbl', 't': 'शान्तिपाठ'}); bl.append({'k': 'sh', 'g': 1, 't': re.sub(r'\n\s*', '\n', sp).strip(), 'r': 'त्रिपुरोपनिषत् · शान्तिपाठ'})
 for x, n in ms:
     x = re.sub(r'\n\s*', '\n', x).strip()
-    if x: bl.append({'k': 'sh', 'g': 1, 't': x + ' ॥' + n + '॥', 'r': 'त्रिपुरोपनिषत् · ' + n})
+    if x: bl.append({'k': 'sh', 'g': 1, 't': x + ' ॥' + n + '॥', 'r': 'त्रिपुरोपनिषत् · ' + n}); TU[n] = bl[-1]
 up['ps'].append({'id': 'tripura', 't': 'त्रिपुरोपनिषत्', 'ref': f'ऋग्वेदीय उपनिषत् · {dv(len(ms))} मन्त्र', 'b': bl})
 t = clean(rd('tripuratapini_up.txt'))
 body = t[t.index('हरिः ॐ'):]
@@ -66,12 +67,28 @@ for i, sec in enumerate(secs[:10]):
     for x, a, b in ss:
         x = re.sub(r'^\s*[०-९]+\.\s*खण्ड:[^\n]*', '', x.strip()).strip()
         x = re.sub(r'\s*\n\s*', ' ', x)
-        if x: bl.append({'k': 'sh', 'g': 1, 't': x + ' ॥' + a + '.' + b + '॥', 'r': f'परशुरामकल्पसूत्र {a}.{b}'})
+        x = re.sub(r'^परशुरामकल्पसूत्रम्\s*', '', x)
+        if x: bl.append({'k': 'sh', 'g': 1, 't': x + ' ॥' + a + '.' + b + '॥', 'r': f'परशुरामकल्पसूत्र {a}.{b}'}); PKS[a + '.' + b] = bl[-1]
     tail = sec[sec.rfind('॥') + 1:] if i == 9 else ''
     for p in [re.sub(r'\s+', ' ', y).strip() for y in re.split(r'\n\s*\n', clean(tail)) if y.strip()]:
         if re.search(r'[\u0900-\u097F]{3}', p): bl.append({'k': 'sh', 'g': 1, 't': p, 'r': 'परशुरामकल्पसूत्र · उपसंहार'})
     pk['ps'].append({'id': f'kh{i + 1}', 't': f'{dv(i + 1)}. {KH[i][0]}', 'ref': f'परशुरामकल्पसूत्र · खण्ड {dv(i + 1)} · {dv(len(ss))} सूत्र', 'b': bl})
 DAYS.append(pk)
+# ---- भाग १: श्रीविद्या-बोध — प्रत्येक बात के साथ मूल सूत्र/मन्त्र (यथावत्, ऊपर के पाठ से ही)
+bd = {'n': 'श्रीविद्या-बोध — सूत्र-प्रमाण सहित सरल समझ', 'd': 'परिचय, सिद्धान्त, गुरु, दीक्षा, क्रम, नित्य-उपासना, श्रीचक्र, भावना, नियम, फल', 'ps': []}
+dn = lambda s: ''.join(D[int(c)] if c.isdigit() else c for c in s)
+for ln in open(f'{H}/bodh.txt', encoding='utf-8'):
+    ln = ln.rstrip('\n')
+    if not ln.strip() or ln.startswith('#'): continue
+    tag, _, v = ln.partition('|')
+    if tag == '@p':
+        i, tt, r = v.split('|'); P = {'id': 'b-' + i, 't': tt, 'ref': r + ' · मूल प्रमाण सहित', 'b': []}; bd['ps'].append(P)
+    elif tag == 'k': P['b'].append({'k': 'k', 't': v})
+    elif tag == 'n': P['b'].append({'k': 'n', 't': v})
+    elif tag == 'q': P['b'].append(dict(PKS[dn(v)]))
+    elif tag == 'u': P['b'].append(dict(TU[dn(v)]))
+    else: raise SystemExit('bad bodh line: ' + ln[:50])
+DAYS.insert(0, bd)
 src = open(f'{G}/granthalaya/shrimad-bhagavat/index.html', encoding='utf-8').read()
 j = src.find('const DAYS='); _, end = json.JSONDecoder().raw_decode(src[j + 11:])
 s = src[:j] + 'const DAYS=' + json.dumps(DAYS, ensure_ascii=False, separators=(',', ':')) + src[j + 11 + end:]
@@ -84,7 +101,7 @@ rep = [('<title>श्रीमद् भागवत सप्ताह अध�
        ('<p>सप्ताह कथा — सात दिन, प्रसंगवार श्लोक और उदाहरण</p>', '<p>उपनिषद् एवं परशुरामकल्पसूत्र के मूल पाठ से — श्रीविद्या का तत्त्व और उपासना-क्रम</p>'),
        ('<p class="title">श्रीमद् भागवत महापुराण</p>', '<p class="title">श्रीविद्या-रहस्यम्</p>'),
        ('सप्ताह कथा — सात दिन</h2>', 'भाग एवं खण्ड</h2>'),
-       ('पुस्तक के क्रम से — पहले मंगलाचरण एवं स्तोत्र, फिर सात दिवस।', 'पहले उपनिषदों में श्रीविद्या-तत्त्व, फिर परशुरामकल्पसूत्र के दश खण्डों में उपासना-पद्धति।'),
+       ('पुस्तक के क्रम से — पहले मंगलाचरण एवं स्तोत्र, फिर सात दिवस।', 'भाग १ में सूत्र-प्रमाण सहित सरल समझ, भाग २ में उपनिषदों का मूल पाठ, भाग ३ में परशुरामकल्पसूत्र के दश खण्ड।'),
        ('>सप्ताह</button>', '>भाग</button>'),
        ("/^day-(\\d)(?:-([a-z-]+))?$/", "/^day-(\\d+)(?:-([a-z0-9-]+))?$/"),
        ("unit=i=>DAYS[i].tab?'स्तोत्र':'प्रसंग'", "unit=i=>'खण्ड'"),
@@ -94,7 +111,7 @@ rep = [('<title>श्रीमद् भागवत सप्ताह अध�
 for a, b in rep:
     if a in s: s = s.replace(a, b)
     else: print('WARN not found:', a[:50])
-s = re.sub(r'<div class="note">.*?</div>', '<div class="note">मूल पाठ: परशुरामकल्पसूत्रम् (दशखण्डी), त्रिपुरोपनिषत्, त्रिपुरातापिन्युपनिषत् — संस्कृत विकिस्रोत (sa.wikisource.org) के पाठ से, जैसा है वैसा; [पाठान्तर] स्रोत के अनुसार। हिन्दी में प्रत्येक खण्ड/उपनिषत् का केवल संक्षिप्त सार दिया है, पूरा अर्थ नहीं। मन्त्र-दीक्षा एवं उपासना सद्गुरु के मार्गदर्शन में ही करें। सम्बद्ध: इसी पोर्टल में श्रीललितासहस्रनाम (फलश्रुति सहित) एवं श्रीचक्र नित्यार्चन।</div>', s, count=1, flags=re.S)
+s = re.sub(r'<div class="note">.*?</div>', '<div class="note">मूल पाठ: परशुरामकल्पसूत्रम् (दशखण्डी), त्रिपुरोपनिषत्, त्रिपुरातापिन्युपनिषत् — संस्कृत विकिस्रोत (sa.wikisource.org) के पाठ से, जैसा है वैसा; [पाठान्तर] स्रोत के अनुसार। हिन्दी में केवल मूल सूत्रों का भाव (संक्षेप) दिया है — प्रत्येक बात के साथ वह सूत्र/मन्त्र यथावत् है जिससे वह प्रमाणित है; जो मूल पाठ से प्रमाणित नहीं, वह नहीं जोड़ा। मन्त्र-दीक्षा एवं उपासना सद्गुरु के मार्गदर्शन में ही करें। सम्बद्ध: इसी पोर्टल में श्रीललितासहस्रनाम (फलश्रुति सहित) एवं श्रीचक्र नित्यार्चन।</div>', s, count=1, flags=re.S)
 s = re.sub(r'<footer class="band">॥ नामसङ्कीर्तनं.*?</footer>', '<footer class="band">॥ संप्रदायविश्वासाभ्यां सर्वसिद्धिः ॥<br><small>— परशुरामकल्पसूत्र १.९</small></footer>', s, count=1, flags=re.S)
 s = re.sub(r'<figure class="poster">.*?</figure>', '', s, count=1, flags=re.S)
 s = re.sub(r'const C=\[[^\]]*\];', 'const C=["#7a1f3d","#5c2a6b","#8a3b12","#2f4f6b","#6e1d1d","#4a3466","#7a5a12","#24425f","#6a2440"];', s, count=1)
