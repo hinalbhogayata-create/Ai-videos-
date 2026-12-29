@@ -1,46 +1,43 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>पोथी · ग्रंथ-भण्डार डेमो</title><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>पाठ · ग्रंथालय</title><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
 <link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 /*LOCK_HEAD*/<link rel="stylesheet" href="/granthalaya/fonts/trad.css">
 <style>
 *{box-sizing:border-box}html,body{margin:0}
-body{min-height:100vh;font-family:'Tiro Devanagari Hindi','Rasa',serif;color:#2b160a;background:#2a140a;
- background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px,rgba(255,255,255,.03) 9px 11px,transparent 11px 23px),linear-gradient(180deg,#4a230f,#2a140a 40%,#1d0d06);
- padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 84px)}
+body{min-height:100vh;font-family:'Tiro Devanagari Hindi','Rasa',serif;color:#3b1d0e;background:#5a1018;
+ padding:0 0 calc(env(safe-area-inset-bottom) + 78px)}
 /* शीर्ष पट्टी */
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;max-width:900px;margin:0 auto 10px;padding:8px 10px;border-radius:14px;background:linear-gradient(180deg,#6b1208,#3e0804);border:2px solid #c99a3a;box-shadow:0 6px 16px rgba(0,0,0,.5)}
-.top a,.top button{flex:none;display:grid;place-items:center;min-width:44px;height:40px;padding:0 10px;border-radius:10px;border:1px solid #c99a3a;background:#2b0703;color:#ffe7a8;font:inherit;font-size:15px;text-decoration:none;cursor:pointer}
-.top .tt{flex:1;min-width:0;text-align:center;color:#ffe7a8;font:400 18px/1.2 "Yatra One",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:linear-gradient(#7a1520,#5a1018);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.top a,.top button{flex:none;display:grid;place-items:center;min-width:40px;height:40px;padding:0 4px;border:0;background:transparent;color:#f3d27a;font:inherit;font-size:15px;text-decoration:none;cursor:pointer}
+.top .tt{flex:1;min-width:0;text-align:center;color:#f3d27a;font:400 19px/1.2 "Yatra One",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .tt small{display:block;font:400 12.5px 'Tiro Devanagari Hindi',serif;color:#f1d7a0;opacity:.9;overflow:hidden;text-overflow:ellipsis}
-/* पत्र (पोथी का पन्ना) */
-.stage{max-width:900px;margin:0 auto;perspective:1600px}
-.leaf{position:relative;padding:30px 22px 26px;border-radius:26px/18px;
- background:radial-gradient(140% 110% at 50% 40%,#fbf1d8 0%,#f3e0b1 60%,#e2c27e 100%);
- box-shadow:0 0 0 2px #a8742d,0 0 0 6px #5a3412,0 18px 40px rgba(0,0,0,.6),inset 0 0 40px rgba(150,95,30,.35);transform-origin:0 50%}
-.leaf:before,.leaf:after{content:"";position:absolute;top:10px;bottom:10px;width:3px;border-left:1.5px solid #b3261e;border-right:1.5px solid #b3261e}
-.leaf:before{left:12px}.leaf:after{right:12px}
-.leaf .hole{position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle,#3a1d0a 0 4px,#7a4a1f 5px,#c79a55 7px);opacity:.9}
-.leaf .hole.l{left:28%}.leaf .hole.r{right:28%}
-.leaf.turn{animation:turn .45s ease-out}
-@keyframes turn{0%{transform:rotateY(-70deg);opacity:.2}100%{transform:none;opacity:1}}
+/* पन्ना (जिल्द वाली किताब) */
+.stage{max-width:820px;margin:10px auto 0;padding:0 10px;perspective:1600px}
+.leaf{position:relative;min-height:80vh;padding:34px 20px 26px 28px;border-radius:4px;background:#fbf4e4;
+ box-shadow:inset 14px 0 18px -12px rgba(90,50,10,.45),0 8px 24px rgba(0,0,0,.35);transform-origin:0 50%}
+.leaf:before{content:"";position:absolute;left:13px;top:14px;bottom:14px;border-left:1px solid #e3c98f}
+.leaf .hole{display:none}
+.leaf.turn{animation:turn .4s ease-out}
+@keyframes turn{0%{transform:rotateY(-50deg);opacity:.3}100%{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.leaf.turn{animation:none}}
-.pg{position:absolute;top:8px;right:28px;font:400 14px "Tiro Devanagari Sanskrit",serif;color:#8a2a14}
-.pgl{position:absolute;top:8px;left:28px;font:400 13px 'Tiro Devanagari Hindi',serif;color:#8a2a14;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.atha{margin:14px 0 4px;text-align:center;font:400 16px "Tiro Devanagari Sanskrit",serif;color:#b3261e;letter-spacing:.04em}
-.leaf h2{margin:2px 0 6px;text-align:center;font:400 clamp(22px,5.6vw,30px)/1.3 "Yatra One",serif;color:#5c0f12}
-.ref{text-align:center;color:#7a4a1f;font-size:14px;margin-bottom:6px}
-.orn{display:flex;align-items:center;gap:10px;margin:10px 0 16px;color:#b3261e}.orn:before,.orn:after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#b3261e,transparent)}
+.pg{position:absolute;top:10px;right:18px;font:400 13.5px "Tiro Devanagari Sanskrit",serif;color:#9a6a2a}
+.pgl{position:absolute;top:10px;left:28px;font:400 13px 'Tiro Devanagari Hindi',serif;color:#9a6a2a;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atha{margin:14px 0 4px;padding-top:10px;border-top:1px solid #e3c98f;text-align:center;font:400 15px "Tiro Devanagari Sanskrit",serif;color:#b8862b;letter-spacing:.04em}
+.leaf h2{margin:2px 0 4px;text-align:center;font:400 clamp(22px,5.6vw,28px)/1.3 "Yatra One",serif;color:#7a1508}
+.ref{text-align:center;color:#9a6a2a;font-size:14px;margin-bottom:6px}
+.orn{display:flex;align-items:center;gap:10px;margin:8px 0 16px;color:#b8862b}.orn:before,.orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d8bd85,transparent)}
 .body{position:relative;z-index:1}
 /* खण्ड */
-.sh{margin:18px auto;padding:12px 8px;text-align:center;font:400 clamp(19px,4.8vw,23px)/1.85 "Tiro Devanagari Sanskrit",serif;color:#8e1010;border-top:1px dashed rgba(179,38,30,.45);border-bottom:1px dashed rgba(179,38,30,.45)}
+.sh{margin:18px auto;padding:12px 8px;text-align:center;font:400 clamp(19px,4.8vw,23px)/1.85 "Tiro Devanagari Sanskrit",serif;color:#8e1010;}
 .sh .lab{display:block;font:400 14px 'Tiro Devanagari Hindi',serif;color:#7a4a1f;margin-bottom:4px}
-.sh .r{display:block;margin-top:6px;font:400 13.5px 'Tiro Devanagari Hindi',serif;color:#6b3a1a}
+.sh .r{display:block;margin-top:4px;font:400 13.5px 'Tiro Devanagari Hindi',serif;color:#b8862b}
 .w{margin:8px auto 0;max-width:600px;text-align:left;font:400 15px/1.6 'Tiro Devanagari Hindi',serif;color:#3b1d0e}
 .w span{display:inline-block;margin:2px 4px;padding:1px 8px;border-radius:12px;background:rgba(201,154,58,.22)}.w b{color:#8e1010;font-weight:400}
-.pr{margin:12px 0;font-size:18.5px;line-height:1.85;white-space:pre-line}
-.pr .lab,.bh .lab{display:inline-block;margin-right:6px;padding:0 8px;border-radius:4px;font-size:14px;background:#7a1508;color:#ffe7a8;vertical-align:2px}
-.bh{margin:6px 0 14px;padding:10px 14px;border-left:4px solid #c99a3a;background:rgba(255,250,235,.55);font-size:18px;line-height:1.8;white-space:pre-line;border-radius:0 8px 8px 0}
+.pr{margin:12px 0;font-size:18px;line-height:1.85;white-space:pre-line;text-indent:1.2em}
+.pr .lab{display:inline-block;margin-right:6px;padding:0 8px;border-radius:4px;font-size:14px;background:#7a1508;color:#ffe7a8;vertical-align:2px;text-indent:0}
+.bh .lab{display:block;margin-bottom:2px;font-size:14px;font-weight:700;color:#7a1508}
+.bh{margin:6px 0 14px;padding:10px 14px;border-left:3px solid #b8862b;background:#f4e8cc;font-size:17.5px;line-height:1.8;white-space:pre-line;border-radius:0 8px 8px 0}
 .hd{margin:22px 0 10px;text-align:center}.hd span{display:inline-block;padding:3px 16px;font:400 18px/1.4 "Yatra One",serif;color:#fff3d0;background:#7a1508;border-radius:3px;box-shadow:0 2px 0 #c99a3a}
 .nt{margin:12px 0;padding:10px 12px 10px 14px;font-size:16px;line-height:1.7;border:1px solid #c99a3a;border-radius:8px;background:#fff7e2;white-space:pre-line}.nt:before{content:"टिप्पणी — ";color:#8e1010}
 .md{margin:14px 0;text-align:center;font:400 20px "Yatra One",serif;color:#5c0f12}.md small{display:block;font:400 14px 'Tiro Devanagari Hindi',serif;color:#7a4a1f}
@@ -50,11 +47,11 @@ details.tk summary{cursor:pointer;padding:8px 12px;color:#7a1508;font-size:15.5p
 .raw{font-size:18px;line-height:1.85}.raw p{margin:0 0 12px}
 .iti{margin:22px 0 4px;text-align:center;font:400 16px "Tiro Devanagari Sanskrit",serif;color:#b3261e}
 /* नीचे की पट्टी */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(0deg,#1d0d06,rgba(29,13,6,.9))}
-.nav button{flex:1;max-width:220px;height:50px;border-radius:26px;border:1.5px solid #c99a3a;background:linear-gradient(180deg,#7a1508,#4a0c06);color:#ffe7a8;font:400 17px "Yatra One",serif;cursor:pointer}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(0deg,#5a1018,rgba(90,16,24,.92))}
+.nav button{flex:1;max-width:220px;height:50px;border-radius:26px;border:1.5px solid #c9a35a;background:#fbf4e4;color:#7a1508;font:400 17px "Yatra One",serif;cursor:pointer}
 .nav button:disabled{opacity:.35}
 /* अनुक्रमणिका */
-#idx{position:fixed;inset:0;z-index:40;display:none;overflow:auto;padding:calc(env(safe-area-inset-top) + 14px) 12px 30px;background:rgba(20,8,3,.85)}
+#idx{position:fixed;inset:0;z-index:40;display:none;overflow:auto;padding:calc(env(safe-area-inset-top) + 14px) 12px 30px;background:rgba(60,12,18,.85)}
 #idx.on{display:block}
 #idx .leaf{max-width:760px;margin:0 auto}
 #idx h3{margin:6px 0 2px;text-align:center;font:400 26px "Yatra One",serif;color:#5c0f12}
@@ -67,9 +64,9 @@ details.tk summary{cursor:pointer;padding:8px 12px;color:#7a1508;font-size:15.5p
 .msg{max-width:600px;margin:40px auto;text-align:center;color:#ffe7a8;font-size:18px}
 </style></head><body>
 <!--LOCK_DIV-->
-<div class="top"><a href="./" aria-label="ग्रंथ-भण्डार">🏛</a><div class="tt" id="tt">पोथी<small id="ts"></small></div><button type="button" id="bi" aria-label="अनुक्रमणिका">☰</button></div>
+<div class="top"><a href="./" aria-label="ग्रंथालय">← ग्रंथालय</a><div class="tt" id="tt">पोथी<small id="ts"></small></div><button type="button" id="bi" aria-label="अनुक्रमणिका">☰ अनुक्रम</button></div>
 <div class="stage"><article class="leaf" id="leaf"><i class="hole l"></i><i class="hole r"></i><div class="msg" style="color:#5c0f12">पोथी खुल रही है…</div></article></div>
-<nav class="nav"><button type="button" id="bp">◀ पूर्व पत्र</button><button type="button" id="bn">अगला पत्र ▶</button></nav>
+<nav class="nav"><button type="button" id="bp">‹ पिछला</button><button type="button" id="bn">अगला ›</button></nav>
 <div id="idx" role="dialog" aria-modal="true"><div class="leaf"><button class="x" type="button" aria-label="बंद करें">✕</button><div class="atha">॥ श्रीः ॥</div><h3>अनुक्रमणिका</h3><div id="il"></div></div></div>
 <!--LOCK_JS-->
 <script>
