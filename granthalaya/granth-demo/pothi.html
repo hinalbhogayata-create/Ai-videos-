@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>पोथी · ग्रंथ-भण्डार डेमो</title><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>try{if(localStorage.getItem("niyati-acharya")!=="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97")document.documentElement.classList.add("nlock")}catch(e){document.documentElement.classList.add("nlock")}</script><style>html.nlock body>*:not(#nLock){display:none!important}#nLock{display:none}html.nlock #nLock{display:grid;min-height:100vh;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 0%,#8a1a2c,#3f0812 70%);font-family:'Tiro Devanagari Hindi','Rasa',sans-serif}
+#nLock form{width:min(400px,100%);background:#fff8ec;border-radius:22px;padding:2rem;text-align:center;border-top:5px solid #d4a437;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+#nLock img{width:90px}#nLock h1{color:#6b1020;font-family:"Yatra One",serif;font-weight:400;font-size:1.6rem;margin:.4rem 0}#nLock p{color:#6e5a4c;font-size:.9rem;margin:0 0 1rem}
+#nLock input{width:100%;padding:.8rem;border:1px solid #e3cfb5;border-radius:10px;font:inherit;font-size:1rem}#nLock button{width:100%;margin-top:.8rem;padding:.8rem;border:0;border-radius:40px;background:linear-gradient(135deg,#f59e0b,#c4570b);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#nLock .e{color:#b3261e;min-height:1.2em;margin:.6rem 0 0}#nLock a{color:#6b1020;font-size:.85rem}
+.nbar{position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:6px}.nbar a{background:#3f0812;color:#f1cf73;border:1px solid #d4a437;border-radius:30px;padding:8px 14px;text-decoration:none;font:600 14px 'Tiro Devanagari Hindi','Rasa',sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.3)}</style><link rel="stylesheet" href="/granthalaya/fonts/trad.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;font-family:'Tiro Devanagari Hindi','Rasa',serif;color:#2b160a;background:#2a140a;
+ background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px,rgba(255,255,255,.03) 9px 11px,transparent 11px 23px),linear-gradient(180deg,#4a230f,#2a140a 40%,#1d0d06);
+ padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 84px)}
+/* शीर्ष पट्टी */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;max-width:900px;margin:0 auto 10px;padding:8px 10px;border-radius:14px;background:linear-gradient(180deg,#6b1208,#3e0804);border:2px solid #c99a3a;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.top a,.top button{flex:none;display:grid;place-items:center;min-width:44px;height:40px;padding:0 10px;border-radius:10px;border:1px solid #c99a3a;background:#2b0703;color:#ffe7a8;font:inherit;font-size:15px;text-decoration:none;cursor:pointer}
+.top .tt{flex:1;min-width:0;text-align:center;color:#ffe7a8;font:400 18px/1.2 "Yatra One",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .tt small{display:block;font:400 12.5px 'Tiro Devanagari Hindi',serif;color:#f1d7a0;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* पत्र (पोथी का पन्ना) */
+.stage{max-width:900px;margin:0 auto;perspective:1600px}
+.leaf{position:relative;padding:30px 22px 26px;border-radius:26px/18px;
+ background:radial-gradient(140% 110% at 50% 40%,#fbf1d8 0%,#f3e0b1 60%,#e2c27e 100%);
+ box-shadow:0 0 0 2px #a8742d,0 0 0 6px #5a3412,0 18px 40px rgba(0,0,0,.6),inset 0 0 40px rgba(150,95,30,.35);transform-origin:0 50%}
+.leaf:before,.leaf:after{content:"";position:absolute;top:10px;bottom:10px;width:3px;border-left:1.5px solid #b3261e;border-right:1.5px solid #b3261e}
+.leaf:before{left:12px}.leaf:after{right:12px}
+.leaf .hole{position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle,#3a1d0a 0 4px,#7a4a1f 5px,#c79a55 7px);opacity:.9}
+.leaf .hole.l{left:28%}.leaf .hole.r{right:28%}
+.leaf.turn{animation:turn .45s ease-out}
+@keyframes turn{0%{transform:rotateY(-70deg);opacity:.2}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.leaf.turn{animation:none}}
+.pg{position:absolute;top:8px;right:28px;font:400 14px "Tiro Devanagari Sanskrit",serif;color:#8a2a14}
+.pgl{position:absolute;top:8px;left:28px;font:400 13px 'Tiro Devanagari Hindi',serif;color:#8a2a14;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atha{margin:14px 0 4px;text-align:center;font:400 16px "Tiro Devanagari Sanskrit",serif;color:#b3261e;letter-spacing:.04em}
+.leaf h2{margin:2px 0 6px;text-align:center;font:400 clamp(22px,5.6vw,30px)/1.3 "Yatra One",serif;color:#5c0f12}
+.ref{text-align:center;color:#7a4a1f;font-size:14px;margin-bottom:6px}
+.orn{display:flex;align-items:center;gap:10px;margin:10px 0 16px;color:#b3261e}.orn:before,.orn:after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#b3261e,transparent)}
+.body{position:relative;z-index:1}
+/* खण्ड */
+.sh{margin:18px auto;padding:12px 8px;text-align:center;font:400 clamp(19px,4.8vw,23px)/1.85 "Tiro Devanagari Sanskrit",serif;color:#8e1010;border-top:1px dashed rgba(179,38,30,.45);border-bottom:1px dashed rgba(179,38,30,.45)}
+.sh .lab{display:block;font:400 14px 'Tiro Devanagari Hindi',serif;color:#7a4a1f;margin-bottom:4px}
+.sh .r{display:block;margin-top:6px;font:400 13.5px 'Tiro Devanagari Hindi',serif;color:#6b3a1a}
+.w{margin:8px auto 0;max-width:600px;text-align:left;font:400 15px/1.6 'Tiro Devanagari Hindi',serif;color:#3b1d0e}
+.w span{display:inline-block;margin:2px 4px;padding:1px 8px;border-radius:12px;background:rgba(201,154,58,.22)}.w b{color:#8e1010;font-weight:400}
+.pr{margin:12px 0;font-size:18.5px;line-height:1.85;white-space:pre-line}
+.pr .lab,.bh .lab{display:inline-block;margin-right:6px;padding:0 8px;border-radius:4px;font-size:14px;background:#7a1508;color:#ffe7a8;vertical-align:2px}
+.bh{margin:6px 0 14px;padding:10px 14px;border-left:4px solid #c99a3a;background:rgba(255,250,235,.55);font-size:18px;line-height:1.8;white-space:pre-line;border-radius:0 8px 8px 0}
+.hd{margin:22px 0 10px;text-align:center}.hd span{display:inline-block;padding:3px 16px;font:400 18px/1.4 "Yatra One",serif;color:#fff3d0;background:#7a1508;border-radius:3px;box-shadow:0 2px 0 #c99a3a}
+.nt{margin:12px 0;padding:10px 12px 10px 14px;font-size:16px;line-height:1.7;border:1px solid #c99a3a;border-radius:8px;background:#fff7e2;white-space:pre-line}.nt:before{content:"टिप्पणी — ";color:#8e1010}
+.md{margin:14px 0;text-align:center;font:400 20px "Yatra One",serif;color:#5c0f12}.md small{display:block;font:400 14px 'Tiro Devanagari Hindi',serif;color:#7a4a1f}
+.bj{margin:14px 0;text-align:center;font-style:italic;font-size:17.5px;line-height:1.8;white-space:pre-line;color:#4a2a10}
+details.tk{margin:-8px auto 16px;max-width:680px;border:1px solid #c99a3a;border-radius:8px;background:#fff7e2}
+details.tk summary{cursor:pointer;padding:8px 12px;color:#7a1508;font-size:15.5px}details.tk div{padding:0 14px 12px;font:400 17px/1.8 "Tiro Devanagari Sanskrit",serif;white-space:pre-line}
+.raw{font-size:18px;line-height:1.85}.raw p{margin:0 0 12px}
+.iti{margin:22px 0 4px;text-align:center;font:400 16px "Tiro Devanagari Sanskrit",serif;color:#b3261e}
+/* नीचे की पट्टी */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(0deg,#1d0d06,rgba(29,13,6,.9))}
+.nav button{flex:1;max-width:220px;height:50px;border-radius:26px;border:1.5px solid #c99a3a;background:linear-gradient(180deg,#7a1508,#4a0c06);color:#ffe7a8;font:400 17px "Yatra One",serif;cursor:pointer}
+.nav button:disabled{opacity:.35}
+/* अनुक्रमणिका */
+#idx{position:fixed;inset:0;z-index:40;display:none;overflow:auto;padding:calc(env(safe-area-inset-top) + 14px) 12px 30px;background:rgba(20,8,3,.85)}
+#idx.on{display:block}
+#idx .leaf{max-width:760px;margin:0 auto}
+#idx h3{margin:6px 0 2px;text-align:center;font:400 26px "Yatra One",serif;color:#5c0f12}
+#idx .dy{margin:16px 0 6px;font:400 18px "Yatra One",serif;color:#7a1508;border-bottom:1px solid #c99a3a}
+#idx .dy small{display:block;font:400 14px 'Tiro Devanagari Hindi',serif;color:#6b3a1a}
+#idx a{display:flex;gap:8px;padding:8px 4px;color:#2b160a;text-decoration:none;font-size:17px;border-bottom:1px dotted rgba(122,74,31,.35)}
+#idx a b{flex:none;min-width:0;margin-right:2px;color:#b3261e;font-weight:400}
+#idx a.cur{background:rgba(201,154,58,.3);border-radius:6px}
+#idx .x{position:sticky;top:0;float:right;width:42px;height:42px;border:0;border-radius:50%;background:#7a1508;color:#ffe7a8;font-size:20px;cursor:pointer}
+.msg{max-width:600px;margin:40px auto;text-align:center;color:#ffe7a8;font-size:18px}
+</style></head><body>
+<div id="nLock"><form id="nLockF"><img src="/images/niyati-brand.webp" alt="Niyati"><h1>ग्रंथालय · Granthalaya</h1><p>केवल पुरोहितों के लिए · Priests only</p>
+<input type="password" id="nLockP" placeholder="Password" autocomplete="current-password" required><button type="submit">🔓 खोलें · Open</button><p class="e" id="nLockE"></p><div class="nlk"><a class="pri" href="/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v12h13V9"/><path d="M10 21v-6h4v6"/></svg> मुख्य वेबसाइट</a><a href="/portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-3.8 4.4-6 8-6s6.6 2.2 8 6"/></svg> Pandit Portal</a></div></form></div>
+<div class="top"><a href="./" aria-label="ग्रंथ-भण्डार">🏛</a><div class="tt" id="tt">पोथी<small id="ts"></small></div><button type="button" id="bi" aria-label="अनुक्रमणिका">☰</button></div>
+<div class="stage"><article class="leaf" id="leaf"><i class="hole l"></i><i class="hole r"></i><div class="msg" style="color:#5c0f12">पोथी खुल रही है…</div></article></div>
+<nav class="nav"><button type="button" id="bp">◀ पूर्व पत्र</button><button type="button" id="bn">अगला पत्र ▶</button></nav>
+<div id="idx" role="dialog" aria-modal="true"><div class="leaf"><button class="x" type="button" aria-label="बंद करें">✕</button><div class="atha">॥ श्रीः ॥</div><h3>अनुक्रमणिका</h3><div id="il"></div></div></div>
+<script>document.getElementById("nLockF").addEventListener("submit",async e=>{e.preventDefault();try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("niyati-jyotish-karyalaya:"+document.getElementById("nLockP").value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(h==="726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97"){localStorage.setItem("niyati-acharya",h);document.documentElement.classList.remove("nlock")}else document.getElementById("nLockE").textContent="पासवर्ड ग़लत है · Wrong password"}catch(x){document.getElementById("nLockE").textContent="https से खोलें"}});</script>
+<script>
+const OK={"shrimad-bhagavad-gita": "श्रीमद्भगवद्गीता प्रवचन पोथी", "shrimad-bhagavat": "श्रीमद् भागवत सप्ताह अध्ययन", "devi-bhagavat": "श्रीमद्देवीभागवत — नवाह कथा", "shiv-puran": "श्रीशिवमहापुराण — सप्ताह कथा", "bhaktamal": "श्रीभक्तमाल — सटीक", "subhashit-ratna-bhandagar": "सुभाषितरत्नभाण्डागारम्", "shrividya-rahasya": "श्रीविद्या-रहस्य एवं उपासना-पद्धति", "puja-paddhati": "पूजा-पद्धति — सुगम याग विधान"};
+const g=new URLSearchParams(location.search).get('g')||'';
+const $=id=>document.getElementById(id);
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+let DAYS=[],FLAT=[],cur=0;
+function extract(src){const i=src.indexOf('const DAYS=');if(i<0)throw 0;let j=i+11,dep=0,str=false,esc=false;
+ for(;j<src.length;j++){const c=src[j];if(str){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')str=false;continue}
+  if(c==='"')str=true;else if(c==='['||c==='{')dep++;else if(c===']'||c==='}'){dep--;if(!dep){j++;break}}}
+ return JSON.parse(src.slice(i+11,j))}
+let lastR='';
+function blk(b){const t=b.t,k=b.k;
+ const lab=b.h?'<span class="lab">'+E(b.h)+'</span>':'';
+ let o='';
+ if(k==='sh'||k==='ad'||k==='cp'||k==='st'){
+  o='<div class="sh">'+lab+E(t).replace(/\n/g,'<br>')+(b.r&&b.r!==lastR?'<span class="r">— '+E(b.r)+'</span>':'');
+  if(Array.isArray(b.w)&&b.w.length)o+='<div class="w">'+b.w.map(x=>'<span><b>'+E(x[0])+'</b> = '+E(x[1])+'</span>').join('')+'</div>';
+  o+='</div>';if(b.r)lastR=b.r;
+  if(b.bh)o+='<div class="bh"><span class="lab">भावार्थ</span>'+E(b.bh)+'</div>';
+  if(b.tk)o+='<details class="tk"><summary>📜 '+E(b.tl||'टीका')+'</summary><div>'+E(b.tk)+'</div></details>';
+  return o}
+ if(k==='bh')return '<div class="bh"><span class="lab">भावार्थ</span>'+E(t)+'</div>';
+ if(k==='ex')return '<div class="bh">'+(b.h?'<span class="lab">'+E(b.h)+'</span>':'')+E(t)+'</div>';
+ if(k==='lbl'||k==='adh'||(k==='h'&&t.length<90))return '<div class="hd"><span>'+E(t)+'</span></div>';
+ if(k==='n')return '<div class="nt">'+E(t)+'</div>';
+ if(k==='md')return '<div class="md">'+E(b.nm)+(b.s?'<small>'+E(b.s)+'</small>':'')+'</div>';
+ if(k==='bj')return '<div class="bj">'+E(t)+'</div>';
+ if(k==='raw')return '<div class="raw">'+t+'</div>';
+ if(k==='kv'||k==='vt'||k==='mh')return (b.h?'<div class="hd"><span>'+E(b.h)+'</span></div>':'')+'<div class="pr">'+E(t)+'</div>';
+ return '<div class="pr">'+E(t)+'</div>'}
+function show(n,anim){cur=Math.max(0,Math.min(FLAT.length-1,n));const f=FLAT[cur],d=DAYS[f.d],p=d.ps[f.p];
+ const L=$('leaf');
+ L.innerHTML='<i class="hole l"></i><i class="hole r"></i><div class="pgl">'+E(d.n||'')+'</div><div class="pg">पत्र '+DN(cur+1)+' / '+DN(FLAT.length)+'</div>'+
+  '<div class="atha">'+(cur===0?'॥ श्रीगणेशाय नमः ॥':'॥ श्रीः ॥')+'</div><h2>'+E(p.t)+'</h2>'+(p.ref?'<div class="ref">'+E(p.ref)+'</div>':'')+'<div class="orn">✤</div>'+
+  '<div class="body">'+((lastR=''),(p.b||[]).map(blk)).join('')+'</div><div class="iti">॥ इति '+E(OK[g])+' · '+E(p.t)+' ॥</div>';
+ if(anim){L.classList.remove('turn');void L.offsetWidth;L.classList.add('turn')}
+ $('bp').disabled=cur===0;$('bn').disabled=cur===FLAT.length-1;
+ $('ts').textContent=(d.n||'')+(d.n?' · ':'')+'पत्र '+DN(cur+1);
+ history.replaceState(null,'','#'+cur);try{localStorage.setItem('pothi-'+g,cur)}catch(e){}
+ scrollTo({top:0,behavior:anim?'smooth':'auto'})}
+function index(){let h='',x=0;DAYS.forEach((d,di)=>{h+='<div class="dy">'+E(d.n||('खण्ड '+DN(di+1)))+(d.d?'<small>'+E(d.d)+'</small>':'')+'</div>';
+ d.ps.forEach(p=>{h+='<a href="#'+x+'" data-n="'+x+'"'+(x===cur?' class="cur"':'')+'><b>'+(/^[०-९0-9]/.test(p.t)?'':DN(x+1)+'.')+'</b><span>'+E(p.t)+'</span></a>';x++})});
+ $('il').innerHTML=h;$('idx').classList.add('on')}
+$('bi').onclick=index;
+$('il').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('idx').classList.remove('on');show(+a.dataset.n,true)};
+$('idx').onclick=e=>{if(e.target.id==='idx'||e.target.classList.contains('x'))$('idx').classList.remove('on')};
+$('bp').onclick=()=>show(cur-1,true);$('bn').onclick=()=>show(cur+1,true);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1,true);if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='Escape')$('idx').classList.remove('on')});
+let sx=0,sy=0;document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>80&&Math.abs(dx)>2*Math.abs(dy)&&!$('idx').classList.contains('on'))show(cur+(dx<0?1:-1),true)},{passive:true});
+(async()=>{
+ if(!Object.prototype.hasOwnProperty.call(OK,g)){$('leaf').innerHTML='<div class="msg" style="color:#5c0f12">यह पोथी उपलब्ध नहीं। <a href="./">ग्रंथ-भण्डार</a></div>';return}
+ $('tt').firstChild.textContent=OK[g];document.title=OK[g]+' · पोथी';
+ try{const r=await fetch('/granthalaya/'+g+'/');DAYS=extract(await r.text())}catch(e){$('leaf').innerHTML='<div class="msg" style="color:#5c0f12">पोथी लोड नहीं हुई — इंटरनेट जाँचें।</div>';return}
+ DAYS.forEach((d,di)=>(d.ps||[]).forEach((p,pi)=>FLAT.push({d:di,p:pi})));
+ let s=parseInt(location.hash.slice(1));if(isNaN(s)){try{s=parseInt(localStorage.getItem('pothi-'+g))}catch(e){}}
+ show(isNaN(s)?0:s,false)})();
+</script>
+</body></html>
