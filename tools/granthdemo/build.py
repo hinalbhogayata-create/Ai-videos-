@@ -122,9 +122,7 @@ print('pothi-reader', POTHI)
 IX = f'{G}/granthalaya/index.html'; s0 = open(IX, encoding='utf-8').read()
 s1 = re.sub(r'<!--gview-->.*?<!--/gview-->', '', s0, flags=re.S)
 red = '<!--gview--><script>try{if(location.hash==="#old")localStorage.setItem("gview","old");if(localStorage.getItem("gview")!=="old")location.replace("/granthalaya/granth-demo/")}catch(e){}</script><!--/gview-->'
-s1 = s1.replace(lk_js1, lk_js1 + red, 1)
-btn = '<!--gview--><a href="/granthalaya/granth-demo/" onclick="try{localStorage.removeItem(\'gview\')}catch(e){}" style="position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:30;padding:10px 16px;border-radius:30px;background:linear-gradient(135deg,#7a1508,#3e0804);color:#ffe7a8;border:1.5px solid #c99a3a;font:400 15px \'Yatra One\',serif;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.4)">📜 ग्रंथमय रूप</a><!--/gview-->'
-s1 = s1.replace(lk_div_orig, lk_div_orig + btn, 1)
+# उपयोगकर्ता के कहने पर ग्रंथालय पुराने रूप में ही रहता है — कोई redirect/बटन नहीं (पुराने markers हटाए जाते हैं)
 if s1 != s0: open(IX, 'w', encoding='utf-8').write(s1)
 print('main-switch', s1.count('<!--gview-->'))
 print('granth-demo', len(B), 'books', len(PAGE) // 1024, 'KB')
