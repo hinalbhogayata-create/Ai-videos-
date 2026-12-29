@@ -19,6 +19,9 @@ CAT = [('पुराण · इतिहास · कथा', '#8e1d29', ['shrim
 used = {i for _, _, l in CAT for i in l}
 CAT.append(('प्रचार-सामग्री · अन्य', '#3c4a63', [b['id'] for b in B if b['id'] not in used]))
 BY = {b['id']: b for b in B}
+import os as _os
+POTHI = [b['id'] for b in B if _os.path.exists(f"{G}/granthalaya/{b['id']}/index.html") and 'const DAYS=' in open(f"{G}/granthalaya/{b['id']}/index.html", encoding='utf-8').read()]
+for i in POTHI: BY[i]['p'] = 1
 CLOTH = ['#a3122a', '#c2410c', '#b8860b', '#7c1d6f', '#14532d', '#1e3a8a', '#9a3412', '#7f1d1d']
 shelves = []; k = 0
 for name, col, ids in CAT:
@@ -86,6 +89,7 @@ body{{min-height:100vh;font-family:'Tiro Devanagari Hindi','Rasa',serif;color:#3
 .patra p{{margin:0 0 12px;font-size:18px;line-height:1.75}}
 .patra .tg{{display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border-radius:20px;font-size:13px;background:#7a1508;color:#ffe7a8}}
 .patra .go{{display:block;margin:16px auto 4px;width:max-content;padding:12px 28px;border-radius:40px;text-decoration:none;font:400 19px "Yatra One",serif;color:#fff8e7;background:linear-gradient(135deg,#c2410c,#7a1508);box-shadow:0 6px 14px rgba(122,21,8,.45)}}
+.patra .go.alt{{margin-top:8px;padding:9px 22px;font-size:16px;background:#fbf1d8;color:#7a1508;border:1.5px solid #b8862b;box-shadow:none}}
 .foot{{text-align:center;color:#e9cf98;font-size:14px;margin-top:6px}}.foot b{{display:block;font:400 18px "Yatra One",serif;color:#ffe7a8}}
 .none{{display:none;text-align:center;color:#f1d7a0;padding:20px}}
 </style></head><body>
@@ -97,11 +101,11 @@ body{{min-height:100vh;font-family:'Tiro Devanagari Hindi','Rasa',serif;color:#3
 <p class="none" id="none">कोई ग्रंथ नहीं मिला।</p>
 <div class="foot"><b>नियति · ग्रंथालय</b>किसी पोथी को छुएँ — वह खुलेगी, फिर “पाठ आरम्भ करें” दबाएँ।</div>
 </div>
-<div id="open" role="dialog" aria-modal="true"><div class="patra"><button class="x" aria-label="बंद करें">✕</button><div class="sri">॥ श्रीः ॥</div><h3 id="ot"></h3><div class="rule"></div><p id="os"></p><div id="og"></div><a class="go" id="oh" href="#">📖 पाठ आरम्भ करें</a></div></div>
+<div id="open" role="dialog" aria-modal="true"><div class="patra"><button class="x" aria-label="बंद करें">✕</button><div class="sri">॥ श्रीः ॥</div><h3 id="ot"></h3><div class="rule"></div><p id="os"></p><div id="og"></div><a class="go" id="op" href="#">📜 पोथी-रूप में पढ़ें</a><a class="go alt" id="oh" href="#">📖 पुराने रूप में खोलें</a></div></div>
 {lk_js2}
 <script>
 const D={DATA};const O=document.getElementById('open');
-document.querySelectorAll('.pothi').forEach(b=>b.addEventListener('click',()=>{{const d=D[b.dataset.i];ot.textContent=d.t;os.textContent=d.s;og.innerHTML=d.g.map(x=>'<span class="tg">'+x.replace(/[<&]/g,'')+'</span>').join('');oh.href=d.h;O.classList.add('on')}}));
+document.querySelectorAll('.pothi').forEach(b=>b.addEventListener('click',()=>{{const d=D[b.dataset.i];ot.textContent=d.t;os.textContent=d.s;og.innerHTML=d.g.map(x=>'<span class="tg">'+x.replace(/[<&]/g,'')+'</span>').join('');oh.href=d.h;op.style.display=d.p?'':'none';op.href='pothi.html?g='+b.dataset.i;oh.textContent=d.p?'📖 पुराने रूप में खोलें':'📖 पाठ आरम्भ करें';O.classList.add('on')}}));
 O.addEventListener('click',e=>{{if(e.target===O||e.target.classList.contains('x'))O.classList.remove('on')}});
 document.addEventListener('keydown',e=>{{if(e.key==='Escape')O.classList.remove('on')}});
 q.addEventListener('input',()=>{{const v=q.value.trim();let n=0;document.querySelectorAll('.shelf').forEach(s=>{{let c=0;s.querySelectorAll('.pothi').forEach(b=>{{const d=D[b.dataset.i];const ok=!v||(d.t+' '+d.s).includes(v);b.classList.toggle('hid',!ok);c+=ok}});s.style.display=c?'':'none';n+=c}});none.style.display=n?'none':'block'}});
@@ -110,4 +114,8 @@ q.addEventListener('input',()=>{{const v=q.value.trim();let n=0;document.querySe
 import os
 os.makedirs(f'{G}/granthalaya/granth-demo', exist_ok=True)
 open(f'{G}/granthalaya/granth-demo/index.html', 'w', encoding='utf-8').write(PAGE)
+READER = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'pothi.html'), encoding='utf-8').read()
+READER = READER.replace('/*LOCK_HEAD*/', lk_js1 + lk_css).replace('<!--LOCK_DIV-->', lk_div).replace('<!--LOCK_JS-->', lk_js2).replace('/*ALLOWED*/', json.dumps({i: BY[i]['t'] for i in POTHI}, ensure_ascii=False))
+open(f'{G}/granthalaya/granth-demo/pothi.html', 'w', encoding='utf-8').write(READER)
+print('pothi-reader', POTHI)
 print('granth-demo', len(B), 'books', len(PAGE) // 1024, 'KB')
