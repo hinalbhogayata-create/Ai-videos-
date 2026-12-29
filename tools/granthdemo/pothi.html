@@ -79,16 +79,31 @@ const $=id=>document.getElementById(id);
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DN=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
 let DAYS=[],FLAT=[],cur=0;
-function extract(src){const i=src.indexOf('const DAYS=');if(i<0)throw 0;let j=i+11,dep=0,str=false,esc=false;
+function extract(src,nm){nm=nm||'const DAYS=';const i=src.indexOf(nm);if(i<0)throw 0;const st=i+nm.length;let j=st,dep=0,str=false,esc=false;
  for(;j<src.length;j++){const c=src[j];if(str){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')str=false;continue}
   if(c==='"')str=true;else if(c==='['||c==='{')dep++;else if(c===']'||c==='}'){dep--;if(!dep){j++;break}}}
- return JSON.parse(src.slice(i+11,j))}
+ return JSON.parse(src.slice(st,j))}
 let lastR='';
+const CPL={'चौ':'चौपाई','दो':'दोहा','छं':'छन्द','श्लो':'श्लोक','सो':'सोरठा'};
+function fromManas(R){return R.N.map((n,ki)=>({n:n,ps:R.P[ki].map(p=>({t:p.t,b:[{k:'k',t:p.k}].concat(p.b.map(x=>{let a=[];if(x[3]&&typeof x[3]==='object')Object.keys(x[3]).forEach(q=>(x[3][q]||[]).forEach(y=>{if(y&&y[1])a.push((y[0]?y[0]+' — ':'')+y[1])}));
+ return {k:'cp',h:(CPL[x[0]]||x[0])+(x[2]?' · '+x[2]:''),t:(x[1]||[]).join('\n'),bh:a.join('\n')}}))}))}))}
+function fromSK(K){return K.F.map((f,fi)=>({n:f[0],d:f[1],ps:K.P.filter(p=>p.f===fi).map(p=>{const b=[];
+ if(Array.isArray(p.ma)&&p.ma.length)b.push({k:'sh',t:p.ma.map(i=>typeof i==='number'?K.mang[i]:i).join('\n'),r:'श्रीरामचरितमानस, सुन्दरकाण्ड'});
+ (p.u||[]).forEach(u=>{const U=(K.U[u[0]]||[]).find(z=>z.n===u[1]);if(!U)return;const kd=u[0]==='sk'?'सुन्दरकाण्ड':'किष्किन्धाकाण्ड';
+  if(U.c&&U.c.length)b.push({k:'cp',h:'चौपाई · '+kd,t:U.c.join('\n')});
+  (U.h||[]).forEach(h=>{if(h)b.push({k:'cp',h:'छन्द',t:Array.isArray(h)?h.join('\n'):h})});
+  if(U.d&&U.d.length)b.push({k:'cp',h:'दोहा '+u[1]+' · '+kd,t:U.d.join('\n')});
+  const bh=p.b&&p.b[u[1]];if(bh)b.push({k:'bh',t:bh})});
+ (Array.isArray(p.k)?p.k:[p.k]).forEach(t=>{if(t)b.push({k:'k',t:t})});
+ (p.p||[]).forEach(q=>b.push({k:'ad',t:q.t,r:q.s,bh:q.a}));
+ if(p.s&&p.s.length)b.push({k:'kv',h:'सीख',t:p.s.map(x=>'• '+x).join('\n')});
+ if(p.n)b.push({k:'n',t:p.n});
+ return {id:p.id,t:p.t,b:b}})})).filter(d=>d.ps.length)}
 function blk(b){const t=b.t,k=b.k;
  const lab=b.h?'<span class="lab">'+E(b.h)+'</span>':'';
  let o='';
  if(k==='sh'||k==='ad'||k==='cp'||k==='st'){
-  o='<div class="sh">'+lab+E(t).replace(/\n/g,'<br>')+(b.r&&b.r!==lastR?'<span class="r">— '+E(b.r)+'</span>':'');
+  o='<div class="sh">'+lab+(k==='cp'?E(t).replace(/।\s*(?=\S)/g,'।<br>'):E(t)).replace(/\n/g,'<br>')+(b.r&&b.r!==lastR?'<span class="r">— '+E(b.r)+'</span>':'');
   if(Array.isArray(b.w)&&b.w.length)o+='<div class="w">'+b.w.map(x=>'<span><b>'+E(x[0])+'</b> = '+E(x[1])+'</span>').join('')+'</div>';
   o+='</div>';if(b.r)lastR=b.r;
   if(b.bh)o+='<div class="bh"><span class="lab">भावार्थ</span>'+E(b.bh)+'</div>';
@@ -126,7 +141,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx
 (async()=>{
  if(!Object.prototype.hasOwnProperty.call(OK,g)){$('leaf').innerHTML='<div class="msg" style="color:#5c0f12">यह पोथी उपलब्ध नहीं। <a href="./">ग्रंथ-भण्डार</a></div>';return}
  $('tt').firstChild.textContent=OK[g];document.title=OK[g]+' · पोथी';
- try{const r=await fetch('/granthalaya/'+g+'/');DAYS=extract(await r.text())}catch(e){$('leaf').innerHTML='<div class="msg" style="color:#5c0f12">पोथी लोड नहीं हुई — इंटरनेट जाँचें।</div>';return}
+ try{const r=await fetch('/granthalaya/'+g+'/');const src=await r.text();DAYS=src.indexOf('const DAYS=')>=0?extract(src):src.indexOf('var RM={"N"')>=0?fromManas(extract(src,'var RM=')):fromSK(extract(src,'var SK={"F"'.slice(0,7)))}catch(e){$('leaf').innerHTML='<div class="msg" style="color:#5c0f12">पोथी लोड नहीं हुई — इंटरनेट जाँचें।</div>';return}
  DAYS.forEach((d,di)=>(d.ps||[]).forEach((p,pi)=>FLAT.push({d:di,p:pi})));
  let s=parseInt(location.hash.slice(1));if(isNaN(s)){try{s=parseInt(localStorage.getItem('pothi-'+g))}catch(e){}}
  show(isNaN(s)?0:s,false)})();

@@ -12,15 +12,22 @@ for m in re.finditer(r'<a class="bk" href="([^"]+)">(.*?)</a>', S, re.S):
     if not t: continue
     B.append({'h': '/granthalaya/' + h, 'id': h.strip('/'), 't': txt(t.group(1)), 's': txt(sm.group(1)) if sm else '', 'g': tags})
 B.append({'h': '/granthalaya/nirnay-sindhu/', 'id': 'nirnay-sindhu', 't': 'निर्णयसिन्धु', 's': 'कमलाकर भट्ट कृत · व्रत-पर्व निर्णय · खोज', 'g': []})
+TOOLS = []
+for m in re.finditer(r'<a class="tool" href="([^"]+)"[^>]*><em>(.*?)</em><b>(.*?)</b><small>(.*?)</small></a>', S):
+    h = m.group(1); h = h if h.startswith('/') else '/granthalaya/' + h
+    tid = 'tool-' + h.strip('/').replace('/', '-')
+    if any(x['h'] == h for x in B): continue
+    B.append({'h': h, 'id': tid, 't': txt(m.group(3)), 's': txt(m.group(2)) + ' ' + txt(m.group(4)), 'g': ['उपकरण']}); TOOLS.append(tid)
 CAT = [('पुराण · इतिहास · कथा', '#8e1d29', ['shrimad-bhagavad-gita', 'shrimad-bhagavat', 'devi-bhagavat', 'shiv-puran', 'ramcharitmanas', 'sundarkand-katha', 'bhaktamal']),
        ('उपासना · तन्त्र · सुभाषित', '#5b2a86', ['shrividya-rahasya', 'shrichakra-nityarchan', 'shrichakra-anukramanika', 'subhashit-ratna-bhandagar']),
        ('कर्मकाण्ड · संस्कार · पद्धति', '#b4570b', ['puja-paddhati', 'sanskar-paddhati', 'vivah-paddhati', 'saptapadi', 'nitya-tarpan-vidhi', 'markandeya-pujan', 'tulsi-vivah-pujan', 'dakshin-puja-paddhati']),
        ('पञ्चाङ्ग · निर्णय', '#1f5e3a', ['nirnay-sindhu', 'aaj-ka-panchang'])]
+CAT.insert(4, ('उपकरण · ज्योतिष', '#7a3b0c', TOOLS))
 used = {i for _, _, l in CAT for i in l}
 CAT.append(('प्रचार-सामग्री · अन्य', '#3c4a63', [b['id'] for b in B if b['id'] not in used]))
 BY = {b['id']: b for b in B}
 import os as _os
-POTHI = [b['id'] for b in B if _os.path.exists(f"{G}/granthalaya/{b['id']}/index.html") and 'const DAYS=' in open(f"{G}/granthalaya/{b['id']}/index.html", encoding='utf-8').read()]
+POTHI = [b['id'] for b in B if _os.path.exists(f"{G}/granthalaya/{b['id']}/index.html") and any(x in open(f"{G}/granthalaya/{b['id']}/index.html", encoding='utf-8').read() for x in ('const DAYS=[', 'var RM={"N"', 'var SK={"F"'))]
 for i in POTHI: BY[i]['p'] = 1
 CLOTH = ['#a3122a', '#c2410c', '#b8860b', '#7c1d6f', '#14532d', '#1e3a8a', '#9a3412', '#7f1d1d']
 shelves = []; k = 0
@@ -34,12 +41,12 @@ for name, col, ids in CAT:
 # ताला — ग्रंथालय मुख्य पेज से अक्षरशः
 lk_js1 = re.search(r'<script>try\{if\(localStorage\.getItem\("niyati-acharya"\).*?</script>', S).group(0)
 lk_css = re.search(r'<style>html\.nlock body>\*.*?</style>', S, re.S).group(0)
-lk_div = re.search(r'<div id="nLock">.*?</form></div>', S, re.S).group(0).replace('src="../images/', 'src="/images/').replace('href="../', 'href="/')
+lk_div_orig = re.search(r'<div id="nLock">.*?</form></div>', S, re.S).group(0); lk_div = lk_div_orig.replace('src="../images/', 'src="/images/').replace('href="../', 'href="/')
 lk_js2 = re.search(r'<script>document\.getElementById\("nLockF"\).*?</script>', S, re.S).group(0)
 DATA = json.dumps(BY, ensure_ascii=False)
 PAGE = f'''<!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ग्रंथ-भण्डार · डेमो</title><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>ग्रंथ-भण्डार · ग्रंथालय</title><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
 <link rel="manifest" href="/granthalaya/app.webmanifest"><link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 {lk_js1}{lk_css}<link rel="stylesheet" href="/granthalaya/fonts/trad.css">
 <style>
@@ -95,8 +102,8 @@ body{{min-height:100vh;font-family:'Tiro Devanagari Hindi','Rasa',serif;color:#3
 </style></head><body>
 {lk_div}
 <div class="wrap">
-<header class="crown"><div class="om">ॐ</div><h1>ग्रंथ-भण्डार</h1><p>ग्रंथालय · नया रूप (डेमो) · ॥ गुरु कृपा ही केवलम् ॥</p><div class="toran">{'<i></i>' * 11}</div></header>
-<div class="tools"><input id="q" type="search" placeholder="🔍 ग्रंथ खोजें…" autocomplete="off"><a href="/granthalaya/">पुराना रूप</a></div>
+<header class="crown"><div class="om">ॐ</div><h1>ग्रंथ-भण्डार</h1><p>नियति ग्रंथालय · ॥ गुरु कृपा ही केवलम् ॥</p><div class="toran">{'<i></i>' * 11}</div></header>
+<div class="tools"><input id="q" type="search" placeholder="🔍 ग्रंथ खोजें…" autocomplete="off"><a href="/granthalaya/#old" onclick="try{{localStorage.setItem('gview','old')}}catch(e){{}}">पुराना रूप</a></div>
 {''.join(shelves)}
 <p class="none" id="none">कोई ग्रंथ नहीं मिला।</p>
 <div class="foot"><b>नियति · ग्रंथालय</b>किसी पोथी को छुएँ — वह खुलेगी, फिर “पाठ आरम्भ करें” दबाएँ।</div>
@@ -105,7 +112,7 @@ body{{min-height:100vh;font-family:'Tiro Devanagari Hindi','Rasa',serif;color:#3
 {lk_js2}
 <script>
 const D={DATA};const O=document.getElementById('open');
-document.querySelectorAll('.pothi').forEach(b=>b.addEventListener('click',()=>{{const d=D[b.dataset.i];ot.textContent=d.t;os.textContent=d.s;og.innerHTML=d.g.map(x=>'<span class="tg">'+x.replace(/[<&]/g,'')+'</span>').join('');oh.href=d.h;op.style.display=d.p?'':'none';op.href='pothi.html?g='+b.dataset.i;oh.textContent=d.p?'📖 पुराने रूप में खोलें':'📖 पाठ आरम्भ करें';O.classList.add('on')}}));
+document.querySelectorAll('.pothi').forEach(b=>b.addEventListener('click',()=>{{const d=D[b.dataset.i];ot.textContent=d.t;os.textContent=d.s;og.innerHTML=d.g.map(x=>'<span class="tg">'+x.replace(/[<&]/g,'')+'</span>').join('');oh.href=d.h;op.style.display=d.p?'':'none';op.href='pothi.html?g='+b.dataset.i;oh.textContent=d.p?'📖 पुराने रूप में खोलें':(d.g.includes('उपकरण')?'🧭 खोलें':'📖 पाठ आरम्भ करें');O.classList.add('on')}}));
 O.addEventListener('click',e=>{{if(e.target===O||e.target.classList.contains('x'))O.classList.remove('on')}});
 document.addEventListener('keydown',e=>{{if(e.key==='Escape')O.classList.remove('on')}});
 q.addEventListener('input',()=>{{const v=q.value.trim();let n=0;document.querySelectorAll('.shelf').forEach(s=>{{let c=0;s.querySelectorAll('.pothi').forEach(b=>{{const d=D[b.dataset.i];const ok=!v||(d.t+' '+d.s).includes(v);b.classList.toggle('hid',!ok);c+=ok}});s.style.display=c?'':'none';n+=c}});none.style.display=n?'none':'block'}});
@@ -118,4 +125,13 @@ READER = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'pothi
 READER = READER.replace('/*LOCK_HEAD*/', lk_js1 + lk_css).replace('<!--LOCK_DIV-->', lk_div).replace('<!--LOCK_JS-->', lk_js2).replace('/*ALLOWED*/', json.dumps({i: BY[i]['t'] for i in POTHI}, ensure_ascii=False))
 open(f'{G}/granthalaya/granth-demo/pothi.html', 'w', encoding='utf-8').write(READER)
 print('pothi-reader', POTHI)
+# मुख्य ग्रंथालय → नया रूप (गृह-पृष्ठ); “पुराना रूप” चुनने पर याद रहता है
+IX = f'{G}/granthalaya/index.html'; s0 = open(IX, encoding='utf-8').read()
+s1 = re.sub(r'<!--gview-->.*?<!--/gview-->', '', s0, flags=re.S)
+red = '<!--gview--><script>try{if(location.hash==="#old")localStorage.setItem("gview","old");if(localStorage.getItem("gview")!=="old")location.replace("/granthalaya/granth-demo/")}catch(e){}</script><!--/gview-->'
+s1 = s1.replace(lk_js1, lk_js1 + red, 1)
+btn = '<!--gview--><a href="/granthalaya/granth-demo/" onclick="try{localStorage.removeItem(\'gview\')}catch(e){}" style="position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:30;padding:10px 16px;border-radius:30px;background:linear-gradient(135deg,#7a1508,#3e0804);color:#ffe7a8;border:1.5px solid #c99a3a;font:400 15px \'Yatra One\',serif;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.4)">📜 ग्रंथमय रूप</a><!--/gview-->'
+s1 = s1.replace(lk_div_orig, lk_div_orig + btn, 1)
+if s1 != s0: open(IX, 'w', encoding='utf-8').write(s1)
+print('main-switch', s1.count('<!--gview-->'))
 print('granth-demo', len(B), 'books', len(PAGE) // 1024, 'KB')
