@@ -714,7 +714,6 @@
         });
         const rowsOf = (list) => list.map((x) => [`<b>${x.d} ${MONTH[x.m - 1]} ${x.y}</b><br><small>${VAAR[x.r.di.wd]}</small>`, `<small>${hinduDate(x)}</small>`, x.r.grade === "uttam" ? "उत्तम" : "मध्यम"]);
         if (others.length) { blocks.push(H.h2("अन्य शुभ दिन", "#7a1520")); const r = rowsOf(others); for (let i = 0; i < r.length; i += 8) blocks.push(H.table(["दिनांक", "तिथि · नक्षत्र", "श्रेणी"], r.slice(i, i + 8))); }
-        /*ds*/ if (dsOk.length) { blocks.push(H.h2("🌙 दिन शुद्धि मुहूर्त", "#1f4e79")); const dr = dsOk.slice(0, 40).map((x) => { const b = bestSlot(DS_T, x); return [`<b>${x.d} ${MONTH[x.m - 1]} ${x.y}</b><br><small>${VAAR[x.r.di.wd]}</small>`, `<small>${hinduDate(x)}</small>`, `${tm(b.s, z)} – ${tmD(b.e, z, x.r.di.rise)}`]; }); for (let i = 0; i < dr.length; i += 8) blocks.push(H.table(["दिनांक", "तिथि · नक्षत्र", "शुभ समय"], dr.slice(i, i + 8))); }
         if (window.__PD) blocks.push(...window.__PD.blocks(T.id, plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))]), res.map((x) => iso([x.y, x.m, x.d])), H));
         blocks.push(H.note("<b>आधार:</b> " + H.esc(SRC[WHO[T.id]] || SRC[T.id] || "मुहूर्त चिन्तामणि") + "। गणना निरयण (लाहिड़ी अयनांश), कार्य-स्थल के सूर्योदय से। अन्तिम निर्णय आचार्य कुल-परम्परा देखकर करें।"));
         const fnm = (nmT + " " + (names || "")).trim().replace(/[^\wऀ-ॿ]+/g, "-").slice(0, 50), ds = td.getFullYear() + String(td.getMonth() + 1).padStart(2, "0") + String(td.getDate()).padStart(2, "0");
