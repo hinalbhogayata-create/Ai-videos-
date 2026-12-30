@@ -561,7 +561,7 @@
       const [y, m, d] = ymd(days[k]);
       const di = M.dayInfo(y, m, d, loc, 10);
       const r = di && M.evalDay(T, di);
-      /*ds*/ const rg = di && M.evalDay(DS_T, di); if (rg) { const bg = pp.map((x) => ({ who: x.who, b: M.personBala(rg, x.p, x.role) })); DSR.push({ y, m, d, n: days[k], r: rg, bal: bg, ok: bg.every((x) => balaOk(x.b)) }); }
+      /*ds*/ const rg = di && M.evalDay(DS_T, di); if (rg) { /*ds2*/ const bg = pp.map((x) => ({ who: x.who, b: M.personBala(rg, x.p, null) })); DSR.push({ y, m, d, n: days[k], r: rg, bal: bg, ok: bg.every((x) => !x.b || (x.b.chandra === "ok" && x.b.tara !== "bad")) }); }
       if (r) {
         const bal = pp.map((x) => ({ who: x.who, b: M.personBala(r, x.p, x.role) }));
         res.push({ y, m, d, n: days[k], r, bal, ok: bal.every((x) => balaOk(x.b)), pref: (plan.pref || []).includes(days[k]), out: outside.has(days[k]) });
@@ -662,7 +662,8 @@
       <p class="range small">${plan.txt}</p>`;
     if (!res.length) { out.innerHTML = `<div class="card">${head}<p class="warn">इस अवधि में शास्त्र अनुसार कोई शुद्ध मुहूर्त नहीं मिला। "अपनी अवधि स्वयं चुनें" से अवधि बढ़ाकर देखें, या आचार्य से परामर्श करें।</p>${dsHtml()}</div>`; /*pd-e*/ if (window.__PD) window.__PD.after(T, out, [], [], plan.ranges.map((r) => [iso(ymd(r.from)), iso(ymd(r.to))])); return; }
     res.forEach((x) => { x.b = bestSlot(T, x); });
-    const good = res.filter((x) => x.ok), weak = res.filter((x) => !x.ok);
+    /*ds2*/ const good0 = res.filter((x) => x.ok), good2 = res.filter((x) => x.bal.every((q) => !q.b || (q.b.chandra === "ok" && q.b.tara !== "bad"))), gPuja = !good0.length && good2.length > 0;
+    const good = gPuja ? good2 : good0, weak = res.filter((x) => !good.includes(x));
     const pool = good.length ? good : res;
     const rank = (x) => (x.r.grade === "uttam" ? 2 : 1) + (x.r.goodLagna ? 0.5 : 0) + (x.b.ch && CH_GOOD.includes(x.b.ch) ? 0.5 : 0) + (x.pref ? 3 : 0) - (x.out ? 4 : 0);
     const nearN = pool.filter((x) => x.out).sort((a, b) => rank(b) - rank(a) || a.n - b.n).slice(0, 3);
@@ -682,9 +683,9 @@
     const table = (list) => `<table><thead><tr><th>दिनांक</th><th>तिथि · नक्षत्र</th><!--nt-h--><th>श्रेणी</th><th>दिन शुद्धि</th>${nP ? "<th>व्यक्तिगत बल</th>" : ""}</tr></thead><tbody>${list.map(row).join("")}</tbody></table>`;
     const others = pool.filter((x) => !bestSet.has(x));
     out.innerHTML = `<div class="card">${head}
-      <div class="sumbox"><div><b>${res.length}</b><small>पंचांग-शुद्ध दिन</small></div>${nP ? `<div><b>${good.length}</b><small>${esc(names)} के लिए भी अनुकूल</small></div>` : ""}<div><b>${best.length}</b><small>सर्वश्रेष्ठ चुने गए</small></div></div>
+      <div class="sumbox"><div><b>${res.length}</b><small>पंचांग-शुद्ध दिन</small></div>${nP ? `<div><b>${good.length}</b><small>${/*ds3*/gPuja ? "चन्द्र-बल अनुकूल (गुरु/सूर्य-पूजा सहित)" : esc(names) + " के लिए भी अनुकूल"}</small></div>` : ""}<div><b>${best.length}</b><small>सर्वश्रेष्ठ चुने गए</small></div></div>
       ${nP ? "" : `<p class="alert">ℹ️ जन्म विवरण नहीं भरा, इसलिए व्यक्तिगत चन्द्र-बल / तारा-बल नहीं जाँचा गया।</p>`}
-      ${nP && !good.length ? `<p class="alert">⚠️ इस अवधि में किसी दिन व्यक्तिगत बल पूर्ण अनुकूल नहीं — नीचे पंचांग-शुद्ध दिन दिखाए हैं; ग्रह-शान्ति / पूजा के साथ आचार्य से निर्णय लें।</p>` : ""}
+      ${gPuja ? `<p class="alert">🙏 इस अवधि में ${pp.some((q) => q.role === "kanya") ? "कन्या का गुरु-बल / वर का सूर्य-बल" : "गुरु / सूर्य-बल"} 4, 8 या 12वें भाव में है (गुरु एक राशि में लगभग वर्ष भर रहते हैं, इसलिए हर दिन यही रहता है)। परम्परा अनुसार गुरु / सूर्य-पूजा (शान्ति) करके कार्य किया जाता है — नीचे वे दिन हैं जिनमें <b>चन्द्र-बल अनुकूल</b> है। अन्तिम निर्णय आचार्य करें।</p>` : ""}${nP && !good.length ? `<p class="alert">⚠️ इस अवधि में किसी दिन व्यक्तिगत बल पूर्ण अनुकूल नहीं — नीचे पंचांग-शुद्ध दिन दिखाए हैं; ग्रह-शान्ति / पूजा के साथ आचार्य से निर्णय लें।</p>` : ""}
       <h3 class="sec">⭐ सर्वश्रेष्ठ मुहूर्त <small>Recommended dates, in date order</small></h3>
       <div class="mcs">${best.map(card).join("")}</div> <!--nt-l-->
       ${others.length ? `<details class="all"><summary>अन्य शुभ दिन (${others.length})</summary>${table(others)}</details>` : ""}
