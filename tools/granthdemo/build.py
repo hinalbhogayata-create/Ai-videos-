@@ -19,7 +19,7 @@ for m in re.finditer(r'<a class="tool" href="([^"]+)"[^>]*><em>(.*?)</em><b>(.*?
     if any(x['h'] == h for x in B): continue
     B.append({'h': h, 'id': tid, 't': txt(m.group(3)), 's': txt(m.group(2)) + ' ' + txt(m.group(4)), 'g': ['उपकरण']}); TOOLS.append(tid)
 CAT = [('पुराण · इतिहास · कथा', '#8e1d29', ['shrimad-bhagavad-gita', 'shrimad-bhagavat', 'devi-bhagavat', 'shiv-puran', 'ramcharitmanas', 'sundarkand-katha', 'bhaktamal']),
-       ('उपासना · तन्त्र · सुभाषित', '#5b2a86', ['shrividya-rahasya', 'shrichakra-nityarchan', 'shrichakra-anukramanika', 'subhashit-ratna-bhandagar']),
+       ('उपासना · तन्त्र · सुभाषित', '#5b2a86', ['shrividya-rahasya', 'shrichakra-nityarchan', 'tripurasundari-pujakalpa', 'subhashit-ratna-bhandagar']),
        ('कर्मकाण्ड · संस्कार · पद्धति', '#b4570b', ['puja-paddhati', 'sanskar-paddhati', 'vivah-paddhati', 'saptapadi', 'nitya-tarpan-vidhi', 'markandeya-pujan', 'tulsi-vivah-pujan', 'dakshin-puja-paddhati']),
        ('पञ्चाङ्ग · निर्णय', '#1f5e3a', ['nirnay-sindhu', 'aaj-ka-panchang'])]
 CAT.insert(4, ('उपकरण · ज्योतिष', '#7a3b0c', TOOLS))

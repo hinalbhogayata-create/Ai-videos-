@@ -16,7 +16,7 @@ B = {  # href: (पंक्ति-1, पंक्ति-2, रंग-1, रं�
     'sundarkand-katha/': ('सुन्दर', 'काण्ड', '#d9661a', '#8a3008'),
     'ramcharitmanas/': ('श्री', 'रामचरित<br>मानस', '#8a4fc2', '#47206e'),
     'shrichakra-nityarchan/': ('श्रीचक्र', 'नित्यार्चन', '#a3123a', '#5a0820'),
-    'shrichakra-anukramanika/': ('श्रीचक्र', 'अनुक्रमणिका', '#8e1d52', '#4d0b2b'),
+    'tripurasundari-pujakalpa/': ('त्रिपुरसुन्दरी', 'पूजाकल्प', '#6e1d1d', '#3a0a0a'),
     'aaj-ka-panchang/': ('सङ्कल्प', 'पञ्चाङ्ग', '#b5651d', '#6b3409'),
     'vivah-paddhati/': ('वैदिक', 'विवाह', '#c2185b', '#6d0b33'),
     'saptapadi/': ('सात फेरे', 'सप्तपदी', '#d84315', '#7a2108'),
@@ -47,6 +47,10 @@ def fix(m):
     body = m.group(0); k = body.count('<a class="bk"')
     return re.sub(r'<small>गीता · भागवत[^<]*</small>', f'<small>गीता · भागवत · देवीभागवत · शिवपुराण · मानस · सुन्दरकाण्ड · {k} ग्रंथ</small>', body, count=1)
 s = re.sub(r'<b>शास्त्र, पुराण एवं कथा</b>.*?</div></details>', fix, s, count=1, flags=re.S)
+def fixn(m):
+    body = m.group(0); k = body.count('<a class="bk"')
+    return re.sub(r'<small>श्रीचक्र अर्चन[^<]*</small>', f'<small>श्रीचक्र अर्चन · पूजाकल्प · संकल्प · {k} ग्रंथ</small>', body, count=1)
+s = re.sub(r'<b>नित्य कर्म एवं उपासना</b>.*?</div></details>', fixn, s, count=1, flags=re.S)
 s = re.sub(r'<style id="gbCss">.*?</style>', '', s, flags=re.S)
 s = s.replace('</head>', CSS + '</head>', 1)
 open(P, 'w', encoding='utf-8').write(s)

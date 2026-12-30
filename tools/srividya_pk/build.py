@@ -155,9 +155,10 @@ open(f'{out}/index.html', 'w', encoding='utf-8').write(s)
 nps = sum(len(d['ps']) for d in DAYS)
 gi = f'{G}/granthalaya/index.html'; g = open(gi, encoding='utf-8').read()
 g = re.sub(r'<a class="bk" href="tripurasundari-pujakalpa/">.*?</a>', '', g, flags=re.S)
-m = re.search(r'<a class="bk" href="shrividya-rahasya/">(.*?)</a>', g, flags=re.S)
+# नित्य कर्म एवं उपासना विभाग में, श्रीचक्र नित्यार्चन विधि के बाद (आचार्य जी का निर्देश)
+m = re.search(r'<a class="bk" href="shrichakra-nityarchan/">(.*?)</a>', g, flags=re.S)
 if m:
-    card = ('<a class="bk" href="tripurasundari-pujakalpa/"><span class="i">श्री</span><span><b>श्रीमहात्रिपुरसुन्दरीपूजाकल्पः</b><small>वाविळ्ळ, मद्रास 1952 · अक्षरशः · न्यास · पूजाकल्प · षडाम्नाय · नवावरण · श्रीविद्यादीपिका</small>'
+    card = ('<a class="bk" href="tripurasundari-pujakalpa/"><span class="i">श्री</span><span><b>श्रीमहात्रिपुरसुन्दरी<wbr>पूजाकल्पः</b><small>वाविळ्ळ, मद्रास 1952 · अक्षरशः · न्यास · पूजाकल्प · षडाम्नाय · नवावरण · श्रीविद्यादीपिका</small>'
             '<span class="tg app">ऐप</span><span class="tg">ऑफ़लाइन</span><span class="tg">श्रीविद्या</span></span></a>')
     g = g[:m.end()] + card + g[m.end():]
 open(gi, 'w', encoding='utf-8').write(g)
