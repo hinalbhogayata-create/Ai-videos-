@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ग्रंथालय → "शास्त्र, पुराण एवं कथा" के भीतर देवता-अनुसार उप-फ़ोल्डर (आचार्य जी का निर्देश)।
-श्रीकृष्ण · श्रीराम · शिव · देवी · श्रीगणेश · अन्य। देवी फ़ोल्डर में नित्य-कर्म वाले श्रीचक्र ग्रंथों की प्रति (class="bk dup") भी।
+श्रीकृष्ण · श्रीराम · शिव · देवी · अन्य (श्रीगणेश फ़ोल्डर हटाया — गणेशपुराण रद्द)। देवी फ़ोल्डर में नित्य-कर्म वाले श्रीचक्र ग्रंथों की प्रति (class="bk dup") भी।
 granth_badges.py के बाद चलाएँ।  Usage: deity_folders.py <gh-pages worktree>  (idempotent)"""
 import sys, re
 G = sys.argv[1]; P = f'{G}/granthalaya/index.html'
@@ -9,8 +9,7 @@ DEV = [  # key, नाम, उप-शीर्षक, चिह्न, रंग
     ('dev-krishna', 'भगवान श्रीकृष्ण', 'गीता · भागवत', 'कृष्ण', '#1f4fa3', '#0d2a63', ['shrimad-bhagavad-gita/', 'shrimad-bhagavat/', 'gita-pravachan-note/']),
     ('dev-ram', 'भगवान श्रीराम', 'रामचरितमानस · सुन्दरकाण्ड', 'राम', '#d9661a', '#8a3008', ['ramcharitmanas/', 'sundarkand-katha/']),
     ('dev-shiv', 'भगवान शिव', 'शिवपुराण', 'शिव', '#4a5a78', '#1e2a40', ['shiv-puran/']),
-    ('dev-devi', 'आद्यशक्ति देवी', 'देवीभागवत · श्रीविद्या · श्रीचक्र', 'देवी', '#b0122b', '#5e0616', ['devi-bhagavat/', 'shrividya-rahasya/', '@shrichakra-nityarchan/', '@tripurasundari-pujakalpa/']),
-    ('dev-ganesh', 'भगवान श्रीगणेश', 'गणेशपुराण', 'गणेश', '#d98b00', '#7a4a00', ['ganesh-puran/']),
+    ('dev-devi', 'आद्यशक्ति देवी', 'देवीभागवत · मार्कण्डेयपुराण · श्रीविद्या · श्रीचक्र', 'देवी', '#b0122b', '#5e0616', ['devi-bhagavat/', 'markandeya-puran/', 'shrividya-rahasya/', '@shrichakra-nityarchan/', '@tripurasundari-pujakalpa/']),
     ('dev-anya', 'अन्य देवता एवं सामान्य ग्रंथ', 'भक्तमाल · सुभाषित · पूजा पद्धति', 'देव', '#1f6b5c', '#0b3a30', []),
 ]
 m = re.search(r'(<details class="fold" data-k="shastra".*?</summary>)(.*?)(</details>)(?=<details class="fold" data-k="nitya")', s, re.S)
@@ -43,7 +42,7 @@ for key, name, sub, sym, c1, c2, hl in DEV:
     inside = f'<div class="grid">{body}</div>' if n else '<p class="soon">ग्रंथ शीघ्र जोड़ा जा रहा है।</p>'
     subs += (f'<details class="fold sub" data-k="{key}" style="--oc:{c1};--o2:{c2}"><summary><span class="dv" aria-hidden="true">{sym}</span>'
              f'<span class="ft"><b>{name}</b><small>{sub}{cnt}</small></span><span class="fc" aria-hidden="true">›</span></summary>{inside}</details>')
-head = re.sub(r'<small>[^<]*</small>', f'<small>श्रीकृष्ण · श्रीराम · शिव · देवी · श्रीगणेश · {len(total)} ग्रंथ</small>', m.group(1), count=1)
+head = re.sub(r'<small>[^<]*</small>', f'<small>श्रीकृष्ण · श्रीराम · शिव · देवी · {len(total)} ग्रंथ</small>', m.group(1), count=1)
 s = s[:m.start()] + head + f'<div class="grid dvs">{subs}</div>' + m.group(3) + s[m.end():]
 s = re.sub(r'<style id="devCss">.*?</style>', '', s, flags=re.S).replace('</head>', CSS + '</head>', 1)
 # वापस आने पर सभी फ़ोल्डर अपने-आप बंद (आचार्य जी का निर्देश): पुरानी "खुला याद रखो" हटाई + bfcache में भी बंद

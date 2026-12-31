@@ -1,209 +1,116 @@
 #!/usr/bin/env python3
-"""Build granthalaya/markandeya-pujan/ — वर्षवृद्धि मार्कण्डेय पूजन विधान.
-Source: श्रीनैमित्तिककर्मप्रकाश (पूर्वार्ध) पृ. २३३–२३६ "अथ वर्षवृद्धौ मार्कण्डेयपूजनप्रयोगः".
-Reuses the lock, menu, footer, guru banner and CSS of nitya-tarpan-vidhi/index.html.
-Usage: build.py <gh-pages worktree> <dev repo>"""
-import sys, os, shutil, re, html as H
-G, DEV = sys.argv[1], sys.argv[2]
-sys.path.insert(0, DEV + '/tools/panchang'); import skp
+"""ग्रंथालय → श्रीमार्कण्डेयमहापुराण (भाषाटीका सहित) — मूल पोथी के पृष्ठ-चित्र + पुस्तक की अपनी अध्याय-सूची।
+स्रोत: श्रीवेङ्कटेश्वर स्टीम प्रेस, मुंबई; संस्कृत मूल + पं. कन्हैयालाल मिश्र (मुरादाबाद) कृत भाषाटीका (सं. 1958 पूर्ण)।
+archive.org: ujxz_markandeya-purana-bhasha-tika-jwala-prasad-mishra-by-vyasa-sanskrit-and-hin (720 स्कैन)।
+कोई शब्द अपनी ओर से नहीं; केवल पुस्तक के पृष्ठ व पुस्तक की अनुक्रमणिका।
+Usage: build.py <gh-pages worktree> [scan-dir]   (idempotent; scan-dir हो तो चित्र बनाता है, पहले से बने हों तो छोड़ता है)"""
+import sys, os, re, html
+G = sys.argv[1]
+here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
+from index import IDX
+OUT = f'{G}/granthalaya/markandeya-puran'; os.makedirs(f'{OUT}/p', exist_ok=True)
+PAGES = list(range(10, 710))          # 0010 भूमिका … 0709 अन्तिम पृष्ठ (आवरण/विज्ञापन छोड़े)
+GAP_AFTER = 218                       # पत्र 102 (दोनों ओर) स्कैन में नहीं है
+SRC = sys.argv[2] if len(sys.argv) > 2 else ''
+if SRC and os.path.isdir(SRC):
+    from PIL import Image, ImageOps
+    for n in PAGES:
+        o = f'{OUT}/p/{n:04d}.webp'
+        if os.path.exists(o): continue
+        im = Image.open(f'{SRC}/{n:04d}.jpg').convert('L')
+        im = im.resize((1300, round(im.height * 1300 / im.width)), Image.LANCZOS)
+        ImageOps.autocontrast(im, cutoff=1).save(o, 'WEBP', quality=36, method=6)
+miss = [n for n in PAGES if not os.path.exists(f'{OUT}/p/{n:04d}.webp')]
+assert not miss, f'चित्र नहीं मिले: {miss[:5]}… (scan-dir दें)'
+
+def label(n):
+    if n < 16: return 'भूमिका · अनुक्रमणिका'
+    if n == 16: return 'पत्र १ · आरम्भ'
+    if n <= GAP_AFTER: p, side = ((n - 15) // 2, 'अग्र') if n % 2 else ((n - 16) // 2, 'पृष्ठ')
+    else: p, side = ((n - 13) // 2, 'अग्र') if n % 2 else ((n - 14) // 2, 'पृष्ठ')
+    return f'पत्र {p} · {side}'
+def target(p):  # अनुक्रमणिका का पत्र → उससे ठीक पहले वाला पृष्ठ-चित्र (अध्याय का आरम्भ अवश्य दिखे)
+    q = p - 1
+    n = 2 * q + 16 if q <= 101 else 2 * q + 14
+    return 16 if p <= 1 else n
+DV = str.maketrans('0123456789', '०१२३४५६७८९')
+
+rows = ''.join(f'<a class="ar" href="#p{target(p)}" data-q="{a} {html.escape(t)}"><b>{str(a).translate(DV)}</b><span>{html.escape(t)}</span><i>पत्र {str(p).translate(DV)}</i></a>' for a, t, p in IDX)
+pages = ''
+for n in PAGES:
+    pages += f'<figure id="p{n}"><img loading="lazy" decoding="async" src="p/{n:04d}.webp" alt="{label(n)}" width="1300" height="600"><figcaption>{label(n)}</figcaption></figure>'
+    if n == GAP_AFTER:
+        pages += ('<div class="gap" id="gap102"><b>पत्र १०२ (दोनों पृष्ठ) — मूल स्कैन में उपलब्ध नहीं</b>'
+                  '<span>अध्याय २७ (नित्य नैमित्तिकादि श्राद्धकल्प) के श्लोक लगभग ७ से २४ इसी पत्र पर हैं। '
+                  'प्रमाणित प्रति न मिलने तक यहाँ अपनी ओर से कुछ नहीं लिखा गया है।</span></div>')
+
 src = open(f'{G}/granthalaya/nitya-tarpan-vidhi/index.html', encoding='utf-8').read()
-out = f'{G}/granthalaya/markandeya-pujan'; os.makedirs(out, exist_ok=True)
+hlock = re.search(r'<script>try\{if\(localStorage\.getItem\("niyati-acharya"\).*?</script>', src, re.S).group(0)
+hstyle = re.search(r'<style>html\.nlock.*?</style>', src, re.S).group(0) + re.search(r'<!--nb-->.*?<!--/nb-->', src, re.S).group(0)
+b0 = src.index('<body>') + 6; lk = src.index('document.getElementById("nLockF")', b0)
+block = src[b0:src.index('</script>', lk) + 9].replace('<h1>ग्रंथालय · Granthalaya</h1>', '<h1>मार्कण्डेय पुराण</h1>', 1)
 
-head = src[:src.index('</head>')]
-head = re.sub(r'<!--pwa-->.*?<!--/pwa-->', '', head, flags=re.S)
-head = re.sub(r'<title>[^<]*</title>', '<title>मार्कण्डेय पूजन विधान · वर्षवृद्धि · Niyati ग्रंथालय</title>', head, count=1)
-b0 = src.index('<body>'); lk = src.index('document.getElementById("nLockF")', b0)
-body_lock = src[b0:src.index('</script>', lk) + 9]
-_le = src.index('</script>', lk) + 9
-bstyles = ''.join(re.findall(r'<style[^>]*>.*?</style>', src[_le:src.index('<header')], re.S))
-gvb = re.search(r'<section class="gvb".*?</section>', src, re.S).group(0)
-tail = src[src.index('<!--nf-->'):]
-e = H.escape
-D = '०१२३४५६७८९'
-def dn(n): return ''.join(D[int(c)] for c in str(n))
+CSS = """
+:root{--mr:#5c0f12;--gd:#c9a25a;--bg:#fbf5ea;--ink:#2d1a0e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tiro Devanagari Hindi','Rasa',serif}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#7a141b,#3f0812);color:#f6e3b4;padding:10px 14px calc(10px);display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.top a.bk{color:#f1cf73;font-size:24px;text-decoration:none;padding:4px 6px;line-height:1}
+.top h1{margin:0;font-size:clamp(1.05rem,4.6vw,1.4rem);font-weight:600;line-height:1.2}.top h1 small{display:block;font-size:.72em;color:#e8c478;font-weight:400}
+.top .tb{all:unset;margin-left:auto;cursor:pointer;background:#f1cf73;color:#3f0812;border-radius:20px;padding:7px 13px;font:600 14px 'Tiro Devanagari Hindi',serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+.intro{background:#fff;border:1px solid #e6cf9c;border-radius:16px;padding:16px 18px;margin:6px 0 14px;line-height:1.7}
+.intro h2{margin:0 0 6px;color:var(--mr);font-size:clamp(1.2rem,5vw,1.6rem);text-align:center}
+.intro .sk{text-align:center;font-family:'Tiro Devanagari Sanskrit',serif;color:#7a141b;font-size:1.05rem;margin:4px 0 10px}
+.intro p{margin:6px 0;font-size:.98rem}.intro .nt{background:#fff4e2;border-left:4px solid #c9a25a;padding:8px 12px;border-radius:8px;font-size:.93rem}
+#idx{background:#fff;border:1px solid #e6cf9c;border-radius:16px;padding:12px;margin-bottom:18px}
+#idx summary{cursor:pointer;font-size:1.15rem;color:var(--mr);font-weight:600;padding:4px 2px}
+#q{width:100%;margin:10px 0;padding:11px 14px;border:1px solid #d9bf86;border-radius:12px;font:inherit;font-size:16px;background:#fffdf8}
+.ar{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:9px 6px;border-top:1px dashed #ead8b4;color:inherit;text-decoration:none}
+.ar b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mr);color:#f6e3b4;font-size:.95rem}
+.ar span{font-size:1rem;line-height:1.45}.ar i{font-style:normal;font-size:.85rem;color:#8a6a3c;white-space:nowrap}.ar.hid{display:none}
+figure{margin:0 0 14px;background:#fff;border:1px solid #e6cf9c;border-radius:10px;overflow:hidden;scroll-margin-top:70px}
+figure img{display:block;width:100%;height:auto;background:#f3ead8}
+figcaption{font-size:.82rem;color:#7b6248;padding:5px 10px;border-top:1px solid #f0e2c4;text-align:right}
+.gap{margin:0 0 14px;padding:16px;border:2px dashed #c9a25a;border-radius:10px;background:#fff8ea;text-align:center;line-height:1.6}.gap b{display:block;color:#8e1b22}
+.fab{all:unset;position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;cursor:pointer;background:#3f0812;color:#f1cf73;border:1px solid #d4a437;border-radius:30px;padding:9px 15px;font:600 14px 'Tiro Devanagari Hindi',serif;box-shadow:0 6px 16px rgba(0,0,0,.3);position:fixed}
+@media (prefers-color-scheme:dark){.intro h2,.intro .sk,#idx summary{color:#f1cf73}body{background:#1b1210;color:#efe3cf}.intro,#idx,figure{background:#261a16;border-color:#5a4426}.intro .nt{background:#33241a}#q{background:#1b1210;color:#efe3cf;border-color:#5a4426}figcaption{color:#c7ab84;border-color:#3d2c1c}.ar{border-color:#3d2c1c}.ar i{color:#c7ab84}.gap{background:#2a1d14}figure img{background:#f3ead8}}
+"""
+JS = """<script>(function(){var q=document.getElementById('q'),rs=[].slice.call(document.querySelectorAll('.ar'));
+q.addEventListener('input',function(){var v=q.value.trim();rs.forEach(function(r){r.classList.toggle('hid',v&&r.dataset.q.indexOf(v)<0&&r.querySelector('b').textContent!==v)})});
+rs.forEach(function(r){r.addEventListener('click',function(){document.getElementById('idx').open=false})});
+document.getElementById('fab').onclick=function(){var d=document.getElementById('idx');d.open=true;d.scrollIntoView({behavior:'smooth'})};
+document.getElementById('tb').onclick=document.getElementById('fab').onclick;})();</script>"""
 
-BOOK = 'श्रीनैमित्तिककर्मप्रकाश, पृ. '
-GEN = 'सामान्य पूजा-पद्धति'
-secs, nav = [], []
-cid = [0]
-def M(*lines, small=''):
-    return '<div class="m">' + '<br>'.join(lines) + (f'<small>{small}</small>' if small else '') + '</div>'
-def S(label, txt):
-    cid[0] += 1
-    return f'<div class="step"><input type="checkbox" id="c{cid[0]}"><label for="c{cid[0]}">{txt}</label></div>'
-def sec(sid, n, title, short, tags, body):
-    nav.append(f'<a href="#{sid}">{short}</a>')
-    tg = ''.join(f'<span class="tag">{t}</span>' for t in tags)
-    secs.append(f'<section id="{sid}">\n<h2><span class="n">{n}</span>{title}</h2>\n<div class="tags">{tg}</div>\n{body}\n</section>')
+page = f"""<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>श्रीमार्कण्डेयमहापुराण · भाषाटीका सहित</title>
+{hlock}
+{hstyle}
+<link rel="icon" href="../../images/favicon.png" type="image/png">
+<style>{CSS}</style></head><body>
+{block}
+<header class="top"><a class="bk" href="../" aria-label="ग्रंथालय">←</a><h1>श्रीमार्कण्डेयमहापुराण<small>संस्कृत मूल · भाषाटीका सहित · १३४ अध्याय</small></h1><button class="tb" id="tb">अध्याय</button></header>
+<main class="wrap">
+<section class="intro"><h2>श्रीमार्कण्डेयमहापुराणम्</h2><div class="sk">॥ श्रीगणेशाय नमः ॥ ॥ अथ मार्कण्डेयपुराणभाषाटीकाप्रारंभः ॥</div>
+<p><b>मूल पोथी:</b> श्रीवेङ्कटेश्वर (स्टीम्) मुद्रणालय, मुंबई — खेमराज श्रीकृष्णदास द्वारा प्रकाशित। संस्कृत मूल श्लोक एवं <b>पं. कन्हैयालाल मिश्र</b> (मुरादाबाद) कृत भाषाटीका; टीका की पूर्णता संवत् १९५८ (पुष्पिका: “सम्वत वसु शर अंक विधु”)।</p>
+<p>नीचे पुस्तक के <b>मूल पृष्ठ अक्षरशः</b> (स्कैन) हैं — हर पृष्ठ पर ऊपर संस्कृत श्लोक और उनके नीचे-ऊपर भाषाटीका। अध्याय-सूची पुस्तक की अपनी “विषयानुक्रमणिका” से ज्यों-की-त्यों ली गई है; अध्याय दबाते ही उस पृष्ठ पर पहुँचेंगे।</p>
+<p class="nt">स्कैन में केवल <b>पत्र १०२</b> (अध्याय २७ का मध्य भाग) उपलब्ध नहीं है — वहाँ सूचना दी गई है। बाकी पत्र १ से ३४८ तक सब क्रम से पूरे हैं। चित्र बड़ा करने के लिए दो उँगलियों से ज़ूम करें।</p></section>
+<details id="idx" open><summary>अध्याय-सूची (विषयानुक्रमणिका) · १३४ अध्याय</summary><input id="q" type="search" placeholder="अध्याय खोजें — जैसे: मदालसा, देवीमाहात्म्य, ८५"><div>{rows}</div></details>
+{pages}
+</main><button class="fab" id="fab">☰ अध्याय</button>
+{JS}
+</body></html>"""
+open(f'{OUT}/index.html', 'w', encoding='utf-8').write(page)
 
-# ---- परिचय एवं नियम
-sec('s0', dn(0), 'परिचय एवं नियम', 'नियम', [BOOK + '२३३, २३६'],
- '<p>पुत्र के जन्म से छठे दिन, प्रतिवर्ष जन्म-तिथि के दिन, अथवा अन्य मांगलिक प्रसंग पर मार्कण्डेय ऋषि का पूजन करने का सम्प्रदाय शास्त्र में बताया है। '
- 'पुत्र की दीर्घायु चाहने वाले को उत्तम भाव से ऋषि मार्कण्डेय का पूजन अवश्य करना चाहिए।</p>'
- '<p class="note">📅 जन्म-तिथि के अनुसार अगली वर्षगाँठ (तिथि) और शुभ समय: <a href="../sanskar-paddhati/#markandeya/mu" style="color:var(--saf);font-weight:600">मुहूर्त निकालें →</a></p>'
- '<p><b>उस दिन वर्ज्य:</b></p>' + M('खण्डनं नखकेशानां मैथुनाध्वगमौ तथा ।', 'आमिषं कलहं हिंसां वर्षवृद्धौ विवर्जयेत् ॥१॥',
-   small='नख-केश काटना, स्त्री-संग, यात्रा, मांस-भक्षण, कलह और हिंसा: वर्षवृद्धि चाहने वाला पुरुष इन सबको त्याग दे।') +
- '<p><b>उस दिन ठण्डे जल से स्नान करें:</b></p>' + M('मृते जन्मनि संक्रान्तौ श्राद्धे जन्मदिने तथा ।', 'अस्पृश्यस्पर्शने चैव न स्नायादुष्णवारिणा ॥२॥',
-   small='किसी के मरण के समय, पुत्र-जन्म के समय, संक्रान्ति के दिन, श्राद्ध में, अपने जन्म के दिन और अस्पृश्य का स्पर्श होने पर गरम जल से स्नान न करें।'))
-
-# ---- सङ्कल्प पञ्चाङ्ग
-nav.append('<a href="#pk">पञ्चाङ्ग</a>')
-secs.append('<section id="pk">\n<h2><span class="n">🕉</span>आज का सङ्कल्प पञ्चाङ्ग</h2>\n'
-            '<p class="note" style="margin:.2em 0 .8em">सङ्कल्प में “अमुकमासे अमुकपक्षे…” के स्थान पर यह देश-काल बोलें।</p>\n' + skp.block() + '\n</section>')
-
-# ---- पूर्वाङ्ग
-sec('s1', dn(1), 'अभ्यङ्ग-स्नान, आसन, आचमन', 'स्नान-आचमन', [BOOK + '२३३', 'आचमन-मन्त्र: ' + GEN],
- S('', 'प्रातःकाल <b>पुत्र-सहित पिता</b> अभ्यङ्ग-स्नान (तेल-उबटन लगाकर) करें। स्नान करके नए वस्त्र पहनें।') +
- S('', 'योग्य आसन पर <b>पूर्वाभिमुख</b> बैठें और ब्राह्मण से तिलक कराएँ।') +
- S('', 'आचमन:') + M('ॐ केशवाय नमः । ॐ नारायणाय नमः । ॐ माधवाय नमः ।', small='तीन बार जल पीकर, “ॐ गोविन्दाय नमः” कहकर हाथ धोएँ।') +
- S('', 'पवित्रीकरण:') + M('ॐ अपवित्रः पवित्रो वा सर्वावस्थां गतोऽपि वा ।', 'यः स्मरेत्पुण्डरीकाक्षं स बाह्याभ्यन्तरः शुचिः ॥') +
- S('', 'प्राणायाम करके ब्राह्मणों को नमस्कार करें।'))
-
-# ---- सङ्कल्प
-sec('s2', dn(2), 'सङ्कल्प', 'सङ्कल्प', [BOOK + '२३३'],
- '<div class="ctl" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px">'
- '<label style="font-size:.8em">शिशु / जातक का नाम<input id="fName" placeholder="अमुक" style="display:block;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:11em"></label>'
- '<label style="font-size:.8em">गोत्र<input id="fGotra" placeholder="अमुक" style="display:block;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:9em"></label>'
- '<label style="font-size:.8em">कौन<select id="fSex" style="display:block;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px"><option value="m">बालक</option><option value="f">बालिका</option></select></label></div>' +
- S('', 'हाथ में जल, अक्षत, पुष्प लेकर पहले गणेश जी के द्वादश नाम बोलें (“सुमुखश्च…”):') +
- M('सुमुखश्चैकदन्तश्च कपिलो गजकर्णकः ।', 'लम्बोदरश्च विकटो विघ्ननाशो विनायकः ॥', 'धूम्रकेतुर्गणाध्यक्षो भालचन्द्रो गजाननः ।',
-   'द्वादशैतानि नामानि यः पठेच्छृणुयादपि ॥', 'विद्यारम्भे विवाहे च प्रवेशे निर्गमे तथा ।', 'सङ्ग्रामे सङ्कटे चैव विघ्नस्तस्य न जायते ॥') +
- S('', 'फिर ऊपर के सङ्कल्प पञ्चाङ्ग से देश-काल बोलकर यह सङ्कल्प करें:') +
- '<div class="m">अत्राद्य अमुकमासे अमुकपक्षे अमुकतिथौ अमुकवासरे यथावर्तमाननक्षत्रयोगकरणलग्नमुहूर्तसमवाये एवं ग्रहगणविशिष्टायां शुभपुण्यतिथौ '
- '<span id="skG">अमुकगोत्रस्य</span> <span id="skW">अस्य शिशोः</span> <span id="skN">अमुकनाम्नः</span> दीर्घायुरारोग्यार्थं वर्षवृद्धिकर्म करिष्ये ।<br>'
- 'तत्रादौ दिग्रक्षणं कलशार्चनं निर्विघ्नतासिद्ध्यर्थं गणपतिपूजनं च करिष्ये ॥'
- '<small>ग्रन्थ-पाठ: “… अस्य शिशोर्दीर्घायुरारोग्यार्थं वर्षवृद्धिकर्म करिष्ये।” गोत्र व नाम सुविधा हेतु जोड़े गए हैं; नाम न डालें तो ग्रन्थ-पाठ जैसा बोलें।</small></div>')
-
-# ---- दिग्रक्षण, कलश, गणपति
-sec('s3', dn(3), 'दिग्रक्षण, कलशार्चन, गणपति पूजन', 'गणपति', [BOOK + '२३३ (“आगे बताए अनुसार”)', 'मन्त्र: ' + GEN],
- S('', '<b>दिग्रक्षण:</b> बाएँ हाथ में पीली सरसों / अक्षत लेकर दाहिने हाथ से ढककर यह मन्त्र बोलें और दसों दिशाओं में बिखेरें:') +
- M('अपसर्पन्तु ते भूता ये भूता भूमिसंस्थिताः ।', 'ये भूता विघ्नकर्तारस्ते नश्यन्तु शिवाज्ञया ॥', 'अपक्रामन्तु भूतानि पिशाचाः सर्वतो दिशम् ।', 'सर्वेषामविरोधेन पूजाकर्म समारभे ॥') +
- S('', '<b>कलशार्चन:</b> जल-भरे कलश में गन्ध, अक्षत, पुष्प, सुपारी, द्रव्य डालकर आम्रपल्लव व नारियल रखें और पूजन करें:') +
- M('कलशस्य मुखे विष्णुः कण्ठे रुद्रः समाश्रितः ।', 'मूले तत्र स्थितो ब्रह्मा मध्ये मातृगणाः स्मृताः ॥', 'कलशे वरुणाय नमः । सर्वोपचारार्थे गन्धाक्षतपुष्पाणि समर्पयामि ॥') +
- S('', '<b>गणपति पूजन:</b> सुपारी पर गणपति का आवाहन कर पञ्चोपचार / षोडशोपचार पूजन करें:') +
- M('ॐ गणानां त्वा गणपतिं हवामहे प्रियाणां त्वा प्रियपतिं हवामहे निधीनां त्वा निधिपतिं हवामहे वसो मम । आहमजानि गर्भधमा त्वमजासि गर्भधम् ॥') +
- M('वक्रतुण्ड महाकाय सूर्यकोटिसमप्रभ ।', 'निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥', 'श्रीमन्महागणाधिपतये नमः । सर्वोपचारार्थे गन्धाक्षतपुष्पाणि समर्पयामि ॥'))
-
-# ---- षोडश देवता आवाहन
-DEV16 = [('कुलदेवतायै', 'कुलदेवतामावाहयामि', 'कुलदेवता'), ('जन्मनक्षत्राय', 'जन्मनक्षत्रमावाहयामि', 'जन्म-नक्षत्र'), ('पितृभ्यां', 'पितरौ आवाहयामि', 'माता-पिता'),
- ('प्रजापतये', 'प्रजापतिमावाहयामि', 'प्रजापति'), ('भानवे', 'भानुमावाहयामि', 'सूर्य'), ('विघ्नेशाय', 'विघ्नेशमावाहयामि', 'गणेश'),
- ('मार्कण्डेयाय', 'मार्कण्डेयमावाहयामि', 'मार्कण्डेय ऋषि'), ('व्यासाय', 'व्यासमावाहयामि', 'वेदव्यास'), ('परशुरामाय', 'परशुराममावाहयामि', 'परशुराम'),
- ('अश्वत्थाम्ने', 'अश्वत्थामानमावाहयामि', 'अश्वत्थामा'), ('कृपाय', 'कृपमावाहयामि', 'कृपाचार्य'), ('बलये', 'बलिमावाहयामि', 'राजा बलि'),
- ('प्रह्लादाय', 'प्रह्लादमावाहयामि', 'प्रह्लाद'), ('हनुमते', 'हनुमन्तमावाहयामि', 'हनुमान'), ('विभीषणाय', 'विभीषणमावाहयामि', 'विभीषण'), ('षष्ठ्यै', 'षष्ठीमावाहयामि', 'षष्ठी देवी')]
-rows = ''.join(f'<div class="tr"><div class="tr-n">{dn(i)}</div><div class="tr-b"><div class="tr-h"><b>{h}</b></div>'
-               f'<div class="tr-m">{"तत्रादौ " if i == 1 else ""}{a} नमः । {b} स्थापयामि ॥{dn(i)}॥</div></div></div>'
-               for i, (a, b, h) in enumerate(DEV16, 1))
-sec('s4', dn(4), 'षोडश देवता आवाहन', 'आवाहन', [BOOK + '२३३–२३४'],
- S('', 'अपने सम्मुख धुला हुआ पाटा रखें, उस पर <b>श्वेत वस्त्र</b> बिछाएँ, उस पर <b>चावल की सोलह ढेरियाँ</b> करें और क्रम से इन सोलह देवताओं का आवाहन करें (हर ढेरी पर अक्षत छोड़ते जाएँ):') +
- f'<div class="trl">{rows}</div>')
-
-# ---- प्रतिष्ठा
-sec('s5', dn(5), 'प्रतिष्ठा', 'प्रतिष्ठा', [BOOK + '२३४'],
- S('', 'इस मन्त्र से आवाहित देवताओं की प्रतिष्ठा करें:') +
- M('प्रतिष्ठा सर्वदेवानां मित्रावरुणनिर्मिता ।', 'प्रतिष्ठां वः करोम्यत्र मण्डले दैवतैः सह ॥१॥') +
- M('कुलदेवताद्यावाहितदेवाः सुप्रतिष्ठिता वरदा भवत ॥'))
-
-# ---- षोडशोपचार
-UP = [('आसन', 'आसनार्थे अक्षतान् समर्पयामि'), ('पाद्य', 'पाद्यं समर्पयामि'), ('अर्घ्य', 'अर्घ्यं समर्पयामि'), ('आचमन', 'आचमनीयं समर्पयामि'),
- ('स्नान', 'स्नानं समर्पयामि । स्नानान्ते आचमनीयं समर्पयामि'), ('वस्त्र', 'वस्त्रं समर्पयामि'), ('यज्ञोपवीत', 'यज्ञोपवीतं समर्पयामि'),
- ('गन्ध', 'गन्धं समर्पयामि । अक्षतान् समर्पयामि । हरिद्रां कुङ्कुमं सौभाग्यद्रव्यं समर्पयामि'), ('पुष्प', 'पुष्पाणि पुष्पमालां च समर्पयामि'),
- ('धूप', 'धूपमाघ्रापयामि'), ('दीप', 'दीपं दर्शयामि'), ('नैवेद्य', 'नैवेद्यं निवेदयामि । मध्ये पानीयम् । उत्तरापोशनम् । हस्तप्रक्षालनं मुखप्रक्षालनं च समर्पयामि'),
- ('ताम्बूल, फल, दक्षिणा', 'मुखवासार्थे ताम्बूलं समर्पयामि । फलं समर्पयामि । दक्षिणां समर्पयामि'), ('नीराजन (आरती)', 'कर्पूरनीराजनं समर्पयामि'),
- ('प्रदक्षिणा-नमस्कार', 'प्रदक्षिणां नमस्कारांश्च समर्पयामि'), ('मन्त्रपुष्पाञ्जलि', 'मन्त्रपुष्पाञ्जलिं समर्पयामि')]
-urows = ''.join(f'<div class="tr"><div class="tr-n">{dn(i)}</div><div class="tr-b"><div class="tr-h"><b>{a}</b></div>'
-                f'<div class="tr-m">कुलदेवताद्यावाहितदेवेभ्यो नमः । {b} ॥</div></div></div>' for i, (a, b) in enumerate(UP, 1))
-sec('s6', dn(6), 'षोडशोपचार पूजन', 'पूजन', [BOOK + '२३४', 'उपचार-वाक्य: ' + GEN],
- S('', 'ग्रन्थ: नीचे के मन्त्र से आवाहित देवताओं का <b>आवाहन से मन्त्रपुष्पाञ्जलि तक</b> षोडशोपचार पूजन करें:') +
- M('कुलदेवताद्यावाहितदेवेभ्यो नमः । इति मन्त्रेण आवाहनादिमन्त्रपुष्पाञ्जलिपर्यन्तं पूजनं कार्यम् ॥') +
- S('', 'हर उपचार इसी नाम-मन्त्र से अर्पित करें (आवाहन ऊपर हो चुका है):') + f'<div class="trl">{urows}</div>' +
- S('', '<b>नैवेद्य के समय षष्ठी देवी को दही-भात का नैवेद्य</b> अर्पण करें:') + M('षष्ठ्यै नमः । दध्योदननैवेद्यं निवेदयामि ॥'))
-
-# ---- प्रार्थना
-sec('s7', dn(7), 'मार्कण्डेय ऋषि की प्रार्थना', 'मार्कण्डेय', [BOOK + '२३४–२३५'],
- S('', 'षोडशोपचार पूजा होने के बाद हाथ जोड़कर प्रार्थना करें:') +
- M('चिरञ्जीवी यथा त्वं भो भविष्यामि तथा मुने ।', 'रूपवान्वित्तवांश्चैव श्रिया युक्तश्च सर्वदा ॥१॥') +
- M('मार्कण्डेय नमस्तेऽस्तु सप्तकल्पान्तजीवन ।', 'आयुरारोग्यसिद्ध्यर्थं प्रसीद भगवन्मुने ॥२॥') +
- M('चिरञ्जीवी यथा त्वं तु मुनीनां प्रवरो द्विज ।', 'कुरुष्व मुनिशार्दूल तथा मां चिरजीविनम् ॥३॥') +
- M('मार्कण्डेय महाभाग सप्तकल्पान्तजीविन ।', 'आयुरारोग्यसिद्ध्यर्थमस्माकं वरदो भव ॥४॥') +
- S('', 'इस प्रकार मार्कण्डेय ऋषि की प्रार्थना करके “इसे लम्बी आयु प्राप्त हो” ऐसी शुभ भावना करें।'))
-sec('s8', dn(8), 'षष्ठी देवी की प्रार्थना', 'षष्ठी', [BOOK + '२३५'],
- S('', 'फिर षष्ठी देवी की प्रार्थना करें:') +
- M('जय देवि जगन्मातर्जगदानन्दकारिणि ।', 'प्रसीद मम कल्याणि नमस्ते षष्ठिदेवते ॥५॥') +
- M('त्रैलोक्ये यानि भूतानि स्थावराणि चराणि च ।', 'ब्रह्मविष्णुशिवैः सार्धं रक्षां कुर्वन्तु तानि मे ॥६॥') +
- M('इति प्रार्थनापूर्वकनमस्कारान्समर्पयामि ॥'))
-
-# ---- प्राशन
-sec('s9', dn(9), 'तिल-गुड़-दुग्ध प्राशन', 'प्राशन', [BOOK + '२३५'],
- S('', 'प्रार्थनापूर्वक नमस्कार करने के बाद <b>तिल और गुड़ में दूध मिलाकर</b> (आधी अञ्जलि भर) यह मन्त्र बोलकर पिएँ:') +
- M('सतिलं गुडसम्मिश्रमञ्जल्यर्धमितं पयः ।', 'मार्कण्डेयाद्वरं लब्ध्वा पिबाम्यायुर्विवृद्धये ॥१॥') +
- '<p class="note">ग्रन्थ-टिप्पणी: कहीं-कहीं ऊपर के सोलह देवताओं में से प्रत्येक को <b>28-28 तिल की आहुतियाँ</b> देना कहा है। श्रद्धा हो तो प्रत्येक देवता को आहुतियाँ दें, यह अधिक अच्छा है। वह होम-विधि विशेष प्रचलित न होने से ग्रन्थ में नहीं दी गई।</p>')
-
-# ---- ब्राह्मण भोजन, दक्षिणा, उत्थापन
-sec('s10', dn(10), 'ब्राह्मण-भोजन सङ्कल्प एवं दक्षिणा', 'दक्षिणा', [BOOK + '२३५–२३६'],
- S('', 'वर्षवृद्धि हेतु किए पूजन की साङ्गता-सिद्धि के लिए बोलें:') +
- M('मया कृतस्य वर्षवृद्धिकर्मणः साङ्गतासिद्ध्यर्थं यथासङ्ख्याकान्ब्राह्मणान् भोजयिष्ये ॥') +
- S('', 'अपनी शक्ति अनुसार ब्राह्मण-भोजन कराकर, यह बोलकर ब्राह्मणों को दक्षिणा दें:') +
- M('मया कृतस्य कर्मणः साङ्गतासिद्ध्यर्थं ब्राह्मणेभ्यो यथोत्साहं दक्षिणां दास्ये तेन श्रीकर्माङ्गदेवताः प्रीयन्ताम् ॥'))
-sec('s11', dn(11), 'उत्थापन (विसर्जन)', 'उत्थापन', [BOOK + '२३६'],
- S('', 'फिर यह मन्त्र बोलकर आवाहित देवताओं का उत्थापन करें (अक्षत छोड़ें):') +
- M('यान्तु देवगणाः सर्वे स्वशक्त्या पूजिता मया ।', 'इष्टकामप्रसिद्ध्यर्थं पुनरागमनाय च ॥१॥') +
- M('आवाहितदेवताः स्वस्थानं गच्छत ॥') +
- '<p style="text-align:center;font-weight:700;color:var(--saf);margin-top:14px">॥ इति वर्षवृद्धौ मार्कण्डेयपूजनप्रयोगः समाप्तः ॥</p>')
-
-# ---- सामग्री
-SAM = ['पाटा, श्वेत (सफ़ेद) वस्त्र', 'चावल (सोलह ढेरियों हेतु) व अक्षत', 'कलश, नारियल, आम्रपल्लव, सुपारी, द्रव्य', 'रोली, कुमकुम, हल्दी, चन्दन, सिन्दूर',
-       'पुष्प, माला, दूर्वा, तुलसी', 'यज्ञोपवीत, मौली (कलावा), वस्त्र', 'धूप, दीपक, गोघृत, कपूर', 'पान, सुपारी, लौंग, इलायची, फल',
-       'दही-भात (षष्ठी देवी का नैवेद्य), अन्य नैवेद्य', 'दूध, तिल, गुड़ (प्राशन हेतु)', 'पीली सरसों (दिग्रक्षण हेतु)', 'अभ्यङ्ग हेतु तेल-उबटन, नए वस्त्र', 'ब्राह्मण-भोजन व दक्षिणा']
-sec('s12', dn(12), 'पूजन सामग्री', 'सामग्री', [],
- '<ul style="margin:4px 0;padding-left:1.3em">' + ''.join(f'<li>{e(x)}</li>' for x in SAM) + '</ul>')
-
-CSS = '<style>.tr-m{font-size:.95em}.bar{flex-wrap:nowrap}.ctl input:focus,.ctl select:focus{outline:2px solid var(--saf)}</style>\n'
-BODY = (f'''<header>
-<div class="om">ॐ</div>
-<h1>मार्कण्डेय पूजन विधान</h1>
-<p>वर्षवृद्धि (जन्मदिन) पर दीर्घायु व आरोग्य हेतु — श्रीनैमित्तिककर्मप्रकाश (पूर्वार्ध) पृ. २३३–२३६ “अथ वर्षवृद्धौ मार्कण्डेयपूजनप्रयोगः” के अनुसार। साथ में सङ्कल्प पञ्चाङ्ग।</p>
-</header>
-{gvb}
-<div class="bar">
-{''.join(nav)}
-<button id="fminus" aria-label="अक्षर छोटे">अ−</button><button id="fplus" aria-label="अक्षर बड़े">अ+</button><button id="reset">चरण रीसेट</button>
-</div>
-<main>
-''' + '\n'.join(secs) + '\n</main>\n')
-
-APP = r'''<script>(function(){
-var K='mkp-',r=document.documentElement,fs=+(localStorage.getItem(K+'fs')||18);
-function setfs(){r.style.setProperty('--fs',fs+'px');localStorage.setItem(K+'fs',fs)}setfs();
-document.getElementById('fminus').onclick=function(){fs=Math.max(14,fs-1);setfs()};
-document.getElementById('fplus').onclick=function(){fs=Math.min(28,fs+1);setfs()};
-var cb=[].slice.call(document.querySelectorAll('.step input[type=checkbox]'));
-var st={};try{st=JSON.parse(localStorage.getItem(K+'ck')||'{}')}catch(e){}
-cb.forEach(function(c){c.checked=!!st[c.id];c.onchange=function(){st[c.id]=c.checked;localStorage.setItem(K+'ck',JSON.stringify(st))}});
-document.getElementById('reset').onclick=function(){st={};localStorage.removeItem(K+'ck');cb.forEach(function(c){c.checked=false})};
-var fN=document.getElementById('fName'),fG=document.getElementById('fGotra'),fS=document.getElementById('fSex');
-function sk(){var n=fN.value.trim(),g=fG.value.trim(),s=fS.value;
- var f=s==='f';document.getElementById('skN').textContent=(n||'अमुक')+(f?'नाम्न्याः':'नाम्नः');document.getElementById('skG').textContent=(g||'अमुक')+(f?'गोत्रायाः':'गोत्रस्य');
- document.getElementById('skW').textContent=f?'अस्याः शिशोः':'अस्य शिशोः';
- localStorage.setItem(K+'f',JSON.stringify([n,g,s]))}
-try{var f=JSON.parse(localStorage.getItem(K+'f')||'null');if(f){fN.value=f[0];fG.value=f[1];fS.value=f[2]}}catch(e){}
-[fN,fG].forEach(function(x){x.oninput=sk});fS.onchange=sk;sk();
-})();</script>
-'''
-page = head + CSS + '</head>\n' + body_lock + '\n' + bstyles + BODY + APP + tail
-page = page.replace('<h1>ग्रंथालय · Granthalaya</h1>', '<h1>मार्कण्डेय पूजन विधान</h1>', 1)
-open(f'{out}/index.html', 'w', encoding='utf-8').write(page)
-shutil.copy(f'{G}/granthalaya/nitya-tarpan-vidhi/guruji-cutout.webp', out)
-print('built', out, len(page))
-
-# granthalaya index: card under “पूजा पद्धति” (idempotent)
-gi = f'{G}/granthalaya/index.html'
-t = open(gi, encoding='utf-8').read()
-if 'href="markandeya-pujan/"' not in t:
-    card = ('<a class="bk" href="markandeya-pujan/"><span class="i">मा</span><span><b>मार्कण्डेय पूजन विधान</b>'
-            '<small>वर्षवृद्धि (जन्मदिन) · दीर्घायु व आरोग्य हेतु · षोडश देवता आवाहन, षोडशोपचार, मार्कण्डेय व षष्ठी प्रार्थना · श्रीनैमित्तिककर्मप्रकाश</small>'
-            '<span class="tg">जन्मदिन</span><span class="tg">पंचांग सहित</span></span></a>')
-    i = t.index('<div class="orn">पूजा पद्धति</div><div class="grid">') + len('<div class="orn">पूजा पद्धति</div><div class="grid">')
-    j = t.index('</a>', i) + 4  # after dakshin card
-    t = t[:j] + card + t[j:]
-    open(gi, 'w', encoding='utf-8').write(t)
-    print('index card added')
+# ग्रंथालय कार्ड — शास्त्र विभाग (deity_folders इसे देवी फ़ोल्डर में रखेगा)
+P = f'{G}/granthalaya/index.html'; s = open(P, encoding='utf-8').read()
+CARD = ('<a class="bk" href="markandeya-puran/"><span class="i"></span><span><b>श्रीमार्कण्डेयमहापुराण — भाषाटीका सहित</b>'
+        '<small>संस्कृत मूल · पं. कन्हैयालाल मिश्र कृत भाषाटीका · श्रीवेङ्कटेश्वर प्रेस · १३४ अध्याय · मूल पोथी के पृष्ठ (देवीमाहात्म्य सहित)</small>'
+        '<span class="tg">मूल पोथी</span><span class="tg">१३४ अध्याय</span></span></a>')
+s = re.sub(r'<a class="bk" href="markandeya-puran/">.*?</a>', '', s, flags=re.S)
+m = re.search(r'<a class="bk" href="devi-bhagavat/">.*?</a>', s, re.S)
+assert m, 'devi-bhagavat कार्ड नहीं मिला'
+s = s[:m.end()] + CARD + s[m.end():]
+open(P, 'w', encoding='utf-8').write(s)
+print('markandeya: pages', len(PAGES), '· adhyay', len(IDX), '· KB', os.path.getsize(f'{OUT}/index.html') // 1024)
