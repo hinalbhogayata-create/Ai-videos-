@@ -46,5 +46,9 @@ for key, name, sub, sym, c1, c2, hl in DEV:
 head = re.sub(r'<small>[^<]*</small>', f'<small>श्रीकृष्ण · श्रीराम · शिव · देवी · श्रीगणेश · {len(total)} ग्रंथ</small>', m.group(1), count=1)
 s = s[:m.start()] + head + f'<div class="grid dvs">{subs}</div>' + m.group(3) + s[m.end():]
 s = re.sub(r'<style id="devCss">.*?</style>', '', s, flags=re.S).replace('</head>', CSS + '</head>', 1)
+# वापस आने पर सभी फ़ोल्डर अपने-आप बंद (आचार्य जी का निर्देश): पुरानी "खुला याद रखो" हटाई + bfcache में भी बंद
+s = s.replace('if(S[f.dataset.k])f.open=true;', '')
+s = re.sub(r'<script id="foldReset">.*?</script>', '', s, flags=re.S)
+s = s.replace('</body>', '<script id="foldReset">(function(){function c(){try{localStorage.removeItem("gfold")}catch(e){}document.querySelectorAll(".fold[open]").forEach(function(f){f.open=false})}c();addEventListener("pageshow",c)})();</script></body>', 1)
 open(P, 'w', encoding='utf-8').write(s)
 print('deity folders', {k: n for k, *_ in DEV for n in [0]}, 'ग्रंथ', len(total))
