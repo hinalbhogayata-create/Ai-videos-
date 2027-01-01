@@ -215,7 +215,7 @@
     setTimeout(() => w.remove(), 650);
   });
 
-  window.__hinduMonth = hinduMonth;
+  window.__hinduMonth = hinduMonth; window.__todayPanchang = todayPanchang;
   // ---------- सोशल मीडिया पोस्ट (आचार्य हेतु): 1080×1350 चित्र + कैप्शन ----------
   function postHtml(t, lang) {
     const T = (hi, en) => (lang === "en" ? en : hi);
