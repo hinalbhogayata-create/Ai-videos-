@@ -121,5 +121,24 @@
     var a = document.querySelector(".tab.svc.active"), v = root.classList.contains("ah-home") ? "home" : a && a.dataset.view;
     document.querySelectorAll("#appTabs [data-go]").forEach(function (b) { b.classList.toggle("on", b.dataset.go === v || (v === "bhutView" && b.dataset.go === "kundliView" && false)); });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  /* होम-स्क्रीन ऐप की storage Safari से अलग होती है — आचार्य लॉगिन न हो तो सीधे पासवर्ड-स्क्रीन (अनुरोध-फ़ॉर्म नहीं) */
+  var HASH = "726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97", SALT = "niyati-jyotish-karyalaya:";
+  function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }); }
+  function lockScreen() {
+    if (root.classList.contains("is-acharya") || document.getElementById("ahLock")) return;
+    var d = document.createElement("div"); d.id = "ahLock";
+    d.innerHTML = MANDALA + '<form class="ahl-box" autocomplete="on"><p class="ahl-inv">॥ श्री गणेशाय नमः ॥</p><div class="ahs-ring"><img src="img/logo-round.webp" alt=""></div><b>नियति कुंडली</b><small>आचार्य श्री का निजी ऐप</small>' +
+      '<input type="password" id="ahPw" placeholder="आचार्य पासवर्ड" autocomplete="current-password" required><button type="submit">🔓 खोलें</button><p class="ahl-err" id="ahErr"></p><p class="ahl-n">एक बार पासवर्ड डालने पर यह ऐप इस फ़ोन पर याद रखेगा।</p></form>';
+    document.body.appendChild(d);
+    d.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault(); var err = document.getElementById("ahErr"); err.textContent = "जाँच हो रही है…";
+      sha(SALT + document.getElementById("ahPw").value.trim()).then(function (h) {
+        if (h !== HASH) { err.textContent = "पासवर्ड ग़लत है"; return; }
+        try { localStorage.setItem("niyati-acharya", HASH); } catch (x) { }
+        root.classList.add("is-acharya"); d.classList.add("out"); setTimeout(function () { d.remove(); }, 500); renderHome(); sync();
+      }).catch(function () { err.textContent = "यह ब्राउज़र सुरक्षित लॉगिन नहीं कर सकता"; });
+    });
+  }
+  function start() { build(); setTimeout(lockScreen, 50); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
