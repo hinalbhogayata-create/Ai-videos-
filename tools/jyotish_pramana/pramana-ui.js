@@ -11,7 +11,7 @@
     const [tl, tc] = it.kind === "rule" ? TAG[it.g] : ["भावेश-स्थिति", "pl"];
     return `<article class="pv ${tc}">
       <div class="pv-h"><span class="pv-tag">${tl}</span><span class="pv-n">${esc(it.n)}</span></div>
-      <blockquote class="pv-sh">${it.t.map(esc).join("<br>")}${it.kind === "rule" ? "" : ` ॥ ${DN(it.v)}॥`}</blockquote>
+      <blockquote class="pv-sh">${(it.t.map(esc).join("<br>") + (it.kind === "rule" ? "" : ` ॥ ${DN(it.v)}॥`)).replace(/\s*॥\s*([०-९–]+)\s*॥/g, '<span class="pv-no">॥&nbsp;$1&nbsp;॥</span>')}</blockquote>
       <div class="pv-ref">— ${esc(it.src)}, श्लोक ${DN(it.v)}${it.fix ? ` <span class="pv-fix" title="मुद्रित पाठ में स्पष्ट टंकण-दोष सुधारा">पाठ-शुद्धि: ${esc(it.fix)}</span>` : ""}</div>
     </article>`;
   }

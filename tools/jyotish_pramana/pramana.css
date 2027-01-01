@@ -25,3 +25,4 @@
 .pb-note h4 { margin: 0 0 8px; color: #5e0f0b; }
 @media print { .ptopics { display: none; } .pv { break-inside: avoid; } }
 .rtabs button[data-rt="pram"] { --tc: #8a1c12; font-weight: 700; }
+.pv-no { white-space: nowrap; margin-left: .3em; }

@@ -11,6 +11,9 @@ import shutil
 shutil.copy(os.path.join(D, 'pramana-ui.js'), os.path.join(sys.argv[1], 'kundli/js/pramana-ui.js'))
 css = os.path.join(sys.argv[1], 'kundli/css/style.css'); c = open(css, encoding='utf-8').read()
 add = open(os.path.join(D, 'pramana.css'), encoding='utf-8').read()
-i = c.find('/* ==== प्रमाण-फलादेश ==== */')
-c = (c[:i] if i >= 0 else c.rstrip() + '\n') + add
+M = '/* ==== प्रमाण-फलादेश ==== */'; i = c.find(M)
+if i >= 0:
+    j = c.find('/* ==== ', i + len(M)); c = c[:i] + add + (c[j:] if j > 0 else '')
+else:
+    c = c.rstrip() + '\n' + add
 open(css, 'w', encoding='utf-8').write(c); print('css ok')
