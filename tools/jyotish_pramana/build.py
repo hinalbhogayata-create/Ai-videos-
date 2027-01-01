@@ -9,6 +9,7 @@ open(os.path.join(sys.argv[1], 'kundli/js/pramana.js'), 'w', encoding='utf-8').w
 print('pramana.js', len(out))
 import shutil
 shutil.copy(os.path.join(D, 'pramana-ui.js'), os.path.join(sys.argv[1], 'kundli/js/pramana-ui.js'))
+shutil.copy(os.path.join(D, 'prashna-pramana.js'), os.path.join(sys.argv[1], 'kundli/js/prashna-pramana.js'))
 css = os.path.join(sys.argv[1], 'kundli/css/style.css'); c = open(css, encoding='utf-8').read()
 add = open(os.path.join(D, 'pramana.css'), encoding='utf-8').read()
 M = '/* ==== प्रमाण-फलादेश ==== */'; i = c.find(M)
