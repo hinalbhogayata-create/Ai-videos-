@@ -112,6 +112,15 @@
       const st = S[si] || ["", ""];
       INDEX.push({ label: name, en: name, region: [D[di], st[1]].filter(Boolean).join(", "), regionEn: [D[di], st[0]].filter(Boolean).join(", "), lat, lon, tz: "Asia/Kolkata", major: false, lp: plain(name), sk: latSkel(name), hk: "" });
     }
+    // भारत डाक — डाकघर-स्थान (गाँव/कस्बे), पिनकोड सहित
+    const PD = root.IN_PO_D || [], have = new Map();
+    for (const e of INDEX) have.set(e.lp + "|" + (e.region || "").split(",").pop().trim(), e);
+    for (const [name, lat, lon, di, pin] of root.IN_PO || []) {
+      const d = PD[di] || ["", -1], st = S[d[1]] || ["", ""];
+      const h = have.get(plain(name) + "|" + st[1]);
+      if (h && Math.abs(h.lat - lat) < 0.12 && Math.abs(h.lon - lon) < 0.12) { if (!h.pin) { h.pin = String(pin); h.region += ` · पिन ${pin}`; h.regionEn = (h.regionEn || "") + ` · PIN ${pin}`; } continue; }
+      INDEX.push({ label: name, en: name, region: `${[d[0], st[1]].filter(Boolean).join(", ")} · पिन ${pin}`, regionEn: `${[d[0], st[0]].filter(Boolean).join(", ")} · PIN ${pin}`, lat, lon, tz: "Asia/Kolkata", major: false, po: 1, pin: String(pin), lp: plain(name), sk: latSkel(name), hk: "" });
+    }
   }
   const showName = (e) => (T(false, true) ? e.en : e.label);
   const showRegion = (e) => (T(false, true) ? e.regionEn || e.region : e.region);
@@ -120,6 +129,10 @@
     if (!INDEX) build();
     q = q.trim();
     if (q.length < 2) return [];
+    if (/^\d{3,6}$/.test(q)) { // पिनकोड से खोज
+      const o = []; for (const e of INDEX) if (e.pin && e.pin.startsWith(q)) { o.push(e); if (o.length >= limit * 3) break; }
+      return o.slice(0, limit * 2);
+    }
     const indic = isIndic(q);
     const qs = indic ? devSkel(q) : latSkel(q);
     const qp = plain(q);
@@ -141,7 +154,7 @@
         else if (qs.length >= 2 && e.sk.startsWith(qs)) s = 50;
       }
       if (!s) continue;
-      if (e.major) s += 12;
+      if (e.major) s += 12; else if (!e.po) s += 3;
       const nm = e.lp.replace(/[^a-z]/g, "").replace(/w/g, "v");
       s -= Math.min(lev(qr, nm.slice(0, qr.length + 2)), 8) * 2.5;
       res.push([s - e.en.length * 0.05, e]);
@@ -149,7 +162,7 @@
     res.sort((a, b) => b[0] - a[0]);
     const out = [], seen = new Set();
     for (const [, e] of res) {
-      const k = e.en.toLowerCase().replace(/[^a-z]/g, "") + "|" + (e.region || "").split(",").pop().trim();
+      const k = e.en.toLowerCase().replace(/[^a-z]/g, "") + "|" + (e.po ? e.region : (e.region || "").split(",").pop().trim());
       if (seen.has(k)) continue;
       seen.add(k); out.push(e);
       if (out.length >= limit) break;
@@ -159,6 +172,19 @@
 
   // ---------- ड्रॉपडाउन ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let poState = root.IN_PO ? 2 : 0;
+  function loadPO(cb) {
+    if (poState === 2) return cb && cb();
+    if (poState === 1) return;
+    poState = 1;
+    const sc = document.createElement("script");
+    const me = document.querySelector('script[src*="place-search.js"]');
+    sc.src = "js/places-po.js" + (me && me.src.includes("?v=") ? "?v=" + me.src.split("?v=")[1] : "");
+    sc.onload = () => { poState = 2; INDEX = null; if (cb) cb(); else (window.requestIdleCallback || ((f) => setTimeout(f, 50)))(() => { if (!INDEX) build(); }); };
+    sc.onerror = () => { poState = 0; };
+    document.head.appendChild(sc);
+  }
+  if (typeof window !== "undefined") (window.requestIdleCallback || ((f) => setTimeout(f, 2500)))(() => loadPO());
   function attach(input, onPick) {
     const wrap = document.createElement("div");
     wrap.className = "ps-wrap";
@@ -251,15 +277,17 @@
       }
       return null;
     }
+    input.addEventListener("focus", () => loadPO());
     input.addEventListener("input", () => {
       picked = null;
+      if (poState !== 2) loadPO(() => { if (document.activeElement === input && input.value.trim().length >= 2) input.dispatchEvent(new Event("input")); });
       clearTimeout(timer);
       const q = input.value.trim();
       timer = setTimeout(() => {
         const local = search(q);
         items = local;
         active = items.length ? 0 : -1;
-        if (q.length >= 3) {
+        if (q.length >= 3 && !/^\d+$/.test(q) && navigator.onLine !== false && !(local.length >= 5 && poState === 2)) {
           draw(T("🌐 विश्व भर में खोज रहे हैं…", "🌐 Searching worldwide…"));
           clearTimeout(netTimer);
           netTimer = setTimeout(() => online(q, local), 380);
