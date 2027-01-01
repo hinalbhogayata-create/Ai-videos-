@@ -1,0 +1,27 @@
+/* ==== प्रमाण-फलादेश ==== */
+.pram-intro h2 .src { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.ptopics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+.ptopics button { display: flex; align-items: center; gap: 8px; text-align: left; border: 1px solid #e3c9a6; background: #fffaf2; color: #5e0f0b; border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.25; cursor: pointer; transition: transform .15s, box-shadow .2s, background .2s; }
+.ptopics button .pt-b { flex: none; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: #5e0f0b; background: radial-gradient(circle at 35% 30%, #fff6d8, #e8c779); }
+.ptopics button:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(139, 26, 18, .12); }
+.ptopics button.on { background: linear-gradient(135deg, #5e0f0b, #a2321a); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(94, 15, 11, .3); }
+.pb-card { padding-top: 0; overflow: hidden; }
+.pb-head { display: flex; align-items: center; gap: 12px; margin: 0 -18px 14px; padding: 14px 18px; background: linear-gradient(135deg, #5e0f0b, #8a1c12 60%, #b5441b); color: #fff; }
+.pb-head h3 { margin: 0; font-size: 19px; color: #fff; }
+.pb-head h3 small { font-weight: 400; opacity: .85; }
+.pb-head p { margin: 3px 0 0; font-size: 13.5px; opacity: .92; }
+.pb-no { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; font-weight: 700; color: #5e0f0b; background: radial-gradient(circle at 35% 30%, #fff6d8, #e8c779); box-shadow: 0 0 0 2px rgba(255, 255, 255, .5); }
+.pb-cnt { margin-left: auto; display: flex; flex-direction: column; gap: 4px; font-size: 12px; text-align: right; }
+.pb-cnt span { padding: 2px 8px; border-radius: 10px; background: rgba(255, 255, 255, .16); white-space: nowrap; }
+.pv { border: 1px solid #ecd9bb; border-left: 5px solid #c9973c; border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; background: #fffdf8; }
+.pv.pg { border-left-color: #2f7d4a; } .pv.pb { border-left-color: #b3261e; } .pv.pm { border-left-color: #a86a00; } .pv.pl { border-left-color: #5e0f0b; background: #fff8ec; }
+.pv-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.pv-tag { font-size: 12px; padding: 2px 9px; border-radius: 10px; color: #fff; background: #c9973c; }
+.pv.pg .pv-tag { background: #2f7d4a; } .pv.pb .pv-tag { background: #b3261e; } .pv.pm .pv-tag { background: #a86a00; } .pv.pl .pv-tag { background: #5e0f0b; }
+.pv-n { font-weight: 600; color: #3a2414; }
+.pv-sh { margin: 0; padding: 10px 8px; text-align: center; font-family: "Tiro Devanagari Sanskrit", "Tiro Devanagari Hindi", serif; font-size: 18px; line-height: 1.75; color: #6a1408; background: linear-gradient(#fff8e6, #fff3d6); border-radius: 8px; }
+.pv-ref { margin-top: 6px; font-size: 12.5px; color: var(--muted); text-align: right; }
+.pv-fix { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px dashed #c9973c; border-radius: 6px; }
+.pb-note h4 { margin: 0 0 8px; color: #5e0f0b; }
+@media print { .ptopics { display: none; } .pv { break-inside: avoid; } }
+.rtabs button[data-rt="pram"] { --tc: #8a1c12; font-weight: 700; }
