@@ -32,14 +32,14 @@
     const [y, m, d] = $("dob").value.split("-").map(Number);
     const [hh, mm] = $("tob").value.split(":").map(Number);
     const data = {
-      name: $("name").value.trim() || tt("जातक", "Native"), gender: $("gender").value,
+      name: $("name").value.trim() || tt("जातक", "Native"), gender: $("gender").value, topic: ($("ftopic") || {}).value || "",
       year: y, month: m, day: d, hour: hh, minute: mm,
       lat: parseFloat($("lat").value), lon: parseFloat($("lon").value),
       tzOffsetMin: Math.round(parseFloat($("tz").value) * 60), place: $("place").value.trim(), tzName: $("tzName").value,
     };
     if ([data.lat, data.lon, data.tzOffsetMin].some(isNaN)) { formMsg(tt("⚠️ कृपया जन्म स्थान चुनें।", "⚠️ Please choose the place of birth.")); return; }
     saveProfile(data);
-    lastTab = "sum";
+    lastTab = data.topic && window.PramanaUI ? "pram" : "sum";
     (window.Anim ? window.Anim.loading : (f) => f())(() => renderAndShow(data), tt("कुंडली बन रही है…", "Casting the horoscope…"));
   });
 
@@ -64,7 +64,7 @@
       chip.className = "chip";
       const open = document.createElement("a");
       open.href = "#"; open.textContent = `${d.name} (${d.day}/${d.month}/${d.year})`;
-      open.onclick = (e) => { e.preventDefault(); fillForm(d); lastTab = "sum"; renderAndShow(d); };
+      open.onclick = (e) => { e.preventDefault(); fillForm(d); lastTab = d.topic && window.PramanaUI ? "pram" : "sum"; renderAndShow(d); };
       const del = document.createElement("button");
       del.type = "button"; del.title = tt("हटाएँ", "Remove"); del.textContent = "✕";
       del.onclick = () => { const l = loadSaved(); l.splice(i, 1); localStorage.setItem(KEY, JSON.stringify(l)); showSaved(); };
@@ -73,7 +73,7 @@
     });
   }
   function fillForm(d) {
-    $("name").value = d.name; $("gender").value = d.gender || "M";
+    $("name").value = d.name; $("gender").value = d.gender || "M"; if ($("ftopic")) $("ftopic").value = d.topic || "";
     $("dob").value = `${d.year}-${String(d.month).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`;
     $("tob").value = `${String(d.hour).padStart(2, "0")}:${String(d.minute).padStart(2, "0")}`;
     place.load(d);
@@ -566,7 +566,7 @@
 
     const areas = lifeAreas(r);
     let html = "";
-    const TB = { sum: "", vishesh: "", chart: "", yoga: "", dosha: "", phala: "", granth: "", dasha: "", gochar: "", saar: "" };
+    const TB = { pram: "", sum: "", vishesh: "", chart: "", yoga: "", dosha: "", phala: "", granth: "", dasha: "", gochar: "", saar: "" };
     html += `<div class="brand-bar"><img class="bb-round" src="img/logo-round.webp" alt="नियति"><img class="bb-wide" src="img/logo-wide.webp" alt="नियति — Hindu Religious Work Service"><span class="bb-name">नियति ज्योतिष कार्यालय</span></div>`;
     html += `<section class="card person-card"><div class="toolbar"><div class="person"><div class="pk">${tt("जन्म कुंडली", "Janma Kundli")}</div><h2>${esc(input.name)}</h2>
       <p>${input.gender === "F" ? tt("स्त्री", "Female") : tt("पुरुष", "Male")} · ${tt("जन्म", "Born")}: ${birthStr} (UTC ${tz >= 0 ? "+" : "−"}${fmtOffset(Math.abs(tz))}) · ${esc(input.place || "")}</p>
@@ -611,7 +611,7 @@
     TB.sum += dialsCard(r, cur, nowJd, DRall);
     TB.sum += dashaPhalCard(r, cur, nowJd);
     TB.sum += `<section class="card"><h2>${tt("जीवन के प्रमुख क्षेत्र — सार", "Main areas of life — summary")}</h2><div class="areas">
-      ${areas.map((a) => { const t = tier(a.s); return `<div class="area"><h4>${a.t}<span class="score" style="background:${t.color}">${t.label}</span></h4><p>${a.txt.replace(/\s+/g, " ")}</p>${PRAM("BPHS — भावविचाराध्याय (भावेश-स्थिति, भावस्थ ग्रह, कारक); फलदीपिका — भावचिन्ता", "BPHS — bhava chapters (house lord, occupants, karaka); Phaladeepika — bhava-chinta")}</div>`; }).join("")}
+      ${areas.map((a) => { const t = tier(a.s); return `<div class="area"><h4>${a.t}<span class="score" style="background:${t.color}">${t.label}</span></h4><p>${a.txt.replace(/\s+/g, " ")}</p></div>`; }).join("")}
       </div><p class="note">${tt("यह सार भावेश की स्थिति, भाव में स्थित ग्रह, गुरु-शनि-मंगल की दृष्टि और कारक ग्रह के बल के पाराशरी सिद्धान्तों पर आधारित है।", "This summary is based on Parashari principles: the house lord's placement, occupants, aspects of Jupiter/Saturn/Mars and the strength of the karaka.")}</p></section>`;
 
     if (window.Jeevan) TB.sum += window.Jeevan.moments(r, nowJd, periodRating, fmtDate);
@@ -663,7 +663,8 @@
       ${r.houses.map((hs) => { const t = tier(houseScore(r, hs.h)); return `<tr><td><b>${hs.h}</b> ${FF.BHAVA[hs.h - 1].name}</td><td>${J.RASHI[hs.sign]}</td><td class="note">${FF.BHAVA[hs.h - 1].k}</td><td>${hs.occupants.map((p) => G[p]).join(", ") || "—"}</td><td><b>${tt(`भावेश ${G[hs.lord]} ${ORD(P[hs.lord].house)} भाव में`, `Lord ${G[hs.lord]} in the ${ORD(P[hs.lord].house)}`)}</b> — ${window.Granth.BHAVESH[hs.h - 1][P[hs.lord].house - 1]} <span class="note">(${tt("पराशर", "Parashara")})</span></td><td><span class="rating" style="background:${t.color}">${t.label}</span></td></tr>`; }).join("")}
       </tbody></table></div></section>`;
 
-    const TABS = [["all", `${Icon("books")} ${tt("सम्पूर्ण फलादेश", "Complete report")}`], ["sum", `${Icon("scroll")} ${tt("सारांश", "Summary")}`], ["vishesh", `${Icon("lotus")} ${tt("विशेष विचार", "Special analysis")}`], ["chart", `${Icon("kundli")} ${tt("कुंडली", "Charts")}`], ["yoga", `${Icon("star")} ${tt("योग", "Yogas")}`], ["dosha", `${Icon("shield")} ${tt("दोष एवं निवारण", "Doshas & Remedies")}`], ["phala", `${Icon("book")} ${tt("फलादेश", "Phaladesh")}`], ["dasha", `${Icon("hourglass")} ${tt("दशा", "Dasha")}`], ["gochar", `${Icon("orbit")} ${tt("गोचर / साढ़ेसाती", "Transits / Sade Sati")}`], ["granth", `${Icon("granth")} ${tt("ग्रंथ अनुसार", "By the Granthas")}`], ["saar", `${Icon("table")} ${tt("सार-सारणी", "Summary table")}`]];
+    if (window.PramanaUI) { try { TB.pram = window.PramanaUI.html(r, input.topic || (localStorage.getItem("kundli-ptopic") || "")); } catch (e) { console.error(e); } }
+    const TABS = [["all", `${Icon("books")} ${tt("सम्पूर्ण फलादेश", "Complete report")}`], ...(TB.pram ? [["pram", `${Icon("scroll")} ${tt("प्रमाण-फलादेश", "Pramana reading")}`]] : []), ["sum", `${Icon("scroll")} ${tt("सारांश", "Summary")}`], ["vishesh", `${Icon("lotus")} ${tt("विशेष विचार", "Special analysis")}`], ["chart", `${Icon("kundli")} ${tt("कुंडली", "Charts")}`], ["yoga", `${Icon("star")} ${tt("योग", "Yogas")}`], ["dosha", `${Icon("shield")} ${tt("दोष एवं निवारण", "Doshas & Remedies")}`], ["phala", `${Icon("book")} ${tt("फलादेश", "Phaladesh")}`], ["dasha", `${Icon("hourglass")} ${tt("दशा", "Dasha")}`], ["gochar", `${Icon("orbit")} ${tt("गोचर / साढ़ेसाती", "Transits / Sade Sati")}`], ["granth", `${Icon("granth")} ${tt("ग्रंथ अनुसार", "By the Granthas")}`], ["saar", `${Icon("table")} ${tt("सार-सारणी", "Summary table")}`]];
     TB.all = "";
     if (!TABS.some(([k]) => k === lastTab)) lastTab = "sum";
     const CH = TABS.filter(([k]) => k !== "all");
@@ -692,6 +693,7 @@
     if (window.Saral) { try { html += window.Saral.html(r, { FF, cur, nowJd, areas, DR: DRall, houseScore, tier, periodRating, fmtDate, RATING_TEXT, chart: northChart(tt("लग्न कुंडली", "Lagna chart"), r.lagnaSign, (p) => P[p].house, (p) => planetLabel(r, p, true), true) }); } catch (e) { console.error(e); } }
     const rep = $("report");
     rep.innerHTML = html;
+    if (window.PramanaUI && TB.pram) window.PramanaUI.bind(rep, r);
     rep.hidden = false;
     $("formCard").hidden = true;
     $("editBtn").onclick = () => { $("formCard").hidden = false; $("formCard").scrollIntoView({ behavior: "smooth" }); };

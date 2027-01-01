@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head><!--sec--><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; object-src 'none'"><script>if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}</script><!--/sec-->
-<script src="/kundli/js/nodark.js?v=13f92bf8"></script><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="pk-202701012211";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
+<script src="/kundli/js/nodark.js?v=13f92bf8"></script><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="pk-202701012305";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
 <!--nrot--><script>/* फ़ोन घुमाने पर पढ़ने की जगह बनी रहे */try{localStorage.removeItem("nRot")}catch(e){}(function(){try{
 // पढ़ने की जगह बनाए रखें: फ़ोन घुमाने (घुमाव बटन या फ़ोन का अपना rotation) पर पेज वहीं रहे जहाँ पढ़ रहे थे
 var H=document.documentElement,SEL="h1,h2,h3,h4,h5,h6,p,li,summary,tr,td,img,figure,blockquote,pre,dt,dd,section,article,details,.step,.card",A=null,lw=0,busy=0;
@@ -41,7 +41,7 @@ window.__nKeep={mark:mark,restore:restore,get:function(){return A}};
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Rozha+One&family=Eczar:wght@500;600;700&family=Hind:wght@400;500;600;700&family=Cinzel+Decorative:wght@700&family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;600;700&family=Cinzel:wght@600;700&family=Kalam:wght@300;400;700&family=Farsan&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=81b6153">
+<link rel="stylesheet" href="css/style.css?v=pr1">
 <script>window.__titles = { hi: "नियति ज्योतिष कार्यालय | Niyati Jyotish Karyalaya — जन्म कुंडली एवं फलादेश", en: "Niyati Jyotish Karyalaya — Janma Kundli, Phaladesh, Gun Milan & Prashna" };</script>
 <script>try { const q = new URLSearchParams(location.search).get("logo"); document.documentElement.dataset.logo = (q === "wide" || q === "round") ? q : "both"; } catch (e) { document.documentElement.dataset.logo = "both"; }</script>
 <script>try { if (localStorage.getItem("niyati-acharya") === "726641d49087d4c9ff612dbc80a9325ad3691e6d1ea4f00e681c08435c7a8b97") document.documentElement.classList.add("is-acharya"); } catch (e) { /* */ }</script>
@@ -259,6 +259,23 @@ html.is-acharya .gk-ban{margin-top:14px}
         </label>
         <label><span data-en="Gender">लिंग</span>
           <select id="gender"><option value="M" data-en="Male">पुरुष</option><option value="F" data-en="Female">स्त्री</option></select>
+        </label>
+        <label class="wide"><span data-en="Subject of the reading (pramana-phaladesh)">फलादेश का विषय (प्रमाण-फलादेश)</span>
+          <select id="ftopic">
+            <option value="" data-en="Complete kundli (summary)">सम्पूर्ण कुंडली (सारांश)</option>
+            <option value="health">🩺 स्वास्थ्य एवं देह</option>
+            <option value="wealth">💰 धन</option>
+            <option value="siblings">🤝 भाई-बहन एवं पराक्रम</option>
+            <option value="home">🏠 माता, घर, भूमि, वाहन</option>
+            <option value="children">👶 संतान</option>
+            <option value="enemy">🛡️ रोग, शत्रु, ऋण</option>
+            <option value="marriage">💍 विवाह एवं दाम्पत्य</option>
+            <option value="ayu">⏳ आयु (आयुर्भाव)</option>
+            <option value="bhagya">🙏 भाग्य, पिता, धर्म</option>
+            <option value="career">💼 नौकरी, व्यवसाय, कर्म</option>
+            <option value="gain">📈 लाभ एवं आय</option>
+            <option value="vyaya">✈️ व्यय, विदेश, मोक्ष</option>
+          </select>
         </label>
         <label><span data-en="Date of birth">जन्म तिथि</span>
           <input id="dob" type="date" required>
@@ -535,7 +552,9 @@ html.is-acharya .gk-ban{margin-top:14px}
   window.I18N.apply();
 </script>
 <script src="js/jeevan.js?v=81b6153"></script>
-<script src="js/app.js?v=81b6153"></script>
+<script src="js/pramana.js?v=pr1"></script>
+<script src="js/pramana-ui.js?v=pr1"></script>
+<script src="js/app.js?v=pr1"></script>
 <script src="js/milan-ui.js?v=81b6153"></script>
 <script src="js/prashna-ui.js?v=81b6153"></script>
 <script src="js/muhurta-ui.js?v=1798106045"></script>
