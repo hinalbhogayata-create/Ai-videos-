@@ -7,6 +7,7 @@ s = open(P, encoding='utf-8').read()
 B = {  # href: (पंक्ति-1, पंक्ति-2, रंग-1, रंग-2)
     'shrimad-bhagavad-gita/': ('श्रीमद्', 'गीता', '#1b6b3a', '#0b3d20'),
     'shrimad-bhagavat/': ('श्रीमद्', 'भागवत', '#1f4fa3', '#0d2a63'),
+    'vishnu-puran/': ('विष्णु', 'पुराण', '#1f4fa3', '#0d2a63'),
     'devi-bhagavat/': ('देवी', 'भागवत', '#b0122b', '#5e0616'),
     'markandeya-puran/': ('मार्कण्डेय', 'पुराण', '#8a1c14', '#4a0a08'),
     'shiv-puran/': ('शिव', 'पुराण', '#4a5a78', '#1e2a40'),

@@ -6,7 +6,7 @@ import sys, re
 G = sys.argv[1]; P = f'{G}/granthalaya/index.html'
 s = open(P, encoding='utf-8').read()
 DEV = [  # key, नाम, उप-शीर्षक, चिह्न, रंग-1, रंग-2, hrefs
-    ('dev-krishna', 'भगवान श्रीकृष्ण', 'गीता · भागवत', 'कृष्ण', '#1f4fa3', '#0d2a63', ['shrimad-bhagavad-gita/', 'shrimad-bhagavat/', 'gita-pravachan-note/']),
+    ('dev-krishna', 'भगवान श्रीकृष्ण / श्रीविष्णु', 'गीता · भागवत · विष्णुपुराण', 'कृष्ण', '#1f4fa3', '#0d2a63', ['shrimad-bhagavad-gita/', 'shrimad-bhagavat/', 'vishnu-puran/', 'gita-pravachan-note/']),
     ('dev-ram', 'भगवान श्रीराम', 'रामचरितमानस · सुन्दरकाण्ड', 'राम', '#d9661a', '#8a3008', ['ramcharitmanas/', 'sundarkand-katha/']),
     ('dev-shiv', 'भगवान शिव', 'शिवपुराण', 'शिव', '#4a5a78', '#1e2a40', ['shiv-puran/']),
     ('dev-devi', 'आद्यशक्ति देवी', 'देवीभागवत · मार्कण्डेयपुराण · श्रीविद्या · श्रीचक्र', 'देवी', '#b0122b', '#5e0616', ['devi-bhagavat/', 'markandeya-puran/', 'shrividya-rahasya/', '@shrichakra-nityarchan/', '@tripurasundari-pujakalpa/']),
