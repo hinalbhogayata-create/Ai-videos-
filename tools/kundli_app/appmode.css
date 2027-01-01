@@ -1,24 +1,95 @@
 /* ==== ऐप-मोड ==== */
 html.app-mode.is-acharya .site-head, html.app-mode.is-acharya .hero, html.app-mode.is-acharya .gk-ban, html.app-mode.is-acharya .sv-row,
 html.app-mode.is-acharya nav.tabs.services, html.app-mode.is-acharya .foot, html.app-mode.is-acharya .home-fab, html.app-mode.is-acharya #requestView,
-html.app-mode.is-acharya .brand-bar { display: none !important; }
-html.app-mode:not(.is-acharya) #appBar, html.app-mode:not(.is-acharya) #appTabs { display: none !important; }
-html.app-mode.is-acharya body { padding-top: calc(60px + env(safe-area-inset-top)); padding-bottom: calc(76px + env(safe-area-inset-bottom)); background: #f7efe1; }
-#appBar { position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: calc(60px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0; display: flex; align-items: center; gap: 10px;
-  background: linear-gradient(120deg, #3d0809, #6b1410 55%, #8e2313); color: #fff; box-shadow: 0 2px 14px rgba(40, 5, 5, .35); border-bottom: 1px solid rgba(232, 199, 121, .55); }
-#appBar .ab-logo { width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 0 0 2px #e8c779; background: #fff; }
+html.app-mode.is-acharya .brand-bar, html.app-mode.is-acharya .scroll-prog, html.app-mode.is-acharya .about, html.app-mode.is-acharya #about { display: none !important; }
+html.app-mode:not(.is-acharya) #appBar, html.app-mode:not(.is-acharya) #appTabs, html.app-mode:not(.is-acharya) #appHome, html.app-mode:not(.is-acharya) #ahSplash { display: none !important; }
+html.app-mode.ah-home.is-acharya main, html.app-mode.ah-home.is-acharya .pch-wrap, html.app-mode.is-acharya .about-wrap { display: none !important; }
+.ah-full { margin-top: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(243, 210, 127, .55); background: rgba(243, 210, 127, .14); color: #fff3d6; font-size: 13.5px; }
+.ah-full svg { width: 15px; height: 15px; }
+html.app-mode:not(.ah-home) #appHome { display: none; }
+html.app-mode.is-acharya body { padding-top: calc(62px + env(safe-area-inset-top)); padding-bottom: calc(84px + env(safe-area-inset-bottom)); background: #f6eddc radial-gradient(circle at 1px 1px, rgba(150, 100, 40, .08) 1px, transparent 0) 0 0 / 18px 18px; }
+
+/* ऐप-बार */
+#appBar { position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: calc(62px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0; display: flex; align-items: center; gap: 11px;
+  background: linear-gradient(115deg, #2e0506, #5c0f0f 50%, #86210f); color: #fff; box-shadow: 0 4px 18px rgba(40, 5, 5, .35); }
+#appBar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, #e8c779 20%, #fff1c4 50%, #e8c779 80%, transparent); }
+#appBar .ab-home { padding: 0; border: 0; background: none; border-radius: 50%; }
+#appBar .ab-logo { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 2px #e8c779, 0 0 14px rgba(232, 199, 121, .55); background: #fff; display: block; }
 #appBar .ab-t { display: flex; flex-direction: column; line-height: 1.15; }
 #appBar .ab-t b { font-size: 19px; letter-spacing: .02em; color: #fff3d6; }
-#appBar .ab-t small { font-size: 11.5px; color: #e8c779; }
-#appBar .ab-btn { margin-left: auto; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: #fff3d6; background: rgba(255, 255, 255, .1); border: 1px solid rgba(232, 199, 121, .4); }
-#appBar .ab-btn svg { width: 22px; height: 22px; }
-#appTabs { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-  background: rgba(255, 251, 242, .96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid #e6cf9f; box-shadow: 0 -4px 18px rgba(60, 20, 10, .12); }
-#appTabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border: 0; background: none; color: #8a6a4c; font-size: 11.5px; border-radius: 14px; min-height: 54px; }
-#appTabs button svg { width: 24px; height: 24px; }
-#appTabs button.on { color: #7a1610; background: linear-gradient(180deg, #fbe7c0, #f6d9a0); box-shadow: inset 0 0 0 1px #e1b96a; font-weight: 700; }
-html.app-mode.is-acharya main { margin-top: 6px; }
-html.app-mode.is-acharya .card { border-radius: 18px; }
-html.app-mode.is-acharya .rtabs { top: calc(60px + env(safe-area-inset-top)); }
-@media (min-width: 900px) { #appTabs { left: 50%; transform: translateX(-50%); width: 560px; bottom: 14px; border-radius: 22px; border: 1px solid #e6cf9f; } }
-@media print { #appBar, #appTabs { display: none !important; } html.app-mode body { padding: 0 !important; } }
+#appBar .ab-t small { font-size: 11.5px; color: #e8c779; letter-spacing: .04em; }
+#appBar .ab-btn { margin-left: auto; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: #fff3d6; background: rgba(255, 255, 255, .09); border: 1px solid rgba(232, 199, 121, .45); }
+#appBar .ab-btn svg { width: 21px; height: 21px; }
+
+/* नीचे टैब */
+#appTabs { position: fixed; z-index: 60; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px;
+  background: rgba(255, 252, 245, .92); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border: 1px solid rgba(214, 178, 110, .7); border-radius: 24px; box-shadow: 0 10px 30px rgba(60, 20, 10, .22); }
+#appTabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px 2px; border: 0; background: none; color: #8c6d50; font-size: 11.5px; border-radius: 18px; min-height: 54px; transition: background .25s, color .25s; }
+#appTabs button svg { width: 23px; height: 23px; transition: transform .25s; }
+#appTabs button.on { color: #fff; background: linear-gradient(140deg, #5c0f0f, #a32a14); box-shadow: 0 4px 12px rgba(120, 25, 12, .35), inset 0 0 0 1px rgba(232, 199, 121, .6); font-weight: 700; }
+#appTabs button.on svg { transform: translateY(-1px) scale(1.06); }
+
+/* डैशबोर्ड */
+#appHome { max-width: 640px; margin: 0 auto; padding: 14px 14px 10px; }
+.ah-hero { position: relative; overflow: hidden; border-radius: 26px; padding: 22px 20px 20px; color: #fff; background: radial-gradient(120% 120% at 100% 0%, #a8341a 0%, #6b1410 45%, #2e0506 100%); box-shadow: 0 14px 34px rgba(70, 12, 8, .35), inset 0 0 0 1px rgba(232, 199, 121, .35); }
+.ah-mandala { position: absolute; width: 250px; height: 250px; right: -70px; top: -60px; color: #f3d27f; opacity: .22; animation: ahSpin 90s linear infinite; }
+@keyframes ahSpin { to { transform: rotate(360deg); } }
+.ah-hi { position: relative; }
+.ah-g { margin: 0; color: #f3d27f; font-size: 15px; }
+.ah-hero h1 { margin: 2px 0 2px; font-size: 30px; color: #fff7e3; letter-spacing: .01em; }
+.ah-date { margin: 0 0 14px; font-size: 13.5px; color: #f1dcc0; }
+.ah-pch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ah-pc { display: grid; grid-template-columns: 30px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 9px 10px; border-radius: 15px; background: rgba(255, 255, 255, .09); border: 1px solid rgba(243, 210, 127, .28); }
+.ah-pc span { grid-row: 1 / 3; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(243, 210, 127, .18); color: #f3d27f; }
+.ah-pc span svg { width: 17px; height: 17px; }
+.ah-pc small { font-size: 11px; color: #e9c9a4; line-height: 1.2; }
+.ah-pc b { font-size: 14px; color: #fff; line-height: 1.25; font-weight: 600; }
+.ah-cta { margin: 16px 0 4px; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px; border-radius: 22px; border: 1px solid #e3c487; color: #4a0d0a;
+  background: linear-gradient(135deg, #fff8e6, #f7e0ab); box-shadow: 0 8px 22px rgba(150, 90, 20, .18); }
+.ah-cta-ic { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff3d6; background: linear-gradient(140deg, #5c0f0f, #a32a14); box-shadow: 0 6px 14px rgba(120, 25, 12, .35); }
+.ah-cta-ic svg { width: 28px; height: 28px; }
+.ah-cta b { display: block; font-size: 18px; }
+.ah-cta small { display: block; font-size: 12.5px; color: #7a4a2a; margin-top: 2px; }
+.ah-cta > svg { margin-left: auto; width: 22px; height: 22px; flex: none; color: #a32a14; }
+.ah-h { margin: 22px 4px 10px; font-size: 19px; color: #4a0d0a; display: flex; align-items: center; gap: 10px; }
+.ah-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #d6b26e, transparent); }
+.ah-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.ah-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 15px 14px 14px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--b) 25%, #ead7b5);
+  background: linear-gradient(160deg, #fffdf8, color-mix(in srgb, var(--b) 7%, #fff8ec)); box-shadow: 0 4px 14px rgba(80, 40, 10, .08); color: #2b1a10; transition: transform .2s, box-shadow .2s; }
+.ah-tile:active { transform: scale(.97); }
+.ah-tile::after { content: ""; position: absolute; right: -24px; bottom: -24px; width: 80px; height: 80px; border-radius: 50%; background: color-mix(in srgb, var(--b) 10%, transparent); }
+.ah-ti { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(140deg, var(--a), var(--b)); box-shadow: 0 6px 14px color-mix(in srgb, var(--b) 35%, transparent); margin-bottom: 6px; }
+.ah-ti svg { width: 24px; height: 24px; }
+.ah-tile b { font-size: 16px; }
+.ah-tile small { font-size: 12px; color: #7b6552; line-height: 1.3; }
+.ah-rec { display: flex; flex-direction: column; gap: 8px; }
+.ah-ri { display: flex; align-items: center; gap: 12px; text-align: left; padding: 11px 12px; border-radius: 17px; border: 1px solid #ead7b5; background: #fffdf8; color: #2b1a10; box-shadow: 0 2px 8px rgba(80, 40, 10, .06); }
+.ah-av { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; font-weight: 700; color: #5c0f0f; background: radial-gradient(circle at 35% 30%, #fff6d8, #e8c779); box-shadow: 0 0 0 2px #fff, 0 0 0 3px #e0bd73; }
+.ah-rt { display: flex; flex-direction: column; min-width: 0; }
+.ah-rt b { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ah-rt small { font-size: 12.5px; color: #7b6552; }
+.ah-ri > svg { margin-left: auto; width: 18px; height: 18px; color: #b08350; flex: none; }
+.ah-empty { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 18px; border: 1.5px dashed #dcc090; color: #7b6552; background: rgba(255, 253, 248, .7); }
+.ah-empty svg { width: 34px; height: 34px; flex: none; color: #c79a55; }
+.ah-empty p { margin: 0; font-size: 14px; }
+.ah-foot { text-align: center; font-size: 12px; color: #9a7d60; margin: 22px 0 6px; }
+
+/* स्प्लैश */
+#ahSplash { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 42%, #8e2313 0%, #4a0b0b 45%, #1e0304 100%); transition: opacity .6s, transform .6s; }
+#ahSplash.out { opacity: 0; transform: scale(1.06); pointer-events: none; }
+#ahSplash .ah-mandala { width: 560px; height: 560px; right: auto; top: auto; opacity: .2; animation-duration: 40s; }
+.ahs-in { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: ahUp .9s ease-out both; }
+.ahs-ring { width: 128px; height: 128px; border-radius: 50%; padding: 6px; background: conic-gradient(#f3d27f, #fff1c4, #b8862e, #f3d27f); box-shadow: 0 0 40px rgba(243, 210, 127, .5); margin-bottom: 10px; }
+.ahs-ring img { width: 100%; height: 100%; border-radius: 50%; background: #fff; display: block; }
+.ahs-in b { font-size: 30px; color: #fff3d6; letter-spacing: .03em; }
+.ahs-in small { font-size: 14px; color: #f3d27f; letter-spacing: .06em; }
+.ahs-in i { width: 120px; height: 3px; margin-top: 18px; border-radius: 3px; background: linear-gradient(90deg, transparent, #f3d27f, transparent); background-size: 200% 100%; animation: ahLoad 1.2s linear infinite; }
+@keyframes ahUp { from { opacity: 0; transform: translateY(14px); } }
+@keyframes ahLoad { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+html.app-mode.is-acharya main { margin-top: 8px; }
+html.app-mode.is-acharya .card { border-radius: 20px; }
+html.app-mode.is-acharya .rtabs { top: calc(62px + env(safe-area-inset-top)); }
+@media (min-width: 900px) { #appTabs { left: 50%; right: auto; transform: translateX(-50%); width: 560px; } .ah-tiles { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .ah-mandala, .ahs-in, .ahs-in i { animation: none !important; } }
+@media print { #appBar, #appTabs, #appHome, #ahSplash { display: none !important; } html.app-mode body { padding: 0 !important; } html.app-mode.ah-home main { display: block !important; } }
