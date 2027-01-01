@@ -1,0 +1,62 @@
+/* ==== पंडित पोर्टल p5 — मंदिर-भाव डिज़ाइन (p4 के ऊपर परत) ==== */
+body.p4on{--bg:#f6eddc;--sf:#fffdf8;--sf2:#fbf4e6;--ink:#2a160f;--ink2:#6e5645;--ink3:#a08a74;--hl:#ecdcc0;--br2:#8a1c12;--gd:#b07d2a;--gdl:#ecd39b;--tint:#fbecd0;--tab:rgba(255,251,242,.93);--sh:0 1px 0 rgba(176,125,42,.10),0 6px 18px rgba(90,40,10,.08);--ring:rgba(201,160,82,.55)}
+@media (prefers-color-scheme:dark){body.p4on{--bg:#120b09;--sf:#1e1512;--sf2:#261b17;--ink:#f6ead8;--ink2:#cdb9a2;--ink3:#8f7b68;--hl:#33251f;--br2:#f0a27a;--gd:#e0b763;--gdl:#8a6a34;--tint:#2d1d16;--tab:rgba(30,21,18,.93);--sh:0 6px 18px rgba(0,0,0,.35);--ring:rgba(224,183,99,.45)}}
+body.p4on{background:var(--bg) radial-gradient(circle at 1px 1px,rgba(176,125,42,.10) 1px,transparent 0) 0 0/18px 18px!important}
+
+/* शीर्ष */
+.p4hd{background:radial-gradient(120% 130% at 100% 0%,#a8341a 0%,#6b1410 42%,#2e0506 100%)!important;border-radius:0 0 30px 30px!important;box-shadow:0 14px 30px rgba(60,8,6,.28)}
+.p4hd:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#e8c779 20%,#fff1c4 50%,#e8c779 80%,transparent)}
+.p4hd .pat{display:none}
+.p5man{position:absolute;right:-80px;top:-70px;width:300px;height:300px;color:#f3d27f;opacity:.2;pointer-events:none;animation:p5spin 120s linear infinite}
+@keyframes p5spin{to{transform:rotate(360deg)}}
+.p4hd .bar img{width:36px!important;height:36px!important;border-radius:50%!important;padding:0!important;box-shadow:0 0 0 2px #e8c779,0 0 12px rgba(232,199,121,.55)}
+.p4hd .bar b{font:700 17px 'Tiro Devanagari Hindi','Rasa',serif!important;color:#fff3d6!important;letter-spacing:.02em}
+.p4hd .bar small{color:#e8c779!important}
+#p4 .ib{background:rgba(255,255,255,.08)!important;border:1px solid rgba(232,199,121,.4)}
+.p4hd .me small{color:#f3d27f!important;font-size:15px!important}
+.p4hd h1{font:700 30px/1.2 'Tiro Devanagari Hindi','Rasa',serif!important;color:#fff7e3!important}
+.p5inv{position:relative;display:block;text-align:center;margin:12px 0 0;font:500 13px 'Tiro Devanagari Sanskrit','Tiro Devanagari Hindi',serif;color:#f3d27f;letter-spacing:.08em}
+.p5day{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(243,210,127,.13);border:1px solid rgba(243,210,127,.38);max-width:100%}
+.p5day i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff6d8,#e8c779);color:#5c0f0f;font:700 15px 'Tiro Devanagari Sanskrit',serif;flex:none}
+.p5day span{font:500 13.5px 'Tiro Devanagari Sanskrit','Tiro Devanagari Hindi',serif;color:#fff1cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p5day small{color:#e9c9a4;margin-right:4px;font-family:'Tiro Devanagari Hindi','Rasa',sans-serif}
+
+/* कार्ड */
+.p4card{background:var(--sf)!important;border:1px solid var(--hl);border-radius:22px!important}
+.p4gs{border:0!important;background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(140deg,#e8c779,#b07d2a 45%,#f3d27f) border-box!important;border:1.5px solid transparent!important}
+.p4gs .ph{background:conic-gradient(#f3d27f,#fff1c4,#b8862e,#f3d27f)!important;box-shadow:0 0 18px rgba(232,199,121,.45)!important}
+.p4gs small{color:var(--gd)!important}
+.p4gs .sep:before{background:linear-gradient(#f3d27f,#b07d2a)!important}
+#p4 .ri,.p4qa .qi{border-radius:14px!important;color:#fff!important;background:linear-gradient(140deg,var(--a,#5c0f0f),var(--b,#a32a14))!important;box-shadow:0 5px 12px color-mix(in srgb,var(--b,#a32a14) 30%,transparent)}
+#p4 .ri{width:40px!important;height:40px!important}
+#p4pb .ri{--a:#7c2d12;--b:#d97706}#p4ob .ri{--a:#713f12;--b:#ca8a04}
+.p4rows .p4row:nth-child(1) .ri{--a:#1e3a8a;--b:#2563eb}.p4rows .p4row:nth-child(2) .ri{--a:#14532d;--b:#16a34a}.p4rows .p4row:nth-child(3) .ri{--a:#581c87;--b:#9333ea}.p4rows .p4row:nth-child(4) .ri{--a:#713f12;--b:#ca8a04}.p4rows .p4row:nth-child(5) .ri{--a:#831843;--b:#db2777}
+.p4qa a:nth-child(1) .qi{--a:#5c0f0f;--b:#a32a14}.p4qa a:nth-child(2) .qi{--a:#831843;--b:#db2777}.p4qa a:nth-child(3) .qi{--a:#1e3a8a;--b:#2563eb}.p4qa a:nth-child(4) .qi{--a:#14532d;--b:#16a34a}
+.p4qa a{border:1px solid var(--hl);border-radius:20px!important;padding:14px 4px 12px!important;transition:transform .15s}
+.p4qa a:active,.p4row:active,.p4cta:active{transform:scale(.97)}
+.p4qa .qi{width:44px!important;height:44px!important}.p4qa .qi svg{width:23px!important;height:23px!important}
+.p4cta{position:relative;overflow:hidden;border-radius:22px!important;background:radial-gradient(120% 140% at 100% 0%,#b5441b,#6b1410 55%,#3d0809)!important;box-shadow:0 10px 24px rgba(107,20,16,.3),inset 0 0 0 1px rgba(232,199,121,.45)!important}
+.p4cta .ci{background:radial-gradient(circle at 35% 30%,#fff6d8,#e8c779)!important;color:#6b1410!important;border-radius:50%!important;width:48px!important;height:48px!important}
+.p4cta:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;border:1px dashed rgba(243,210,127,.35)}
+.p4sh h3{display:flex;align-items:center;gap:10px;font:700 19px 'Tiro Devanagari Hindi','Rasa',serif!important;color:var(--br2)!important;flex:1}
+.p4sh h3:before{content:"❁";color:var(--gd);font-size:16px}
+.p4sh h3:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gd),transparent)}
+.p4row+.p4row:before{left:68px!important}
+#p4sig p{font-size:15px!important}
+#p4n{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:6px!important;border:1px solid var(--ring)!important;border-radius:24px;box-shadow:0 10px 28px rgba(60,20,10,.2)}
+#p4n a{padding:7px 0 6px!important;border-radius:18px;font-size:11px!important}
+#p4n a.on{color:#fff!important;background:linear-gradient(140deg,#5c0f0f,#a32a14);box-shadow:0 4px 12px rgba(120,25,12,.35),inset 0 0 0 1px rgba(232,199,121,.55)}
+body.p4on #portal{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+body.p4on #offpill{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+
+/* ताला-स्क्रीन */
+#lock{background:radial-gradient(circle at 50% 35%,#8e2313 0%,#4a0b0b 48%,#1e0304 100%)!important}
+#lock:before{content:"";position:fixed;left:50%;top:34%;width:620px;height:620px;margin:-310px 0 0 -310px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23f3d27f' stroke-width='.6'%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Ccircle cx='100' cy='100' r='62'/%3E%3Ccircle cx='100' cy='100' r='92'/%3E%3Cpath d='M100 8C88 40 88 60 100 70 112 60 112 40 100 8ZM100 192C88 160 88 140 100 130 112 140 112 160 100 192ZM8 100C40 88 60 88 70 100 60 112 40 112 8 100ZM192 100C160 88 140 88 130 100 140 112 160 112 192 100Z'/%3E%3Cpath d='M35 35C55 55 65 65 79 79M165 35C145 55 135 65 121 79M35 165C55 145 65 135 79 121M165 165C145 145 135 135 121 121'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.22;animation:p5spin 90s linear infinite;pointer-events:none}
+#lock .box{position:relative;background:linear-gradient(rgba(255,251,242,.97),rgba(255,246,228,.97)) padding-box,linear-gradient(140deg,#f3d27f,#b07d2a 45%,#fff1c4) border-box!important;border:1.5px solid transparent!important;border-radius:28px!important;box-shadow:0 24px 60px rgba(0,0,0,.45)!important}
+#lock .box img{width:96px!important;height:96px!important;border-radius:50%;box-shadow:0 0 0 4px #f3d27f,0 0 28px rgba(243,210,127,.6)}
+#lock .box h1{font:700 32px 'Tiro Devanagari Hindi','Rasa',serif!important;color:#5c0f0f!important;margin:10px 0 2px!important}
+#lock .box .hi{font-size:15px!important;color:#8a5a2a!important}
+#lock .box .go{background:linear-gradient(140deg,#5c0f0f,#a32a14)!important;color:#fff3d6!important;box-shadow:0 10px 22px rgba(120,25,12,.35),inset 0 0 0 1px rgba(232,199,121,.6)!important}
+#lock .box input[type=password]{border:1.5px solid #e3c487!important;background:#fffdf7!important;text-align:center;letter-spacing:.1em}
+.p5linv{display:block;text-align:center;font:500 14px 'Tiro Devanagari Sanskrit','Tiro Devanagari Hindi',serif;color:#a0521c;letter-spacing:.08em;margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){.p5man,#lock:before{animation:none}}

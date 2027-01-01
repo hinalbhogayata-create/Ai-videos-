@@ -1,0 +1,9 @@
+(function(){"use strict";
+var MAN='<svg class="p5man" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".7">'+Array.from({length:16},function(_,i){return '<ellipse cx="100" cy="55" rx="14" ry="45" transform="rotate('+i*22.5+' 100 100)"/>'}).join("")+'<circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="97" stroke-dasharray="2 4"/></g></svg>';
+/* वार-देवता के प्रचलित नाम-मंत्र */
+var DAY=[["रविवार","सू","ॐ सूर्याय नमः"],["सोमवार","शि","ॐ नमः शिवाय"],["मंगलवार","ह","ॐ हं हनुमते नमः"],["बुधवार","ग","ॐ गं गणपतये नमः"],["गुरुवार","वि","ॐ नमो भगवते वासुदेवाय"],["शुक्रवार","ल","ॐ श्रीं महालक्ष्म्यै नमः"],["शनिवार","श","ॐ शं शनैश्चराय नमः"]];
+function lock(){var b=document.querySelector("#lock .box");if(!b||b.querySelector(".p5linv"))return;var p=document.createElement("p");p.className="p5linv";p.textContent="॥ श्री गणेशाय नमः ॥";b.insertBefore(p,b.firstChild);var h=b.querySelector("h1");if(h)h.textContent="पंडित पोर्टल";var hi=b.querySelector(".hi");if(hi)hi.textContent="Pandit Portal · केवल आचार्य एवं पुरोहितों हेतु";var s=b.querySelector(".sub");if(s)s.textContent="पासवर्ड डालकर खोलें · Enter password";var g=b.querySelector(".go");if(g)g.textContent="🔓 पोर्टल खोलें";}
+function hd(){var h=document.querySelector(".p4hd");if(!h||h.querySelector(".p5man"))return!!h;h.insertAdjacentHTML("afterbegin",MAN);var me=h.querySelector(".me");if(me){var d=DAY[new Date().getDay()];me.insertAdjacentHTML("afterend",'<div class="p5day"><i>'+d[1]+'</i><span><small>'+d[0]+' ·</small>'+d[2]+'</span></div>');}
+h.insertAdjacentHTML("beforeend",'<p class="p5inv">॥ गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ॥</p>');return true}
+lock();if(!hd()){var mo=new MutationObserver(function(){if(hd())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});}
+})();
