@@ -1782,6 +1782,13 @@ html body .bk-page.saral .sb-final { --bc: #7a1f0c; background: #fffaf3; }
 @media print { .ptopics { display: none; } .pv { break-inside: avoid; } }
 .rtabs button[data-rt="pram"] { --tc: #8a1c12; font-weight: 700; }
 .pv-no { white-space: nowrap; margin-left: .3em; }
+.pq-chinta { display: flex; gap: 12px; align-items: center; margin: 10px 0 14px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, #fff7e2, #f9e4b8); border: 1px solid #e3c487; }
+.pq-ci { font-size: 22px; font-weight: 700; color: #5e0f0b; width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #e0bd73; }
+.pq-chinta small { display: block; font-size: 12px; color: #8a5a2a; }
+.pq-chinta b { display: block; font-size: 19px; color: #5e0f0b; }
+.pq-chinta span { font-size: 13.5px; color: #5d4838; }
+.pv-note { font-size: 13px; color: #6b5a48; margin: 4px 0 0; }
+.pv-ed { font-size: 12px; margin-top: 10px; }
 /* ==== ऐप-मोड ==== */
 html.app-mode.is-acharya .site-head, html.app-mode.is-acharya .hero, html.app-mode.is-acharya .gk-ban, html.app-mode.is-acharya .sv-row,
 html.app-mode.is-acharya nav.tabs.services, html.app-mode.is-acharya .foot, html.app-mode.is-acharya .home-fab, html.app-mode.is-acharya #requestView,

@@ -51,6 +51,7 @@
       name: $("q_name").value.trim() || tt("प्रश्नकर्ता", "Querent"), gender: "M", year: y, month: m, day: d, hour: hh, minute: mm,
       lat: parseFloat($("q_lat").value), lon: parseFloat($("q_lon").value), tzOffsetMin: Math.round(parseFloat($("q_tz").value) * 60),
       place: $("q_place").value.trim(), tzName: $("q_tzName").value,
+      qg: ($("q_gender") || {}).value || "", qfor: ($("q_for") || {}).value || "", qrashi: ($("q_rashi") || {}).value || "",
     };
     try { localStorage.setItem(KEY, JSON.stringify(inp)); } catch (err) { /* */ }
     (window.Anim ? window.Anim.loading : (f) => f())(() => { render(inp); $("prashnaReport").scrollIntoView({ behavior: "smooth" }); }, tt("प्रश्न कुंडली का विचार हो रहा है…", "Reading the Prashna chart…"));
@@ -76,6 +77,7 @@
         <p class="note" style="margin:0">${esc(t.label)}${qtext ? ` — “${esc(qtext)}”` : ""}</p>
         <h3 style="color:${v.color}">${v.label}</h3><p style="margin:2px 0 0">${v.sub}</p></div></div>
       <div class="qmeter"><i style="width:${Math.max(4, Math.min(100, (res.score + 8) / 16 * 100))}%;background:${v.color}"></i></div>
+      ${inp.name || inp.qfor || inp.qrashi ? `<p class="note qwho">👤 ${tt("प्रश्नकर्ता", "Querent")}: <b>${esc(inp.name)}</b>${inp.qg ? ` (${inp.qg === "F" ? tt("स्त्री", "female") : tt("पुरुष", "male")})` : ""}${inp.qfor ? ` · ${tt("प्रश्न", "Question for")}: ${esc(inp.qfor)}` : ""}${inp.qrashi ? ` · ${tt("जन्म-राशि", "Birth sign")}: ${esc(inp.qrashi)}` : ""}</p>` : ""}
       <p class="note">${tt("प्रश्न-समय", "Question time")}: ${when} · ${esc(inp.place)} · ${tt("प्रश्न लग्न", "Prashna Lagna")} ${J.RASHI[r.lagnaSign]} · ${tt("लग्नेश", "Lagna lord")} ${G[res.lagnesh]} · ${tt(`कार्य-भाव ${ORD(res.kh)} (स्वामी ${G[res.karyesh]})`, `house of the matter: ${ORD(res.kh)} (lord ${G[res.karyesh]})`)} · ${tt("कुल अंक", "Score")} ${res.score > 0 ? "+" : ""}${res.score}</p>
       <p><b>⏰ ${tt("समय", "Timing")}:</b> ${res.when}</p></section>`;
 
@@ -90,6 +92,8 @@
       ${neg.length ? `<h3 class="hn">⚠️ ${tt("प्रतिकूल संकेत", "Unfavourable signs")}</h3><ul class="flist">${neg.map(fl).join("")}</ul>` : ""}
       ${neu.length ? `<h3>ℹ️ ${tt("अन्य", "Other")}</h3><ul class="flist">${neu.map(fl).join("")}</ul>` : ""}
       </section>`;
+
+    if (window.PrashnaPramana) { try { html += window.PrashnaPramana.html(r, t); } catch (e) { console.error(e); } }
 
     const PS = Q.past ? Q.past(r, t) : [];
     if (PS.length) html += `<section class="card qpast"><h2>🕰️ ${tt("भूतकाल — पहले क्या हुआ होगा", "The past — what probably happened before")}</h2>
