@@ -27,11 +27,7 @@ B = {  # href: (पंक्ति-1, पंक्ति-2, रंग-1, रं�
     'nitya-tarpan-vidhi/': ('नित्य', 'तर्पण', '#1565c0', '#0a3266'),
     'dakshin-puja-paddhati/': ('दक्षिण', 'पूजा', '#6a1b9a', '#360b50'),
     'markandeya-pujan/': ('मार्कण्डेय', 'पूजन', '#ad5d00', '#5c3000'),
-    'kharmas-video-script/': ('खरमास', 'स्क्रिप्ट', '#455a64', '#1c2a31'),
-    'tulsi-vivah-video-script/': ('तुलसी विवाह', 'स्क्रिप्ट', '#388e3c', '#164a1a'),
     'school-visit-guide/': ('School', 'Guide', '#0277bd', '#013a5e'),
-    'flyers/': ('फ़्लायर', 'संग्रह', '#ef6c00', '#7f3600'),
-    'gujarati-font-demo/': ('ગુજરાતી', 'Font', '#5d4037', '#2c1d18'),
 }
 n = 0
 for h, (a, b, c1, c2) in B.items():

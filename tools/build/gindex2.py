@@ -16,8 +16,7 @@ for _b in os.listdir(_ID):
 ICON = {'sundarkand-katha/': 'hanuman', 'shrimad-bhagavad-gita/': 'gita', 'gita-pravachan-note/': 'gita-note', 'shrimad-bhagavat/': 'bhagavat', 'shrichakra-nityarchan/': 'shrichakra',
         'shrichakra-anukramanika/': 'shrichakra-krama', 'aaj-ka-panchang/': 'panchang', 'vivah-paddhati/': 'vivah', 'saptapadi/': 'saptapadi',
         'sanskar-paddhati/': 'sanskar', 'tulsi-vivah-pujan/': 'tulsi-vivah', 'dakshin-puja-paddhati/': 'dakshin', 'markandeya-pujan/': 'markandeya',
-        'nitya-tarpan-vidhi/': 'tarpan', 'kharmas-video-script/': 'kharmas', 'tulsi-vivah-video-script/': 'tulsi-script', 'school-visit-guide/': 'school-guide',
-        'flyers/': 'flyers', 'gujarati-font-demo/': 'gujarati-font'}
+        'nitya-tarpan-vidhi/': 'tarpan', 'school-visit-guide/': 'school-guide'}
 def fimg(k):
     return f'<span class="fi im"><img src="icons/f-{k}.webp" alt="" width="256" height="256" loading="lazy"></span>'
 f = f'{G}/granthalaya/index.html'
@@ -187,10 +186,8 @@ GROUPS = [
    card('nitya-tarpan-vidhi/', 'त', 'नित्य तर्पण विधि', 'सुगम याग विधान · संकल्प-पंचांग, देव-ऋषि-पितृ तर्पण, यम-भीष्म तर्पण, अर्घ्यदान', ['ऐप', 'नित्य']),
    card('dakshin-puja-paddhati/', 'द', 'दक्षिण भारतीय वैदिक पूजा पद्धति', 'महासंकल्प, पुरुषसूक्त, श्रीसूक्त, रुद्र (नमकम्–चमकम्), अय्यप्पा, सुब्रह्मण्य, वेङ्कटेश्वर, ललिता', ['ऐप', 'पंचांग सहित']),
    card('markandeya-pujan/', 'मा', 'मार्कण्डेय पूजन विधान', 'वर्षवृद्धि (जन्मदिन) · दीर्घायु व आरोग्य हेतु · षोडश देवता आवाहन, षोडशोपचार, मार्कण्डेय व षष्ठी प्रार्थना', ['ऐप', 'जन्मदिन'])]),
- ('sangrah', '🗂️', 'लेख, स्क्रिप्ट एवं फ़्लायर', 'वीडियो स्क्रिप्ट · मार्गदर्शिका · फ़्लायर', '#5d4037', [
-   card('kharmas-video-script/', 'ख', 'खरमास (धनारक) — यूट्यूब वीडियो स्क्रिप्ट', 'कथा, नियम, शास्त्रीय प्रमाण · लगभग 8–10 मिनट', ['स्क्रिप्ट']),
-   card('tulsi-vivah-video-script/', 'तु', 'तुलसी विवाह — वीडियो स्क्रिप्ट', 'तुलसी विवाह 2026 हेतु वीडियो स्क्रिप्ट', ['स्क्रिप्ट']),
-   card('school-visit-guide/', 'S', 'Mandir School Visit Guide', 'स्कूल के बच्चों के मंदिर-भ्रमण हेतु मार्गदर्शिका · English', ['गाइड']),
+ ('sangrah', '🗂️', 'लेख एवं मार्गदर्शिका', 'मार्गदर्शिका', '#5d4037', [
+   card('school-visit-guide/', 'S', 'Mandir School Visit Guide', 'स्कूल के बच्चों के मंदिर-भ्रमण हेतु मार्गदर्शिका · English', ['गाइड'])])]
 SERV = [('💍', '#b71c1c', 'वैदिक विवाह', 'सम्पूर्ण विधि · UK / India', ['सगाई / वाग्दान', 'गणेश स्थापना एवं मण्डप मुहूर्त', 'हल्दी, मेंहदी एवं ग्रह शान्ति', 'वर पूजन, कन्यादान, पाणिग्रहण', 'अग्नि परिक्रमा (फेरे)', 'हर विधि का अर्थ अंग्रेज़ी में भी']),
         ('🌺', '#c43e00', 'देव पूजा', 'गणेश, सत्यनारायण, लक्ष्मी, रुद्राभिषेक', ['गणेश पूजन', 'सत्यनारायण कथा', 'लक्ष्मी पूजन', 'रुद्राभिषेक', 'दुर्गा एवं हनुमान पूजन', 'मार्कण्डेय पूजन (जन्मदिन)']),
         ('🏠', '#00796b', 'गृह एवं व्यापार', 'गृह प्रवेश, वास्तु शान्ति, व्यापार आरम्भ', ['भूमि पूजन एवं शिलान्यास', 'गृह प्रवेश', 'वास्तु शान्ति', 'नये व्यापार / दुकान का आरम्भ', 'वाहन पूजन']),
