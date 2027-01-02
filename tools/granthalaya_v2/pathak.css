@@ -41,3 +41,9 @@ ol.steps li.step>*{width:100%}
 /* जिस भी डिब्बे में मन्त्र-पंक्तियाँ (.mz) हों — डिब्बा हटाकर बीच में, बड़े अक्षर */
 span.mz{text-align:center!important}
 :where(div,p,blockquote,section,li):has(> span.mz){text-align:center!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;margin-left:auto!important;margin-right:auto!important;font-size:max(1.06em,20px)}
+/* श्लोक-पंक्ति: हर अर्धाली एक पंक्ति में (अक्षर अपने-आप छोटे), बहुत लम्बी हो तो संतुलित दो पंक्तियाँ */
+.gx-nw{white-space:pre!important}
+.gx-nw>span.vl,.gx-nw>span.mz{white-space:nowrap!important}
+.gx-nw cite,.gx-nw .tag,.gx-nw button,.gx-nw small{white-space:normal!important}
+.shlok span.vl,p.sh span.mz{display:block}
+.gx-bal,.gx-bal>span{text-wrap:balance}
