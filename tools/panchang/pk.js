@@ -70,7 +70,7 @@ var s0=Math.floor(norm(sunLon(nm0)-ayan(nm0))/30),s1=Math.floor(norm(sunLon(nm1)
 var mi=(s0+1)%12,adhik=(s0===s1);
 var pmi=paksha===1?(mi+1)%12:mi;
 var y=civil.y,cm=civil.m;
-var saka=(cm<=4&&(mi===9||mi===10||mi===11))?y-79:y-78;
+var saka=(cm<=5&&mi>=6)?y-79:y-78;
 var vikG=(mi>=7)?saka+135:saka+134;
 var sunsign=Math.floor(sS/30);
 var wd=(new Date(Date.UTC(civil.y,civil.m-1,civil.d))).getUTCDay();
