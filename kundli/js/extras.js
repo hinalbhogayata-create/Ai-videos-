@@ -143,7 +143,7 @@
     const adhika = s1 === s2;
     const krishna = elong(jd) >= 180;
     const purn = krishna ? (idx + 1) % 12 : idx; // पूर्णिमान्त: कृष्ण पक्ष में अगला मास
-    const vs = y + (gm <= 4 && idx >= 9 ? 56 : 57);
+    const vs = y + (gm <= 5 && idx >= 6 ? 56 : 57);
     return { amanta: idx, purnimanta: purn, adhika, krishna, vs, shaka: vs - 135 };
   }
   const SIGN_IC = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];

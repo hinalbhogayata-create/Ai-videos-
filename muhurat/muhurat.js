@@ -204,7 +204,7 @@
     const t0 = P.tithi(s0) + 1, krishna = t0 > 15;
     const lm = M.lunarMonth(di.rise);
     const purn = krishna ? (lm.idx + 1) % 12 : lm.idx;
-    const vs = y + (lm.idx <= 8 || m >= 10 ? 57 : 56);
+    const vs = y + (m <= 5 && lm.idx >= 6 ? 56 : 57);
     const sunSign = Math.floor(s0.Sun / 30);
     const dayLen = di.set - di.rise, mid = di.rise + dayLen / 2;
     const part = dayLen / 8;
