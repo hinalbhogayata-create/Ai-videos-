@@ -10,7 +10,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const BENEFIC = ["Jupiter", "Venus", "Mercury", "Moon"];
   const KENDRA = [1, 4, 7, 10], TRIKONA = [1, 5, 9], DUSTHANA = [6, 8, 12];
-  let lastInput = null, lastTab = "sum";
+  let lastInput = null, lastTab = "pram";
 
   // ---------------- फ़ॉर्म ----------------
   const fmtOffset = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`;
@@ -39,7 +39,7 @@
     };
     if ([data.lat, data.lon, data.tzOffsetMin].some(isNaN)) { formMsg(tt("⚠️ कृपया जन्म स्थान चुनें।", "⚠️ Please choose the place of birth.")); return; }
     saveProfile(data);
-    lastTab = data.topic && window.PramanaUI ? "pram" : "sum";
+    lastTab = window.PramanaUI ? "pram" : "sum";
     (window.Anim ? window.Anim.loading : (f) => f())(() => renderAndShow(data), tt("कुंडली बन रही है…", "Casting the horoscope…"));
   });
 
@@ -64,7 +64,7 @@
       chip.className = "chip";
       const open = document.createElement("a");
       open.href = "#"; open.textContent = `${d.name} (${d.day}/${d.month}/${d.year})`;
-      open.onclick = (e) => { e.preventDefault(); fillForm(d); lastTab = d.topic && window.PramanaUI ? "pram" : "sum"; renderAndShow(d); };
+      open.onclick = (e) => { e.preventDefault(); fillForm(d); lastTab = window.PramanaUI ? "pram" : "sum"; renderAndShow(d); };
       const del = document.createElement("button");
       del.type = "button"; del.title = tt("हटाएँ", "Remove"); del.textContent = "✕";
       del.onclick = () => { const l = loadSaved(); l.splice(i, 1); localStorage.setItem(KEY, JSON.stringify(l)); showSaved(); };
@@ -663,10 +663,18 @@
       ${r.houses.map((hs) => { const t = tier(houseScore(r, hs.h)); return `<tr><td><b>${hs.h}</b> ${FF.BHAVA[hs.h - 1].name}</td><td>${J.RASHI[hs.sign]}</td><td class="note">${FF.BHAVA[hs.h - 1].k}</td><td>${hs.occupants.map((p) => G[p]).join(", ") || "—"}</td><td><b>${tt(`भावेश ${G[hs.lord]} ${ORD(P[hs.lord].house)} भाव में`, `Lord ${G[hs.lord]} in the ${ORD(P[hs.lord].house)}`)}</b> — ${window.Granth.BHAVESH[hs.h - 1][P[hs.lord].house - 1]} <span class="note">(${tt("पराशर", "Parashara")})</span></td><td><span class="rating" style="background:${t.color}">${t.label}</span></td></tr>`; }).join("")}
       </tbody></table></div></section>`;
 
-    if (window.PramanaUI) { try { TB.pram = window.PramanaUI.html(r, input.topic || (localStorage.getItem("kundli-ptopic") || "")); } catch (e) { console.error(e); } }
+    if (window.PramanaUI) { try { TB.pram = window.PramanaUI.html(r, input.topic || "all"); } catch (e) { console.error(e); } }
     const TABS = [["all", `${Icon("books")} ${tt("सम्पूर्ण फलादेश", "Complete report")}`], ...(TB.pram ? [["pram", `${Icon("scroll")} ${tt("प्रमाण-फलादेश", "Pramana reading")}`]] : []), ["sum", `${Icon("scroll")} ${tt("सारांश", "Summary")}`], ["vishesh", `${Icon("lotus")} ${tt("विशेष विचार", "Special analysis")}`], ["chart", `${Icon("kundli")} ${tt("कुंडली", "Charts")}`], ["yoga", `${Icon("star")} ${tt("योग", "Yogas")}`], ["dosha", `${Icon("shield")} ${tt("दोष एवं निवारण", "Doshas & Remedies")}`], ["phala", `${Icon("book")} ${tt("फलादेश", "Phaladesh")}`], ["dasha", `${Icon("hourglass")} ${tt("दशा", "Dasha")}`], ["gochar", `${Icon("orbit")} ${tt("गोचर / साढ़ेसाती", "Transits / Sade Sati")}`], ["granth", `${Icon("granth")} ${tt("ग्रंथ अनुसार", "By the Granthas")}`], ["saar", `${Icon("table")} ${tt("सार-सारणी", "Summary table")}`]];
     TB.all = "";
-    if (!TABS.some(([k]) => k === lastTab)) lastTab = "sum";
+    /* केवल प्रमाणित व कुंडली-विशिष्ट: सामान्य (जनरल) वर्णन वाले अध्याय हटाए — प्रमाण-फलादेश पहला */
+    for (let i = TABS.length - 1; i >= 0; i--) if (["phala", "granth", "saar"].includes(TABS[i][0])) TABS.splice(i, 1);
+    { const pi = TABS.findIndex(([k]) => k === "pram"); if (pi > 0) TABS.unshift(TABS.splice(pi, 1)[0]); }
+    { const GEN = /जीवन के प्रमुख क्षेत्र|चल रही दशा का फल|जीवन के अमूल्य क्षण|महादशा-फल|अन्य समस्याएँ एवं निवारण/;
+      for (const k of Object.keys(TB)) { if (!TB[k] || k === "pram") continue; const d = document.createElement("div"); d.innerHTML = TB[k];
+        let ch = false; for (const sc of d.querySelectorAll("section")) { const h = sc.querySelector("h2,h3"); if (h && GEN.test(h.textContent)) { sc.remove(); ch = true; } }
+        if (ch) TB[k] = d.innerHTML; } }
+    if (lastTab === "sum" && TB.pram) lastTab = "pram";
+    if (!TABS.some(([k]) => k === lastTab)) lastTab = TB.pram ? "pram" : "sum";
     const CH = TABS.filter(([k]) => k !== "all");
     const num = (i) => tt(String(i).replace(/\d/g, (d) => "०१२३४५६७८९"[d]), String(i));
     // पुस्तक-शैली (प्रिंट/PDF): मुखपृष्ठ + अनुक्रमणिका
