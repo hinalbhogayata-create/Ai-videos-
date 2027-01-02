@@ -10,7 +10,7 @@ FONT = ('<link rel="stylesheet" id="tyF" href="https://fonts.googleapis.com/css2
 SA = ('.pg .box,.sh,.vsh,.mabt,p.sl,p.mt,p.vd,div.m,div.tr-m,blockquote p,.shloka,.dv,.mz-on')
 CSS = ('<style id="tyCss">'
  ':root{--mzV:#a3141c;--mzP:#173f93;--mzK:#b35300;--mzH:#5d4838;--mzA0:#a3141c;--mzA1:#a86400}'
- '.mzdk{--mzV:#ff9a9a;--mzP:#a9c4ff;--mzK:#ffb870;--mzH:#d6c6b4;--mzA0:#ff9a9a;--mzA1:#ffd27a}'
+ '.mzdk{--mzV:#ff9a9a;--mzP:#a9c4ff;--mzK:#ffb870;--mzH:#d6c6b4;--mzA0:#ff9a9a;--mzA1:#ffd27a}.mzlt{--mzV:#a3141c;--mzP:#173f93;--mzK:#b35300;--mzH:#5d4838;--mzA0:#a3141c;--mzA1:#a86400}'
  'html.dark,.dark{--mzV:#ff9a9a;--mzP:#a9c4ff;--mzK:#ffb870;--mzH:#d6c6b4;--mzA0:#ff9a9a;--mzA1:#ffd27a}'
  'body,body :where(p,li,div,span,a,button,input,select,textarea,label,small,b,strong,em,td,th,summary,dd,dt,figcaption){font-family:"Lora","Noto Serif Devanagari","Noto Serif Gujarati",Georgia,serif!important}'
  'body :where(h1,h2,h3,h4,h5,.dtitle,.gkn){font-family:"Cormorant Garamond","Yatra One","Noto Serif Gujarati",serif!important;font-weight:700}'
@@ -27,7 +27,7 @@ CSS = ('<style id="tyCss">'
 JS = r'''<script id="tyDk">/* हल्के मन्त्र-रंग केवल वहीं जहाँ पीछे सचमुच गहरा रंग हो (फ़ोन Dark Mode में हो पर पेज क्रीम हो तो गहरे रंग ही रहें) */
 (function(){function bg(e){for(;e&&e.nodeType===1;e=e.parentElement){var c=getComputedStyle(e).backgroundColor,m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5))return m}return[255,255,255]}
 function lum(m){return(.299*m[0]+.587*m[1]+.114*m[2])/255}
-function run(){document.querySelectorAll('.mz,.mzleg,.lb.mzl-v,.lb.mzl-p').forEach(function(e){var p=e.parentElement||e;var d=lum(bg(p))<.45;if(p.classList.contains('mzdk')!==d)p.classList.toggle('mzdk',d)})}
+function run(){document.querySelectorAll('.mz,.mzleg,.lb.mzl-v,.lb.mzl-p').forEach(function(e){var p=e.parentElement||e;var d=lum(bg(p))<.45;if(p.classList.contains('mzdk')!==d)p.classList.toggle('mzdk',d);if(p.classList.contains('mzlt')===d)p.classList.toggle('mzlt',!d)})}
 var t;function q(){clearTimeout(t);t=setTimeout(run,120)}
 if(document.readyState!=='loading')q();else document.addEventListener('DOMContentLoaded',q);addEventListener('load',q);
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',q)}catch(e){}

@@ -43,11 +43,11 @@
   function html(r, topicId) {
     const Pr = window.Pramana;
     if (!Pr) return "";
-    const id = Pr.TOPICS.some((t) => t.id === topicId) ? topicId : "health";
+    const id = Pr.TOPICS.some((t) => t.id === topicId) ? topicId : "all";
     return `<section class="card pram-intro">
       <h2>📜 प्रमाण-फलादेश <span class="src">बृहत्पाराशरहोराशास्त्र के मूल श्लोक</span></h2>
-      <p class="note">विषय चुनें — केवल उसी विषय के भाव दिखेंगे। हर श्लोक तभी दिखाया गया है जब उसका योग <b>इसी कुंडली</b> में बनता है; निष्कर्ष केवल कुछ शब्दों में, अर्थ का विस्तार आचार्य करें।</p>
-      <div class="ptopics" role="tablist">${Pr.TOPICS.map((t) => `<button type="button" data-ptopic="${t.id}" class="${t.id === id ? "on" : ""}"><span class="pt-b">${DN(t.b.join("·"))}</span>${t.t}</button>`).join("")}</div>
+      <p class="note">“सम्पूर्ण” में बारहों भाव; कोई विषय चुनें तो केवल उसी के भाव। हर श्लोक तभी दिखाया गया है जब उसका योग <b>इसी कुंडली</b> में बनता है; निष्कर्ष केवल कुछ शब्दों में, अर्थ का विस्तार आचार्य करें।</p>
+      <div class="ptopics" role="tablist">${Pr.TOPICS.map((t) => `<button type="button" data-ptopic="${t.id}" class="${t.id === id ? "on" : ""}"><span class="pt-b">${t.id === "all" ? "१–१२" : DN(t.b.join("·"))}</span>${t.t}</button>`).join("")}</div>
     </section>
     <div class="pram-body" data-ptopic-body="${id}">${body(r, id)}</div>
     <section class="card pb-note"><h4>बलाबल का नियम</h4><blockquote class="pv-sh">विभिन्नयोस्तु फलयोर्द्वयोः प्राप्तिर्भवेद्‌ध्रुवम्‌।<br>ग्रहे पूर्णबले पुर्णमर्धमर्धबले फलम्‌॥ १४७॥<br>पादं हीनबले खेटे ज्ञेयमित्थं बुधैरिति।</blockquote>
