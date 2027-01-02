@@ -33,3 +33,5 @@
 #gx .gx-ar{color:#c9a052;font-size:22px;flex:none}
 #gx .gx-no{text-align:center;color:#9a7a4a;padding:24px 0}
 @media (prefers-color-scheme:dark){#gx .gx-s{background:linear-gradient(#140c09 80%,rgba(20,12,9,0))}#gx .gx-in,#gx a.gx-b,#gx .gx-apps a,#gx .gx-ch button:not(.on){background:#1e1512;border-color:#3a2a1c;color:#f6ead8}#gx .gx-in input,#gx .gx-t b{color:#f6ead8}#gx .gx-t small{color:#cdb9a2}#gx .gx-t i{background:#2d1d16;color:#f0a27a}#gx h3.gx-h{color:#f0c27a}}
+#gx .gx-cv.gx-img{background-color:#3a1d12;background-size:contain;background-repeat:no-repeat;background-position:center;width:62px;height:86px}
+#gx .gx-cv.gx-img:after{display:none}

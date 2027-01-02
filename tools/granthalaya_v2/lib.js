@@ -21,7 +21,8 @@ function build(){
   '<h3 class="gx-h" id="gxT">सभी ग्रंथ <small id="gxN"></small></h3><div class="gx-list" id="gxL"></div>';
  var ban=document.querySelector(".gban");(ban&&ban.parentNode?ban:lib).insertAdjacentElement("afterend",g);
  var q=g.querySelector("#gxq"),L=g.querySelector("#gxL"),cur=-1;
- function card(b){var p=PAL[b.c%PAL.length];return '<a class="gx-b" href="'+esc(b.h)+'"><span class="gx-cv" style="--c1:'+p[0]+';--c2:'+p[1]+'">'+b.ic+'</span><span class="gx-t"><b>'+esc(b.t)+'</b><small>'+esc(b.d)+'</small>'+(b.s?'<i>'+esc(b.s)+'</i>':"")+b.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join("")+'</span><span class="gx-ar">›</span></a>'}
+ var COV={"shiv-puran/":1,"subhashit-ratna-bhandagar/":1};
+function card(b){var p=PAL[b.c%PAL.length],cv=COV[b.h];return '<a class="gx-b" href="'+esc(b.h)+'"><span class="gx-cv'+(cv?' gx-img':'')+'" style="--c1:'+p[0]+';--c2:'+p[1]+(cv?';background-image:url('+esc(b.h)+'cover.webp)':'')+'">'+(cv?'':b.ic)+'</span><span class="gx-t"><b>'+esc(b.t)+'</b><small>'+esc(b.d)+'</small>'+(b.s?'<i>'+esc(b.s)+'</i>':"")+b.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join("")+'</span><span class="gx-ar">›</span></a>'}
  function draw(){var s=q.value.trim().toLowerCase();q.parentNode.classList.toggle("has",!!s);
   var list=books.filter(function(b){return(cur<0||b.c===cur)&&(!s||s.split(/\s+/).every(function(w){return b.k.indexOf(w)>=0}))});
   L.innerHTML=list.length?list.map(card).join(""):'<p class="gx-no">कोई ग्रंथ नहीं मिला — दूसरा शब्द लिखें</p>';

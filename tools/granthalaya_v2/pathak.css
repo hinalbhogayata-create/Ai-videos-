@@ -20,3 +20,15 @@ ol.steps{padding:0 12px!important;margin:0!important;background-color:#fdf8ee!im
 ol.steps>li.step>h4{color:#7a1a10!important;font-size:19px!important}
 ol.steps>li.step .mini{opacity:.45}
 @media (prefers-color-scheme:dark){ol.steps{background-color:#1c1014!important}html.gx-rd body{background:#140c09!important}html.gx-rd nav.crumbs{background:rgba(20,12,9,.95)!important;border-bottom-color:#3a2a1c!important}html.gx-rd article.detail>h2.sec-title,ol.steps>li.step>h4{color:#f0c27a!important}}
+/* स्तोत्र-डिब्बे सपाट + पूर्ण-स्क्रीन पाठक */
+details.ash{background:none!important;border:0!important;border-top:1px dashed rgba(176,125,42,.45)!important;border-radius:0!important;box-shadow:none!important;padding:12px 2px!important}
+#gxR{position:fixed;inset:0;z-index:9999;background:#fdf8ee;display:flex;flex-direction:column;animation:gxIn .25s ease}
+@keyframes gxIn{from{opacity:0;transform:translateY(12px)}}
+#gxR .gr-h{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid #e6d3a8;background:rgba(253,248,238,.97)}
+#gxR .gr-h b{flex:1;font:700 18px 'Tiro Devanagari Hindi','Rasa',serif;color:#7a1a10;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gxR .gr-h button{border:1px solid #e3c487;background:#fffdf8;color:#7a1a10;border-radius:12px;min-width:40px;height:38px;font:700 15px 'Tiro Devanagari Hindi','Rasa',serif}
+#gxR .gr-b{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:22px 20px calc(40px + env(safe-area-inset-bottom))}
+#gxR .gr-b .gr-t{max-width:760px;margin:0 auto;text-align:center;font-size:var(--gxf,22px);line-height:1.95;white-space:pre-line}
+#gxR .gr-b .gr-t:before{content:"॥ श्रीः ॥";display:block;color:#b8862e;font-size:.75em;margin-bottom:10px}
+#gxR .gr-b .gr-t .mz{display:block;margin:0 0 .55em}
+@media (prefers-color-scheme:dark){#gxR{background:#140c09}#gxR .gr-h{background:rgba(20,12,9,.97);border-bottom-color:#3a2a1c}#gxR .gr-h button{background:#1e1512;border-color:#3a2a1c;color:#f0c27a}#gxR .gr-h b{color:#f0c27a}}
