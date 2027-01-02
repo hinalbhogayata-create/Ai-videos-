@@ -2,7 +2,7 @@
 """स्तोत्ररत्नावली (गीता प्रेस) से मिलाए गए स्तोत्र → पूजा-पद्धति के खाली विषयों में (idempotent)"""
 import sys,os,json,glob
 G=sys.argv[1];H=os.path.dirname(os.path.abspath(__file__))
-MAP={'७१.':'sankat','७३.':'bhagavati','७५.':'madhur','७६.':'shivmanas','७७.':'shivasht','७८.':'bhavani','८१.':'sarasvati','७४.':'bhairav','७९.':'linga','९९.':'mahimna','८२.':'shrisukta','८०.':'kanak','८४.':'aditya','९८.':'chakshushi'}
+MAP={'७१.':'sankat','७३.':'bhagavati','७५.':'madhur','७६.':'shivmanas','७७.':'shivasht','७८.':'bhavani','८१.':'sarasvati','७४.':'bhairav','७९.':'linga','९९.':'mahimna','८२.':'shrisukta','८०.':'kanak','८४.':'aditya','९८.':'chakshushi','८५.':'adityas','८६.':'chandra','८७.':'angarak','८८.':'budha','८९.':'guru','९०.':'shukra','९१.':'shani','९२.':'rahu','९३.':'ketu'}
 def parse(k):
     L=open(f'{H}/{k}.txt',encoding='utf-8').read().split('\n');meta={};V=[];cur=None;mode=None
     for l in L:
