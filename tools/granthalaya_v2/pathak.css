@@ -32,3 +32,4 @@ details.ash{background:none!important;border:0!important;border-top:1px dashed r
 #gxR .gr-b .gr-t:before{content:"॥ श्रीः ॥";display:block;color:#b8862e;font-size:.75em;margin-bottom:10px}
 #gxR .gr-b .gr-t .mz{display:block;margin:0 0 .55em}
 @media (prefers-color-scheme:dark){#gxR{background:#140c09}#gxR .gr-h{background:rgba(20,12,9,.97);border-bottom-color:#3a2a1c}#gxR .gr-h button{background:#1e1512;border-color:#3a2a1c;color:#f0c27a}#gxR .gr-h b{color:#f0c27a}}
+html.gx-rd #app article.detail .note,html.gx-rd #app article.detail [class*="note"]{background:none!important;border:0!important;border-left:3px solid #c9a35b!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 4px 14px!important}
