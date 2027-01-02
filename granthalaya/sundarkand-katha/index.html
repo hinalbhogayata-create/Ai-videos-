@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head><!--sec--><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; object-src 'none'"><script>if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}</script><!--/sec-->
-<script src="/kundli/js/nodark.js?v=13f92bf8"></script><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="pk-202701021123";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--nrot--><script>/* फ़ोन घुमाने पर पढ़ने की जगह बनी रहे */try{localStorage.removeItem("nRot")}catch(e){}(function(){try{
+<script src="/kundli/js/nodark.js?v=13f92bf8"></script><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="pk-202701021656";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--nrot--><script>/* फ़ोन घुमाने पर पढ़ने की जगह बनी रहे */try{localStorage.removeItem("nRot")}catch(e){}(function(){try{
 // पढ़ने की जगह बनाए रखें: फ़ोन घुमाने (घुमाव बटन या फ़ोन का अपना rotation) पर पेज वहीं रहे जहाँ पढ़ रहे थे
 var H=document.documentElement,SEL="h1,h2,h3,h4,h5,h6,p,li,summary,tr,td,img,figure,blockquote,pre,dt,dd,section,article,details,.step,.card",A=null,lw=0,busy=0;
 function rot(){return H.classList.contains("nr90")||H.classList.contains("nr270")}
@@ -382,6 +382,12 @@ ol.steps li.step>*{width:100%}
 /* जिस भी डिब्बे में मन्त्र-पंक्तियाँ (.mz) हों — डिब्बा हटाकर बीच में, बड़े अक्षर */
 span.mz{text-align:center!important}
 :where(div,p,blockquote,section,li):has(> span.mz){text-align:center!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;margin-left:auto!important;margin-right:auto!important;font-size:max(1.06em,20px)}
+/* श्लोक-पंक्ति: हर अर्धाली एक पंक्ति में (अक्षर अपने-आप छोटे), बहुत लम्बी हो तो संतुलित दो पंक्तियाँ */
+.gx-nw{white-space:pre!important}
+.gx-nw>span.vl,.gx-nw>span.mz{white-space:nowrap!important}
+.gx-nw cite,.gx-nw .tag,.gx-nw button,.gx-nw small{white-space:normal!important}
+.shlok span.vl,p.sh span.mz{display:block}
+.gx-bal,.gx-bal>span{text-wrap:balance}
 </style><script id="gxpJs">(function(){var h=document.documentElement;function chk(){var on=!!document.querySelector('#app article.detail');if(on!==h.classList.contains('gx-rd'))h.classList.toggle('gx-rd',on)}
 chk();new MutationObserver(chk).observe(document.body,{childList:true,subtree:true});addEventListener('hashchange',function(){setTimeout(chk,30)})})();
 (function(){"use strict";
@@ -398,6 +404,30 @@ chk();new MutationObserver(chk).observe(document.body,{childList:true,subtree:tr
  document.addEventListener("click",function(e){var b=e.target.closest("[data-mab]");if(!b)return;
   setTimeout(function(){var box=b.closest("details")||document;var p=box.querySelector(".mabt p.sh");if(!p||!p.textContent.trim())return;
    var c=p.cloneNode(true);c.removeAttribute("class");open(b.textContent.replace("★","").trim(),c);var m=box.querySelector(".mabt");if(m)m.hidden=true},60)});
+})();
+(function(){"use strict";
+ var SEL=".shlok,p.sh,.dsv-t,.gr-t,.mabt p,blockquote,.verse";
+ function targets(){var a=[].slice.call(document.querySelectorAll(SEL));
+  [].forEach.call(document.querySelectorAll("span.mz"),function(s){var p=s.parentElement;if(p&&a.indexOf(p)<0&&!p.closest(SEL))a.push(p)});
+  return a.filter(function(e){return e.offsetParent!==null&&!e.closest(".gx-skipfit")&&!e.querySelector(SEL)})}
+ function lines(e){return e.querySelectorAll(":scope>span.vl,:scope>span.mz")}
+ function inner(e){var c=getComputedStyle(e);return e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)}
+ function rw(n){var r=document.createRange();r.selectNodeContents(n);var b=r.getBoundingClientRect();return Math.ceil(b.width)}
+ function meas(e){var L=lines(e);if(!L.length){var c=e.cloneNode(true);return e.scrollWidth-parseFloat(getComputedStyle(e).paddingLeft)-parseFloat(getComputedStyle(e).paddingRight)}var m=0;[].forEach.call(L,function(l){var x=rw(l);if(x>m)m=x});return m}
+ function fit(e){var w=e.clientWidth;if(!w)return;if(e._gxw===w)return;e._gxw=w;
+  e._gxf=0;e.style.setProperty("font-size","","important");e.classList.remove("gx-bal");e.classList.add("gx-nw");
+  var sw=meas(e);w=inner(e);if(sw<=w+1){e._gxf=parseFloat(getComputedStyle(e).fontSize);e.classList.add("gx-fit");return}
+  var fs=parseFloat(getComputedStyle(e).fontSize),min=Math.max(15,fs*0.66),n=fs*(w/sw)*0.95;
+  if(n>=min){e.style.setProperty("font-size",n.toFixed(1)+"px","important");if(meas(e)>inner(e)+1)e.style.setProperty("font-size",(n*0.95).toFixed(1)+"px","important");e._gxf=parseFloat(e.style.fontSize);}
+  else{e.style.setProperty("font-size","","important");e.classList.remove("gx-nw");e.classList.add("gx-bal")}}
+ function uni(T){/* एक पेज-खंड में सब श्लोक एक ही आकार में */var G=new Map();T.forEach(function(e){if(!e.matches(".shlok,p.sh")||e.classList.contains("gx-bal"))return;var k=e.closest("article,section,main,ol")||document.body;(G.get(k)||G.set(k,[]).get(k)).push(e)});G.forEach(function(L){var m=1e9;L.forEach(function(e){var f=e._gxf||(e._gxf=parseFloat(e.style.fontSize||getComputedStyle(e).fontSize));if(f<m)m=f});L.forEach(function(e){e.style.setProperty("font-size",m.toFixed(1)+"px","important");e.classList.add("gx-nw")})})}
+ function keep(e){/* गणना के बाद भी पंक्ति न टूटे */if(e.style.fontSize&&!e.classList.contains("gx-bal"))e.classList.add("gx-nw")}
+ var t=0;function run(){clearTimeout(t);t=setTimeout(function(){var T=targets();T.forEach(function(e){try{fit(e)}catch(x){}keep(e)})},120)}
+ function reset(){[].forEach.call(document.querySelectorAll(SEL+",*"),function(e){if(e._gxw)e._gxw=0});run()}
+ addEventListener("load",run);addEventListener("resize",reset);addEventListener("orientationchange",function(){setTimeout(reset,300)});
+ document.addEventListener("toggle",run,true);document.addEventListener("click",function(){setTimeout(run,80)},true);
+ if(window.MutationObserver)new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reset);run();
 })();
 </script><!--/gxp--><!--sw--><script>/* ऑफलाइन: पूरा ग्रंथालय व पोर्टल फ़ोन में सहेजें */(function(){if(!('serviceWorker' in navigator)||(location.protocol!=='https:'&&location.hostname!=='localhost'))return;navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});var sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches,show=sa||/\/(portal\.html|granthalaya\/(index\.html)?)$/.test(location.pathname),el=null,tm=null;function pill(h,hide){if(!show)return;if(!el){el=document.createElement('div');el.id='offpill';el.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;padding:6px 12px;border-radius:999px;background:#2f6f4f;color:#fff;font:600 12.5px/1.4 Tiro Devanagari Hindi,Rasa,serif;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:80vw';document.body.appendChild(el)}el.innerHTML=h;el.style.display='block';clearTimeout(tm);if(hide)tm=setTimeout(function(){el.style.display='none'},hide)}navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.t!=='off')return;if(d.end)pill(d.fail?'⚠️ ऑफलाइन: '+(d.total-d.fail)+'/'+d.total+' सहेजे — नेट पर फिर खोलें':'✅ ऑफलाइन तैयार · सभी ग्रंथ बिना नेट खुलेंगे',d.fail?9000:5000);else pill('📥 ऑफलाइन हेतु सहेजा जा रहा है… '+Math.round(100*d.done/d.total)+'%')});navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({t:'status',pre:location.pathname.replace(/[^\/]*$/,'')})});if(!navigator.onLine&&show)window.addEventListener('load',function(){pill('📴 ऑफलाइन मोड — सहेजे हुए ग्रंथ',4000)})})();</script><!--/sw--><!--wake--><script>/* पेज खुला और सामने हो तब तक फ़ोन की स्क्रीन बंद न हो; ऐप से बाहर जाते ही फ़ोन की सामान्य सेटिंग */(function(){var lock=null,vid=null,sup="wakeLock" in navigator;function vd(){if(!vid){vid=document.createElement("video");vid.setAttribute("playsinline","");vid.setAttribute("muted","");vid.muted=true;vid.loop=true;vid.src="/images/app/keepawake.mp4";vid.style.cssText="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none";document.body.appendChild(vid)}var p=vid.play();if(p&&p.catch)p.catch(function(){})}function on(){if(document.visibilityState!=="visible")return;if(sup){if(lock)return;navigator.wakeLock.request("screen").then(function(l){lock=l;l.addEventListener("release",function(){lock=null})},function(){vd()})}else if(!vid||vid.paused)vd()}function off(){if(lock){lock.release().catch(function(){});lock=null}if(vid)vid.pause()}document.addEventListener("visibilitychange",function(){document.visibilityState==="visible"?on():off()});addEventListener("pagehide",off);addEventListener("pageshow",on);addEventListener("focus",on);["touchstart","pointerdown","keydown"].forEach(function(e){addEventListener(e,on,{passive:true,capture:true})});setInterval(on,20000);on()})();</script><!--/wake--></body>
 </html>
