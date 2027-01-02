@@ -1,0 +1,35 @@
+/* ==== ग्रंथालय मुख्य पृष्ठ v2 ==== */
+#lib,.sec:has(>.svf){display:none!important}
+#gx{margin:14px 0 6px}
+#gx .gx-s{position:sticky;top:0;z-index:40;padding:10px 0 8px;background:linear-gradient(#f8efdf 80%,rgba(248,239,223,0))}
+#gx .gx-in{display:flex;align-items:center;gap:10px;background:#fffdf8;border:1.5px solid #e3c487;border-radius:16px;padding:0 14px;box-shadow:0 6px 18px rgba(90,40,10,.08)}
+#gx .gx-in svg{width:20px;height:20px;color:#a0521c;flex:none}
+#gx .gx-in input{flex:1;border:0;background:none;font:500 17px 'Tiro Devanagari Hindi','Rasa',serif;padding:13px 0;color:#2a160f;outline:none;min-width:0}
+#gx .gx-in button{border:0;background:#f3e6cc;color:#7a1a10;border-radius:50%;width:26px;height:26px;font-size:14px;display:none}
+#gx .gx-in.has button{display:block}
+#gx .gx-ch{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}#gx .gx-ch::-webkit-scrollbar{display:none}
+#gx .gx-ch button{flex:none;border:1px solid #e3c487;background:#fffdf8;color:#6e3a16;border-radius:999px;padding:7px 14px;font:600 14px 'Tiro Devanagari Hindi','Rasa',serif}
+#gx .gx-ch button.on{background:linear-gradient(140deg,#5c0f0f,#a32a14);color:#fff3d6;border-color:transparent;box-shadow:0 4px 12px rgba(120,25,12,.3)}
+#gx h3.gx-h{display:flex;align-items:center;gap:10px;margin:18px 2px 10px;font:700 19px 'Tiro Devanagari Hindi','Rasa',serif;color:#7a1a10}
+#gx h3.gx-h:before{content:"❁";color:#b8862e;font-size:15px}#gx h3.gx-h:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#c9a052,transparent)}
+#gx h3.gx-h small{font:500 12.5px 'Tiro Devanagari Hindi','Rasa',serif;color:#9a7a4a;order:3}
+#gx .gx-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#gx .gx-apps a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px 10px;border-radius:18px;background:#fffdf8;border:1px solid #ecdcc0;text-decoration:none;color:#2a160f;font:600 12.5px/1.2 'Tiro Devanagari Hindi','Rasa',serif;text-align:center;box-shadow:0 4px 12px rgba(90,40,10,.06)}
+#gx .gx-apps a em{font-style:normal;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:linear-gradient(140deg,#fff1d0,#f1d08c)}
+#gx .gx-rec{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}#gx .gx-rec::-webkit-scrollbar{display:none}
+#gx .gx-rec a{flex:none;width:150px;padding:10px 12px;border-radius:16px;background:linear-gradient(140deg,#5c0f0f,#8e2313);color:#fff3d6;text-decoration:none;font:600 14px/1.3 'Tiro Devanagari Hindi','Rasa',serif;box-shadow:0 6px 14px rgba(92,15,15,.25)}
+#gx .gx-rec a small{display:block;color:#f3d27f;font-size:11.5px;margin-bottom:2px}
+#gx .gx-list{display:grid;gap:10px}
+@media (min-width:700px){#gx .gx-list{grid-template-columns:1fr 1fr}#gx .gx-apps{grid-template-columns:repeat(7,1fr)}}
+#gx a.gx-b{display:flex;align-items:center;gap:13px;padding:12px;border-radius:18px;background:#fffdf8;border:1px solid #ecdcc0;text-decoration:none;color:#2a160f;box-shadow:0 4px 14px rgba(90,40,10,.06);transition:transform .15s}
+#gx a.gx-b:active{transform:scale(.98)}
+#gx .gx-cv{position:relative;width:54px;height:70px;flex:none;border-radius:6px 10px 10px 6px;display:grid;place-items:center;color:#fff3d6;font:700 15px/1.05 'Tiro Devanagari Hindi','Rasa',serif;text-align:center;padding:4px;background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:inset 5px 0 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(243,210,127,.45),0 4px 10px rgba(0,0,0,.18);overflow:hidden}
+#gx .gx-cv:after{content:"";position:absolute;left:9px;right:5px;top:5px;bottom:5px;border:1px solid rgba(243,210,127,.5);border-radius:3px 6px 6px 3px}
+#gx .gx-cv span{font-size:10px;display:block;opacity:.85}
+#gx .gx-t{flex:1;min-width:0}
+#gx .gx-t b{display:block;font:700 16px/1.3 'Tiro Devanagari Hindi','Rasa',serif;color:#2a160f}
+#gx .gx-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:500 12.5px/1.45 'Tiro Devanagari Hindi','Rasa',serif;color:#6e5645;margin-top:2px}
+#gx .gx-t i{display:inline-block;font-style:normal;font:600 11px 'Tiro Devanagari Hindi','Rasa',serif;color:#7a1a10;background:#fbecd0;border-radius:6px;padding:1px 7px;margin:5px 4px 0 0}
+#gx .gx-ar{color:#c9a052;font-size:22px;flex:none}
+#gx .gx-no{text-align:center;color:#9a7a4a;padding:24px 0}
+@media (prefers-color-scheme:dark){#gx .gx-s{background:linear-gradient(#140c09 80%,rgba(20,12,9,0))}#gx .gx-in,#gx a.gx-b,#gx .gx-apps a,#gx .gx-ch button:not(.on){background:#1e1512;border-color:#3a2a1c;color:#f6ead8}#gx .gx-in input,#gx .gx-t b{color:#f6ead8}#gx .gx-t small{color:#cdb9a2}#gx .gx-t i{background:#2d1d16;color:#f0a27a}#gx h3.gx-h{color:#f0c27a}}

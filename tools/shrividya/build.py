@@ -123,7 +123,7 @@ rep = [('<title>श्रीमद् भागवत सप्ताह अध�
        ('>सप्ताह</button>', '>भाग</button>'),
        ("/^day-(\\d)(?:-([a-z-]+))?$/", "/^day-(\\d+)(?:-([a-z0-9-]+))?$/"),
        ("unit=i=>DAYS[i].tab?'स्तोत्र':'प्रसंग'", "unit=i=>'खण्ड'"),
-       ("ORDER=[L,...DAYS.slice(0,L).map((_,i)=>i)]", "ORDER=DAYS.map((_,i)=>i)"),
+       ("ORDER=DAYS[L].tab?[L,...DAYS.slice(0,L).map((_,i)=>i)]:DAYS.map((_,i)=>i)", "ORDER=DAYS.map((_,i)=>i)"),
        ("tabOf=(d,i)=>d.tab||('दिन '+(i+1))", "tabOf=(d,i)=>d.tab||('भाग '+(i+1))"),
        
        ('॥ श्री गणेशाय नमः ॥</div>\n  <h1>', '॥ श्री गणेशाय नमः ॥ श्रीललितायै नमः ॥</div>\n  <h1>')]
