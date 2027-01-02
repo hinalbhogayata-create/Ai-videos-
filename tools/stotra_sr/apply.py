@@ -2,7 +2,7 @@
 """स्तोत्ररत्नावली (गीता प्रेस) से मिलाए गए स्तोत्र → पूजा-पद्धति के खाली विषयों में (idempotent)"""
 import sys,os,json,glob
 G=sys.argv[1];H=os.path.dirname(os.path.abspath(__file__))
-MAP={'७१.':'sankat','७३.':'bhagavati','७५.':'madhur','७६.':'shivmanas','७७.':'shivasht','७८.':'bhavani','८१.':'sarasvati'}
+MAP={'७१.':'sankat','७३.':'bhagavati','७५.':'madhur','७६.':'shivmanas','७७.':'shivasht','७८.':'bhavani','८१.':'sarasvati','७४.':'bhairav','७९.':'linga','९९.':'mahimna','८२.':'shrisukta'}
 def parse(k):
     L=open(f'{H}/{k}.txt',encoding='utf-8').read().split('\n');meta={};V=[];cur=None;mode=None
     for l in L:
@@ -23,11 +23,13 @@ for d in D:
         if m.get('note'):b.append({'k':'n','t':m['note']})
         for j,v in enumerate(V,1):
             b.append({'k':'sh','g':1,'t':'\n'.join(v['s']),'r':short+' · श्लोक '+str(j)})
-            b.append({'k':'bh','t':'हिन्दी अनुवाद (गीता प्रेस): '+' '.join(v['h'])})
+            if v['h']:b.append({'k':'bh','t':m.get('hl','हिन्दी अनुवाद (गीता प्रेस)')+': '+' '.join(v['h'])})
         if m.get('end'):b.append({'k':'lbl','t':m['end']})
         ps['b']=b
         base=ps.get('ref','').split(' · पाठ:')[0].replace(' · पाठ जुड़ना बाकी','')
-        ps['ref']=base+' · पाठ: स्तोत्ररत्नावली (गीता प्रेस)';n+=1
+        bk=src.split(',')[0].split(' · ')[0]
+        bk=bk+')' if bk.count('(')>bk.count(')') else bk
+        ps['ref']=base+' · पाठ: '+bk;n+=1
 js=json.dumps(D,ensure_ascii=False,separators=(',',':'))
 assert '</script' not in js
 s=s[:i]+js+s[i+e:]
