@@ -33,3 +33,8 @@ details.ash{background:none!important;border:0!important;border-top:1px dashed r
 #gxR .gr-b .gr-t .mz{display:block;margin:0 0 .55em}
 @media (prefers-color-scheme:dark){#gxR{background:#140c09}#gxR .gr-h{background:rgba(20,12,9,.97);border-bottom-color:#3a2a1c}#gxR .gr-h button{background:#1e1512;border-color:#3a2a1c;color:#f0c27a}#gxR .gr-h b{color:#f0c27a}}
 html.gx-rd #app article.detail .note,html.gx-rd #app article.detail [class*="note"]{background:none!important;border:0!important;border-left:3px solid #c9a35b!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 4px 14px!important}
+/* सभी श्लोक/स्तोत्र/मन्त्र — हर स्क्रीन (फ़ोन, आड़ा फ़ोन, iPad) पर बीच में, बड़े अक्षर */
+p.sh,.sh,.shlok,.shloka,.sloka,.mantra,.mabt,.mabt p,.mz.mz-v,p.sh .mz,blockquote,blockquote p,.dsv-t,.gr-t,.verse,.lyr,.chaupai,.doha{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+p.sh,.mabt p,blockquote p{max-width:none!important;font-size:max(1.08em,20px)}
+ol.steps li.step{justify-items:center}
+ol.steps li.step>*{width:100%}
