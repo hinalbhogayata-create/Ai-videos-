@@ -22,5 +22,6 @@ open(css, 'w', encoding='utf-8').write(c); print('css ok')
 dp = open(os.path.join(D, 'dasha-pramana.src.js'), encoding='utf-8').read()
 v47 = json.load(open(os.path.join(D, 'bphs47.json'), encoding='utf-8'))
 assert dp.count('/*V47*/null') == 1
-open(os.path.join(sys.argv[1], 'kundli/js/dasha-pramana.js'), 'w', encoding='utf-8').write(dp.replace('/*V47*/null', json.dumps(v47, ensure_ascii=False, separators=(',', ':'))))
+vad = json.load(open(os.path.join(D, 'bphs_ad.json'), encoding='utf-8'))
+open(os.path.join(sys.argv[1], 'kundli/js/dasha-pramana.js'), 'w', encoding='utf-8').write(dp.replace('/*V47*/null', json.dumps(v47, ensure_ascii=False, separators=(',', ':'))).replace('/*VAD*/null', json.dumps(vad, ensure_ascii=False, separators=(',', ':'))))
 print('dasha-pramana.js ok')

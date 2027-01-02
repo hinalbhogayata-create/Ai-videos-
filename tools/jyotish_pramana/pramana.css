@@ -33,3 +33,6 @@
 .pq-chinta span { font-size: 13.5px; color: #5d4838; }
 .pv-note { font-size: 13px; color: #6b5a48; margin: 4px 0 0; }
 .pv-ed { font-size: 12px; margin-top: 10px; }
+.dpr-g{margin:14px 0}.dpr-g h3{margin:6px 0 8px;font-size:1.05em}
+.dpr-f{background:rgba(201,163,91,.12);border-radius:10px;padding:8px 12px;margin:6px 0}
+.dpr-d summary{cursor:pointer;font-weight:600;margin:6px 0}

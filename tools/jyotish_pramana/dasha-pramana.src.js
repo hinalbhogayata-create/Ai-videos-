@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   const V = /*V47*/null;
+  const VAD = /*VAD*/null;
   const SRC = "बृहत्पाराशरहोराशास्त्र, अ.४७ दशाफलाध्याय";
   const KT11 = [1, 4, 5, 7, 9, 10, 11], DUS = [6, 8, 12];
   // [ग्रह, श्लोक-सूची, शर्त(x,p), निष्कर्ष, शुभ1/अशुभ0/मिश्र2]
@@ -70,13 +71,27 @@
       <blockquote class="pv-sh">${it.t.map(esc).join("<br>").replace(/\s*॥\s*([०-९]+)\s*॥/g, '<span class="pv-no">॥&nbsp;$1&nbsp;॥</span>')}</blockquote>
       <div class="pv-ref">— ${SRC}, श्लोक ${DN(it.refs.map((x) => x.replace(/[ab]$/, "")).filter((v, i, a) => a.indexOf(v) === i).join(", "))}</div></article>`).join("") + `</div>`;
   }
+  function adCard(r, cur) {
+    if (!VAD || !cur.ad) return "";
+    const md = cur.md.lord, ad = cur.ad.lord, seg = VAD[md] && VAD[md][ad];
+    if (!seg || !seg.length) return "";
+    const x = window.Pramana.ctx(r), GN = window.Pramana.GN, O = window.Pramana.ORDN, P = r.planets[ad];
+    const fromMd = x.rel(x.hs(md), x.hs(ad));
+    const f = [`लग्न से ${O[x.hs(ad)]} भाव`, `दशानाथ (${GN[md]}) से ${O[fromMd]} स्थान`, P.dignity && P.dignity.label ? P.dignity.label : "", x.withMal(ad) ? "पापयुक्त" : "", x.withBen(ad) ? "शुभयुक्त" : "", (x.L(2) === ad || x.L(7) === ad) && ad !== "Rahu" && ad !== "Ketu" ? "द्वितीयेश/सप्तमेश (मारक)" : ""].filter(Boolean);
+    const ch = { Sun: "५२", Moon: "५३", Mars: "५४", Rahu: "५५", Jupiter: "५६", Saturn: "५७", Mercury: "५८", Ketu: "५९", Venus: "६०" }[md];
+    return `<div class="dpr-g"><h3>${esc(GN[md])} महादशा में ${esc(GN[ad])} अन्तर्दशा</h3>
+      <p class="dpr-f"><b>इस कुंडली में ${esc(GN[ad])}:</b> ${f.map(esc).join(" · ")}</p>
+      <p class="note">ग्रन्थ इस अन्तर्दशा का फल इन्हीं बातों पर बाँटता है — लग्न से केन्द्र-त्रिकोण, उच्च/स्वगृह (शुभ); दशानाथ से ६/८/१२, नीच, पापयोग (अशुभ); द्वितीयेश-सप्तमेश होने पर शान्ति-विधान। ऊपर दी कुंडली-स्थिति से श्लोक मिलाएँ।</p>
+      <details class="dpr-d" open><summary>मूल श्लोक — अ.${ch}</summary><blockquote class="pv-sh">${seg.map(esc).join("<br>").replace(/\s*॥\s*([०-९]+)\s*॥/g, '<span class="pv-no">॥&nbsp;$1&nbsp;॥</span>')}</blockquote>
+      <div class="pv-ref">— बृहत्पाराशरहोराशास्त्र, अ.${ch} (विंशोत्तरी अन्तर्दशाफल), sa.wikisource पाठ यथावत्</div></details></div>`;
+  }
   function html(r, cur) {
     if (!cur || !cur.md) return "";
-    const a = card(r, cur.md.lord);
+    const a = card(r, cur.md.lord) + adCard(r, cur);
     if (!a) return "";
-    return `<section class="card dpr"><h2>📜 ग्रन्थ-प्रमाण — चल रही महादशा के मूल श्लोक</h2>
+    return `<section class="card dpr"><h2>📜 ग्रन्थ-प्रमाण — चल रही महादशा-अन्तर्दशा के मूल श्लोक</h2>
       <p class="note">केवल वे श्लोक जिनकी शर्त (दशानाथ की राशि, भाव, बल, युति-दृष्टि) इस कुंडली में सचमुच बनती है। नीचे छोटा निष्कर्ष ही है, पूरा अर्थ नहीं।</p>${a}
-      <p class="pv-ref">आधार: ${SRC} (sa.wikisource पाठ; केवल स्पष्ट टंकण-दोष सुधारे)। अन्तर्दशा-फल के अध्याय (५२–६०) जुड़ने शेष।</p></section>`;
+      <p class="pv-ref">आधार: ${SRC} (sa.wikisource पाठ; केवल स्पष्ट टंकण-दोष सुधारे)।</p></section>`;
   }
   window.DashaPramana = { html, items };
 })();
