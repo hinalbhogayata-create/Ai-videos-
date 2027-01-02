@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head><!--sec--><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; object-src 'none'"><script>if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}</script><!--/sec-->
-<script src="/kundli/js/nodark.js?v=13f92bf8"></script><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="pk-202701021015";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--nrot--><script>/* फ़ोन घुमाने पर पढ़ने की जगह बनी रहे */try{localStorage.removeItem("nRot")}catch(e){}(function(){try{
+<script src="/kundli/js/nodark.js?v=13f92bf8"></script><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="pk-202701021021";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--nrot--><script>/* फ़ोन घुमाने पर पढ़ने की जगह बनी रहे */try{localStorage.removeItem("nRot")}catch(e){}(function(){try{
 // पढ़ने की जगह बनाए रखें: फ़ोन घुमाने (घुमाव बटन या फ़ोन का अपना rotation) पर पेज वहीं रहे जहाँ पढ़ रहे थे
 var H=document.documentElement,SEL="h1,h2,h3,h4,h5,h6,p,li,summary,tr,td,img,figure,blockquote,pre,dt,dd,section,article,details,.step,.card",A=null,lw=0,busy=0;
 function rot(){return H.classList.contains("nr90")||H.classList.contains("nr270")}
@@ -1259,6 +1259,11 @@ details.ash{background:none!important;border:0!important;border-top:1px dashed r
 #gxR .gr-b .gr-t .mz{display:block;margin:0 0 .55em}
 @media (prefers-color-scheme:dark){#gxR{background:#140c09}#gxR .gr-h{background:rgba(20,12,9,.97);border-bottom-color:#3a2a1c}#gxR .gr-h button{background:#1e1512;border-color:#3a2a1c;color:#f0c27a}#gxR .gr-h b{color:#f0c27a}}
 html.gx-rd #app article.detail .note,html.gx-rd #app article.detail [class*="note"]{background:none!important;border:0!important;border-left:3px solid #c9a35b!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 4px 14px!important}
+/* सभी श्लोक/स्तोत्र/मन्त्र — हर स्क्रीन (फ़ोन, आड़ा फ़ोन, iPad) पर बीच में, बड़े अक्षर */
+p.sh,.sh,.shlok,.shloka,.sloka,.mantra,.mabt,.mabt p,.mz.mz-v,p.sh .mz,blockquote,blockquote p,.dsv-t,.gr-t,.verse,.lyr,.chaupai,.doha{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+p.sh,.mabt p,blockquote p{max-width:none!important;font-size:max(1.08em,20px)}
+ol.steps li.step{justify-items:center}
+ol.steps li.step>*{width:100%}
 </style><script id="gxpJs">(function(){var h=document.documentElement;function chk(){var on=!!document.querySelector('#app article.detail');if(on!==h.classList.contains('gx-rd'))h.classList.toggle('gx-rd',on)}
 chk();new MutationObserver(chk).observe(document.body,{childList:true,subtree:true});addEventListener('hashchange',function(){setTimeout(chk,30)})})();
 (function(){"use strict";
