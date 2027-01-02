@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi"><head><!--sec--><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; object-src 'none'"><script>if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}</script><!--/sec--><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="pk-202701020953";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--nrot--><script>/* फ़ोन घुमाने पर पढ़ने की जगह बनी रहे */try{localStorage.removeItem("nRot")}catch(e){}(function(){try{
+<html lang="hi"><head><!--sec--><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; object-src 'none'"><script>if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}</script><!--/sec--><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="pk-202701021004";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au--><!--nrot--><script>/* फ़ोन घुमाने पर पढ़ने की जगह बनी रहे */try{localStorage.removeItem("nRot")}catch(e){}(function(){try{
 // पढ़ने की जगह बनाए रखें: फ़ोन घुमाने (घुमाव बटन या फ़ोन का अपना rotation) पर पेज वहीं रहे जहाँ पढ़ रहे थे
 var H=document.documentElement,SEL="h1,h2,h3,h4,h5,h6,p,li,summary,tr,td,img,figure,blockquote,pre,dt,dd,section,article,details,.step,.card",A=null,lw=0,busy=0;
 function rot(){return H.classList.contains("nr90")||H.classList.contains("nr270")}
@@ -270,6 +270,8 @@ html:not(.nlock) body:has(> .nf){padding-bottom:0!important}
 #gx .gx-ar{color:#c9a052;font-size:22px;flex:none}
 #gx .gx-no{text-align:center;color:#9a7a4a;padding:24px 0}
 @media (prefers-color-scheme:dark){#gx .gx-s{background:linear-gradient(#140c09 80%,rgba(20,12,9,0))}#gx .gx-in,#gx a.gx-b,#gx .gx-apps a,#gx .gx-ch button:not(.on){background:#1e1512;border-color:#3a2a1c;color:#f6ead8}#gx .gx-in input,#gx .gx-t b{color:#f6ead8}#gx .gx-t small{color:#cdb9a2}#gx .gx-t i{background:#2d1d16;color:#f0a27a}#gx h3.gx-h{color:#f0c27a}}
+#gx .gx-cv.gx-img{background-color:#3a1d12;background-size:contain;background-repeat:no-repeat;background-position:center;width:62px;height:86px}
+#gx .gx-cv.gx-img:after{display:none}
 </style><script id="gxlJs">(function(){"use strict";
 var PAL=[["#5c0f0f","#a32a14"],["#1e3a8a","#2563eb"],["#14532d","#16a34a"],["#581c87","#9333ea"],["#713f12","#ca8a04"],["#831843","#db2777"],["#134e4a","#0d9488"]];
 function txt(e){return e?e.textContent.replace(/\s+/g," ").trim():""}
@@ -293,7 +295,8 @@ function build(){
   '<h3 class="gx-h" id="gxT">सभी ग्रंथ <small id="gxN"></small></h3><div class="gx-list" id="gxL"></div>';
  var ban=document.querySelector(".gban");(ban&&ban.parentNode?ban:lib).insertAdjacentElement("afterend",g);
  var q=g.querySelector("#gxq"),L=g.querySelector("#gxL"),cur=-1;
- function card(b){var p=PAL[b.c%PAL.length];return '<a class="gx-b" href="'+esc(b.h)+'"><span class="gx-cv" style="--c1:'+p[0]+';--c2:'+p[1]+'">'+b.ic+'</span><span class="gx-t"><b>'+esc(b.t)+'</b><small>'+esc(b.d)+'</small>'+(b.s?'<i>'+esc(b.s)+'</i>':"")+b.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join("")+'</span><span class="gx-ar">›</span></a>'}
+ var COV={"shiv-puran/":1,"subhashit-ratna-bhandagar/":1};
+function card(b){var p=PAL[b.c%PAL.length],cv=COV[b.h];return '<a class="gx-b" href="'+esc(b.h)+'"><span class="gx-cv'+(cv?' gx-img':'')+'" style="--c1:'+p[0]+';--c2:'+p[1]+(cv?';background-image:url('+esc(b.h)+'cover.webp)':'')+'">'+(cv?'':b.ic)+'</span><span class="gx-t"><b>'+esc(b.t)+'</b><small>'+esc(b.d)+'</small>'+(b.s?'<i>'+esc(b.s)+'</i>':"")+b.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join("")+'</span><span class="gx-ar">›</span></a>'}
  function draw(){var s=q.value.trim().toLowerCase();q.parentNode.classList.toggle("has",!!s);
   var list=books.filter(function(b){return(cur<0||b.c===cur)&&(!s||s.split(/\s+/).every(function(w){return b.k.indexOf(w)>=0}))});
   L.innerHTML=list.length?list.map(card).join(""):'<p class="gx-no">कोई ग्रंथ नहीं मिला — दूसरा शब्द लिखें</p>';
