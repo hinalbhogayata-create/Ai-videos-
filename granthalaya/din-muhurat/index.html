@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head><!--sec--><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; object-src 'none'"><script>if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}</script><!--/sec-->
-<script src="/kundli/js/nodark.js?v=13f92bf8"></script><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="pk-202701021021";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
+<script src="/kundli/js/nodark.js?v=13f92bf8"></script><!--au--><script>/* auto-update: नया संस्करण प्रकाशित होने पर पेज एक बार अपने-आप ताज़ा */(function(){var V="pk-202701021123";try{fetch("/granthalaya/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V&&sessionStorage.getItem("gnv")!==j.v){sessionStorage.setItem("gnv",j.v);fetch(location.href,{cache:"reload"}).then(function(){location.reload()},function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script><!--/au-->
 <!--nrot--><script>/* फ़ोन घुमाने पर पढ़ने की जगह बनी रहे */try{localStorage.removeItem("nRot")}catch(e){}(function(){try{
 // पढ़ने की जगह बनाए रखें: फ़ोन घुमाने (घुमाव बटन या फ़ोन का अपना rotation) पर पेज वहीं रहे जहाँ पढ़ रहे थे
 var H=document.documentElement,SEL="h1,h2,h3,h4,h5,h6,p,li,summary,tr,td,img,figure,blockquote,pre,dt,dd,section,article,details,.step,.card",A=null,lw=0,busy=0;
@@ -583,6 +583,9 @@ p.sh,.sh,.shlok,.shloka,.sloka,.mantra,.mabt,.mabt p,.mz.mz-v,p.sh .mz,blockquot
 p.sh,.mabt p,blockquote p{max-width:none!important;font-size:max(1.08em,20px)}
 ol.steps li.step{justify-items:center}
 ol.steps li.step>*{width:100%}
+/* जिस भी डिब्बे में मन्त्र-पंक्तियाँ (.mz) हों — डिब्बा हटाकर बीच में, बड़े अक्षर */
+span.mz{text-align:center!important}
+:where(div,p,blockquote,section,li):has(> span.mz){text-align:center!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;margin-left:auto!important;margin-right:auto!important;font-size:max(1.06em,20px)}
 </style><script id="gxpJs">(function(){var h=document.documentElement;function chk(){var on=!!document.querySelector('#app article.detail');if(on!==h.classList.contains('gx-rd'))h.classList.toggle('gx-rd',on)}
 chk();new MutationObserver(chk).observe(document.body,{childList:true,subtree:true});addEventListener('hashchange',function(){setTimeout(chk,30)})})();
 (function(){"use strict";
